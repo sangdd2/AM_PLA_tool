@@ -18,7 +18,9 @@ export function defaultAirportDoc() {
   // the tutorial hand/text are placed by the sequence layer on the step's target; the doc keeps their look (size, frames, font)
   return d;
 }
-export const docOn = (level) => !(level && level.ui && level.ui.docOff);
+// The Map4 doc UI (HUD, end card, world bubbles) is OFF: Chơi thử and the export draw the theme-based built-in UI (src/ui,
+// edited in the "Nút & thông báo" tab). Only level.ui.map4Doc === true (no UI exposes it) brings the doc back.
+export const docOn = (level) => !!(level && level.ui && level.ui.map4Doc === true && !level.ui.docOff);
 export function docOf(level) {
   const own = level && level.ui && level.ui.doc;
   const d = normalizeDoc(own && typeof own === 'object' ? own : defaultAirportDoc());

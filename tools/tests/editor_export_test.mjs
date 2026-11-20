@@ -1,6 +1,6 @@
 // @browser
 // EDITOR in the EXPORTED ad (generic + applovin HTML, phone 390x844 touch): intro camera (follow fov 11 -> gameplay fov 40),
-// HUD money bar from the Map4 UI document, tutorial hand + text, REAL touch taps on the hand target advance the Map4 steps,
+// built-in theme HUD money bar (the Map4 UI doc is off by default: level.ui.map4Doc), tutorial hand + text, REAL touch taps on the hand target advance the Map4 steps,
 // tracking events (window.__PLAYABLE__.events + adapter ring buffer / ALPlayableAnalytics), end card after N taps with
 // "button only" (a card tap is refused, the CTA button opens the store), outro camera + end card at the goal.
 // Screenshots data/_shots/editor_export_*.png.   node tools/lane.mjs -- node tools/tests/editor_export_test.mjs
@@ -79,18 +79,18 @@ try {
     assert.equal(a.fov, 11); assert.equal(b.fov, 40);
     return { introFov: a.fov, at: a.t, gameplayFov: b.fov, at2: b.t };
   });
-  await step('Map4 UI doc: money bar shown, built-in money hidden', async () => {
+  await step('built-in theme money bar shown, no Map4 doc element', async () => {
     const r = await page.evaluate(() => {
-      const d = document.querySelector('[data-ui="doc.moneyBar"]'); const b = document.querySelector('[data-ui="money"]');
-      return { doc: d && getComputedStyle(d).display !== 'none' && d.getBoundingClientRect().width > 10, docText: document.querySelector('[data-ui="doc.cashText"]')?.textContent, builtin: b ? getComputedStyle(b).visibility : 'none' };
+      const b = document.querySelector('[data-ui="money"]');
+      return { builtin: b ? getComputedStyle(b).visibility : 'none', w: b ? b.getBoundingClientRect().width : 0, docEls: document.querySelectorAll('[data-ui^="doc."],.wd-item,.su-screen').length };
     });
-    assert.ok(r.doc); assert.equal(r.builtin, 'hidden');
+    assert.equal(r.builtin, 'visible'); assert.ok(r.w > 10); assert.equal(r.docEls, 0);
     return r;
   });
   await step('tutorial hand + Vietnamese text on gate 0 after the intro', async () => {
-    await page.waitForFunction(() => { const g = document.querySelector('[data-ui="doc.tutHand"]'); return g && getComputedStyle(g).display !== 'none'; }, null, { timeout: 20000 });
+    await page.waitForFunction(() => { const g = document.querySelector('[data-sq="hand"]'); return g && getComputedStyle(g).display !== 'none'; }, null, { timeout: 20000 });
     const s = await st(page);
-    const text = await page.evaluate(() => document.querySelector('[data-ui="doc.tutText"]')?.textContent);
+    const text = await page.evaluate(() => document.querySelector('[data-sq="text"]')?.textContent);
     await page.screenshot({ path: path.join(SHOTS, 'editor_export_tutorial.png') });
     assert.equal(s.id, 'gate0');
     return { step: s.id, text };
@@ -108,7 +108,7 @@ try {
     for (const n of ['game_start', 'first_interaction', 'tutorial_step', 'tutorial_done', 'unlock']) assert.ok(ev.includes(n), n);
     return { events: [...new Set(ev)], ringTrack: ring };
   });
-  await step('goal: outro camera fov 15 then the Map4 end card + CTA', async () => {
+  await step('goal: outro camera fov 15 then the built-in end card + CTA', async () => {
     // play on greedily (buy everything) until the goal
     for (let i = 0; i < 300; i++) {
       const s = await st(page);
@@ -120,10 +120,10 @@ try {
     await page.waitForFunction(() => window.__PLAYABLE__.game.view.sequence.goalAt != null, null, { timeout: 60000 });
     await page.waitForFunction(() => { const s = window.__PLAYABLE__.game.view.sequence; return window.__PLAYABLE__.game.controls.t - s.goalAt > 1.1; }, null, { timeout: 20000 });
     const fov = await page.evaluate(() => +window.__PLAYABLE__.game.view.camera.fov.toFixed(2));
-    await page.waitForFunction(() => { const e = document.querySelector('[data-ui="doc.endCard"]'); return e && getComputedStyle(e.closest('.su-screen')).display !== 'none'; }, null, { timeout: 20000 });
+    await page.waitForFunction(() => { const e = document.querySelector('[data-ui="endcard"]'); return e && getComputedStyle(e).visibility !== 'hidden' && e.getBoundingClientRect().width > 10; }, null, { timeout: 20000 });
     await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(SHOTS, 'editor_export_endcard.png') });
-    const cta = await page.evaluate(() => { const e = document.querySelector('[data-ui="doc.ctaButton"]'); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+    const cta = await page.evaluate(() => { const e = document.querySelector('[data-ui="endcard.cta"]'); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
     await page.touchscreen.tap(cta.x, cta.y);
     await page.waitForTimeout(300);
     const r = await page.evaluate(() => ({ opened: window.__opened, cta: window.__PLAYABLE__.ctaCount, ev: window.__PLAYABLE__.events.map((e) => e.name).filter((n) => ['goal', 'endcard', 'cta_click', 'end'].includes(n)) }));
@@ -146,7 +146,7 @@ try {
     await p.touchscreen.tap(60, 120); // the card, away from the button
     await p.waitForTimeout(300);
     const afterCard = await p.evaluate(() => window.__PLAYABLE__.ctaCount);
-    const cta = await p.evaluate(() => { const e = document.querySelector('[data-ui="doc.ctaButton"]'); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, bg: getComputedStyle(e.firstChild).backgroundColor, text: document.querySelector('[data-ui="doc.ctaText"]').textContent }; });
+    const cta = await p.evaluate(() => { const e = document.querySelector('[data-ui="endcard.cta"]'); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, bg: getComputedStyle(e).backgroundColor, text: e.textContent.trim() }; });
     await p.touchscreen.tap(cta.x, cta.y);
     await p.waitForTimeout(400);
     const r = await p.evaluate(() => ({ cta: window.__PLAYABLE__.ctaCount, al: window.__al, why: window.__PLAYABLE__.game.view.sequence.rules.state.endReason }));

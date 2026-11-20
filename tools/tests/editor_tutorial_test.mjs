@@ -53,11 +53,11 @@ try {
     return { introFov: a.fov, at: a.t, gameplayFov: b.fov, at2: b.t };
   });
   await step('hand on gate 0 unlock button after the intro', async () => {
-    await page.waitForFunction(() => { const h = document.querySelector('[data-workspace-tutorial] [data-ui="doc.tutHand"]'); return h && getComputedStyle(h).display !== 'none'; }, null, { timeout: 20000 });
+    await page.waitForFunction(() => { const h = document.querySelector('[data-workspace-tutorial] [data-sq="hand"]'); return h && getComputedStyle(h).display !== 'none'; }, null, { timeout: 20000 });
     const s = await seqState(page);
     assert.equal(s.id, 'gate0');
     assert.deepEqual([s.target.kind, s.target.index], ['gate', 0]);
-    const txt = await page.textContent('[data-workspace-tutorial] [data-ui="doc.tutText"]');
+    const txt = await page.textContent('[data-workspace-tutorial] [data-sq="text"]');
     await page.locator('[data-workspace-tutorial]').screenshot({ path: path.join(SHOTS, 'editor_tutorial.png') });
     return { step: s.id, text: txt, t: s.t };
   });

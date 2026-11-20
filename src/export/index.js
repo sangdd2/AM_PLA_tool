@@ -176,7 +176,7 @@ export function exportPlayable(input, opts = {}) {
   const uiData = (uiSrc && uiSrc.data) || {};
   const core = new Set(builtinUIAssets().ids());
   // EDITOR: + the images of the UI document the sequence layer draws (level.ui.doc or Map4's default; uploads are data URLs inside the doc)
-  const uiUsed = [...new Set([...usedUiImages(theme.resolved, level, [...new Set([...Object.keys(uiData), ...core])]), ...docImageIds(docOn(level) ? docOf(level) : { ...docOf(level), screens: {} }, level) /* world bubbles (VIEW R1) even with the doc HUD off */])];
+  const uiUsed = [...new Set([...usedUiImages(theme.resolved, level, [...new Set([...Object.keys(uiData), ...core])]), ...(docOn(level) ? docImageIds(docOf(level), level) : [])])]; // Map4 doc images ship only when the doc flag is on (default off: theme UI)
   const uiExtra = uiUsed.filter((id) => !core.has(id) && uiData[id]);
   const uiMissing = uiUsed.filter((id) => !core.has(id) && !uiData[id]);
   for (const id of uiMissing) warnings.push(`warning ui.missing: UI image "${id}" is not available`);

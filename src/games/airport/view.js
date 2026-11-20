@@ -17,7 +17,7 @@ import { worldPose, placeholder } from './world.js';
 import { createWorkerView } from './view_worker.js';
 import { createProps } from './world_props.js';
 import { attachAirportFx } from '../../runtime/fx_airport/attach.js'; // FXAUDIO
-import { docOf } from '../../playable/ui/airport_doc.js'; // level.ui.doc (UI tab edits) or the Map4 default
+import { docOf, docOn } from '../../playable/ui/airport_doc.js'; // level.ui.doc (UI tab edits) or the Map4 default
 
 const D2R = Math.PI / 180;
 const FAN_AXIS = new THREE.Vector3(0, 0, 1); // propeller spin axis in the fan node's frame (plane_01.glb)
@@ -232,7 +232,7 @@ export function createAirportView(level, ctx) {
     // one coin-fly target: FX 3D coins (fxCoins) or src/ui DOM coins (coinTarget) land on the visible wallet; cashDisplay =
     // cash minus the FX coins still flying (= sim cash at rest)
     const fxCoins = !!(fx && fx.settings && fx.settings.on.coinBurst);
-    ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash } : null });
+    ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '' } : null });
     updateBubbles(snap);
     if (fx) { fx.update(dt, snap); if (fx.cameraOffset) camera.position.add(fx.cameraOffset); }
     render();
@@ -249,7 +249,7 @@ export function createAirportView(level, ctx) {
     const x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H;
     return { x, y, ppm: Math.abs((-v4.y * 0.5 + 0.5) * H - y), behind: v3.z > 1 };
   }
-  const worldUi = level.ui?.worldBubbles !== false;
+  const worldUi = docOn(level) && level.ui?.worldBubbles !== false; // Map4 doc bubbles only with the doc flag; default = built-in theme pins
   const wd = worldUi ? createWorldDoc({ root: hud, doc: docOf(level), assets: uiAssets(), boost: level.ui?.worldScale ?? 1.5 }) : null;
   function updateBubbles(snap) {
     if (!wd) return;

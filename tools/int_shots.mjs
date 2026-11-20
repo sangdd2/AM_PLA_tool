@@ -20,7 +20,7 @@ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/templates/thomoc_map1
 const doc = defaultAirportDoc();
 const walk = (l, f) => { for (const e of l || []) { f(e); walk(e.children, f); } };
 walk(doc.world.plane.elements, (e) => { if (e.id === 'plane_Done_1_Text_TMP') e.text = '+{reward|int}'; }); // UI-tab edit
-p.base.ui.doc = doc;
+p.base.ui.doc = doc; p.base.ui.map4Doc = true; // the Map4 doc UI is opt-in (default: built-in theme UI)
 p.base.params.timeLimit = 60;
 const out = exportPlayable(p, { ...nodeExportDefaults(), network: 'generic' });
 const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tm-int-')), 'ad.html');

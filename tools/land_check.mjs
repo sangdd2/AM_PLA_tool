@@ -12,6 +12,7 @@ import { loadGameplay } from '../src/games/loader.js';
 await loadGameplay('airport');
 const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/templates/thomoc_map1.project.json'), 'utf8'));
 p.base.params.timeLimit = 60;
+p.base.ui = { ...p.base.ui, map4Doc: true }; // measures the Map4 doc end card (opt-in; default export draws the built-in theme UI)
 const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tm-land-')), 'ad.html');
 fs.writeFileSync(file, exportPlayable(p, { ...nodeExportDefaults(), network: 'generic' }).html);
 const SH = path.join(ROOT, 'data/_shots'); fs.mkdirSync(SH, { recursive: true });

@@ -386,6 +386,8 @@ export function createUI(opts = {}) {
   end.iconWrap.dataset.ui = 'endcard.icon';
   end.icon = img('lcui-ic', end.iconWrap);
   end.info = mk('div', 'lcui-endp', end.panel); // title, cash, CTA, retry (beside the logo in landscape)
+  end.name = mk('div', 'lcui-tx', end.info); // game name (Publish tab: config.ad.endCard.name via ctx.endCard.name); hidden when empty
+  end.name.dataset.ui = 'endcard.name';
   end.title = mk('div', 'lcui-tx', end.info);
   end.title.dataset.ui = 'endcard.title';
   end.cashRow = mk('div', '', end.info);
@@ -666,6 +668,7 @@ export function createUI(opts = {}) {
     const title = componentSpec(theme, 'endcard.title');
     end.titleFont = title.font;
     end.title.style.cssText = 'text-align:center;white-space:normal;line-height:1.1;' + textCss(title.font, tokens()) + ';font-family:' + familyFor(end.title.textContent, famOf(title.font)) + (title.visible === false ? ';display:none' : '');
+    end.name.style.cssText = 'text-align:center;white-space:normal;line-height:1.1;' + textCss(title.font, tokens()) + ';font-family:' + familyFor(end.name.textContent, famOf(title.font)) + (title.visible === false ? ';display:none' : '');
     const cash = componentSpec(theme, 'endcard.cash');
     const cp = cash.parts || {};
     end.cashFont = (cp.label && cp.label.font) || cash.font;
@@ -1329,6 +1332,9 @@ export function createUI(opts = {}) {
       // the UI tab's text decides (level.ui.strings); the outro never sets it. Per-reason UI keys still win when set.
       const title = ex['endcard.title.' + reason] || ex['endcard.title'] || S['endcard.title'] || S['endcard.title.' + reason];
       if (end.title.textContent !== title) { end.title.textContent = title; textFont(end.title, title, end.titleFont); }
+      const gname = String(endInfo.name || '');
+      if (end.name.textContent !== gname) { end.name.textContent = gname; textFont(end.name, gname, end.titleFont); }
+      end.name.style.display = gname && end.title.style.display !== 'none' ? '' : 'none';
       const ct = fmt(S['endcard.cash'], { cash: Math.round(endInfo.cash ?? snap.cash) });
       if (end.cash.textContent !== ct) { end.cash.textContent = ct; textFont(end.cash, ct, end.cashFont); }
       end.cashRow.style.display = ct && !end.cashHidden ? 'flex' : 'none';
@@ -1341,7 +1347,7 @@ export function createUI(opts = {}) {
       end.panel.style.flexDirection = row ? 'row' : 'column';
       // landscape: the row (logo, icon, text) sizes the box; maxWidth (column) would clip it and the fit would not see the overflow
       end.panel.style.maxWidth = row ? 'none' : end.panelMaxW;
-      const fitKey = W + 'x' + H + row + end.title.textContent + end.cta.tx.textContent + JSON.stringify(safe) + theme.id + (theme.__rev || 0);
+      const fitKey = W + 'x' + H + row + end.name.textContent + end.title.textContent + end.cta.tx.textContent + JSON.stringify(safe) + theme.id + (theme.__rev || 0);
       if (!end.fit || end.fit.key !== fitKey) {
         const pt = end.panel.style.transform;
         end.panel.style.transform = 'none';
