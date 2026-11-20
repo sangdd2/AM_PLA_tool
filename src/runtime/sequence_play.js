@@ -14,16 +14,17 @@ import { ensureFont } from '../ui/fonts.js';
 import { resolvePreset, textOf } from '../shared/introoutro.js';
 import { prepare, ease } from './sequence_core.js';
 import { createAdRules, endCardRules } from './sequence_rules.js';
+import { uiScale } from '../ui/scaler.js';
 import { createUi } from '../playable/ui/runtime.js';
 import { docOn, docOf, docBank } from '../playable/ui/airport_doc.js';
 
 const CSS = `
 .sq{position:absolute;inset:0;pointer-events:none;z-index:40;overflow:hidden;font-family:"TM Lilita One","LC Liberation Sans","Segoe UI",Arial,sans-serif}
 .sq-mask{position:absolute;inset:0;display:none}
-.sq-hand{position:absolute;left:0;top:0;width:76px;height:86px;display:none;transform-origin:14% 10%;will-change:transform}
+.sq-hand{position:absolute;left:0;top:0;width:calc(76px*var(--sq-s,1));height:calc(86px*var(--sq-s,1));display:none;transform-origin:14% 10%;will-change:transform}
 .sq-hand img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
-.sq-text{position:absolute;left:50%;max-width:86%;transform:translateX(-50%);display:none;padding:10px 16px;border-radius:14px;background:rgba(10,18,32,.78);color:#fff;font-size:22px;line-height:1.15;text-align:center;-webkit-text-stroke:0;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.sq-cap{position:absolute;left:50%;transform:translateX(-50%);white-space:pre-line;text-align:center;color:#fff;font-size:34px;line-height:1.1;text-shadow:0 3px 0 #000,0 0 10px rgba(0,0,0,.7);-webkit-text-stroke:1.5px #000;paint-order:stroke fill}
+.sq-text{position:absolute;left:50%;width:max-content;max-width:min(calc(280px*var(--sq-s,1)),86%);transform:translateX(-50%);display:none;padding:calc(10px*var(--sq-s,1)) calc(16px*var(--sq-s,1));border-radius:calc(14px*var(--sq-s,1));background:rgba(10,18,32,.78);color:#fff;font-size:calc(22px*var(--sq-s,1));line-height:1.15;text-align:center;-webkit-text-stroke:0;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sq-cap{position:absolute;left:50%;transform:translateX(-50%);white-space:pre-line;text-align:center;color:#fff;font-size:34px;line-height:1.1;text-shadow:0 3px 0 #000,0 0 10px rgba(0,0,0,.7);-webkit-text-stroke:calc(1.5px*var(--sq-s,1)) #000;paint-order:stroke fill}
 @keyframes sq-tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-4px,-6px) scale(.9)}}
 @keyframes sq-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes sq-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -152,7 +153,7 @@ export function createSequence(level, view, opts = {}) {
     const cam = view.camera; if (!cam) return null;
     const v = V(u).project(cam);
     if (v.z > 1) return null;
-    return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, w: 60, h: 60 };
+    return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, w: 60 * scaleNow(), h: 60 * scaleNow() };
   }
   function targetRect(tg, snap, W, H) {
     if (!tg) return null;
@@ -175,8 +176,15 @@ export function createSequence(level, view, opts = {}) {
     return project([x.pos[0], x.pos[1] + 2, x.pos[2]], W, H);
   }
   let animKey = '';
+  // the ONE canvas scale (src/ui/scaler.js, layout px: the preview's CSS fit transform is not in offsetWidth): every authored px below x sc
+  let scKey = 0;
+  function scaleNow() {
+    const sc = uiScale(root.offsetWidth, root.offsetHeight);
+    if (sc !== scKey) { scKey = sc; root.style.setProperty('--sq-s', String(sc)); }
+    return sc;
+  }
   function drawTutorial(st, snap, ended) {
-    const W = root.clientWidth || 1, H = root.clientHeight || 1;
+    const W = root.clientWidth || 1, H = root.clientHeight || 1, sc = scaleNow();
     const s = st.active && !ended ? rules.steps[st.step] : null;
     const r = s ? targetRect(st.target, snap, W, H) : null;
     const hs = s && s.hand;
@@ -186,14 +194,14 @@ export function createSequence(level, view, opts = {}) {
     if (showHand && dHand) {
       // the doc's tutHand group (pivot centre) on the target; its child image keeps the editor's offset (fingertip), per step offset/scale/rot on top
       const n = dHand.node, w = n.offsetWidth || 1, h = n.offsetHeight || 1, k = (+hs.scale || 1) * ((dHand.el.scale) || 1);
-      n.style.transform = `translate(${(r.x + (+hs.offset[0] || 0) - w / 2).toFixed(1)}px,${(r.y + (+hs.offset[1] || 0) - h / 2).toFixed(1)}px) rotate(${(+hs.rot || 0) + (dHand.el.rot || 0)}deg) scale(${k})`;
+      n.style.transform = `translate(${(r.x + (+hs.offset[0] || 0) * sc - w / 2).toFixed(1)}px,${(r.y + (+hs.offset[1] || 0) * sc - h / 2).toFixed(1)}px) rotate(${(+hs.rot || 0) + (dHand.el.rot || 0)}deg) scale(${k})`;
       const a = hs.anim || 'tap';
       if (n._anim !== a) { n._anim = a; n.firstChild.style.animation = a === 'tap' || a === 'none' ? '' : `sq-${a} ${a === 'bounce' ? 0.8 : 0.7}s ease-in-out infinite`; }
     }
     if (showHand && !dHand) {
       const k = +hs.scale || 1;
-      const x = r.x + (+hs.offset[0] || 0), y = r.y + (+hs.offset[1] || 0); // fingertip (sprite pivot 14%/10%, below) on the target centre
-      hand.style.transform = `translate(${(x - 76 * 0.14).toFixed(1)}px,${(y - 86 * 0.1).toFixed(1)}px) rotate(${+hs.rot || 0}deg) scale(${k})`;
+      const x = r.x + (+hs.offset[0] || 0) * sc, y = r.y + (+hs.offset[1] || 0) * sc; // fingertip (sprite pivot 14%/10%, below) on the target centre
+      hand.style.transform = `translate(${(x - 76 * sc * 0.14).toFixed(1)}px,${(y - 86 * sc * 0.1).toFixed(1)}px) rotate(${+hs.rot || 0}deg) scale(${k})`;
       const a = hs.anim || 'tap';
       if (animKey !== a) { animKey = a; handIn.className = a === 'none' ? '' : 'sq-a-' + a; }
       img.src = handSrc[hs.style === 'tap' && Math.floor((snap.t || 0) / 0.3) % 2 ? 1 : 0] || handSrc[0] || ''; // Unity ImageTut1: 2 frames, 0.3 s
@@ -202,7 +210,7 @@ export function createSequence(level, view, opts = {}) {
     if (m === 'none') mask.style.display = 'none';
     else {
       mask.style.display = 'block';
-      if (m === 'spot' && r) { const rad = Math.max(r.w, r.h) * 0.75 + 24; mask.style.background = `radial-gradient(circle at ${r.x.toFixed(0)}px ${r.y.toFixed(0)}px, transparent ${rad.toFixed(0)}px, rgba(0,0,0,.6) ${(rad + 18).toFixed(0)}px)`; }
+      if (m === 'spot' && r) { const rad = Math.max(r.w, r.h) * 0.75 + 24 * sc; mask.style.background = `radial-gradient(circle at ${r.x.toFixed(0)}px ${r.y.toFixed(0)}px, transparent ${rad.toFixed(0)}px, rgba(0,0,0,.6) ${(rad + 18 * sc).toFixed(0)}px)`; }
       else mask.style.background = 'rgba(0,0,0,.5)';
     }
     const txt = s ? textOf(s.text, lang) : '';
@@ -228,7 +236,7 @@ export function createSequence(level, view, opts = {}) {
       const y = b.y != null ? +b.y : b.pos === 'bottom' ? 0.8 : b.pos === 'center' ? 0.45 : 0.18;
       const k = Math.min(1, (t - b.at) / 0.25, (b.end - t) / 0.25);
       el.style.top = (y * 100).toFixed(1) + '%';
-      el.style.fontSize = (+b.size || 34) + 'px';
+      el.style.fontSize = ((+b.size || 34) * scaleNow()).toFixed(1) + 'px';
       el.style.color = b.color || '#fff';
       el.style.opacity = k.toFixed(2);
       el.style.transform = `translateX(-50%) scale(${(0.8 + 0.2 * k).toFixed(3)})`;

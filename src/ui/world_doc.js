@@ -32,7 +32,7 @@ const CSS = `.wd-root{position:absolute;inset:0;pointer-events:none;overflow:hid
 .wd-pop{animation:wdPop .25s cubic-bezier(.2,.9,.3,1.3) both}
 .wd-guided .wd-pin{filter:drop-shadow(0 0 6px #ffe14d) drop-shadow(0 0 2px #fff)}`;
 
-export function createWorldDoc({ root: host, doc: d, assets, boost = 1.5, minHit = 48, font = null }) {
+export function createWorldDoc({ root: host, doc: d, assets, boost = 1.5, minHit = 48, font = null, ppmRef = 40 }) {
   const doc = host.ownerDocument;
   if (!doc.getElementById('wd-css')) { const s = doc.createElement('style'); s.id = 'wd-css'; s.textContent = CSS; doc.head.appendChild(s); }
   const root = doc.createElement('div');
@@ -126,7 +126,9 @@ export function createWorldDoc({ root: host, doc: d, assets, boost = 1.5, minHit
   }
 
   // items are placed exactly at their world anchor: no collision avoidance, bubbles may overlap
-  function update(list, { t = 0 } = {}) {
+  // scale (host px per authored px, src/ui/scaler.js) given: a bubble keeps one size relative to the canvas (ppmRef px per
+  // metre x scale) and only its anchor follows the camera; without it the size follows the camera zoom (item ppm)
+  function update(list, { t = 0, scale = 0 } = {}) {
     const seen = new Set();
     rects = [];
     for (const it of list) {
@@ -135,7 +137,7 @@ export function createWorldDoc({ root: host, doc: d, assets, boost = 1.5, minHit
       const on = !it.behind && it.state && it.state !== 'hidden';
       rec.box.style.display = on ? '' : 'none';
       if (!on) { for (const r of rec.roots) r.shownAt = -1; rec.state = null; continue; }
-      const k = (it.ppm / ((tpl(it.template) || {}).pxPerUnit || 10)) * boost * (it.scale || 1);
+      const k = ((scale > 0 ? ppmRef * scale : it.ppm) / ((tpl(it.template) || {}).pxPerUnit || 10)) * boost * (it.scale || 1);
       const states = Array.isArray(it.state) ? it.state : [it.state];
       const vis = [];
       for (const r of rec.roots) place(r, 0, 0, k, t, it.scope || {}, states.includes(r.st), vis);

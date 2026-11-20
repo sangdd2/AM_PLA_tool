@@ -15,6 +15,7 @@ import { resolveTheme, componentSpec, specCss, textCss, strokeShadow, tokenValue
 import { resolveStrings, fmt, DEFAULT_STRINGS } from './strings.js';
 import { ensureFont, familyFor } from './fonts.js';
 import { builtinUIAssets } from './assets.js';
+import { uiScale } from './scaler.js';
 import { taskBarView } from './taskbar.js';
 import { truckButtonsOf, truckButtonId, tutorialElementId } from './truck_buttons.js';
 import { createTruckPinElement, styleTruckPin, updateTruckPinElement } from './truck_pin.js'; // WSBTN: truck pin factory
@@ -207,8 +208,12 @@ export function createUI(opts = {}) {
   // createUI then shows no truck pins / unlock launchers. extraMeasure() -> measure items of that layer (merged in measure()).
   const worldDoc = !!opts.worldDoc;
   const extraMeasure = opts.extraMeasure || null;
+  // scaler: the canvas scaler (src/ui/scaler.js). root becomes a (host / ks) px stage drawn at scale ks, so every authored px
+  // (fonts, pins, toasts, end card) scales together; project / truckPoint / coinTarget stay in host px and are divided by ks.
+  const scaler = !!opts.scaler;
+  let ks = 1, sizeKey = '';
 
-  const root = doc.createElement('div');
+  const root =doc.createElement('div');
   root.className = 'lcui-root';
   host.appendChild(root);
   const probe = mk('div', '', root);
@@ -689,14 +694,26 @@ export function createUI(opts = {}) {
   // ---- layout ----------------------------------------------------------------------------------------------
   let W = 0, H = 0, safe = { top: 0, right: 0, bottom: 0, left: 0 };
   function readSize() {
-    W = root.clientWidth || host.clientWidth || 390;
-    H = root.clientHeight || host.clientHeight || 844;
+    if (scaler) { // layout px (offsetWidth ignores the preview's CSS fit transform, getBoundingClientRect would not)
+      const hw = host.offsetWidth || host.clientWidth || 390, hh = host.offsetHeight || host.clientHeight || 844;
+      ks = uiScale(hw, hh);
+      W = hw / ks; H = hh / ks;
+      if (sizeKey !== hw + 'x' + hh) {
+        sizeKey = hw + 'x' + hh;
+        Object.assign(root.style, { inset: '0 auto auto 0', width: W + 'px', height: H + 'px', transformOrigin: '0 0', transform: `scale(${ks})` });
+      }
+    } else {
+      W = root.clientWidth || host.clientWidth || 390;
+      H = root.clientHeight || host.clientHeight || 844;
+    }
     if (safeOverride) safe = { top: 0, right: 0, bottom: 0, left: 0, ...safeOverride };
     else {
-      const cs = doc.defaultView.getComputedStyle(probe);
+      const cs = doc.defaultView.getComputedStyle(probe); // env() insets are host px; the probe sits in the scaled stage
       safe = { top: parseFloat(cs.paddingTop) || 0, right: parseFloat(cs.paddingRight) || 0, bottom: parseFloat(cs.paddingBottom) || 0, left: parseFloat(cs.paddingLeft) || 0 };
+      if (scaler) for (const k in safe) safe[k] /= ks;
     }
   }
+  const toStage = (p) => (p && scaler ? { ...p, x: p.x / ks, y: p.y / ks } : p); // host px -> stage px
   function layoutFor() {
     const L = layouts ? (layouts.portrait || layouts.landscape ? layouts[orientation] || layouts.portrait : layouts) : null;
     return L || { hud: {} };
@@ -837,6 +854,7 @@ export function createUI(opts = {}) {
     const url = imageUrl((componentSpec(theme, 'popup.reward').icon || {}).image);
     const tgt = money.placed;
     if (!url || (!tgt && !to) || editMode) return;
+    if (to) to = toStage(to);
     const tx = to ? to.x + 9 : tgt.x - tgt.w / 2 + 22, ty = to ? to.y : tgt.y;
     for (let i = 0; i < count; i++) {
       const c = img('lcui-coin', popLayer);
@@ -879,8 +897,7 @@ export function createUI(opts = {}) {
     if (!project || !worldAnchor || id == null) return null;
     const wp = worldAnchor(id);
     if (!wp) return null;
-    const s = project(wp);
-    return s ? s : null;
+    return toStage(project(wp)) || null;
   }
 
   // ---- update ----------------------------------------------------------------------------------------------
@@ -1063,7 +1080,7 @@ export function createUI(opts = {}) {
     const tbs = ended ? [] : truckButtonsOf(snap);
     const tbSeen = new Set();
     const tbItems = [];
-    const ppm = pxPerMetre ? +pxPerMetre() || 0 : 0;
+    const ppm = pxPerMetre ? (+pxPerMetre() || 0) / ks : 0; // stage px per metre (offsets in metres follow the camera)
     const htb = hudOf('truck');
     let guidedTruck = null;
     for (const b of tbs) {
@@ -1091,12 +1108,13 @@ export function createUI(opts = {}) {
       updateTruckPinElement(e, b, { S, fmt, money$, textFont, guided, tapId, spec, pin });
       const pinH = 64; // reference pin height (classic): the world-size scale must not undo a designer size edit
       const s0 = spec.minScale ?? 1;
-      let sc = ppm > 0 && spec.worldSize > 0 ? Math.min(spec.maxScale ?? 1.4, Math.max(s0, (ppm * spec.worldSize) / pinH)) : s0;
+      // scaler: a pin keeps one size relative to the canvas (not the camera zoom)
+      let sc = !scaler && ppm > 0 && spec.worldSize > 0 ? Math.min(spec.maxScale ?? 1.4, Math.max(s0, (ppm * spec.worldSize) / pinH)) : s0;
       if (guided) sc *= (spec.guide && spec.guide.scale) || 1.1;
       if (pin) sc *= pin.scale;
       sc *= orientK(spec);
-      let pt = truckPoint ? truckPoint(b, truck) : null;
-      if (!pt && project && worldAnchor) { const wp = worldAnchor(tapId); pt = wp ? project(wp) : null; }
+      let pt = truckPoint ? toStage(truckPoint(b, truck)) : null;
+      if (!pt && project && worldAnchor) { const wp = worldAnchor(tapId); pt = wp ? toStage(project(wp)) : null; }
       // PINFIX: no anchor (truck behind the camera / not projected) = the pin is hidden by the world layer; the DOM path
       // uses a fixed spot (never an index of the other trucks: a pin never moves because another truck left)
       const fallback = !pt || pt.behind || !Number.isFinite(pt.x) || !Number.isFinite(pt.y);
@@ -1463,6 +1481,7 @@ export function createUI(opts = {}) {
     // WSBTN: the truck pin record ({w, wsOff, wsScale, shown, ...}) of a truck id, or null (created on demand with create)
     truckPin(truckId, create = false) { const id = truckButtonId(truckId); if (!create && !els.has(id)) return null; return truckEl(truckId); },
     get worldPins() { return worldPins; },
+    get scale() { return ks; }, // host px per stage px (1 without opts.scaler)
     positions() { const o = {}; for (const e of els.values()) if (e.shown && e.placed) o[e.id] = { ...e.placed }; return o; },
     destroy() { root.remove(); els.clear(); },
   };

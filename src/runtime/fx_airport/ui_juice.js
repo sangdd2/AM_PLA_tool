@@ -1,6 +1,7 @@
 // DOM juice over the canvas (no three.js): floating "+$600" text (cash_collect / combo), counter roll + bump of the HUD cash
 // (Unity: coinTarget DOScale 1.8 x8 yoyo at CountDelay 1.3 s, DOTween.To 0.5 s OutQuad), and the idle tutorial pulse ring.
 // All elements are pooled under one layer div; CSS animations only (compositor), pointer-events none.
+import { canvasUnit } from '../../ui/scaler.js';
 const CSS = `.fxj{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .fxj-t{position:absolute;left:0;top:0;font:900 40px 'TM Lilita One','Arial Rounded MT Bold',Arial,sans-serif;color:#fff;white-space:nowrap;
  -webkit-text-stroke:6px #2b1a00;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.25);animation:fxj-rise var(--d,1s) cubic-bezier(.2,.8,.3,1) forwards}
@@ -35,13 +36,13 @@ export function create(container, opts = {}) {
   const layer = document.createElement('div'); layer.className = 'fxj'; container.appendChild(layer);
   const pool = [], counters = [];
   let ring = null;
-  const unit = () => layer.clientWidth / 1080;
+  const unit = () => canvasUnit(layer.offsetWidth, layer.offsetHeight) || 1; // the ONE canvas scaler (src/ui/scaler.js), layout px
 
   /** floating text at screen px (x, y) relative to the container, e.g. '+$600' */
   function floatText(x, y, text, { color = P.floatColor, size = P.floatSize, time = P.floatTime } = {}) {
     const el = pool.pop() || document.createElement('div');
     el.className = 'fxj-t'; el.textContent = text;
-    el.style.cssText = `left:${x}px;top:${y}px;color:${color};font-size:${size * Math.max(0.4, unit())}px;--d:${time}s`;
+    el.style.cssText = `left:${x}px;top:${y}px;color:${color};font-size:${size * unit()}px;--d:${time}s`;
     layer.appendChild(el);
     el.onanimationend = () => { el.remove(); pool.push(el); };
   }
@@ -65,7 +66,7 @@ export function create(container, opts = {}) {
     return el;
   }
   /** screen-space starburst (rotating rays + glow) at px (x, y): unlock / combo */
-  const burst = (x, y, { color = '#fff6c0', size = 260 } = {}) => once('fxj-b', `left:${x}px;top:${y}px;--c:${color};--z:${size * Math.max(0.5, unit())}px`);
+  const burst = (x, y, { color = '#fff6c0', size = 260 } = {}) => once('fxj-b', `left:${x}px;top:${y}px;--c:${color};--z:${size * unit()}px`);
   /** soft vignette flash of the whole view (goal / big unlock) */
   const flash = (color = '#ffffff') => once('fxj-f', `--c:${color}`);
   /** DOM confetti rain ABOVE every HUD layer (the end card is opaque: the 3D celebration is behind it) */
@@ -75,7 +76,7 @@ export function create(container, opts = {}) {
     for (let i = 0; i < n; i++) {
       const el = document.createElement('i'); el.className = 'fxj-c';
       const r = (k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };   // deterministic hash
-      el.style.cssText = `left:${(r(1) * 100).toFixed(1)}%;--w:${(8 + r(2) * 8) * Math.max(0.8, unit()) * 1.6}px;--c:${colors[i % colors.length]};--d:${(time * (0.7 + r(3) * 0.6)).toFixed(2)}s;--l:${(r(4) * time * 0.35).toFixed(2)}s;--x:${((r(5) - 0.5) * 30).toFixed(0)}vw;--r:${(r(6) * 1080 - 540).toFixed(0)}deg`;
+      el.style.cssText = `left:${(r(1) * 100).toFixed(1)}%;--w:${(8 + r(2) * 8) * unit() * 1.6}px;--c:${colors[i % colors.length]};--d:${(time * (0.7 + r(3) * 0.6)).toFixed(2)}s;--l:${(r(4) * time * 0.35).toFixed(2)}s;--x:${((r(5) - 0.5) * 30).toFixed(0)}vw;--r:${(r(6) * 1080 - 540).toFixed(0)}deg`;
       el.onanimationend = () => el.remove();
       top.appendChild(el);
     }

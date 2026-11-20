@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
 import { createWorldDoc } from '../../ui/world_doc.js';
+import { uiScale } from '../../ui/scaler.js';
 import { getGameplay } from '../../shared/gameplay.js';
 import { worldPose, placeholder } from './world.js';
 import { createWorkerView } from './view_worker.js';
@@ -274,7 +275,7 @@ export function createAirportView(level, ctx) {
           guided: !!b.hint, scope: { price: b.cost } });
       }
     }
-    wd.update(items, { t: clock });
+    wd.update(items, { t: clock, scale: uiScale(W, H) });
   }
 
   // ---- HUD ---------------------------------------------------------------------------------------------------------
@@ -288,7 +289,7 @@ export function createAirportView(level, ctx) {
     root: hud, theme: themeFor(level, options), layout: level.view?.layouts, strings: stringsFor(level), lang: level.ui?.lang || 'en',
     assets: uiAssets(), orientation: 'portrait', project: projectPx, worldAnchor: (id) => anchors.get(id) || null,
     unlockBelowTruck: () => level.ui?.unlockBelowTruck !== false, // an unaffordable launcher never covers a plane pin
-    worldDoc: worldUi, extraMeasure: () => (wd ? wd.measure() : []),
+    scaler: true, worldDoc: worldUi, extraMeasure: () => (wd ? wd.measure() : []),
   });
   if (wd) hud.appendChild(wd.root); // bubbles above the HUD bars, under nothing else (the end card hides them)
 
@@ -317,7 +318,8 @@ export function createAirportView(level, ctx) {
     const el = hudEl(key);
     if (!el) return null;
     const a = el.getBoundingClientRect(), b = root.getBoundingClientRect();
-    return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
+    const f = b.width / (root.offsetWidth || b.width || 1); // the Preview frame is CSS-scaled: rects -> layout px
+    return { x: (a.left - b.left + a.width / 2) / f, y: (a.top - b.top + a.height / 2) / f };
   }
   function screenToWorld(x, y, dist) {
     const v = new THREE.Vector3((x / W) * 2 - 1, -(y / H) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
@@ -335,7 +337,7 @@ export function createAirportView(level, ctx) {
     if (last && last.phase === 'ended') { options.onCta && options.onCta(btn === 'cta' ? 'tap' : 'endcard'); return; }
     if (btn) return press(btn);
     const r = root.getBoundingClientRect();
-    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / W) * 2 - 1, -((e.clientY - r.top) / H) * 2 + 1), camera);
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / (r.width || W)) * 2 - 1, -((e.clientY - r.top) / (r.height || H)) * 2 + 1), camera);
     const hit = ray.intersectObjects([...planes.values()].map((P) => P.o), true)[0];
     let o = hit && hit.object;
     while (o && o.userData.plane === undefined) o = o.parent;

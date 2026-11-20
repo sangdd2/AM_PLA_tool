@@ -69,9 +69,18 @@ export function PreviewWorkspace({ active }) {
   const [rebuildKey, setRebuildKey] = useState(0); // UI-R2: river host has no setLevel, so a level edit rebuilds the playable
   const activeRef = useRef(active); activeRef.current = active; // R15: a hidden Preview never plays (nor rebuilds: its sound kept playing in the Scene)
   const builtLevel = useRef(null);
+  const [ori, setOri] = useState(() => { try { return localStorage.getItem('lcs.pv.ori') === 'landscape' ? 'landscape' : 'portrait'; } catch { return 'portrait'; } });
   const D = dev === 'custom' ? { w: cu[0], h: cu[1] } : DEVICES.concat(UNITY_SIZES).find((d) => d.id === dev) || DEVICES[1];
-  const W = D.w;
-  const H = D.h;
+  // presets are portrait sizes: Ngang swaps them; a custom size is exactly what was typed / dragged (rotate swaps it in place)
+  const swap = dev !== 'custom' && ori === 'landscape';
+  const W = swap ? D.h : D.w;
+  const H = swap ? D.w : D.h;
+  const land = W > H;
+  const setOrient = (o) => {
+    if ((o === 'landscape') === land) return;
+    if (dev === 'custom') { const n = [cu[1], cu[0]]; setCu(n); try { localStorage.setItem('lcs.pv.custom', n.join('x')); } catch { /* ignore */ } }
+    setOri(o); try { localStorage.setItem('lcs.pv.ori', o); } catch { /* ignore */ }
+  };
   const pad = D.tablet ? 14 : 12;
   const dur = Math.max(30, Math.min(Number(level.config && level.config.playableDuration) || 120, (M.services.pacing(level).duration || 120) + 10));
 
@@ -125,7 +134,7 @@ export function PreviewWorkspace({ active }) {
         window.__preview = api;
         tee(g);
         g.start();
-        if (!s.playing || s.speed !== 1 || !activeRef.current) g.pause();
+        sync(); // speed / play state of the Preview onto the new host
         setErr('');
       } catch (e) {
         setErr(String((e && e.message) || e));
@@ -156,7 +165,7 @@ export function PreviewWorkspace({ active }) {
       lastLevel = M.level;
       builtLevel.current = M.level;
       clearTimeout(timer);
-      timer = setTimeout(() => { if (h.current && (!h.current.setLevel || h.current.view)) { setRebuildKey((k) => k + 1); return; } if (h.current) { h.current.setLevel(M.level); s.log = []; s.all = []; if (!s.playing || s.speed !== 1 || !activeRef.current) h.current.pause(); } }, RESTART_MS);
+      timer = setTimeout(() => { if (h.current && (!h.current.setLevel || h.current.view)) { setRebuildKey((k) => k + 1); return; } if (h.current) { h.current.setLevel(M.level); s.log = []; s.all = []; sync(); } }, RESTART_MS);
     });
     return () => {
       alive = false;
@@ -188,16 +197,17 @@ export function PreviewWorkspace({ active }) {
     if (!g) return;
     if (!active) g.pause();
     else if (builtLevel.current !== M.level) setRebuildKey((k) => k + 1); // edited while hidden: rebuild with the current level
-    else if (st.current.playing && st.current.speed === 1) g.resume();
+    else sync();
   }, [active]);
 
-  const sync = () => {
+  // the host runs `speed` x the fixed sim steps per frame (controls.setSpeed): a speed other than 1 never pauses it
+  function sync() {
     const g = h.current;
     const s = st.current;
     if (!g) return;
-    if (g.controls && g.controls.resume) { /* UI-R2: river controls have no resume; falls through to g.resume() */ if (s.playing) g.controls.resume(); else g.controls.pause(); g.controls.setSpeed(s.speed); return; }
-    if (s.playing && s.speed === 1) g.resume(); else g.pause();
-  };
+    if (g.controls && g.controls.setSpeed) g.controls.setSpeed(s.speed);
+    if (s.playing && activeRef.current) g.resume(); else g.pause();
+  }
   const api = {
     play() { st.current.playing = true; setPlaying(true); sync(); },
     pause() { st.current.playing = false; setPlaying(false); sync(); },
@@ -216,7 +226,11 @@ export function PreviewWorkspace({ active }) {
       if (!g) return;
       st.current.log = [];
       st.current.all = [];
-      if (g.controls) g.controls.restart(); else g.restart();
+      st.current.track = [];
+      st.current.ctas = 0;
+      // the host has no controls.restart (this call used to throw): seek(0) = new sim with the same seed, recorded moves dropped,
+      // frame 0 drawn (so a paused preview shows it); the sequence layer sees t < lastT and rebuilds tutorial / end card / intro camera
+      if (g.controls && g.controls.seek) g.controls.seek(0); else g.restart();
       sync();
     },
     seek(tt) {
@@ -274,6 +288,9 @@ export function PreviewWorkspace({ active }) {
         </div>
         <div class="seg" role="group" aria-label={t('play.speed')}>
           {SPEEDS.map((v) => <button key={v} class={speed === v ? 'on' : ''} onClick={() => api.setSpeed(v)}>{v}x</button>)}
+        </div>
+        <div class="seg" role="group" aria-label={t('view.orientation')} title={t('view.orientation')}>
+          {['portrait', 'landscape'].map((o) => <button key={o} class={(o === 'landscape') === land ? 'on' : ''} data-pv-ori={o} onClick={() => setOrient(o)}><Icon name="phone" size={14} />{t('view.' + o)}</button>)}
         </div>
         <div class="seek">
           <span class="mono">{tNow.toFixed(1)}s</span>
