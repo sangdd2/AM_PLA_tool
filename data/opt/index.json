@@ -1,0 +1,813 @@
+{
+ "schema": "thomoc.opt/1",
+ "generator": "pipeline/assets/build_opt_tiers.mjs",
+ "modelLevels": [
+  75,
+  50,
+  25
+ ],
+ "texTiers": {
+  "light": {
+   "max": 256,
+   "q": 60
+  },
+  "balanced": {
+   "max": 512,
+   "q": 80
+  }
+ },
+ "audioTiers": {
+  "light": {
+   "sr": 16000,
+   "sfx": 24,
+   "bgm": 24
+  },
+  "balanced": {
+   "sr": 22050,
+   "sfx": 32,
+   "bgm": 32
+  }
+ },
+ "models": {
+  "m4_ground": {
+   "bytes": 80936,
+   "tris": 5562,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 55552,
+     "tris": 2041
+    },
+    "50": {
+     "bytes": 62976,
+     "tris": 2945
+    },
+    "75": {
+     "bytes": 73336,
+     "tris": 4162
+    }
+   }
+  },
+  "m4_road": {
+   "bytes": 4636,
+   "tris": 6,
+   "skinned": false,
+   "levels": {}
+  },
+  "m4_road_text": {
+   "bytes": 3320,
+   "tris": 74,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 3088,
+     "tris": 42
+    },
+    "50": {
+     "bytes": 3088,
+     "tris": 42
+    },
+    "75": {
+     "bytes": 3184,
+     "tris": 55
+    }
+   }
+  },
+  "m4_decor": {
+   "bytes": 422996,
+   "tris": 26855,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 331348,
+     "tris": 14948
+    },
+    "50": {
+     "bytes": 346360,
+     "tris": 16584
+    },
+    "75": {
+     "bytes": 377896,
+     "tris": 20792
+    }
+   }
+  },
+  "m4_pack": {
+   "bytes": 56728,
+   "tris": 2346,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 47832,
+     "tris": 1154
+    },
+    "50": {
+     "bytes": 50820,
+     "tris": 1484
+    },
+    "75": {
+     "bytes": 53480,
+     "tris": 1863
+    }
+   }
+  },
+  "m4_slot": {
+   "bytes": 3296,
+   "tris": 26,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 3104,
+     "tris": 7
+    },
+    "50": {
+     "bytes": 3220,
+     "tris": 13
+    },
+    "75": {
+     "bytes": 3236,
+     "tris": 19
+    }
+   }
+  },
+  "plane_01": {
+   "bytes": 46936,
+   "tris": 4116,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 20536,
+     "tris": 1044
+    },
+    "50": {
+     "bytes": 29964,
+     "tris": 2058
+    },
+    "75": {
+     "bytes": 38580,
+     "tris": 3086
+    }
+   }
+  },
+  "worker": {
+   "bytes": 132436,
+   "tris": 2030,
+   "skinned": true,
+   "levels": {
+    "25": {
+     "bytes": 116952,
+     "tris": 586
+    },
+    "50": {
+     "bytes": 122344,
+     "tris": 1014
+    },
+    "75": {
+     "bytes": 127208,
+     "tris": 1522
+    }
+   }
+  },
+  "scissor_up": {
+   "bytes": 24300,
+   "tris": 506,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 22604,
+     "tris": 276
+    },
+    "50": {
+     "bytes": 22840,
+     "tris": 294
+    },
+    "75": {
+     "bytes": 23656,
+     "tris": 398
+    }
+   }
+  },
+  "flag_fish": {
+   "bytes": 32912,
+   "tris": 1350,
+   "skinned": true,
+   "levels": {
+    "25": {
+     "bytes": 20712,
+     "tris": 337
+    },
+    "50": {
+     "bytes": 25504,
+     "tris": 675
+    },
+    "75": {
+     "bytes": 29496,
+     "tris": 1011
+    }
+   }
+  },
+  "bld_gas": {
+   "bytes": 113108,
+   "tris": 9480,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 73628,
+     "tris": 4693
+    },
+    "50": {
+     "bytes": 80876,
+     "tris": 5513
+    },
+    "75": {
+     "bytes": 93400,
+     "tris": 7107
+    }
+   }
+  },
+  "bld_gas_break": {
+   "bytes": 23780,
+   "tris": 908,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 20804,
+     "tris": 570
+    },
+    "50": {
+     "bytes": 20840,
+     "tris": 572
+    },
+    "75": {
+     "bytes": 22016,
+     "tris": 698
+    }
+   }
+  },
+  "bld_wash": {
+   "bytes": 33168,
+   "tris": 2676,
+   "skinned": true,
+   "levels": {
+    "25": {
+     "bytes": 18580,
+     "tris": 850
+    },
+    "50": {
+     "bytes": 23856,
+     "tris": 1398
+    },
+    "75": {
+     "bytes": 28836,
+     "tris": 2037
+    }
+   }
+  },
+  "bld_wash_building": {
+   "bytes": 42260,
+   "tris": 2988,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 33748,
+     "tris": 2032
+    },
+    "50": {
+     "bytes": 33748,
+     "tris": 2032
+    },
+    "75": {
+     "bytes": 35808,
+     "tris": 2240
+    }
+   }
+  },
+  "bld_wash_break": {
+   "bytes": 18516,
+   "tris": 1118,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 15400,
+     "tris": 760
+    },
+    "50": {
+     "bytes": 15368,
+     "tris": 758
+    },
+    "75": {
+     "bytes": 16232,
+     "tris": 838
+    }
+   }
+  },
+  "bld_post": {
+   "bytes": 48612,
+   "tris": 3347,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 38872,
+     "tris": 2310
+    },
+    "50": {
+     "bytes": 38876,
+     "tris": 2308
+    },
+    "75": {
+     "bytes": 40764,
+     "tris": 2514
+    }
+   }
+  },
+  "bld_post_break": {
+   "bytes": 24040,
+   "tris": 1449,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 20940,
+     "tris": 1031
+    },
+    "50": {
+     "bytes": 20940,
+     "tris": 1031
+    },
+    "75": {
+     "bytes": 21476,
+     "tris": 1085
+    }
+   }
+  },
+  "bld_paint": {
+   "bytes": 63156,
+   "tris": 4579,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 50548,
+     "tris": 3221
+    },
+    "50": {
+     "bytes": 50344,
+     "tris": 3213
+    },
+    "75": {
+     "bytes": 55884,
+     "tris": 3764
+    }
+   }
+  },
+  "bld_paint_break": {
+   "bytes": 20924,
+   "tris": 1612,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 12036,
+     "tris": 661
+    },
+    "50": {
+     "bytes": 13220,
+     "tris": 805
+    },
+    "75": {
+     "bytes": 16544,
+     "tris": 1209
+    }
+   }
+  },
+  "bld_food": {
+   "bytes": 86240,
+   "tris": 9407,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 40948,
+     "tris": 2792
+    },
+    "50": {
+     "bytes": 56444,
+     "tris": 4910
+    },
+    "75": {
+     "bytes": 71964,
+     "tris": 7148
+    }
+   }
+  },
+  "bld_food_break": {
+   "bytes": 27848,
+   "tris": 1879,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 18948,
+     "tris": 865
+    },
+    "50": {
+     "bytes": 19848,
+     "tris": 982
+    },
+    "75": {
+     "bytes": 23864,
+     "tris": 1409
+    }
+   }
+  },
+  "bld_cargo": {
+   "bytes": 71900,
+   "tris": 4930,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 60028,
+     "tris": 3896
+    },
+    "50": {
+     "bytes": 60028,
+     "tris": 3896
+    },
+    "75": {
+     "bytes": 60040,
+     "tris": 3898
+    }
+   }
+  },
+  "bld_cargo_break": {
+   "bytes": 14872,
+   "tris": 905,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 11992,
+     "tris": 600
+    },
+    "50": {
+     "bytes": 11988,
+     "tris": 600
+    },
+    "75": {
+     "bytes": 12696,
+     "tris": 678
+    }
+   }
+  }
+ },
+ "textures": {
+  "light": {
+   "data/textures/ground_1.webp": {
+    "bytes": 752,
+    "w": 256,
+    "h": 256,
+    "orig": 12634,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/road_2.webp": {
+    "bytes": 312,
+    "w": 256,
+    "h": 256,
+    "orig": 4540,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/side.webp": {
+    "bytes": 532,
+    "w": 256,
+    "h": 256,
+    "orig": 1598,
+    "ow": 512,
+    "oh": 512
+   },
+   "data/textures/sprite_lock.webp": {
+    "bytes": 982,
+    "w": 48,
+    "h": 56,
+    "orig": 1344,
+    "ow": 48,
+    "oh": 56
+   },
+   "data/textures/sprite_new_parking_slot_1.webp": {
+    "bytes": 1022,
+    "w": 84,
+    "h": 84,
+    "orig": 1466,
+    "ow": 84,
+    "oh": 84
+   },
+   "data/textures/sprite_ord_customize_1.webp": {
+    "bytes": 1064,
+    "w": 48,
+    "h": 68,
+    "orig": 1392,
+    "ow": 48,
+    "oh": 68
+   },
+   "data/textures/sprite_ord_fuel_1.webp": {
+    "bytes": 1620,
+    "w": 64,
+    "h": 64,
+    "orig": 2164,
+    "ow": 64,
+    "oh": 64
+   },
+   "data/textures/sprite_rectangle_94.webp": {
+    "bytes": 630,
+    "w": 154,
+    "h": 169,
+    "orig": 644,
+    "ow": 154,
+    "oh": 169
+   },
+   "data/textures/t_color_palettes_3.webp": {
+    "bytes": 4274,
+    "w": 256,
+    "h": 256,
+    "orig": 15454,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_ground_3.webp": {
+    "bytes": 1544,
+    "w": 256,
+    "h": 256,
+    "orig": 28268,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_mc_worker_2k.webp": {
+    "bytes": 6738,
+    "w": 256,
+    "h": 256,
+    "orig": 56462,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_plane_01.webp": {
+    "bytes": 4586,
+    "w": 256,
+    "h": 256,
+    "orig": 37192,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_terrain_lumber1_baked.webp": {
+    "bytes": 828,
+    "w": 256,
+    "h": 256,
+    "orig": 3028,
+    "ow": 512,
+    "oh": 512
+   }
+  },
+  "balanced": {
+   "data/textures/ground_1.webp": {
+    "bytes": 3452,
+    "w": 512,
+    "h": 512,
+    "orig": 12634,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/road_2.webp": {
+    "bytes": 1346,
+    "w": 512,
+    "h": 512,
+    "orig": 4540,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/side.webp": {
+    "bytes": 1404,
+    "w": 512,
+    "h": 512,
+    "orig": 1598,
+    "ow": 512,
+    "oh": 512
+   },
+   "data/textures/sprite_lock.webp": {
+    "bytes": 1184,
+    "w": 48,
+    "h": 56,
+    "orig": 1344,
+    "ow": 48,
+    "oh": 56
+   },
+   "data/textures/sprite_new_parking_slot_1.webp": {
+    "bytes": 1272,
+    "w": 84,
+    "h": 84,
+    "orig": 1466,
+    "ow": 84,
+    "oh": 84
+   },
+   "data/textures/sprite_ord_customize_1.webp": {
+    "bytes": 1272,
+    "w": 48,
+    "h": 68,
+    "orig": 1392,
+    "ow": 48,
+    "oh": 68
+   },
+   "data/textures/sprite_ord_fuel_1.webp": {
+    "bytes": 1948,
+    "w": 64,
+    "h": 64,
+    "orig": 2164,
+    "ow": 64,
+    "oh": 64
+   },
+   "data/textures/sprite_rectangle_94.webp": {
+    "bytes": 624,
+    "w": 154,
+    "h": 169,
+    "orig": 644,
+    "ow": 154,
+    "oh": 169
+   },
+   "data/textures/t_color_palettes_3.webp": {
+    "bytes": 10632,
+    "w": 512,
+    "h": 512,
+    "orig": 15454,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_ground_3.webp": {
+    "bytes": 7592,
+    "w": 512,
+    "h": 512,
+    "orig": 28268,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_mc_worker_2k.webp": {
+    "bytes": 22298,
+    "w": 512,
+    "h": 512,
+    "orig": 56462,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_plane_01.webp": {
+    "bytes": 15028,
+    "w": 512,
+    "h": 512,
+    "orig": 37192,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_terrain_lumber1_baked.webp": {
+    "bytes": 2550,
+    "w": 512,
+    "h": 512,
+    "orig": 3028,
+    "ow": 512,
+    "oh": 512
+   }
+  }
+ },
+ "audio": {
+  "light": {
+   "cash": {
+    "bytes": 4320,
+    "orig": 7184,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 1.3646,
+    "decodedDuration": 1.44
+   },
+   "tap": {
+    "bytes": 432,
+    "orig": 653,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.0575,
+    "decodedDuration": 0.144
+   },
+   "takeoff": {
+    "bytes": 2160,
+    "orig": 3396,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.6138,
+    "decodedDuration": 0.72
+   },
+   "landing": {
+    "bytes": 1728,
+    "orig": 2743,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.4871,
+    "decodedDuration": 0.576
+   },
+   "unlock": {
+    "bytes": 2268,
+    "orig": 3918,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.6716,
+    "decodedDuration": 0.756
+   },
+   "upgrade": {
+    "bytes": 7020,
+    "orig": 11624,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 2.2666,
+    "decodedDuration": 2.34
+   },
+   "upgrade_short": {
+    "bytes": 2484,
+    "orig": 4179,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.7559,
+    "decodedDuration": 0.828
+   },
+   "sad": {
+    "bytes": 1188,
+    "orig": 1959,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 0.3197,
+    "decodedDuration": 0.396
+   },
+   "bgm": {
+    "bytes": 29052,
+    "orig": 38661,
+    "sampleRate": 16000,
+    "kbps": 24,
+    "duration": 9.6,
+    "decodedDuration": 9.684
+   }
+  },
+  "balanced": {
+   "cash": {
+    "bytes": 5747,
+    "orig": 7184,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 1.3645,
+    "decodedDuration": 1.4367
+   },
+   "tap": {
+    "bytes": 522,
+    "orig": 653,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.0589,
+    "decodedDuration": 0.1306
+   },
+   "takeoff": {
+    "bytes": 2717,
+    "orig": 3396,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.6138,
+    "decodedDuration": 0.6792
+   },
+   "landing": {
+    "bytes": 2194,
+    "orig": 2743,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.4872,
+    "decodedDuration": 0.5486
+   },
+   "unlock": {
+    "bytes": 3135,
+    "orig": 3918,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.7135,
+    "decodedDuration": 0.7837
+   },
+   "upgrade": {
+    "bytes": 9300,
+    "orig": 11624,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 2.2676,
+    "decodedDuration": 2.3249
+   },
+   "upgrade_short": {
+    "bytes": 3344,
+    "orig": 4179,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.7601,
+    "decodedDuration": 0.8359
+   },
+   "sad": {
+    "bytes": 1567,
+    "orig": 1959,
+    "sampleRate": 22050,
+    "kbps": 32,
+    "duration": 0.3197,
+    "decodedDuration": 0.3918
+   }
+  }
+ }
+}

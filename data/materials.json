@@ -1,0 +1,637 @@
+{
+ "generated": "2026-11-19T12:44:30.210Z",
+ "note": "Colors are Unity linear-or-gamma values as stored (_Color). Textures are shipped as data/textures/*.webp (see pipeline/assets/convert_textures.mjs). Shader class: lit = Lambert/Standard, unlit, transparent (Mode 2/3 or blended). Match GLB material by name.",
+ "materials": [
+  {
+   "name": "Grey",
+   "unity": "Assets/Art/Material/Grey.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#838489",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 32,
+    "meshes": [
+     "m4_slot|Plane.002"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#838489",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Color 3",
+   "unity": "Assets/Art/Material/M_Color 3.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 132,
+    "instances": 909,
+    "meshes": [
+     "m4_road_text|Text.001",
+     "m4_decor|M4_Tree_3",
+     "m4_decor|M4_Suft_1",
+     "m4_decor|M4_Suft_2",
+     "m4_decor|M4_Tree_1",
+     "m4_decor|M4_Phao_4",
+     "m4_decor|M4_Rock_2",
+     "m4_decor|M4_laudaicat"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_ground_1",
+   "unity": "Assets/Art/Material/M_ground_1.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/ground_1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/ground_1.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 8,
+    "meshes": [
+     "m4_pack|breakslot_4"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Plane_01",
+   "unity": "Assets/Material/M_Plane_01.mat",
+   "shader": "Assets/Map3/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_Plane_01.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_01.webp"
+   },
+   "usedBy": {
+    "renderers": 2,
+    "instances": 2,
+    "meshes": [
+     "plane_01|plane_01",
+     "plane_01|fan"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Roadline_4",
+   "unity": "Assets/_Game/Art/Material/M_Roadline_4.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#d09c6a",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/side.tga",
+    "tiling": [
+     0.2,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/side.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m4_ground|RoadLine"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#d09c6a",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Terrain_4",
+   "unity": "Assets/_Game/Art/Material/M_Terrain_4.mat",
+   "shader": "Assets/Art/Shader/Terrain4details.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffdd94",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/mask.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_terrain_lumber1_baked.webp",
+    "baked": "terrain colour layers lerped by _Mask in linear space"
+   },
+   "usedBy": {
+    "renderers": 2,
+    "instances": 2,
+    "meshes": [
+     "m4_ground|Terrain_004",
+     "m4_ground|Terrain_002"
+    ]
+   },
+   "shading": {
+    "shader": "Horus/Terrain with 4 detail layers",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_ground_3",
+   "unity": "Assets/_Game/Art/Material/M_ground_3.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_ground_3.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_ground_3.webp"
+   },
+   "usedBy": {
+    "renderers": 2,
+    "instances": 24,
+    "meshes": [
+     "m4_pack|BreakSlotnew_003",
+     "m4_pack|BreakSlotnew_002"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_roadPlane",
+   "unity": "Assets/_Game/Art/Material/M_roadPlane.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#d9d9d9",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/road_2.png",
+    "tiling": [
+     2,
+     2
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/road_2.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m4_ground|PlaneRoad"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#d9d9d9",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_road_4",
+   "unity": "Assets/_Game/Art/Material/M_road_4.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#f4fbff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/road_2.png",
+    "tiling": [
+     2,
+     2
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/road_2.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m4_ground|Road"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#f4fbff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Warter",
+   "unity": "Assets/_Game/Art/Material/Warter.mat",
+   "shader": "Assets/_Game/Art/Shader/Water 1.shader",
+   "shaderClass": "transparent",
+   "renderMode": "opaque",
+   "color": "#3f65bc",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m4_ground|Water"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/StylizedWater_Anime_Final",
+    "color": "#3f65bc",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Character",
+   "unity": "Assets/_Game/Art/Model/Material/M_Character.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_MC_Worker_2k.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_mc_worker_2k.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 4,
+    "meshes": [
+     "worker|MC_Worker1_2k3"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "Building_PostOffice_M3_Break.fbx",
+   "unity": "Assets/Art/Material/M_Color 3.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 132,
+    "instances": 909,
+    "meshes": [
+     "m4_road_text|Text.001",
+     "m4_decor|M4_Tree_3",
+     "m4_decor|M4_Suft_1",
+     "m4_decor|M4_Suft_2",
+     "m4_decor|M4_Tree_1",
+     "m4_decor|M4_Phao_4",
+     "m4_decor|M4_Rock_2",
+     "m4_decor|M4_laudaicat"
+    ]
+   },
+   "embeddedIn": "Assets/_Game/Art/Mesh/Building_PostOffice_M3_Break.fbx",
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Default-Material",
+   "unity": "Resources/unity_builtin_extra/Default-Material",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "shading": {
+    "kind": "standard",
+    "shader": "builtin:46",
+    "color": "#ffffff",
+    "map": false,
+    "metallic": 0,
+    "smoothness": 0.5
+   }
+  },
+  {
+   "name": "sprite:lock",
+   "unity": "Assets/_Game/Art/GameUnit/lock.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/GameUnit/lock.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_lock.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:Ord_Customize 1",
+   "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_ord_customize_1.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:Ord_Fuel 1",
+   "unity": "Assets/_Game/Art/UI/Ord_Fuel 1.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/UI/Ord_Fuel 1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_ord_fuel_1.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:Rectangle 94",
+   "unity": "Assets/_Game/Art/UI/Rectangle 94.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/UI/Rectangle 94.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_rectangle_94.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:New Parking Slot 1",
+   "unity": "Assets/_Game/Art/UI/New Parking Slot 1.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/UI/New Parking Slot 1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_new_parking_slot_1.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  }
+ ],
+ "glbMaterialMap": {
+  "m4_road_text": {
+   "*": "M_Color 3"
+  },
+  "m4_decor": {
+   "*": "M_Color 3"
+  },
+  "m4_ground": {
+   "*": "M_Color 3"
+  },
+  "m4_slot": {
+   "*": "Grey"
+  },
+  "plane_01": {
+   "*": "M_Plane_01"
+  },
+  "m4_road": {
+   "*": "M_Color 3"
+  },
+  "flag_fish": {
+   "*": "M_Color 3"
+  },
+  "m4_pack": {
+   "*": "M_Color 3"
+  },
+  "bld_wash_building": {
+   "*": "M_Color 3"
+  },
+  "bld_paint": {
+   "*": "M_Color 3"
+  },
+  "bld_cargo_break": {
+   "*": "M_Color 3"
+  },
+  "bld_paint_break": {
+   "*": "M_Color 3"
+  },
+  "bld_wash": {
+   "*": "M_Color 3"
+  },
+  "bld_cargo": {
+   "*": "M_Color 3"
+  },
+  "bld_wash_break": {
+   "*": "M_Color 3"
+  },
+  "bld_post": {
+   "*": "M_Color 3"
+  },
+  "bld_food": {
+   "*": "M_Color 3"
+  },
+  "bld_gas_break": {
+   "*": "M_Color 3"
+  },
+  "bld_gas": {
+   "*": "M_Color 3"
+  },
+  "scissor_up": {
+   "*": "M_Color 3",
+   "pasted__color3": "Default-Material"
+  },
+  "bld_food_break": {
+   "*": "M_Color 3"
+  },
+  "worker": {
+   "*": "M_Character"
+  },
+  "bld_post_break": {
+   "*": "Building_PostOffice_M3_Break.fbx"
+  }
+ },
+ "glbFlatNodes": []
+}

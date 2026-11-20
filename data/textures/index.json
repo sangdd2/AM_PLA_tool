@@ -1,0 +1,340 @@
+[
+ {
+  "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+  "file": "data/textures/t_color_palettes_3.webp",
+  "srcBytes": 3145772,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 15454,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/Texture/ground_1.png",
+  "file": "data/textures/ground_1.webp",
+  "srcBytes": 951510,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 12634,
+  "alpha": false
+ },
+ {
+  "unity": "Assets/Art/Texture/T_Plane_01.tga",
+  "file": "data/textures/t_plane_01.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 37192,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/Texture/side.tga",
+  "file": "data/textures/side.webp",
+  "srcBytes": 786476,
+  "srcSize": [
+   512,
+   512
+  ],
+  "width": 512,
+  "height": 512,
+  "bytes": 1598,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Texture/T_ground_3.png",
+  "file": "data/textures/t_ground_3.webp",
+  "srcBytes": 688827,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 28268,
+  "alpha": false
+ },
+ {
+  "unity": "Assets/Art/Texture/road_2.png",
+  "file": "data/textures/road_2.webp",
+  "srcBytes": 176697,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 4540,
+  "alpha": false
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_MC_Worker_2k.tga",
+  "file": "data/textures/t_mc_worker_2k.webp",
+  "srcBytes": 3145772,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 56462,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/GameUnit/lock.png",
+  "file": "data/textures/lock.webp",
+  "srcBytes": 3528,
+  "srcSize": [
+   48,
+   56
+  ],
+  "width": 48,
+  "height": 56,
+  "bytes": 1260,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
+  "file": "data/textures/ord_customize_1.webp",
+  "srcBytes": 3262,
+  "srcSize": [
+   48,
+   68
+  ],
+  "width": 48,
+  "height": 68,
+  "bytes": 1320,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/UI/Ord_Fuel 1.png",
+  "file": "data/textures/ord_fuel_1.webp",
+  "srcBytes": 5574,
+  "srcSize": [
+   64,
+   64
+  ],
+  "width": 64,
+  "height": 64,
+  "bytes": 2058,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/UI/Rectangle 94.png",
+  "file": "data/textures/rectangle_94.webp",
+  "srcBytes": 1083,
+  "srcSize": [
+   154,
+   169
+  ],
+  "width": 154,
+  "height": 169,
+  "bytes": 626,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/UI/New Parking Slot 1.png",
+  "file": "data/textures/new_parking_slot_1.webp",
+  "srcBytes": 3881,
+  "srcSize": [
+   84,
+   84
+  ],
+  "width": 84,
+  "height": 84,
+  "bytes": 1406,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Group 127.png",
+  "file": "data/textures/ui_unlock_button.webp",
+  "srcBytes": 9214,
+  "srcSize": [
+   86,
+   101
+  ],
+  "width": 86,
+  "height": 101,
+  "bytes": 2844,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Vector (3).png",
+  "file": "data/textures/ui_buy_panel.webp",
+  "srcBytes": 2751,
+  "srcSize": [
+   266,
+   212
+  ],
+  "width": 266,
+  "height": 212,
+  "bytes": 1694,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Icn_Cash copy 7.png",
+  "file": "data/textures/ui_icon_cash.webp",
+  "srcBytes": 20350,
+  "srcSize": [
+   160,
+   168
+  ],
+  "width": 160,
+  "height": 168,
+  "bytes": 4556,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Icn_Cash 2.png",
+  "file": "data/textures/ui_icon_cash_collect.webp",
+  "srcBytes": 6901,
+  "srcSize": [
+   68,
+   64
+  ],
+  "width": 68,
+  "height": 64,
+  "bytes": 2314,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Vector.png",
+  "file": "data/textures/ui_bubble.webp",
+  "srcBytes": 12481,
+  "srcSize": [
+   110,
+   124
+  ],
+  "width": 110,
+  "height": 124,
+  "bytes": 3352,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Vector (1).png",
+  "file": "data/textures/ui_bubble_busy.webp",
+  "srcBytes": 12025,
+  "srcSize": [
+   110,
+   124
+  ],
+  "width": 110,
+  "height": 124,
+  "bytes": 3458,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Vector (2).png",
+  "file": "data/textures/ui_progress_bg.webp",
+  "srcBytes": 3021,
+  "srcSize": [
+   110,
+   124
+  ],
+  "width": 110,
+  "height": 124,
+  "bytes": 1184,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Group 159.png",
+  "file": "data/textures/ui_progress_fill.webp",
+  "srcBytes": 12373,
+  "srcSize": [
+   110,
+   124
+  ],
+  "width": 110,
+  "height": 124,
+  "bytes": 2560,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Automation 2.png",
+  "file": "data/textures/ui_icon_fuel.webp",
+  "srcBytes": 6329,
+  "srcSize": [
+   80,
+   84
+  ],
+  "width": 80,
+  "height": 84,
+  "bytes": 2486,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Linh tinh/Reaction 1.png",
+  "file": "data/textures/ui_emoji_angry.webp",
+  "srcBytes": 16103,
+  "srcSize": [
+   128,
+   128
+  ],
+  "width": 128,
+  "height": 128,
+  "bytes": 4310,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Vector (2).png",
+  "file": "data/textures/ui_plane_badge.webp",
+  "srcBytes": 4844,
+  "srcSize": [
+   120,
+   138
+  ],
+  "width": 120,
+  "height": 138,
+  "bytes": 2624,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Reaction 1.png",
+  "file": "data/textures/ui_plane_emoji.webp",
+  "srcBytes": 11655,
+  "srcSize": [
+   108,
+   108
+  ],
+  "width": 108,
+  "height": 108,
+  "bytes": 3342,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Normal_Hand.png",
+  "file": "data/textures/ui_hand_normal.webp",
+  "srcBytes": 18510,
+  "srcSize": [
+   400,
+   450
+  ],
+  "width": 400,
+  "height": 450,
+  "bytes": 5498,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/UI/Task/Rectangle 86.png",
+  "file": "data/textures/ui_money_bar.webp",
+  "srcBytes": 745,
+  "srcSize": [
+   745,
+   29
+  ],
+  "width": 745,
+  "height": 29,
+  "bytes": 390,
+  "alpha": true
+ }
+]

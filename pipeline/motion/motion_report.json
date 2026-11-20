@@ -1,0 +1,3247 @@
+{
+ "generated": "pipeline/motion/extract_motion.mjs",
+ "unity": "C:/prj/LumberCity_Tool",
+ "machines": {
+  "/1818261350#fbx:919132149155446097": {
+   "path": "Asset_Map000/Environment_Map0_New/ProductionVisuals/Machine_Sawmill_M1 (4)",
+   "servicePoint": {
+    "pos": [
+     -18.3999,
+     0,
+     -45.9634
+    ],
+    "yaw": 139.12,
+    "name": "TruckPoint"
+   },
+   "forkliftUnloadPoint": {
+    "pos": [
+     1.2955,
+     0,
+     -28.9137
+    ],
+    "yaw": 229.12,
+    "name": "ForkLiftPoint"
+   }
+  },
+  "/1905402218#fbx:919132149155446097": {
+   "path": "Asset_Map000/Environment_Map0_New/ProductionVisuals/Machine_Sawmill_M1 (5)",
+   "servicePoint": {
+    "pos": [
+     -13.578,
+     0,
+     -51.477
+    ],
+    "yaw": 139.12,
+    "name": "TruckPoint"
+   },
+   "forkliftUnloadPoint": {
+    "pos": [
+     6.1174,
+     0,
+     -34.4272
+    ],
+    "yaw": 229.12,
+    "name": "ForkLiftPoint"
+   }
+  },
+  "/377027250914225587/4786478238529538824/51224492043183263#fbx:919132149155446097": {
+   "path": "Asset_Map000/Environment_Map0_New/ProductionVisuals/Machine_Sawmill_M1 (3)",
+   "servicePoint": {
+    "pos": [
+     -22.9232,
+     0,
+     -40.7367
+    ],
+    "yaw": 139.12,
+    "name": "TruckPoint"
+   },
+   "forkliftUnloadPoint": {
+    "pos": [
+     -3.2278,
+     0,
+     -23.6869
+    ],
+    "yaw": 229.12,
+    "name": "ForkLiftPoint"
+   }
+  }
+ },
+ "slots": {
+  "#175318211": {
+   "path": "GameManager/TrunkManager/Park",
+   "parkingPoint": {
+    "pos": [
+     -28.33,
+     0,
+     -10.23
+    ],
+    "yaw": 137.55,
+    "name": "Park"
+   }
+  },
+  "#365383495": {
+   "path": "GameManager/TrunkManager/Park (2)",
+   "parkingPoint": {
+    "pos": [
+     -36,
+     0,
+     -16.6
+    ],
+    "yaw": 138.51,
+    "name": "Park (2)"
+   }
+  },
+  "#1863078968": {
+   "path": "GameManager/TrunkManager/Park (1)",
+   "parkingPoint": {
+    "pos": [
+     -32.3,
+     0,
+     -13.5
+    ],
+    "yaw": 138.51,
+    "name": "Park (1)"
+   }
+  }
+ },
+ "forklifts": {
+  "#1201996698": {
+   "path": "Asset_Map000/ForkLiftGroup/ForkLift (1)",
+   "pos": [
+    1.5,
+    0,
+    -9.2
+   ],
+   "yaw": 0,
+   "homePoint": {
+    "pos": [
+     1.2,
+     0,
+     -7.9
+    ],
+    "yaw": 0,
+    "name": "Pos1 (7)"
+   },
+   "unloadAlignmentSpeed": 720
+  },
+  "#1492147778": {
+   "path": "Asset_Map000/ForkLiftGroup/ForkLift",
+   "pos": [
+    -20.41,
+    0,
+    -0.96
+   ],
+   "yaw": 0,
+   "homePoint": {
+    "pos": [
+     -20.01,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "name": "Pos1"
+   },
+   "unloadAlignmentSpeed": 720
+  }
+ },
+ "routes": {
+  "/377027250914225587/4786478238529538824#546076923327742313.PABuildingController.routeReturnFromMachine1": [
+   {
+    "name": "Pos1 (4)",
+    "pos": [
+     -9.8,
+     0,
+     -7.8
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "ForkLift_3",
+    "pos": [
+     -9.6273,
+     0.1204,
+     4.6342
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#175318211.PATruckParkingSlot.routeToMachine1": [
+   {
+    "name": "1",
+    "pos": [
+     -30.09,
+     0,
+     -0.55
+    ],
+    "in": [
+     -34.7985,
+     0,
+     -5.1172
+    ],
+    "out": [
+     -36.9267,
+     0,
+     -7.0733
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -44.23,
+     0,
+     -13.93
+    ],
+    "in": [
+     -40.8904,
+     0,
+     -10.5204
+    ],
+    "out": [
+     -49.8268,
+     0,
+     -18.796
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -32.03,
+     0,
+     -37.06
+    ],
+    "in": [
+     -46.6693,
+     0,
+     -20.5039
+    ],
+    "out": [
+     -28.7428,
+     0,
+     -40.6366
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -26.01,
+     0,
+     -41.35
+    ],
+    "in": [
+     -28.3506,
+     0,
+     -41.7696
+    ],
+    "out": [
+     -24.4074,
+     0,
+     -41.0503
+    ],
+    "mode": "smooth"
+   }
+  ],
+  "#175318211.PATruckParkingSlot.routeToMachine2": [
+   {
+    "name": "1",
+    "pos": [
+     -30.09,
+     0,
+     -0.55
+    ],
+    "in": [
+     -34.7985,
+     0,
+     -5.1172
+    ],
+    "out": [
+     -36.9267,
+     0,
+     -7.0733
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -43.67,
+     0,
+     -13.46
+    ],
+    "in": [
+     -40.3304,
+     0,
+     -10.0504
+    ],
+    "out": [
+     -51.3981,
+     0,
+     -19.1081
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -26.8,
+     0,
+     -42.84
+    ],
+    "in": [
+     -43.0062,
+     0,
+     -23.4646
+    ],
+    "out": [
+     -25.6466,
+     0,
+     -44.0437
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -21.97,
+     0,
+     -45.54
+    ],
+    "in": [
+     -24.2176,
+     0,
+     -45.7221
+    ],
+    "out": [
+     -20.4769,
+     0.0647,
+     -45.8567
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#175318211.PATruckParkingSlot.routeToMachine3": [
+   {
+    "name": "1",
+    "pos": [
+     -30.09,
+     0,
+     -0.55
+    ],
+    "in": [
+     -34.7985,
+     0,
+     -5.1172
+    ],
+    "out": [
+     -36.9267,
+     0,
+     -7.0733
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -43.67,
+     0,
+     -13.46
+    ],
+    "in": [
+     -40.3304,
+     0,
+     -10.0504
+    ],
+    "out": [
+     -51.3981,
+     0,
+     -19.1081
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -23.56,
+     0,
+     -46.85
+    ],
+    "in": [
+     -39.7662,
+     0,
+     -27.4746
+    ],
+    "out": [
+     -22.2826,
+     0,
+     -48.505
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -17.03,
+     0,
+     -51.1
+    ],
+    "in": [
+     -19.6475,
+     0,
+     -50.6982
+    ],
+    "out": [
+     -15.3958,
+     0.0647,
+     -51.2783
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#365383495.PATruckParkingSlot.routeToMachine1": [
+   {
+    "name": "1",
+    "pos": [
+     -37.78,
+     0,
+     -7.4
+    ],
+    "in": [
+     -43.3785,
+     0,
+     -12.7399
+    ],
+    "out": [
+     -43.34,
+     0,
+     -12.71
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -47.46,
+     0,
+     -16.57
+    ],
+    "in": [
+     -46.0054,
+     0,
+     -15.1783
+    ],
+    "out": [
+     -54.1614,
+     0,
+     -22.572
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -35.77,
+     0,
+     -40.07
+    ],
+    "in": [
+     -49.4279,
+     0,
+     -23.7709
+    ],
+    "out": [
+     -34.0313,
+     0,
+     -42.1898
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -29.71,
+     0,
+     -44.5
+    ],
+    "in": [
+     -32.572,
+     0,
+     -44.2786
+    ],
+    "out": [
+     -28.4245,
+     0,
+     -44.3226
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#365383495.PATruckParkingSlot.routeToMachine2": [
+   {
+    "name": "1",
+    "pos": [
+     -37.76,
+     0,
+     -7.51
+    ],
+    "in": [
+     -43.3869,
+     0,
+     -12.8019
+    ],
+    "out": [
+     -44.5967,
+     0,
+     -14.0333
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -47.37,
+     0,
+     -16.56
+    ],
+    "in": [
+     -44.0304,
+     0,
+     -13.1504
+    ],
+    "out": [
+     -55.0981,
+     0,
+     -22.2081
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -30.5,
+     0,
+     -45.94
+    ],
+    "in": [
+     -46.7062,
+     0,
+     -26.5646
+    ],
+    "out": [
+     -29.3466,
+     0,
+     -47.1437
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -25.67,
+     0,
+     -48.64
+    ],
+    "in": [
+     -27.9176,
+     0,
+     -48.8221
+    ],
+    "out": [
+     -24.1769,
+     0.0647,
+     -48.9567
+    ],
+    "mode": "corner"
+   }
+  ],
+  "/1818261350#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine": [
+   {
+    "name": "ForkLift_1",
+    "pos": [
+     -16.05,
+     0.1204,
+     11.39
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos1 (2)",
+    "pos": [
+     -20.07,
+     0,
+     7.93
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/1818261350#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource": [
+   {
+    "name": "Pos1 (4)",
+    "pos": [
+     -9.8,
+     0,
+     -7.8
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "ForkLift_3",
+    "pos": [
+     -9.6273,
+     0.1204,
+     4.6342
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/1818261350#fbx:919132149155446097.PASawmillMachine.routeToExit": [
+   {
+    "name": "1",
+    "pos": [
+     -18.573,
+     0,
+     -52.3905
+    ],
+    "in": [
+     -20.706,
+     0,
+     -50.2707
+    ],
+    "out": [
+     -17.0166,
+     0,
+     -53.9765
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -4.0061,
+     0,
+     -67.5888
+    ],
+    "in": [
+     -6.3107,
+     0,
+     -65.2863
+    ],
+    "out": [
+     -2.6671,
+     0,
+     -69.3301
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (2)",
+    "pos": [
+     3.3828,
+     0,
+     -66.297
+    ],
+    "in": [
+     0.1153,
+     0,
+     -69.6239
+    ],
+    "out": [
+     6.5572,
+     0.2722,
+     -63.6393
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (3)",
+    "pos": [
+     56.5819,
+     0,
+     -19.0836
+    ],
+    "in": [
+     52.1389,
+     0,
+     -23.1689
+    ],
+    "out": [
+     64.1605,
+     0,
+     -11.6473
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (4)",
+    "pos": [
+     57.8348,
+     0,
+     -5.8345
+    ],
+    "in": [
+     61.3264,
+     0,
+     -10.0204
+    ],
+    "out": [
+     54.4354,
+     0,
+     -2.0766
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     3.6417,
+     0,
+     53.3971
+    ],
+    "in": [
+     7.3328,
+     0,
+     49.3147
+    ],
+    "out": [
+     1.8246,
+     0,
+     55.9382
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (6)",
+    "pos": [
+     5.1501,
+     0,
+     68.1649
+    ],
+    "in": [
+     0.0309,
+     0,
+     61.8404
+    ],
+    "out": [
+     11.1458,
+     0,
+     74.8321
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     23.5457,
+     0,
+     85.9414
+    ],
+    "in": [
+     17.7084,
+     0,
+     79.8535
+    ],
+    "out": [
+     30.3934,
+     0,
+     92.4428
+    ],
+    "mode": "corner"
+   }
+  ],
+  "/1818261350#fbx:919132149155446097.PASawmillMachine.outputStackVisuals": [
+   {
+    "name": "Wood",
+    "pos": [
+     -12.7155,
+     0.692,
+     -40.9335
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (3)",
+    "pos": [
+     -13.6667,
+     0.692,
+     -41.7899
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (29)",
+    "pos": [
+     -13.6673,
+     1.1,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (20)",
+    "pos": [
+     -12.7131,
+     1.1,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (27)",
+    "pos": [
+     -12.7131,
+     1.492,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (28)",
+    "pos": [
+     -13.6673,
+     1.492,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (30)",
+    "pos": [
+     -13.6673,
+     1.908,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (21)",
+    "pos": [
+     -12.7131,
+     1.908,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (31)",
+    "pos": [
+     -12.7131,
+     2.336,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (32)",
+    "pos": [
+     -13.6673,
+     2.336,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (22)",
+    "pos": [
+     -12.6997,
+     2.76,
+     -40.9569
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (23)",
+    "pos": [
+     -13.6509,
+     2.76,
+     -41.8134
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (33)",
+    "pos": [
+     -13.6673,
+     3.136,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (34)",
+    "pos": [
+     -12.7131,
+     3.136,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (24)",
+    "pos": [
+     -12.7131,
+     3.528,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (35)",
+    "pos": [
+     -13.6673,
+     3.528,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (25)",
+    "pos": [
+     -13.6673,
+     3.944,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (36)",
+    "pos": [
+     -12.7131,
+     3.944,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (26)",
+    "pos": [
+     -12.7131,
+     4.372,
+     -40.9421
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (37)",
+    "pos": [
+     -13.6673,
+     4.372,
+     -41.8012
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/1905402218#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine": [
+   {
+    "name": "ForkLift_1",
+    "pos": [
+     -16.05,
+     0.1204,
+     11.39
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos1 (2)",
+    "pos": [
+     -20.07,
+     0,
+     7.93
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/1905402218#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource": [
+   {
+    "name": "Pos1 (4)",
+    "pos": [
+     -9.8,
+     0,
+     -7.8
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "ForkLift_3",
+    "pos": [
+     -9.6273,
+     0.1204,
+     4.6342
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/1905402218#fbx:919132149155446097.PASawmillMachine.routeToExit": [
+   {
+    "name": "1",
+    "pos": [
+     -13.1973,
+     0,
+     -58.1403
+    ],
+    "in": [
+     -15.3303,
+     0,
+     -56.0206
+    ],
+    "out": [
+     -11.6409,
+     0,
+     -59.7264
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -4.0061,
+     0,
+     -67.5888
+    ],
+    "in": [
+     -6.3107,
+     0,
+     -65.2863
+    ],
+    "out": [
+     -2.6671,
+     0,
+     -69.3301
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (2)",
+    "pos": [
+     3.3828,
+     0,
+     -66.297
+    ],
+    "in": [
+     0.1153,
+     0,
+     -69.6239
+    ],
+    "out": [
+     6.5572,
+     0.2722,
+     -63.6393
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (3)",
+    "pos": [
+     56.5819,
+     0,
+     -19.0836
+    ],
+    "in": [
+     52.1389,
+     0,
+     -23.1689
+    ],
+    "out": [
+     64.1605,
+     0,
+     -11.6473
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (4)",
+    "pos": [
+     57.8348,
+     0,
+     -5.8345
+    ],
+    "in": [
+     61.3264,
+     0,
+     -10.0204
+    ],
+    "out": [
+     54.4354,
+     0,
+     -2.0766
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     3.6417,
+     0,
+     53.3971
+    ],
+    "in": [
+     7.3328,
+     0,
+     49.3147
+    ],
+    "out": [
+     1.8246,
+     0,
+     55.9382
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (6)",
+    "pos": [
+     5.1501,
+     0,
+     68.1649
+    ],
+    "in": [
+     0.0309,
+     0,
+     61.8404
+    ],
+    "out": [
+     11.1458,
+     0,
+     74.8321
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     23.5457,
+     0,
+     85.9414
+    ],
+    "in": [
+     17.7084,
+     0,
+     79.8535
+    ],
+    "out": [
+     30.3934,
+     0,
+     92.4428
+    ],
+    "mode": "corner"
+   }
+  ],
+  "/1905402218#fbx:919132149155446097.PASawmillMachine.outputStackVisuals": [
+   {
+    "name": "Wood",
+    "pos": [
+     -7.8936,
+     0.692,
+     -46.447
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (3)",
+    "pos": [
+     -8.8448,
+     0.692,
+     -47.3035
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (29)",
+    "pos": [
+     -8.8454,
+     1.1,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (20)",
+    "pos": [
+     -7.8912,
+     1.1,
+     -46.4556
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (27)",
+    "pos": [
+     -7.8912,
+     1.492,
+     -46.4556
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (28)",
+    "pos": [
+     -8.8454,
+     1.492,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (30)",
+    "pos": [
+     -8.8454,
+     1.908,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (21)",
+    "pos": [
+     -7.8912,
+     1.908,
+     -46.4556
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (31)",
+    "pos": [
+     -7.8912,
+     2.336,
+     -46.4556
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (32)",
+    "pos": [
+     -8.8454,
+     2.336,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (22)",
+    "pos": [
+     -7.8778,
+     2.76,
+     -46.4705
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (23)",
+    "pos": [
+     -8.8291,
+     2.76,
+     -47.327
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (33)",
+    "pos": [
+     -8.8454,
+     3.136,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (34)",
+    "pos": [
+     -7.8912,
+     3.136,
+     -46.4557
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (24)",
+    "pos": [
+     -7.8912,
+     3.528,
+     -46.4557
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (35)",
+    "pos": [
+     -8.8454,
+     3.528,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (25)",
+    "pos": [
+     -8.8454,
+     3.944,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (36)",
+    "pos": [
+     -7.8912,
+     3.944,
+     -46.4557
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (26)",
+    "pos": [
+     -7.8912,
+     4.372,
+     -46.4557
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (37)",
+    "pos": [
+     -8.8454,
+     4.372,
+     -47.3148
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#636393862.PALoggingSourceController.forkliftWaitingPoints": [
+   {
+    "name": "ForkLift_3",
+    "pos": [
+     -9.6273,
+     0.1204,
+     4.6342
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "ForkLift_2",
+    "pos": [
+     -13.4273,
+     0.1204,
+     8.7442
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#847542240.PATreeController.carryLogs": [
+   {
+    "name": "Wood (40)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (41)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (42)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (43)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (44)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (45)",
+    "pos": [
+     -39.2427,
+     4.4504,
+     14.58
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#847542240.PATreeController.routeToTree": [
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -27.06,
+     0.1204,
+     22.85
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (1)",
+    "pos": [
+     -32.11,
+     0.1204,
+     19.82
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "StandPoint",
+    "pos": [
+     -37.76,
+     0.1204,
+     16.18
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#847542240.PATreeController.routeFromTreeToSource": [
+   {
+    "name": "Pos_1 (3)",
+    "pos": [
+     -32.15,
+     0.1204,
+     19.77
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -27.06,
+     0.1204,
+     22.85
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#963194225.PAOutroCamera.hideDuringOutro": [
+   {
+    "name": "MoneyBar",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1201996698.PAForkliftController.routeToSource": [
+   {
+    "name": "ForkLift_2",
+    "pos": [
+     -13.4273,
+     0.1204,
+     8.7442
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1201996698.PAForkliftController.cargoLogVisuals": [
+   {
+    "name": "Wood (11)",
+    "pos": [
+     1.5,
+     0.74,
+     -6.64
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (12)",
+    "pos": [
+     1.5,
+     1.67,
+     -6.64
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (13)",
+    "pos": [
+     1.5,
+     2.55,
+     -6.64
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (14)",
+    "pos": [
+     1.5,
+     3.44,
+     -6.64
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1404634060.PATruckManager.routeFromSpawnToSlot1": [
+   {
+    "name": "P",
+    "pos": [
+     -70.77,
+     0,
+     -16.04
+    ],
+    "in": [
+     -73.4267,
+     0,
+     -18.5833
+    ],
+    "out": [
+     -66.4746,
+     0,
+     -11.7366
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (1)",
+    "pos": [
+     -55.52,
+     0,
+     -11.59
+    ],
+    "in": [
+     -61.5342,
+     0,
+     -5.2591
+    ],
+    "out": [
+     -50.6047,
+     0,
+     -16.4927
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (8)",
+    "pos": [
+     -44.11,
+     0,
+     -13.78
+    ],
+    "in": [
+     -49.1655,
+     0,
+     -18.4817
+    ],
+    "out": [
+     -39.8887,
+     0,
+     -9.9979
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (9)",
+    "pos": [
+     -37.81,
+     0,
+     -7.87
+    ],
+    "in": [
+     -43.5439,
+     0,
+     -13.1893
+    ],
+    "out": [
+     -32.1774,
+     0,
+     -2.4095
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1404634060.PATruckManager.routeFromSpawnToSlot2": [
+   {
+    "name": "P",
+    "pos": [
+     -70.77,
+     0,
+     -16.04
+    ],
+    "in": [
+     -73.6461,
+     0,
+     -18.7303
+    ],
+    "out": [
+     -67.8387,
+     0,
+     -13.0742
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (1)",
+    "pos": [
+     -55.65,
+     0,
+     -11.48
+    ],
+    "in": [
+     -61.9237,
+     0,
+     -4.8224
+    ],
+    "out": [
+     -50.1576,
+     0,
+     -17.4149
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "P (8)",
+    "pos": [
+     -43.9,
+     0,
+     -13.63
+    ],
+    "in": [
+     -48.3389,
+     0,
+     -17.9939
+    ],
+    "out": [
+     -40.3212,
+     0,
+     -10.4213
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (9)",
+    "pos": [
+     -39.38,
+     0,
+     -9.36
+    ],
+    "in": [
+     -40.4082,
+     0,
+     -10.3519
+    ],
+    "out": [
+     -35.3939,
+     0,
+     -8.6538
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1404634060.PATruckManager.routeFromSpawnToFinalExit": [
+   {
+    "name": "P",
+    "pos": [
+     -70.77,
+     0,
+     -16.04
+    ],
+    "in": [
+     -73.0267,
+     0,
+     -17.99
+    ],
+    "out": [
+     -68.5133,
+     0,
+     -14.09
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "P (1)",
+    "pos": [
+     -59.72,
+     0,
+     -14.35
+    ],
+    "in": [
+     -64.3326,
+     0,
+     -9.9358
+    ],
+    "out": [
+     -55.814,
+     0,
+     -18.6615
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (25)",
+    "pos": [
+     -52.47,
+     0,
+     -22.24
+    ],
+    "in": [
+     -56.2309,
+     0,
+     -18.1461
+    ],
+    "out": [
+     -37.5199,
+     0,
+     -38.5138
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "P (6)",
+    "pos": [
+     -7.87,
+     0,
+     -71.29
+    ],
+    "in": [
+     -23.3879,
+     0,
+     -55.5568
+    ],
+    "out": [
+     -4.6086,
+     0,
+     -74.2103
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (11)",
+    "pos": [
+     3.72,
+     0,
+     -73
+    ],
+    "in": [
+     0.9388,
+     0,
+     -74.9814
+    ],
+    "out": [
+     7.199,
+     0,
+     -70.0615
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (13)",
+    "pos": [
+     10.26,
+     0,
+     -67.5
+    ],
+    "in": [
+     7.2581,
+     0,
+     -69.9879
+    ],
+    "out": [
+     28.55,
+     0,
+     -51.8471
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (14)",
+    "pos": [
+     63.31,
+     0,
+     -19.81
+    ],
+    "in": [
+     46.4913,
+     0,
+     -35.4914
+    ],
+    "out": [
+     67.2625,
+     0,
+     -16.0864
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "P (15)",
+    "pos": [
+     65.8,
+     0,
+     -8.42
+    ],
+    "in": [
+     67.1946,
+     0,
+     -10.336
+    ],
+    "out": [
+     45.9133,
+     0,
+     13.9518
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (21)",
+    "pos": [
+     8.74,
+     0,
+     56.34
+    ],
+    "in": [
+     26.9178,
+     0,
+     35.7408
+    ],
+    "out": [
+     6.368,
+     0,
+     60.5255
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "P (24)",
+    "pos": [
+     9.41,
+     0,
+     65.76
+    ],
+    "in": [
+     6.9846,
+     0,
+     62.306
+    ],
+    "out": [
+     14.677,
+     0,
+     72.0825
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1492147778.PAForkliftController.routeToSource": [
+   {
+    "name": "ForkLift_2",
+    "pos": [
+     -13.4273,
+     0.1204,
+     8.7442
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1492147778.PAForkliftController.cargoLogVisuals": [
+   {
+    "name": "Wood (11)",
+    "pos": [
+     -20.41,
+     0.74,
+     1.6
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (12)",
+    "pos": [
+     -20.41,
+     1.67,
+     1.6
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (13)",
+    "pos": [
+     -20.41,
+     2.55,
+     1.6
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (14)",
+    "pos": [
+     -20.41,
+     3.44,
+     1.6
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/377027250914225587/4786478238529538824/51224492043183263#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine": [
+   {
+    "name": "ForkLift_1",
+    "pos": [
+     -16.05,
+     0.1204,
+     11.39
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos1 (2)",
+    "pos": [
+     -20.07,
+     0,
+     7.93
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/377027250914225587/4786478238529538824/51224492043183263#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource": [
+   {
+    "name": "Pos1 (4)",
+    "pos": [
+     -9.8,
+     0,
+     -7.8
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "ForkLift_3",
+    "pos": [
+     -9.6273,
+     0.1204,
+     4.6342
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/377027250914225587/4786478238529538824/51224492043183263#fbx:919132149155446097.PASawmillMachine.routeToExit": [
+   {
+    "name": "1",
+    "pos": [
+     -23.4843,
+     0,
+     -46.9518
+    ],
+    "in": [
+     -25.6172,
+     0,
+     -44.8321
+    ],
+    "out": [
+     -21.9278,
+     0,
+     -48.5379
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -4.0061,
+     0,
+     -67.5888
+    ],
+    "in": [
+     -6.3107,
+     0,
+     -65.2863
+    ],
+    "out": [
+     -2.6671,
+     0,
+     -69.3301
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (2)",
+    "pos": [
+     3.3828,
+     0,
+     -66.297
+    ],
+    "in": [
+     0.1153,
+     0,
+     -69.6239
+    ],
+    "out": [
+     6.5572,
+     0.2722,
+     -63.6393
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (3)",
+    "pos": [
+     56.5819,
+     0,
+     -19.0836
+    ],
+    "in": [
+     52.1389,
+     0,
+     -23.1689
+    ],
+    "out": [
+     64.1605,
+     0,
+     -11.6473
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (4)",
+    "pos": [
+     57.8348,
+     0,
+     -5.8345
+    ],
+    "in": [
+     61.3264,
+     0,
+     -10.0204
+    ],
+    "out": [
+     54.4354,
+     0,
+     -2.0766
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     3.6417,
+     0,
+     53.3971
+    ],
+    "in": [
+     7.3328,
+     0,
+     49.3147
+    ],
+    "out": [
+     1.8246,
+     0,
+     55.9382
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (6)",
+    "pos": [
+     5.1501,
+     0,
+     68.1649
+    ],
+    "in": [
+     0.0309,
+     0,
+     61.8404
+    ],
+    "out": [
+     11.1458,
+     0,
+     74.8321
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     23.5457,
+     0,
+     85.9414
+    ],
+    "in": [
+     17.7085,
+     0,
+     79.8535
+    ],
+    "out": [
+     30.3934,
+     0,
+     92.4428
+    ],
+    "mode": "corner"
+   }
+  ],
+  "/377027250914225587/4786478238529538824/51224492043183263#fbx:919132149155446097.PASawmillMachine.outputStackVisuals": [
+   {
+    "name": "Wood",
+    "pos": [
+     -17.2388,
+     0.692,
+     -35.7067
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (3)",
+    "pos": [
+     -18.19,
+     0.692,
+     -36.5632
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (4)",
+    "pos": [
+     -18.2064,
+     1.068,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (5)",
+    "pos": [
+     -17.2522,
+     1.068,
+     -35.6918
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (6)",
+    "pos": [
+     -17.2522,
+     1.46,
+     -35.6918
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (7)",
+    "pos": [
+     -18.2064,
+     1.46,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (8)",
+    "pos": [
+     -18.2064,
+     1.876,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (9)",
+    "pos": [
+     -17.2522,
+     1.876,
+     -35.6918
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (10)",
+    "pos": [
+     -17.2522,
+     2.304,
+     -35.6918
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (11)",
+    "pos": [
+     -18.2064,
+     2.304,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (1)",
+    "pos": [
+     -17.2388,
+     2.728,
+     -35.7067
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (13)",
+    "pos": [
+     -18.19,
+     2.728,
+     -36.5632
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (14)",
+    "pos": [
+     -18.2064,
+     3.104,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (2)",
+    "pos": [
+     -17.2522,
+     3.104,
+     -35.6919
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (15)",
+    "pos": [
+     -17.2522,
+     3.496,
+     -35.6919
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (16)",
+    "pos": [
+     -18.2064,
+     3.496,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (17)",
+    "pos": [
+     -18.2064,
+     3.912,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (12)",
+    "pos": [
+     -17.2522,
+     3.912,
+     -35.6919
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (18)",
+    "pos": [
+     -17.2522,
+     4.34,
+     -35.6919
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (19)",
+    "pos": [
+     -18.2064,
+     4.34,
+     -36.551
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1863078968.PATruckParkingSlot.routeToMachine1": [
+   {
+    "name": "1",
+    "pos": [
+     -34.08,
+     0,
+     -4.3
+    ],
+    "in": [
+     -39.6785,
+     0,
+     -9.6399
+    ],
+    "out": [
+     -39.64,
+     0,
+     -9.61
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -43.76,
+     0,
+     -13.47
+    ],
+    "in": [
+     -42.3054,
+     0,
+     -12.0783
+    ],
+    "out": [
+     -50.4614,
+     0,
+     -19.472
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -32.07,
+     0,
+     -36.97
+    ],
+    "in": [
+     -45.7279,
+     0,
+     -20.6709
+    ],
+    "out": [
+     -30.3313,
+     0,
+     -39.0898
+    ],
+    "mode": "smooth"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -26.01,
+     0,
+     -41.4
+    ],
+    "in": [
+     -28.872,
+     0,
+     -41.1786
+    ],
+    "out": [
+     -24.7245,
+     0,
+     -41.2226
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1863078968.PATruckParkingSlot.routeToMachine2": [
+   {
+    "name": "1",
+    "pos": [
+     -34.06,
+     0,
+     -4.41
+    ],
+    "in": [
+     -39.6869,
+     0,
+     -9.7019
+    ],
+    "out": [
+     -40.8967,
+     0,
+     -10.9333
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -43.67,
+     0,
+     -13.46
+    ],
+    "in": [
+     -40.3304,
+     0,
+     -10.0504
+    ],
+    "out": [
+     -51.3981,
+     0,
+     -19.1081
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -26.8,
+     0,
+     -42.84
+    ],
+    "in": [
+     -43.0062,
+     0,
+     -23.4646
+    ],
+    "out": [
+     -25.6466,
+     0,
+     -44.0437
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -21.97,
+     0,
+     -45.54
+    ],
+    "in": [
+     -24.2176,
+     0,
+     -45.7221
+    ],
+    "out": [
+     -20.4769,
+     0.0647,
+     -45.8567
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1863078968.PATruckParkingSlot.routeToMachine3": [
+   {
+    "name": "1",
+    "pos": [
+     -34.06,
+     0,
+     -4.41
+    ],
+    "in": [
+     -39.6869,
+     0,
+     -9.7019
+    ],
+    "out": [
+     -40.8967,
+     0,
+     -10.9333
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (1)",
+    "pos": [
+     -43.67,
+     0,
+     -13.46
+    ],
+    "in": [
+     -40.3304,
+     0,
+     -10.0504
+    ],
+    "out": [
+     -51.3981,
+     0,
+     -19.1081
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (5)",
+    "pos": [
+     -22.25,
+     0,
+     -48.29
+    ],
+    "in": [
+     -38.4562,
+     0,
+     -28.9146
+    ],
+    "out": [
+     -21.0136,
+     0,
+     -49.7158
+    ],
+    "mode": "corner"
+   },
+   {
+    "name": "1 (7)",
+    "pos": [
+     -17.1,
+     0,
+     -51.06
+    ],
+    "in": [
+     -19.2502,
+     0,
+     -50.6644
+    ],
+    "out": [
+     -14.8402,
+     0.0647,
+     -51.2596
+    ],
+    "mode": "corner"
+   }
+  ],
+  "#1876261605.PATreeController.carryLogs": [
+   {
+    "name": "Wood (40)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (41)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (42)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (43)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (44)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (45)",
+    "pos": [
+     -40.7527,
+     4.4504,
+     7.71
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1876261605.PATreeController.routeToTree": [
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -27.07,
+     0.1204,
+     22.82
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (1)",
+    "pos": [
+     -34.08,
+     0.1204,
+     15.07
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "StandPoint",
+    "pos": [
+     -39.27,
+     0.1204,
+     9.31
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#1876261605.PATreeController.routeFromTreeToSource": [
+   {
+    "name": "Pos_1 (3)",
+    "pos": [
+     -34.12,
+     0.1204,
+     15.02
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -27.07,
+     0.1204,
+     22.82
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#2014889042.PALoggerController.carriedLogVisuals": [
+   {
+    "name": "Wood (36)",
+    "pos": [
+     -35.1,
+     1.9,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (37)",
+    "pos": [
+     -35.1,
+     2.7175,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (38)",
+    "pos": [
+     -35.1,
+     3.595,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (39)",
+    "pos": [
+     -35.1,
+     4.455,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (40)",
+    "pos": [
+     -35.1,
+     5.2725,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (41)",
+    "pos": [
+     -35.1,
+     6.0775,
+     17.925
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#4330128588442220689.PATreeController.carryLogs": [
+   {
+    "name": "Wood (40)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (41)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (42)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (43)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (44)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (45)",
+    "pos": [
+     -35.1,
+     4.4504,
+     9.7142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#4330128588442220689.PATreeController.routeToTree": [
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -26.9973,
+     0.1204,
+     22.8442
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (1)",
+    "pos": [
+     -30.1973,
+     0.1204,
+     17.3742
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "StandPoint",
+    "pos": [
+     -33.6173,
+     0.1204,
+     11.3142
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "#4330128588442220689.PATreeController.routeFromTreeToSource": [
+   {
+    "name": "Pos_1 (3)",
+    "pos": [
+     -30.2373,
+     0.1204,
+     17.3242
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Pos_1 (2)",
+    "pos": [
+     -26.9973,
+     0.1204,
+     22.8442
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ],
+  "/207696879#6428434979256071642.PATruckController.cargoVisuals": [
+   {
+    "name": "Wood (5)",
+    "pos": [
+     -81.3847,
+     1.48,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (11)",
+    "pos": [
+     -80.5236,
+     1.48,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (6)",
+    "pos": [
+     -81.3847,
+     1.97,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (12)",
+    "pos": [
+     -80.5236,
+     1.97,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (7)",
+    "pos": [
+     -81.3847,
+     2.45,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (13)",
+    "pos": [
+     -80.5236,
+     2.45,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (8)",
+    "pos": [
+     -81.3847,
+     2.95,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (14)",
+    "pos": [
+     -80.5236,
+     2.95,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (9)",
+    "pos": [
+     -81.3847,
+     3.53,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (15)",
+    "pos": [
+     -80.5236,
+     3.53,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (10)",
+    "pos": [
+     -81.3847,
+     4.15,
+     -24.4756
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   },
+   {
+    "name": "Wood (16)",
+    "pos": [
+     -80.5236,
+     4.15,
+     -25.4892
+    ],
+    "in": null,
+    "out": null,
+    "mode": "corner"
+   }
+  ]
+ },
+ "prefabs": {
+  "mover Asset_Map000/ForkLiftGroup/ForkLift (1)": {
+   "turnSpeed": 540,
+   "rotationResponsiveness": 14,
+   "lockYRotationOnly": 1
+  },
+  "mover Asset_Map000/ForkLiftGroup/ForkLift": {
+   "turnSpeed": 540,
+   "rotationResponsiveness": 14,
+   "lockYRotationOnly": 1
+  },
+  "mover Logger": {
+   "turnSpeed": 540,
+   "rotationResponsiveness": 14,
+   "lockYRotationOnly": 1
+  },
+  "mover Bot1": {
+   "turnSpeed": 540,
+   "rotationResponsiveness": 14,
+   "lockYRotationOnly": 1
+  },
+  "Bot1": {
+   "reverseIntoServiceSlot": 1,
+   "reverseCurveStrength": 0.5,
+   "serviceAlignmentSpeed": 720,
+   "turnSpeed": 540,
+   "rotationResponsiveness": 14
+  },
+  "Bot2": {
+   "reverseIntoServiceSlot": 1,
+   "reverseCurveStrength": 0.5,
+   "serviceAlignmentSpeed": 720,
+   "turnSpeed": 360,
+   "rotationResponsiveness": 14
+  },
+  "Bot3": {
+   "reverseIntoServiceSlot": 1,
+   "reverseCurveStrength": 0.5,
+   "serviceAlignmentSpeed": 720,
+   "turnSpeed": 360,
+   "rotationResponsiveness": 14
+  }
+ },
+ "logSource": {
+  "forkliftServicePoint": {
+   "pos": [
+    -16.05,
+    0.1204,
+    11.39
+   ],
+   "yaw": 315.34,
+   "name": "ForkLift_1"
+  },
+  "loggerDeliveryPoint": {
+   "pos": [
+    -28.9,
+    0.1204,
+    25.2
+   ],
+   "yaw": 0,
+   "name": "LoggerDeliveryPoint"
+  }
+ },
+ "truckManager": {
+  "spawnPoint": {
+   "pos": [
+    -79.5,
+    0,
+    -24
+   ],
+   "yaw": 0,
+   "name": "SpawnPoint"
+  },
+  "finalExitPoint": {
+   "pos": [
+    27.4,
+    0,
+    85.9
+   ],
+   "yaw": 0,
+   "name": "ExitPoint"
+  },
+  "emojiStopPoint": {
+   "pos": [
+    -52.47,
+    0,
+    -22.24
+   ],
+   "yaw": 0,
+   "name": "P (25)"
+  }
+ }
+}

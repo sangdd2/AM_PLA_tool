@@ -1,0 +1,754 @@
+{
+ "schema": "thomoc.audiocatalog/1",
+ "generator": "pipeline/audio/catalog.mjs",
+ "budget": 150000,
+ "totals": {
+  "clips": 9,
+  "bytes": 74317,
+  "sfxBytes": 35656,
+  "musicBytes": 38661
+ },
+ "events": [
+  {
+   "id": "bgm",
+   "group": "music",
+   "kind": "sustain",
+   "label": {
+    "vi": "Nhạc nền",
+    "en": "Background music"
+   },
+   "triggers": [
+    "start"
+   ],
+   "unity": {
+    "wired": true,
+    "script": "AudioSource on GameObject \"BGM\"",
+    "clip": "BGM Countryside.mp3",
+    "volume": 0.5,
+    "note": "loop, playOnAwake"
+   },
+   "defaults": {
+    "clip": "bgm",
+    "volume": 0.5,
+    "enabled": true,
+    "loop": true,
+    "cooldown": 0,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "ui_tap",
+   "group": "ui",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Bấm nút / máy bay",
+    "en": "Tap"
+   },
+   "triggers": [
+    "plane_dispatch",
+    "unlock_open",
+    "ui.tap"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_button tap.mp3",
+    "note": "Map4 has no tap sound"
+   },
+   "defaults": {
+    "clip": "tap",
+    "volume": 0.8,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "plane_spawn",
+   "group": "plane",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Máy bay đến",
+    "en": "Plane arrives"
+   },
+   "triggers": [
+    "plane_spawn"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_landing.mp3"
+   },
+   "defaults": {
+    "clip": "landing",
+    "volume": 0.6,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.6,
+    "pitchJitter": 0.06,
+    "delay": 0
+   }
+  },
+  {
+   "id": "plane_park",
+   "group": "plane",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Máy bay vào chỗ đỗ",
+    "en": "Plane parks"
+   },
+   "triggers": [
+    "plane_park"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": null,
+    "note": "no sound in Unity; off by default"
+   },
+   "defaults": {
+    "clip": "tap",
+    "volume": 0.4,
+    "enabled": false,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0.1,
+    "delay": 0
+   }
+  },
+  {
+   "id": "no_slot",
+   "group": "plane",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Hết chỗ đỗ (giận)",
+    "en": "No free slot (angry)"
+   },
+   "triggers": [
+    "plane_emoji"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_sad_bubble_chat.mp3",
+    "note": "PAPlaneController ShowingEmoji state is silent in Unity"
+   },
+   "defaults": {
+    "clip": "sad",
+    "volume": 0.7,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 1,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "fuel_start",
+   "group": "service",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Bắt đầu bơm xăng",
+    "en": "Fuel start"
+   },
+   "triggers": [
+    "fuel_start"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": null,
+    "note": "GAP: no fuel clip in Assets/SFX; off by default"
+   },
+   "defaults": {
+    "clip": null,
+    "volume": 0.6,
+    "enabled": false,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "fuel_done",
+   "group": "service",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Bơm xong",
+    "en": "Fuel done"
+   },
+   "triggers": [
+    "fuel_done"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_Upgrade Building.mp3"
+   },
+   "defaults": {
+    "clip": "upgrade_short",
+    "volume": 0.5,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0.05,
+    "delay": 0
+   }
+  },
+  {
+   "id": "board_start",
+   "group": "service",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Khách lên máy bay",
+    "en": "Boarding start"
+   },
+   "triggers": [
+    "board_start"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": null,
+    "note": "GAP: no boarding clip; off by default"
+   },
+   "defaults": {
+    "clip": null,
+    "volume": 0.5,
+    "enabled": false,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "board_done",
+   "group": "service",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Lên đủ khách (sẵn sàng bay)",
+    "en": "Boarding done"
+   },
+   "triggers": [
+    "board_done"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_button tap.mp3"
+   },
+   "defaults": {
+    "clip": "tap",
+    "volume": 0.6,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0.04,
+    "delay": 0
+   }
+  },
+  {
+   "id": "takeoff",
+   "group": "plane",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Cất cánh",
+    "en": "Take-off"
+   },
+   "triggers": [
+    "takeoff"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_takeoff.mp3"
+   },
+   "defaults": {
+    "clip": "takeoff",
+    "volume": 0.8,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.3,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "cash_spawn",
+   "group": "economy",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Xu bung ra",
+    "en": "Coins burst"
+   },
+   "triggers": [
+    "cash_spawn"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": null,
+    "note": "Unity plays only the fly sound (cash_collect)"
+   },
+   "defaults": {
+    "clip": null,
+    "volume": 0.6,
+    "enabled": false,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "cash_collect",
+   "group": "economy",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Xu bay về ví",
+    "en": "Cash collect"
+   },
+   "triggers": [
+    "cash_collect"
+   ],
+   "unity": {
+    "wired": true,
+    "script": "PAMoneyWalletUI.coinFlySound",
+    "clip": "sfx_cash fly.mp3",
+    "volume": 1,
+    "note": "PlaneCollected + SoundDelay 0.85 s; counter at CountDelay 1.3 s"
+   },
+   "defaults": {
+    "clip": "cash",
+    "volume": 1,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.1,
+    "pitchJitter": 0,
+    "delay": 0.85
+   }
+  },
+  {
+   "id": "unlock",
+   "group": "economy",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Mở khóa (ô đỗ / cổng)",
+    "en": "Unlock (slot / gate)"
+   },
+   "triggers": [
+    "unlock"
+   ],
+   "unity": {
+    "wired": false,
+    "script": "PAGateUIBridge.gates[i].unlockSound",
+    "clip": "sfx_Unlock Slot.mp3",
+    "note": "field exists but is None in Map4"
+   },
+   "defaults": {
+    "clip": "unlock",
+    "volume": 1,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "goal",
+   "group": "flow",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Đạt mục tiêu",
+    "en": "Goal reached"
+   },
+   "triggers": [
+    "goal"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_Upgrade Building 2.mp3"
+   },
+   "defaults": {
+    "clip": "upgrade",
+    "volume": 0.9,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  },
+  {
+   "id": "end",
+   "group": "flow",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Màn kết (end card)",
+    "en": "End card"
+   },
+   "triggers": [
+    "end"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": null,
+    "note": "Unity end card is silent; studio reuses the upgrade fanfare"
+   },
+   "defaults": {
+    "clip": "upgrade",
+    "volume": 0.8,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0.2
+   }
+  },
+  {
+   "id": "cta",
+   "group": "ui",
+   "kind": "oneshot",
+   "label": {
+    "vi": "Bấm CTA",
+    "en": "CTA tap"
+   },
+   "triggers": [
+    "cta"
+   ],
+   "unity": {
+    "wired": false,
+    "clip": "sfx_button tap.mp3"
+   },
+   "defaults": {
+    "clip": "tap",
+    "volume": 1,
+    "enabled": true,
+    "loop": false,
+    "cooldown": 0.05,
+    "pitchJitter": 0,
+    "delay": 0
+   }
+  }
+ ],
+ "clips": [
+  {
+   "id": "cash",
+   "name": {
+    "vi": "Xu bay về ví",
+    "en": "Cash fly"
+   },
+   "category": "sfx",
+   "role": "coins fly to the wallet (Map4: PAMoneyWalletUI.coinFlySound, played 0.85 s after PlaneCollected)",
+   "file": "data/audio/cash.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 7184,
+   "sha256": "5b094eca4f4120389586789afdf6bab18b3e2941d234e4c9baac1958e1b318f5",
+   "duration": 1.3645,
+   "decodedDuration": 1.4367,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 1,
+   "trim": [
+    0.0377,
+    1.4022
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_cash fly.mp3",
+    "bytes": 24715,
+    "sha256": "740a5315de79692c40c7626b474a45adb1543b81e7050e9e40485c8323990e3c",
+    "duration": 1.5412,
+    "channels": 1
+   },
+   "events": [
+    "cash_collect"
+   ]
+  },
+  {
+   "id": "tap",
+   "name": {
+    "vi": "Bấm nút",
+    "en": "Button tap"
+   },
+   "category": "sfx",
+   "role": "button / plane tap (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/tap.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 653,
+   "sha256": "b8c0b5ada151fa55d11bcfc42c390a1d9cd993127257f5dffc5f864e64b5daf4",
+   "duration": 0.0589,
+   "decodedDuration": 0.1306,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 1,
+   "trim": [
+    0.0364,
+    0.0953
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_button tap.mp3",
+    "bytes": 1727,
+    "sha256": "104a3309aafce288e05f0c33599474668dd6d5009af67ea157cd2e42a04ac252",
+    "duration": 0.1045,
+    "channels": 1
+   },
+   "events": [
+    "ui_tap",
+    "plane_park",
+    "board_done",
+    "cta"
+   ]
+  },
+  {
+   "id": "takeoff",
+   "name": {
+    "vi": "Máy bay cất cánh",
+    "en": "Plane take-off"
+   },
+   "category": "sfx",
+   "role": "plane takes off / leaves the gate (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/takeoff.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 3396,
+   "sha256": "95a6923e7dfe81dacc00aba7601eb26cc81146126c0afbf2629f5499eae36cd0",
+   "duration": 0.6138,
+   "decodedDuration": 0.6792,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 0.9,
+   "trim": [
+    0.0775,
+    0.6912
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_takeoff.mp3",
+    "bytes": 11340,
+    "sha256": "4872cad0f49d939c5f00ba0f93ec92434137eb04c1abeadda3323bd22598b3ac",
+    "duration": 0.7053,
+    "channels": 2
+   },
+   "events": [
+    "takeoff"
+   ]
+  },
+  {
+   "id": "landing",
+   "name": {
+    "vi": "Máy bay hạ cánh",
+    "en": "Plane landing"
+   },
+   "category": "sfx",
+   "role": "plane arrives / parks (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/landing.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 2743,
+   "sha256": "0572befd21cf5f261c52f9a9c5f48689952670a9a571a50c00fd9f7efb3b53f2",
+   "duration": 0.4872,
+   "decodedDuration": 0.5486,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 0.8,
+   "trim": [
+    0.027,
+    0.5141
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_landing.mp3",
+    "bytes": 9669,
+    "sha256": "351fe180fe57941441bd7d1f0f0aad82f81d5a2fa961930d1041a6ed0b111cae",
+    "duration": 0.6008,
+    "channels": 2
+   },
+   "events": [
+    "plane_spawn"
+   ]
+  },
+  {
+   "id": "unlock",
+   "name": {
+    "vi": "Mở khóa ô",
+    "en": "Unlock slot"
+   },
+   "category": "sfx",
+   "role": "parking slot / gate unlocked (Assets/SFX, not wired in Map4: PAGateUIBridge.unlockSound = None)",
+   "file": "data/audio/unlock.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 3918,
+   "sha256": "31654971b5f5f8afea665229bcb3c77c0c26a036b2bf2df18265c8754fcf4835",
+   "duration": 0.7135,
+   "decodedDuration": 0.7837,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 1,
+   "trim": [
+    0.0744,
+    0.7879
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_Unlock Slot.mp3",
+    "bytes": 16356,
+    "sha256": "121ce3bc29cdbdd4f82a5368396995697f60eca76a1eb55938b71bd02b68a9a5",
+    "duration": 1.0188,
+    "channels": 1
+   },
+   "events": [
+    "unlock"
+   ]
+  },
+  {
+   "id": "upgrade",
+   "name": {
+    "vi": "Nâng cấp lớn",
+    "en": "Big upgrade"
+   },
+   "category": "sfx",
+   "role": "big unlock / goal / end card fanfare (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/upgrade.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 11624,
+   "sha256": "d23696daa34e091b9ea35abe4f5c87b11ae263acdc057ba1bb89e34d379c0ada",
+   "duration": 2.2676,
+   "decodedDuration": 2.3249,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 1,
+   "trim": [
+    0.0624,
+    2.33
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_Upgrade Building 2.mp3",
+    "bytes": 38090,
+    "sha256": "4cb48b3c9ed2cd28030caa14e2cc942e4816187602a99885453c2b4a37a6d8ed",
+    "duration": 2.3771,
+    "channels": 1
+   },
+   "events": [
+    "goal",
+    "end"
+   ]
+  },
+  {
+   "id": "upgrade_short",
+   "name": {
+    "vi": "Lấp lánh ngắn",
+    "en": "Short sparkle"
+   },
+   "category": "sfx",
+   "role": "short sparkle (fuel done / gate ready) (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/upgrade_short.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 4179,
+   "sha256": "15414f206854e494d0c84977b51313eb60ba4037fc404fc2e83e20eb20a6361c",
+   "duration": 0.7601,
+   "decodedDuration": 0.8359,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 0.8,
+   "trim": [
+    0.0303,
+    0.7905
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_Upgrade Building.mp3",
+    "bytes": 13012,
+    "sha256": "c663bd7413d0e5f9f7f9d64cd7e1674a2ac872e3a165486826f2920904ced466",
+    "duration": 0.8098,
+    "channels": 1
+   },
+   "events": [
+    "fuel_done"
+   ]
+  },
+  {
+   "id": "sad",
+   "name": {
+    "vi": "Bong bóng buồn",
+    "en": "Sad bubble"
+   },
+   "category": "sfx",
+   "role": "no free parking slot: angry emoji bubble (Assets/SFX, not wired in Map4)",
+   "file": "data/audio/sad.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 1959,
+   "sha256": "c029788bf6ede6a52df5e7427bda3a8110cde81fc68da8e5f724c47715817275",
+   "duration": 0.3197,
+   "decodedDuration": 0.3918,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 40,
+   "loop": false,
+   "defaultVolume": 0.8,
+   "trim": [
+    0.0709,
+    0.3906
+   ],
+   "source": {
+    "unity": "Assets/SFX/sfx_sad_bubble_chat.mp3",
+    "bytes": 7579,
+    "sha256": "6f4f2dae06c3b30b9e4fa2d692455c445dd448a664d7240e89bb31675a915ef3",
+    "duration": 0.4702,
+    "channels": 1
+   },
+   "events": [
+    "no_slot"
+   ]
+  },
+  {
+   "id": "bgm",
+   "name": {
+    "vi": "Nhạc nền đồng quê",
+    "en": "Countryside BGM"
+   },
+   "category": "music",
+   "role": "background music loop (Map4: AudioSource \"BGM\", volume 0.5, loop, playOnAwake)",
+   "file": "data/audio/bgm.mp3",
+   "codec": "mp3",
+   "mime": "audio/mpeg",
+   "bytes": 38661,
+   "sha256": "e8ed51a0e4eab231e02f084c7a1b519b957b846e06a5f6993e131268407ae032",
+   "duration": 9.6,
+   "decodedDuration": 9.6653,
+   "sampleRate": 22050,
+   "channels": 1,
+   "bitrate": 32,
+   "loop": true,
+   "loopStart": 0.0501,
+   "loopEnd": 9.6501,
+   "loopKind": "baked loop: cut 9.6 s, 0.4 s equal-power crossfade; set source.loopStart/loopEnd to skip the encoder delay",
+   "defaultVolume": 0.5,
+   "trim": [
+    0,
+    9.6
+   ],
+   "source": {
+    "unity": "Assets/SFX/BGM Countryside.mp3",
+    "bytes": 1818178,
+    "sha256": "0c105d01c75a357d63ebe4162c2586337d7336b369f6554088fba7b5620cfbc2",
+    "duration": 113.6327,
+    "channels": 2
+   },
+   "events": [
+    "bgm"
+   ]
+  }
+ ]
+}

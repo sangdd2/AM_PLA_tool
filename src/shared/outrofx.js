@@ -1,0 +1,163 @@
+// OUTROFX (owner OUTROFX, docs/OUTROFX.md): the two editable Outro presets 'celebration' and 'playful'.
+// A preset with a `fx` key is a PARAMETRIC outro: `expandOutroFx(preset, level)` generates `outro.scenes` from
+// `fx.params` (duration, intensity, toggles, texts, CTA delay). Pure and deterministic: expanding an expanded preset
+// gives the same result, so exported (materialised) levels re-expand to identical scenes at runtime.
+//
+//   preset.fx = { kind: 'celebration'|'playful', params: OutroFxParams }
+//   OutroFxParams = {
+//     totalDuration: s   (all effects end by this time, and always before the CTA)
+//     maxOutro: s        (preflight outro.too_long above this CTA time)
+//     intensity: 0..200  (% : particle counts and strengths; caps still apply)
+//     cameraMove: { duration?: s, ease?: OUTRO_EASES }  (null = view.camera.outro anchor values)
+//     ctaDelay: s        (CTA after the camera arrives; level.introOutro.outro.ctaDelay overrides)
+//     toggles: { confetti, coinRain, stars, vignette, tint, flash, sawdust, logger, truckReact, emoji, sfx, zzz }
+//     texts: { completed:{vi,en}, timeout:{vi,en}, badge:{vi,en} }   ({orders} {earned} {cash} {goal} {time} tokens)
+//     emoji: [string]    (playful bubbles, in order)
+//   }
+// Trucks: `truckReact` blocks move the cab only (vertical, <= TRUCK_REACT_MAX m, back to 0 at rest). Never translate,
+// rotate or reverse a truck (docs/OUTROLOGIC.md). Caps: confetti 140, coinRain 60, sawdust 40, rings 4, bubbles 3.
+import { outroAnchor, OUTRO_EASES, ctaDelayOf } from './outro.js';
+
+export const OUTROFX_KINDS = ['celebration', 'playful'];
+export const TRUCK_REACT_MAX = 0.05; // m, cab bounce amplitude limit (outro.truck_react_limit)
+export const OUTRO_MAX_DEFAULT = 10; // s, CTA time limit when a preset does not set maxOutro (outro.too_long)
+export const INTENSITY_MAX = 200;
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+
+// Built-in defaults per kind (the JSON files carry the same values; missing keys fall back here).
+export const OUTROFX_DEFAULTS = {
+  celebration: {
+    totalDuration: 4.2, maxOutro: 6, intensity: 100, cameraMove: { duration: null, ease: null }, ctaDelay: 2.6,
+    toggles: { confetti: true, coinRain: true, stars: true, vignette: true, tint: true, flash: true, sawdust: true, logger: true, truckReact: false, emoji: false, sfx: true, zzz: false },
+    texts: { completed: { vi: 'BẠN ĐÃ LÀM ĐƯỢC!', en: 'YOU DID IT!' }, timeout: { vi: 'NHÀ MÁY CÒN CHỜ BẠN!', en: 'THE FACTORY IS WAITING!' }, badge: { vi: '{orders} đơn hàng', en: '{orders} orders' } },
+    emoji: [],
+  },
+  playful: {
+    totalDuration: 4.0, maxOutro: 6, intensity: 100, cameraMove: { duration: null, ease: null }, ctaDelay: 2.2,
+    toggles: { confetti: false, coinRain: false, stars: false, vignette: false, tint: false, flash: false, sawdust: true, logger: true, truckReact: true, emoji: true, sfx: true, zzz: false },
+    texts: { completed: { vi: 'Cảm ơn bạn!', en: 'Thank you!' }, timeout: { vi: 'Quay lại nhé!', en: 'Come back soon!' }, badge: { vi: '{orders} đơn hàng', en: '{orders} orders' } },
+    emoji: ['😄', '🎉', '👍'],
+  },
+};
+
+// Full parameter set for a kind: stored values over the defaults (deep for toggles / texts / cameraMove).
+export function paramsOf(kind, stored) {
+  const d = OUTROFX_DEFAULTS[OUTROFX_KINDS.includes(kind) ? kind : 'celebration'];
+  const s = stored && typeof stored === 'object' ? stored : {};
+  const txt = (x, dx) => ({ vi: typeof (x && x.vi) === 'string' ? x.vi : dx.vi, en: typeof (x && x.en) === 'string' ? x.en : dx.en });
+  const cm = s.cameraMove && typeof s.cameraMove === 'object' ? s.cameraMove : {};
+  return {
+    totalDuration: clamp(num(s.totalDuration, d.totalDuration), 0.5, 30),
+    maxOutro: clamp(num(s.maxOutro, d.maxOutro), 1, 60),
+    intensity: clamp(num(s.intensity, d.intensity), 0, INTENSITY_MAX),
+    cameraMove: {
+      duration: typeof cm.duration === 'number' && Number.isFinite(cm.duration) ? clamp(cm.duration, 0, 10) : null,
+      ease: OUTRO_EASES.includes(cm.ease) ? cm.ease : null,
+    },
+    ctaDelay: clamp(num(s.ctaDelay, d.ctaDelay), 0, 30),
+    toggles: { ...d.toggles, ...(s.toggles && typeof s.toggles === 'object' ? Object.fromEntries(Object.entries(s.toggles).filter(([, v]) => typeof v === 'boolean')) : {}) },
+    texts: { completed: txt(s.texts && s.texts.completed, d.texts.completed), timeout: txt(s.texts && s.texts.timeout, d.texts.timeout), badge: txt(s.texts && s.texts.badge, d.texts.badge) },
+    emoji: Array.isArray(s.emoji) && s.emoji.length ? s.emoji.filter((e) => typeof e === 'string' && e.length <= 8).slice(0, 3) : d.emoji.slice(),
+  };
+}
+
+// Time the CTA (end card) appears for an ending: camera arrival + ctaDelay (the level's ctaDelay wins when set).
+export function ctaTimeOf(P, level, ending, arrival) {
+  const lv = ctaDelayOf(level);
+  return arrival + (lv !== null ? lv : P.ctaDelay);
+}
+
+// expandOutroFx(preset, level) -> preset with outro.scenes generated from fx (identity for presets without fx).
+export function expandOutroFx(preset, level) {
+  if (!preset || !preset.fx || typeof preset.fx !== 'object') return preset;
+  const kind = OUTROFX_KINDS.includes(preset.fx.kind) ? preset.fx.kind : 'celebration';
+  const P = paramsOf(kind, preset.fx.params);
+  const anchor = outroAnchor(level);
+  const explicit = P.cameraMove.duration !== null || P.cameraMove.ease !== null;
+  const arrival = P.cameraMove.duration !== null ? P.cameraMove.duration : anchor.moveDuration;
+  const ease = P.cameraMove.ease || anchor.ease;
+  const I = P.intensity / 100, T = P.totalDuration, tg = P.toggles;
+  const scenes = [];
+  for (const ending of ['completed', 'timeout']) {
+    const cta = ctaTimeOf(P, level, ending, arrival);
+    const limit = Math.max(0, Math.min(T, cta - 0.05)); // every effect ends before the CTA appears
+    const S = (id, track, kind2, at, dur, extra = {}) => {
+      const s0 = clamp(at, 0, limit), e0 = clamp(at + dur, 0, limit);
+      if (e0 - s0 <= 0.01 && track === 'vfx') return;
+      if (at >= cta) return;
+      scenes.push({ id: `${ending[0]}_${id}`, track, kind: kind2, at: round3(s0), dur: round3(Math.max(0, e0 - s0)), when: ending, ...extra });
+    };
+    const shiftOk = (at) => at < cta;
+    // camera: the one move to the parking-lot anchor (the anchor's ease and duration unless the preset sets them)
+    scenes.push({ id: `${ending[0]}_cam`, track: 'camera', kind: 'point', point: 'outro', at: 0, dur: round3(arrival), blend: round3(arrival), ease, when: ending, fixedMove: explicit });
+    const title = ending === 'completed' ? P.texts.completed : P.texts.timeout;
+    if (ending === 'completed' && kind === 'celebration') {
+      if (tg.flash) S('flash', 'vfx', 'flash', 0, 0.3, { strength: round3(clamp(0.5 * I, 0, 0.9)) });
+      if (tg.tint) S('gold', 'vfx', 'tint', 0.1, limit, { color: '#ffb347', blend: 'soft-light', strength: round3(clamp(0.35 * I, 0, 0.6)), fadeIn: 0.03, fadeOut: 0.001 });
+      if (tg.vignette) S('vig', 'vfx', 'vignette', 0, limit, { strength: round3(clamp(0.3 * I, 0, 0.6)), fadeIn: 0.04, fadeOut: 0.001 });
+      if (tg.confetti) S('conf', 'vfx', 'confetti', arrival * 0.3, 2.6, { origin: 'corners', count: Math.round(clamp(90 * I, 0, 140)) });
+      if (tg.coinRain) S('coins', 'vfx', 'coinRain', arrival * 0.8, 2.2, { count: Math.round(clamp(34 * I, 0, 60)) });
+      if (tg.sawdust) S('dust', 'vfx', 'sawdust', arrival * 0.6, 1.0, { target: 'sawmill', count: Math.round(clamp(20 * I, 0, 40)) });
+      if (tg.logger && shiftOk(arrival * 0.6)) scenes.push({ id: 'c_log', track: 'actor', kind: 'logger', at: round3(arrival * 0.6), dur: 1.0, action: 'cheer', times: 3, height: 1.2, turns: 1, when: ending });
+      if (tg.truckReact) S('bump', 'actor', 'truckReact', arrival * 0.9, 0.6, { action: 'bounce', times: 1, amount: round3(Math.min(TRUCK_REACT_MAX, 0.03 * Math.max(0.5, I))), target: 'all' });
+      S('title', 'text', 'caption', arrival * 0.5, cta - arrival * 0.5 - 0.15, { text: title, pos: 'top', anim: 'stamp', bg: 'ribbon', size: 34, stroke: '#7d1517' });
+      S('badge', 'text', 'caption', arrival + 0.1, cta - arrival - 0.3, { text: P.texts.badge, pos: 'bottom', anim: 'slide', bg: 'pill', size: 20 });
+      if (tg.sfx) {
+        S('cash1', 'sfx', 'sfx', arrival * 0.7, 0, { event: 'cash.collect' });
+        S('cash2', 'sfx', 'sfx', arrival * 0.85, 0, { event: 'cash.collect' });
+        S('horn', 'sfx', 'sfx', 0.1, 0, { event: 'truck.arrive', volume: 0.8 });
+      }
+      if (tg.stars) S('stars', 'vfx', 'stars', cta, 1.0, { count: 'auto' });
+    } else if (ending === 'completed') { // playful
+      if (tg.truckReact) {
+        const amp = round3(Math.min(TRUCK_REACT_MAX, 0.035 * Math.max(0.5, I)));
+        S('bounce1', 'actor', 'truckReact', arrival * 0.2, 0.7, { action: 'bounce', times: 2, amount: amp, target: 'all' });
+        S('bounce2', 'actor', 'truckReact', arrival * 0.7, 0.6, { action: 'bounce', times: 2, amount: amp, target: 'all' });
+        S('blink', 'vfx', 'glow', arrival * 0.2, 0.7, { target: 'screen-truck', blinks: 3, color: '#fff3b0', strength: round3(clamp(0.8 * I, 0, 1)) });
+        S('rings', 'vfx', 'rings', arrival * 0.2, 0.9, { target: 'screen-truck', count: Math.max(1, Math.min(4, Math.round(2 * I))), color: '#ffe14d' });
+      }
+      if (tg.emoji) {
+        const n = Math.max(1, Math.min(3, Math.round(3 * I)));
+        const tg2 = ['screen-truck', 'logger', 'sawmill'];
+        for (let j = 0; j < n && j < P.emoji.length; j++) S('emo' + j, 'vfx', 'bubble', arrival * (0.3 + 0.2 * j), 1.5, { target: tg2[j], emoji: P.emoji[j] });
+      }
+      if (tg.sawdust) S('dust', 'vfx', 'sawdust', arrival * 0.25, 1.2, { target: 'sawmill', count: Math.round(clamp(26 * I, 0, 40)) });
+      if (tg.logger && shiftOk(arrival * 0.25)) scenes.push({ id: 'c_pop', track: 'actor', kind: 'logger', at: round3(arrival * 0.25), dur: 0.8, action: 'hop', times: 2, height: 0.8, when: ending });
+      if (tg.confetti) S('conf', 'vfx', 'confetti', arrival * 0.3, 1.6, { origin: 'corners', count: Math.round(clamp(30 * I, 0, 140)) });
+      S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'wobble', idle: 'wobble', bg: 'pill', size: 30 });
+      if (tg.sfx) S('horn', 'sfx', 'sfx', arrival * 0.2, 0, { event: 'truck.arrive', volume: 0.8 });
+    } else if (kind === 'celebration') { // timeout, calm palette, fewer confetti
+      if (tg.tint) S('dusk', 'vfx', 'tint', 0, limit, { color: '#3a4a8a', blend: 'multiply', strength: round3(clamp(0.35 * I, 0, 0.6)), fadeIn: 0.04, fadeOut: 0.001 });
+      if (tg.vignette) S('vig', 'vfx', 'vignette', 0, limit, { strength: round3(clamp(0.35 * I, 0, 0.6)), fadeIn: 0.04, fadeOut: 0.001 });
+      if (tg.confetti) S('conf', 'vfx', 'confetti', arrival * 0.4, 1.5, { origin: 'corners', count: Math.round(clamp(12 * I, 0, 140)) });
+      if (tg.sawdust) S('dust', 'vfx', 'sawdust', arrival * 0.5, 0.8, { target: 'sawmill', count: Math.round(clamp(10 * I, 0, 40)) });
+      if (tg.sfx) S('move', 'sfx', 'sfx', arrival * 0.5, 0, { event: 'truck.move', volume: 0.6 });
+      S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'slide', bg: 'pill', size: 24 });
+      S('badge', 'text', 'caption', arrival + 0.1, cta - arrival - 0.3, { text: P.texts.badge, pos: 'bottom', anim: 'fade', bg: 'pill', size: 18 });
+    } else { // playful timeout: the trucks react to waiting, in place
+      if (tg.truckReact) {
+        const amp = round3(Math.min(TRUCK_REACT_MAX, 0.03 * Math.max(0.5, I)));
+        S('honk1', 'actor', 'truckReact', arrival * 0.4, 0.8, { action: 'honk', times: 2, amount: amp, target: 'all' });
+        S('honk2', 'actor', 'truckReact', arrival * 1.0, 0.8, { action: 'honk', times: 2, amount: amp, target: 'all' });
+        S('rings', 'vfx', 'rings', arrival * 0.4, 0.9, { target: 'screen-truck', count: Math.max(1, Math.min(4, Math.round(1.5 * I))), color: '#ffe14d' });
+      }
+      if (tg.emoji) S('emo0', 'vfx', 'bubble', arrival * 0.5, 1.5, { target: 'screen-truck', emoji: P.emoji[2] || '👍' });
+      if (tg.zzz) S('zzz', 'vfx', 'zzz', arrival * 0.6, 1.6, { target: 'logger' });
+      if (tg.sfx) { S('h1', 'sfx', 'sfx', arrival * 0.4, 0, { event: 'truck.arrive', volume: 0.8 }); S('h2', 'sfx', 'sfx', arrival * 1.0, 0, { event: 'truck.arrive', volume: 0.8 }); }
+      S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'wobble', idle: 'wobble', bg: 'pill', size: 26 });
+    }
+    // end card = the CTA (pops in celebration, waves in with a bounce in playful)
+    scenes.push({ id: `${ending[0]}_end`, track: 'endcard', kind: 'endcard', at: round3(cta), style: kind === 'celebration' ? 'pop' : 'drop', rays: kind === 'celebration' && ending === 'completed', when: ending, cash: 'earned', countUp: kind === 'celebration' ? 1.2 : 0.6 });
+  }
+  return { ...preset, outro: { ...(preset.outro || {}), scenes } };
+}
+
+function round3(v) { return Math.round(v * 1000) / 1000; }
+
+// Preflight helpers (sequence_check.js): the CTA time and the outro limit of a preset (after expansion).
+export function outroMaxOf(preset) {
+  const m = preset && preset.fx && preset.fx.params && typeof preset.fx.params.maxOutro === 'number' ? preset.fx.params.maxOutro : OUTRO_MAX_DEFAULT;
+  return Math.max(1, m);
+}

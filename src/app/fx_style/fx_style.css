@@ -1,0 +1,28 @@
+/* "Hiệu ứng" (owner FXAUDIO). Tokens from src/app/app.css; scoped under .fxp */
+.fxp { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+.fxp-main { padding: 14px 18px; min-height: 0; overflow: auto; }
+.fxp-side { padding: 12px 14px; border-left: 1px solid var(--line); background: var(--bg-1); min-height: 0; overflow: auto; }
+.fx-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.fx-preset { text-align: left; border: 1px solid var(--line-2); border-radius: var(--r-3); background: var(--bg-2); color: var(--tx); padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.fx-preset:hover { border-color: var(--line-3); }
+.fx-preset.sel { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.fx-preset b { font-size: 14px; }
+.fx-preset em { font-style: normal; font-size: 11px; color: var(--tx-3); }
+.fx-preset small { font-size: 11.5px; line-height: 1.35; color: var(--tx-2); }
+.fx-row { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(150px, 1.3fr) 28px; align-items: center; gap: 8px; padding: 3px 0; }
+.fx-row.set .fx-l { color: var(--acc); }
+.fx-l { font-size: 12.5px; color: var(--tx-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-num { display: flex; gap: 6px; align-items: center; }
+.fx-num input[type=range] { flex: 1; min-width: 0; }
+.fx-num input[type=number] { width: 62px; }
+.fx-row input[type=color] { width: 44px; height: 24px; padding: 0; border: 1px solid var(--line-2); background: none; }
+.fx-ov { display: inline-flex; margin-left: 4px; }
+.fx-gh { display: flex; align-items: center; gap: 6px; user-select: none; }
+.fx-gh .fx-gt { cursor: pointer; flex: 1; }
+.fx-chev { display: inline-flex; cursor: pointer; transform: rotate(-90deg); transition: transform var(--t-fast); }
+.fx-chev.open { transform: none; }
+.fx-orient { display: flex; gap: 4px; margin-bottom: 8px; }
+.fx-orient .btn.on { background: var(--bg-4); color: var(--acc); }
+.fx-phone { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-2); background: #000; margin: 0 auto 10px; }
+.fx-phone-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.fx-try { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }

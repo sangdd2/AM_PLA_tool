@@ -1,0 +1,4965 @@
+{
+ "generated": "pipeline/scene/river_parity.mjs (SCENE-R7)",
+ "summary": {
+  "excluded": 27,
+  "ok (no geometry)": 54,
+  "ok": 196,
+  "not drawn (365 m Level 0 mesh, kept out)": 1,
+  "not drawn (deliberate: flat play floor, CONTRACTS_V11)": 27,
+  "ok (inactive in both)": 6,
+  "ok (in machine model)": 26,
+  "ok (in zone visual)": 41,
+  "ok (in truck model)": 25,
+  "ok (in logger model)": 57
+ },
+ "rows": [
+  {
+   "unity": "Main Camera",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "camera / point / light: view.scene (checked in docs/RIVER_PARITY.md Camera)",
+   "err": null
+  },
+  {
+   "unity": "PosIntro",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "camera / point / light: view.scene (checked in docs/RIVER_PARITY.md Camera)",
+   "err": null
+  },
+  {
+   "unity": "Pos_1",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "camera / point / light: view.scene (checked in docs/RIVER_PARITY.md Camera)",
+   "err": null
+  },
+  {
+   "unity": "Pos_2",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "camera / point / light: view.scene (checked in docs/RIVER_PARITY.md Camera)",
+   "err": null
+  },
+  {
+   "unity": "Directional Light",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "camera / point / light: view.scene (checked in docs/RIVER_PARITY.md Camera)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "scene root (frame)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/SelectionManager",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "marker / manager (no geometry)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/TaskManager",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "marker / manager (no geometry)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/WorldCenter",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "marker / manager (no geometry)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001",
+   "active": true,
+   "studio": "dec_001",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (8)",
+   "active": true,
+   "studio": "dec_002",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (16)",
+   "active": true,
+   "studio": "dec_003",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (1)",
+   "active": true,
+   "studio": "dec_004",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (9)",
+   "active": true,
+   "studio": "dec_005",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (17)",
+   "active": true,
+   "studio": "dec_006",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (2)",
+   "active": true,
+   "studio": "dec_007",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (6)",
+   "active": true,
+   "studio": "dec_008",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (10)",
+   "active": true,
+   "studio": "dec_009",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (18)",
+   "active": true,
+   "studio": "dec_010",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (3)",
+   "active": true,
+   "studio": "dec_011",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (36)",
+   "active": true,
+   "studio": "dec_012",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (37)",
+   "active": true,
+   "studio": "dec_013",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (7)",
+   "active": true,
+   "studio": "dec_014",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (11)",
+   "active": true,
+   "studio": "dec_015",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (41)",
+   "active": true,
+   "studio": "dec_016",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (16)",
+   "active": true,
+   "studio": "dec_017",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (17)",
+   "active": true,
+   "studio": "dec_018",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (18)",
+   "active": true,
+   "studio": "dec_019",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (19)",
+   "active": true,
+   "studio": "dec_020",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (20)",
+   "active": true,
+   "studio": "dec_021",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (21)",
+   "active": true,
+   "studio": "dec_022",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (22)",
+   "active": true,
+   "studio": "dec_023",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (30)",
+   "active": true,
+   "studio": "dec_024",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (24)",
+   "active": true,
+   "studio": "dec_025",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (25)",
+   "active": true,
+   "studio": "dec_026",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (26)",
+   "active": true,
+   "studio": "dec_027",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1/Assets_001 (27)",
+   "active": true,
+   "studio": "dec_028",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (12)",
+   "active": true,
+   "studio": "dec_029",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (13)",
+   "active": true,
+   "studio": "dec_030",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (14)",
+   "active": true,
+   "studio": "dec_031",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (15)",
+   "active": true,
+   "studio": "dec_032",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (22)",
+   "active": true,
+   "studio": "dec_033",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (23)",
+   "active": true,
+   "studio": "dec_034",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (29)",
+   "active": true,
+   "studio": "dec_035",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (24)",
+   "active": true,
+   "studio": "dec_036",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (3)/Assets_001 (25)",
+   "active": true,
+   "studio": "dec_037",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (12)",
+   "active": true,
+   "studio": "dec_038",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (41)",
+   "active": true,
+   "studio": "dec_039",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (13)",
+   "active": true,
+   "studio": "dec_040",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (42)",
+   "active": true,
+   "studio": "dec_041",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (14)",
+   "active": true,
+   "studio": "dec_042",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (15)",
+   "active": true,
+   "studio": "dec_043",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (16)",
+   "active": true,
+   "studio": "dec_044",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (17)",
+   "active": true,
+   "studio": "dec_045",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (18)",
+   "active": true,
+   "studio": "dec_046",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (19)",
+   "active": true,
+   "studio": "dec_047",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (20)",
+   "active": true,
+   "studio": "dec_048",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (21)",
+   "active": true,
+   "studio": "dec_049",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (22)",
+   "active": true,
+   "studio": "dec_050",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (23)",
+   "active": true,
+   "studio": "dec_051",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (29)",
+   "active": true,
+   "studio": "dec_052",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (30)",
+   "active": true,
+   "studio": "dec_053",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (24)",
+   "active": true,
+   "studio": "dec_054",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (25)",
+   "active": true,
+   "studio": "dec_055",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (26)",
+   "active": true,
+   "studio": "dec_056",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (1)/Assets_001 (27)",
+   "active": true,
+   "studio": "dec_057",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (12)",
+   "active": true,
+   "studio": "dec_058",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (41)",
+   "active": true,
+   "studio": "dec_059",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (13)",
+   "active": true,
+   "studio": "dec_060",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (42)",
+   "active": true,
+   "studio": "dec_061",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (14)",
+   "active": true,
+   "studio": "dec_062",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (15)",
+   "active": true,
+   "studio": "dec_063",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (16)",
+   "active": true,
+   "studio": "dec_064",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (17)",
+   "active": true,
+   "studio": "dec_065",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (18)",
+   "active": true,
+   "studio": "dec_066",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (19)",
+   "active": true,
+   "studio": "dec_067",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (20)",
+   "active": true,
+   "studio": "dec_068",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (21)",
+   "active": true,
+   "studio": "dec_069",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (22)",
+   "active": true,
+   "studio": "dec_070",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (23)",
+   "active": true,
+   "studio": "dec_071",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (29)",
+   "active": true,
+   "studio": "dec_072",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (24)",
+   "active": true,
+   "studio": "dec_073",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (25)",
+   "active": true,
+   "studio": "dec_074",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (26)",
+   "active": true,
+   "studio": "dec_075",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Hang_rao_1 (2)/Assets_001 (27)",
+   "active": true,
+   "studio": "dec_076",
+   "kind": "decor (tp_026, fence)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_001 (19)",
+   "active": true,
+   "studio": "dec_077",
+   "kind": "decor (tp_026, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_025 (8)",
+   "active": true,
+   "studio": "dec_078",
+   "kind": "decor (tp_024, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_025 (11)",
+   "active": true,
+   "studio": "dec_079",
+   "kind": "decor (tp_024, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_025 (12)",
+   "active": true,
+   "studio": "dec_080",
+   "kind": "decor (tp_024, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_025 (1)",
+   "active": true,
+   "studio": "dec_081",
+   "kind": "decor (tp_024, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012",
+   "active": true,
+   "studio": "dec_082",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (10)",
+   "active": true,
+   "studio": "dec_083",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (11)",
+   "active": true,
+   "studio": "dec_084",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (6)",
+   "active": true,
+   "studio": "dec_085",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (20)",
+   "active": true,
+   "studio": "dec_086",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (21)",
+   "active": true,
+   "studio": "dec_087",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (22)",
+   "active": true,
+   "studio": "dec_088",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (17)",
+   "active": true,
+   "studio": "dec_089",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (18)",
+   "active": true,
+   "studio": "dec_090",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (1)",
+   "active": true,
+   "studio": "dec_091",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (4)",
+   "active": true,
+   "studio": "dec_092",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Assets_012 (5)",
+   "active": true,
+   "studio": "dec_093",
+   "kind": "decor (tp_012, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/LumberAds (1)",
+   "active": true,
+   "studio": "-",
+   "kind": "billboard (sawmill_layout)",
+   "status": "not drawn (365 m Level 0 mesh, kept out)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002",
+   "active": true,
+   "studio": "dec_094",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (9)",
+   "active": true,
+   "studio": "dec_095",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (10)",
+   "active": true,
+   "studio": "dec_096",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (3)",
+   "active": true,
+   "studio": "dec_097",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (1)",
+   "active": true,
+   "studio": "dec_098",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (4)",
+   "active": true,
+   "studio": "dec_099",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (8)",
+   "active": true,
+   "studio": "dec_100",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (11)",
+   "active": true,
+   "studio": "dec_101",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (12)",
+   "active": true,
+   "studio": "dec_102",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (13)",
+   "active": true,
+   "studio": "dec_103",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (14)",
+   "active": true,
+   "studio": "dec_104",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (15)",
+   "active": true,
+   "studio": "dec_105",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (16)",
+   "active": true,
+   "studio": "dec_106",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.002 (7)",
+   "active": true,
+   "studio": "dec_107",
+   "kind": "decor (tp_025, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003",
+   "active": true,
+   "studio": "dec_108",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (5)",
+   "active": true,
+   "studio": "dec_109",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (6)",
+   "active": true,
+   "studio": "dec_110",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (11)",
+   "active": true,
+   "studio": "dec_111",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (12)",
+   "active": true,
+   "studio": "dec_112",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (9)",
+   "active": true,
+   "studio": "dec_113",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (10)",
+   "active": true,
+   "studio": "dec_114",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (2)",
+   "active": true,
+   "studio": "dec_115",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (7)",
+   "active": true,
+   "studio": "dec_116",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (8)",
+   "active": true,
+   "studio": "dec_117",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (1)",
+   "active": true,
+   "studio": "dec_118",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (3)",
+   "active": true,
+   "studio": "dec_119",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.003 (4)",
+   "active": true,
+   "studio": "dec_120",
+   "kind": "decor (tp_009, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004",
+   "active": true,
+   "studio": "dec_121",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (3)",
+   "active": true,
+   "studio": "dec_122",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (7)",
+   "active": true,
+   "studio": "dec_123",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (5)",
+   "active": true,
+   "studio": "dec_124",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (6)",
+   "active": true,
+   "studio": "dec_125",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (4)",
+   "active": true,
+   "studio": "dec_126",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (2)",
+   "active": true,
+   "studio": "dec_127",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (1)",
+   "active": true,
+   "studio": "dec_128",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/GameObject (2)/LB_Rock.004 (8)",
+   "active": true,
+   "studio": "dec_129",
+   "kind": "decor (tp_033, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/BezierCurve.011",
+   "active": true,
+   "studio": "dec_130",
+   "kind": "decor (lay_005, road)",
+   "status": "ok",
+   "why": "lay_* scale: Unity 100 -> 1 (GLB in metres); road +0.03 m lift; material M_road_3 (runtime)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/BezierCurve.013",
+   "active": true,
+   "studio": "dec_131",
+   "kind": "decor (lay_017, road)",
+   "status": "ok",
+   "why": "lay_* scale: Unity 100 -> 1 (GLB in metres); road +0.03 m lift",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_001",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.009",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.011",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.012",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.020",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.025",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.034",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.035",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_002/Plane.037",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.010",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.016",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.026",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.027",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.033",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/Plane.036",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/rock_model.062",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/rock_model.077",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/rock_model.079",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Gr_003/rock_model.089",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane.001",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane.028",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane.030",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane.031",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Plane.032",
+   "active": true,
+   "studio": "-",
+   "kind": "ground heightfield (Layout_Level1 lay_*)",
+   "status": "not drawn (deliberate: flat play floor, CONTRACTS_V11)",
+   "why": "M_Terrain_Lumber2 pieces up to 7.3 m high; not drawn, lead decision",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/Sông",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "river kept (Studio river, CONTRACTS_V13 §1)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/rock_model.003",
+   "active": true,
+   "studio": "dec_132",
+   "kind": "decor (lay_002, scenery)",
+   "status": "ok",
+   "why": "lay_* scale: Unity 100 -> 1 (GLB in metres)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/Assets/Layout_Level1/rock_model.004",
+   "active": true,
+   "studio": "dec_133",
+   "kind": "decor (lay_006, scenery)",
+   "status": "ok",
+   "why": "lay_* scale: Unity 100 -> 1 (GLB in metres)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/tree",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_134",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_135",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_136",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_137",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Cube.011",
+   "active": true,
+   "studio": "dec_138",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Plane.002",
+   "active": true,
+   "studio": "dec_139",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Cube.011",
+   "active": true,
+   "studio": "dec_140",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Plane.002",
+   "active": true,
+   "studio": "dec_141",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_142",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_143",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Cube.011",
+   "active": true,
+   "studio": "dec_144",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Plane.002",
+   "active": true,
+   "studio": "dec_145",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_146",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_147",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_148",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_149",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_150",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_151",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_152",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_153",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_154",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_155",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": true,
+   "studio": "dec_156",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": true,
+   "studio": "dec_157",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Cube.011",
+   "active": false,
+   "studio": "dec_158",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Plane.002",
+   "active": false,
+   "studio": "dec_159",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Collider",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (1)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (1)/Cube.011",
+   "active": true,
+   "studio": "dec_160",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (1)/Plane.002",
+   "active": true,
+   "studio": "dec_161",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (1)/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (7)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (7)/Cube.011",
+   "active": true,
+   "studio": "dec_162",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (7)/Plane.002",
+   "active": true,
+   "studio": "dec_163",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (7)/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (5)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (5)/Cube.011",
+   "active": true,
+   "studio": "dec_164",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (5)/Plane.002",
+   "active": true,
+   "studio": "dec_165",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (5)/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (6)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (6)/Cube.011",
+   "active": true,
+   "studio": "dec_166",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (6)/Plane.002",
+   "active": true,
+   "studio": "dec_167",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (6)/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (3)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (3)/Cube.011",
+   "active": true,
+   "studio": "dec_168",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (3)/Plane.002",
+   "active": true,
+   "studio": "dec_169",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1 (3)/Collider",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Cube.011",
+   "active": false,
+   "studio": "dec_170",
+   "kind": "decor (tm2_004, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Plane.002",
+   "active": false,
+   "studio": "dec_171",
+   "kind": "decor (tm2_003, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_1/Collider",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/_Tree_2",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/_Tree_2/Assets_026",
+   "active": true,
+   "studio": "dec_172",
+   "kind": "decor (tp_011, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Collider",
+   "active": false,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Cube.010",
+   "active": false,
+   "studio": "dec_173",
+   "kind": "decor (tm2_001, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Enviroment_Map1/GameObject (1)/Tree_M2_2/Plane.004",
+   "active": false,
+   "studio": "dec_174",
+   "kind": "decor (tm2_002, scenery)",
+   "status": "ok (inactive in both)",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Plane",
+   "active": true,
+   "studio": "dec_175",
+   "kind": "decor (plane_builtin, ground)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1",
+   "active": true,
+   "studio": "mach_m0",
+   "kind": "machine root (sawmill_m1_lv3)",
+   "status": "ok",
+   "why": "lv3 variant (lv1/lv2 removed in Unity)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/Can gat.002",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/Conveyor.008",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/ConveyorRoll.006",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/ConveyorRoll.007",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/ConveyorRoll.008",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/Cube.011",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/Cube.062",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 1/Machine_Sawmill_M1_lv3/Dao.008",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2",
+   "active": true,
+   "studio": "mach_m1",
+   "kind": "machine root (cutting_m1_lv3)",
+   "status": "ok",
+   "why": "lv3 variant (lv1/lv2 removed in Unity)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Conveyor.004",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Conveyor.005",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Cube.015",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Cube.024",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Cube.105",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Dao.003",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Dao.004",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 2/Machine_CuttingWorkshop_M1_lv3/Dao.005",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3",
+   "active": true,
+   "studio": "mach_m2",
+   "kind": "machine root (machine_chipping_m2_lv3)",
+   "status": "ok",
+   "why": "lv3 variant (lv1/lv2 removed in Unity)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/can gat.001",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/Cube.033",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/Cube.036",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/mang.002",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/voi.003",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/voi.004",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/voi.005",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Máy cưa 3/xoay.002",
+   "active": true,
+   "studio": "machine GLB part",
+   "kind": "part",
+   "status": "ok (in machine model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 1",
+   "active": true,
+   "studio": "visual m0.input",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 1/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 1/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 2",
+   "active": true,
+   "studio": "visual m1.input",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 2/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 2/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 3",
+   "active": true,
+   "studio": "visual m2.input",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 3/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nạp máy 3/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1",
+   "active": true,
+   "studio": "visual pad.up_saw",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Image/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Image/Text (TMP)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 1/Image/Text (TMP) (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2",
+   "active": true,
+   "studio": "visual pad.up_cut",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Image/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Image/Text (TMP)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 2/Image/Text (TMP) (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3",
+   "active": true,
+   "studio": "visual pad.up_pack",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Image/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Image/Text (TMP)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3/Image/Text (TMP) (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)",
+   "active": true,
+   "studio": "visual pad.level2",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Image/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Image/Text (TMP)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nâng cấp máy cưa 3 (1)/Image/Text (TMP) (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nhận tiền",
+   "active": true,
+   "studio": "visual money",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Ô nhận tiền/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nhận tiền/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nhận tiền/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô nhận tiền/Image/Image",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô gửi đồ lên Xe tải(Truck)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Ô gửi đồ lên Xe tải(Truck)/Plane.005 (1)",
+   "active": true,
+   "studio": "dec_176",
+   "kind": "decor (slot_corners, scenery)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 1",
+   "active": true,
+   "studio": "visual m0.output",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 1/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 1/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 2",
+   "active": true,
+   "studio": "visual m1.output",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 2/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 2/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 3",
+   "active": true,
+   "studio": "visual m2.output",
+   "kind": "zone visual root",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   }
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 3/Plane.002",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Vùng nhận thành phẩm 3/Plane.005 (1)",
+   "active": true,
+   "studio": "zone visual part",
+   "kind": "part",
+   "status": "ok (in zone visual)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.002",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.003",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.004",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.005",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/AngryEmoji",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/FullButton",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.002",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.003",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.004",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.005",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/AngryEmoji",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/FullButton",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.002",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.003",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.004",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.005",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/AngryEmoji",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/FullButton",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.002",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.003",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.004",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.005",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/AngryEmoji",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/FullButton",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.002",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.003",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.004",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Vehicle_Truck_3/Truck_3.005",
+   "active": true,
+   "studio": "truck model",
+   "kind": "part",
+   "status": "ok (in truck model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/AngryEmoji",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck/Canvas/FullButton",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "truck UI canvas (Studio truck buttons, UIBTN)",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 1_ sau khi nâng cấp",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 1_ sau khi nâng cấp/Creativemodel.110",
+   "active": true,
+   "studio": "conv_saw_up_1_frame",
+   "kind": "conveyor frame (conv_frame)",
+   "status": "ok",
+   "why": "GLB origin = base centre: world = node + R*S*base",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 1_ sau khi nâng cấp/Plane",
+   "active": true,
+   "studio": "conv_saw_up_1",
+   "kind": "conveyor belt plane (plane_builtin)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp/Creativemodel.110",
+   "active": true,
+   "studio": "conv_saw_up_2_frame",
+   "kind": "conveyor frame (conv_frame)",
+   "status": "ok",
+   "why": "GLB origin = base centre: world = node + R*S*base",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp/Plane",
+   "active": true,
+   "studio": "conv_saw_up_2",
+   "kind": "conveyor belt plane (plane_builtin)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp (1)",
+   "active": true,
+   "studio": "-",
+   "kind": "parent transform",
+   "status": "ok (no geometry)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp (1)/Creativemodel.110",
+   "active": true,
+   "studio": "conv_saw_up_3_frame",
+   "kind": "conveyor frame (conv_frame)",
+   "status": "ok",
+   "why": "GLB origin = base centre: world = node + R*S*base",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Asset_Map001/Conveyor_ Máy cưa 2_ sau khi nâng cấp (1)/Plane",
+   "active": true,
+   "studio": "conv_saw_up_3",
+   "kind": "conveyor belt plane (plane_builtin)",
+   "status": "ok",
+   "why": "",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "Canvas",
+   "active": false,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "UI root (zone visuals and HUD)",
+   "err": null
+  },
+  {
+   "unity": "EventSystem",
+   "active": true,
+   "studio": "-",
+   "kind": "excluded",
+   "status": "excluded",
+   "why": "UI root (zone visuals and HUD)",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker",
+   "active": true,
+   "studio": "dec_177",
+   "kind": "decor (logger, scenery)",
+   "status": "ok",
+   "why": "worker rig: logger.glb at scale 5 (MC_Worker instance)",
+   "err": {
+    "pos": 0,
+    "rot": 0,
+    "scale": 0
+   }
+  },
+  {
+   "unity": "MC_Worker/AXE1",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/MC_Worker1_2k3_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/accessory",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/accessory/Gas_Can",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/accessory/Spray_color",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/accessory1",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/accessory1/pCube1",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_L/HipPart1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_L/HipPart1_L/Knee_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_L/HipPart1_L/Knee_L/Ankle_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_L/HipPart1_L/Knee_L/Ankle_L/Toes_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_R/HipPart1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_R/HipPart1_R/Knee_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_R/HipPart1_R/Knee_R/Ankle_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Hip_R/HipPart1_R/Knee_R/Ankle_R/Toes_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Neck_M",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Neck_M/Head_M",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/IndexFinger1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/IndexFinger1_L/IndexFinger2_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/MiddleFinger1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/MiddleFinger1_L/MiddleFinger2_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/PinkyFinger1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/PinkyFinger1_L/PinkyFinger2_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/RingFinger1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/RingFinger1_L/RingFinger2_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/ThumbFinger1_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/ThumbFinger1_L/ThumbFinger2_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_L/Shoulder_L/ShoulderPart1_L/Elbow_L/ElbowPart1_L/Wrist_L/ThumbFinger1_L/ThumbFinger2_L/ThumbFinger3_L",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/IndexFinger1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/IndexFinger1_R/IndexFinger2_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/MiddleFinger1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/MiddleFinger1_R/MiddleFinger2_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/PinkyFinger1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/PinkyFinger1_R/PinkyFinger2_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/RingFinger1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/RingFinger1_R/RingFinger2_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/ThumbFinger1_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/ThumbFinger1_R/ThumbFinger2_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "MC_Worker/root/Root_M/Spine2_M/Chest_M/Scapula_R/Shoulder_R/ShoulderPart1_R/Elbow_R/ElbowPart1_R/Wrist_R/ThumbFinger1_R/ThumbFinger2_R/ThumbFinger3_R",
+   "active": true,
+   "studio": "worker rig (decor MC_Worker)",
+   "kind": "part",
+   "status": "ok (in logger model)",
+   "why": "",
+   "err": null
+  },
+  {
+   "unity": "Asset_Map001/Truck",
+   "active": true,
+   "studio": "trucks.slots[0] (load)",
+   "kind": "truck (sim)",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   },
+   "status": "ok",
+   "why": "level.trucks, sim space (z negated)"
+  },
+  {
+   "unity": "Asset_Map001/Truck",
+   "active": true,
+   "studio": "trucks.route.queue[0]",
+   "kind": "truck (sim)",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   },
+   "status": "ok",
+   "why": "level.trucks, sim space (z negated)"
+  },
+  {
+   "unity": "Asset_Map001/Truck",
+   "active": true,
+   "studio": "trucks.route.queue[1]",
+   "kind": "truck (sim)",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   },
+   "status": "ok",
+   "why": "level.trucks, sim space (z negated)"
+  },
+  {
+   "unity": "Asset_Map001/Truck",
+   "active": true,
+   "studio": "trucks.route.queue[2]",
+   "kind": "truck (sim)",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   },
+   "status": "ok",
+   "why": "level.trucks, sim space (z negated)"
+  },
+  {
+   "unity": "Asset_Map001/Truck",
+   "active": true,
+   "studio": "trucks.route.queue[3]",
+   "kind": "truck (sim)",
+   "err": {
+    "pos": 0,
+    "rot": null,
+    "scale": null
+   },
+   "status": "ok",
+   "why": "level.trucks, sim space (z negated)"
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "schema": "lumbercity.uitheme/1",
+ "id": "lumber_bold",
+ "name": "Lumber Bold",
+ "description": "Juicier variant: warm wood/gold gradients, chunky dark outlines, bigger type, shine on the CTA and unlock buttons, end card on a sunburst panel.",
+ "tokens": {
+  "colors": {
+   "text": "#ffffff",
+   "ink": "#3b1d00",
+   "panel": "#3b1d00",
+   "panelSoft": "rgba(59,29,0,0.86)",
+   "accent": "#ff7a00",
+   "green": "#7be22a",
+   "greenDark": "#1f5f06",
+   "gold": "#ffe14d",
+   "bubble": "#fff4d6",
+   "muted": "#a08a70",
+   "ok": "#7be22a"
+  },
+  "fontFamily": "\"LC Museo Sans Rounded\", \"Arial Rounded MT Bold\", \"Nunito\", \"Segoe UI\", system-ui, sans-serif",
+  "radii": {
+   "pill": 999,
+   "card": 26,
+   "bubble": 18
+  },
+  "shadows": {
+   "soft": "0 4px 0 #1c0d00, 0 8px 16px rgba(0,0,0,0.35)",
+   "drop": "0 5px 0 #1c0d00, 0 9px 18px rgba(0,0,0,0.4)",
+   "glow": "0 5px 0 #1c0d00, 0 0 0 5px #fff59d, 0 0 26px 10px rgba(255,200,40,0.85)"
+  },
+  "outline": {
+   "width": 3,
+   "color": "#3b1d00"
+  }
+ },
+ "components": {
+  "hud.money": {
+   "size": [
+    0,
+    46
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#6b3a12",
+    "to": "#3b1d00",
+    "angle": 180
+   },
+   "border": {
+    "width": 3,
+    "color": "#ffcf4a"
+   },
+   "radius": 999,
+   "shadow": "@soft",
+   "padding": [
+    0,
+    18,
+    0,
+    6
+   ],
+   "gap": 6,
+   "font": {
+    "size": 26,
+    "weight": 900,
+    "color": "@gold",
+    "stroke": {
+     "width": 3,
+     "color": "#2a1200"
+    }
+   },
+   "icon": {
+    "image": "icon_cash",
+    "size": 44,
+    "pos": "left",
+    "overhang": 12
+   },
+   "anim": {
+    "idle": "none",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "hud.timer": {
+   "size": [
+    0,
+    40
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#6b3a12",
+    "to": "#3b1d00",
+    "angle": 180
+   },
+   "border": {
+    "width": 3,
+    "color": "#ffcf4a"
+   },
+   "radius": 999,
+   "shadow": "@soft",
+   "padding": [
+    0,
+    14
+   ],
+   "font": {
+    "size": 20,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 2,
+     "color": "#2a1200"
+    }
+   },
+   "anim": {
+    "idle": "none",
+    "enter": "pop",
+    "press": "none"
+   },
+   "warnBelow": 10,
+   "warnColor": "#ff6b6b",
+   "showBelow": 300
+  },
+  "hud.wait": {
+   "size": [
+    0,
+    40
+   ],
+   "bg": {
+    "type": "color",
+    "color": "@bubble"
+   },
+   "border": {
+    "width": 3,
+    "color": "#3b1d00"
+   },
+   "radius": 999,
+   "shadow": "@soft",
+   "padding": [
+    0,
+    16,
+    0,
+    6
+   ],
+   "gap": 6,
+   "font": {
+    "size": 17,
+    "weight": 900,
+    "color": "@ink"
+   },
+   "icon": {
+    "image": "icon_runner",
+    "size": 32,
+    "pos": "left"
+   },
+   "progress": {
+    "color": "#ff9d1a",
+    "track": "rgba(59,29,0,0.2)",
+    "height": 5
+   },
+   "anim": {
+    "idle": "bob",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "button.unlock": {
+   "size": [
+    0,
+    40
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#ffe14d",
+    "to": "#ff9d1a",
+    "angle": 180
+   },
+   "border": {
+    "width": 3,
+    "color": "#3b1d00"
+   },
+   "radius": 999,
+   "shadow": "@drop",
+   "padding": [
+    0,
+    14,
+    0,
+    6
+   ],
+   "gap": 4,
+   "font": {
+    "size": 22,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 3,
+     "color": "#7a3a00"
+    }
+   },
+   "icon": {
+    "image": "pin_unlock",
+    "size": 54,
+    "pos": "top"
+   },
+   "subIcon": {
+    "image": "icon_cash",
+    "size": 28
+   },
+   "anim": {
+    "idle": "shine",
+    "enter": "pop",
+    "press": "squash"
+   },
+   "states": {
+    "locked": {
+     "bg": {
+      "type": "gradient",
+      "from": "#8d8f99",
+      "to": "#5d616d",
+      "angle": 180
+     },
+     "border": {
+      "width": 3,
+      "color": "#2b2e36"
+     },
+     "font": {
+      "color": "#eef0f4",
+      "stroke": {
+       "width": 3,
+       "color": "#2b2e36"
+      }
+     },
+     "icon": {
+      "image": "pin_unlock",
+      "size": 34
+     },
+     "shadow": "0 4px 0 #1d2026, 0 8px 14px rgba(0,0,0,0.3)",
+     "anim": {
+      "idle": "none"
+     }
+    },
+    "poor": {
+     "bg": {
+      "type": "gradient",
+      "from": "#fff4d6",
+      "to": "#e6cf9c",
+      "angle": 180
+     },
+     "border": {
+      "width": 3,
+      "color": "#3b1d00"
+     },
+     "font": {
+      "color": "#ff4a3d",
+      "stroke": {
+       "width": 3,
+       "color": "#3b1d00"
+      }
+     },
+     "icon": {
+      "image": "pin_unlock",
+      "size": 54
+     },
+     "shadow": "@drop",
+     "opacity": 0.6,
+     "filter": "saturate(0.2)",
+     "anim": {
+      "idle": "none"
+     }
+    },
+    "affordable": {},
+    "guided": {
+     "shadow": "@glow",
+     "scale": 1.15,
+     "anim": {
+      "idle": "pulse"
+     }
+    },
+    "unlocked": {
+     "bg": {
+      "type": "gradient",
+      "from": "#a6f25a",
+      "to": "#3fae12",
+      "angle": 180
+     },
+     "border": {
+      "width": 3,
+      "color": "#1f5f06"
+     },
+     "font": {
+      "stroke": {
+       "width": 3,
+       "color": "#1f5f06"
+      }
+     },
+     "icon": {
+      "image": "pin_green",
+      "size": 46
+     },
+     "subIcon": {
+      "image": ""
+     },
+     "anim": {
+      "idle": "none",
+      "enter": "pop"
+     }
+    },
+    "confirm": {
+     "bg": {
+      "type": "gradient",
+      "from": "#ffffff",
+      "to": "#fff0c4",
+      "angle": 180
+     },
+     "border": {
+      "width": 3,
+      "color": "#3b1d00"
+     },
+     "radius": 18,
+     "size": [
+      0,
+      52
+     ],
+     "padding": [
+      0,
+      16,
+      0,
+      10
+     ],
+     "gap": 6,
+     "tail": true,
+     "shadow": "@drop",
+     "font": {
+      "size": 24,
+      "weight": 900,
+      "color": "#3b1d00",
+      "stroke": {
+       "width": 0,
+       "color": "#000000"
+      }
+     },
+     "parts": {
+      "pin": {
+       "visible": false
+      },
+      "coin": {
+       "image": "icon_cash",
+       "size": 32
+      }
+     },
+     "opacity": 1,
+     "anim": {
+      "idle": "pulse",
+      "enter": "pop",
+      "press": "squash"
+     }
+    },
+    "unlocking": {
+     "bg": {
+      "type": "gradient",
+      "from": "#8d8f99",
+      "to": "#5d616d",
+      "angle": 180
+     },
+     "border": {
+      "width": 3,
+      "color": "#2b2e36"
+     },
+     "font": {
+      "color": "#ffffff",
+      "stroke": {
+       "width": 3,
+       "color": "#2b2e36"
+      },
+      "size": 18
+     },
+     "parts": {
+      "coin": {
+       "visible": false
+      },
+      "pin": {
+       "image": "pin_progress",
+       "size": 50
+      }
+     },
+     "opacity": 1,
+     "anim": {
+      "idle": "build",
+      "enter": "none",
+      "press": "none"
+     }
+    }
+   }
+  },
+  "button.edge": {
+   "size": [
+    0,
+    44
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#ffe14d",
+    "to": "#ff9d1a",
+    "angle": 180
+   },
+   "border": {
+    "width": 3,
+    "color": "#3b1d00"
+   },
+   "radius": 999,
+   "padding": [
+    0,
+    10,
+    0,
+    6
+   ],
+   "gap": 4,
+   "shadow": "@soft",
+   "font": {
+    "size": 16,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 3,
+     "color": "#7a3a00"
+    }
+   },
+   "arrowColor": "#3b1d00",
+   "anim": {
+    "idle": "bob",
+    "enter": "pop",
+    "press": "squash"
+   }
+  },
+  "button.truck": {
+   "size": [
+    64,
+    71
+   ],
+   "sizeMode": "fixed",
+   "bg": {
+    "type": "image",
+    "image": "pin_green",
+    "fit": "contain"
+   },
+   "worldSize": 5.5,
+   "minScale": 1,
+   "maxScale": 1.4,
+   "gap": 2,
+   "font": {
+    "size": 15,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 3,
+     "color": "#1f5f06"
+    }
+   },
+   "labelBox": {
+    "bg": {
+     "type": "gradient",
+     "from": "#9df046",
+     "to": "#3fae12",
+     "angle": 180
+    },
+    "radius": 999,
+    "padding": [
+     3,
+     10,
+     4,
+     10
+    ],
+    "shadow": "0 3px 0 #154204",
+    "border": {
+     "width": 3,
+     "color": "#1f5f06"
+    }
+   },
+   "icon": {
+    "image": "icon_runner",
+    "size": 38
+   },
+   "parts": {
+    "badge": {
+     "svg": "go",
+     "size": 24
+    },
+    "amount": {
+     "visible": false,
+     "font": {
+      "size": 19,
+      "weight": 900,
+      "color": "#ffffff",
+      "stroke": {
+       "width": 4,
+       "color": "#7a3a00"
+      }
+     }
+    },
+    "ring": {
+     "visible": false,
+     "color": "#ffffff",
+     "track": "rgba(0,0,0,0.3)",
+     "height": 4
+    }
+   },
+   "guide": {
+    "ring": "#fff59d",
+    "scale": 1.15
+   },
+   "anim": {
+    "idle": "bob",
+    "enter": "pop",
+    "press": "squash"
+   },
+   "states": {
+    "ready": {},
+    "busy": {
+     "bg": {
+      "type": "image",
+      "image": "pin_dark",
+      "fit": "contain"
+     },
+     "opacity": 0.95,
+     "font": {
+      "color": "#eef0f4",
+      "stroke": {
+       "width": 3,
+       "color": "#2b2e36"
+      }
+     },
+     "labelBox": {
+      "bg": {
+       "type": "gradient",
+       "from": "#8d8f99",
+       "to": "#5d616d",
+       "angle": 180
+      },
+      "border": {
+       "width": 3,
+       "color": "#2b2e36"
+      }
+     },
+     "parts": {
+      "icon": {
+       "opacity": 0.5
+      },
+      "badge": {
+       "svg": "hourglass"
+      }
+     },
+     "anim": {
+      "idle": "wobble",
+      "press": "none"
+     }
+    },
+    "collect": {
+     "bg": {
+      "type": "image",
+      "image": "pin_orange",
+      "fit": "contain"
+     },
+     "icon": {
+      "image": "icon_cash",
+      "size": 36
+     },
+     "font": {
+      "stroke": {
+       "width": 3,
+       "color": "#7a3a00"
+      }
+     },
+     "labelBox": {
+      "bg": {
+       "type": "gradient",
+       "from": "#ffe14d",
+       "to": "#ff9d1a",
+       "angle": 180
+      },
+      "border": {
+       "width": 3,
+       "color": "#7a3a00"
+      },
+      "shadow": "0 3px 0 #5a2a00"
+     },
+     "parts": {
+      "badge": {
+       "visible": false
+      },
+      "amount": {
+       "visible": true
+      }
+     },
+     "anim": {
+      "idle": "beat"
+     }
+    },
+    "loading": {
+     "visible": false,
+     "bg": {
+      "type": "image",
+      "image": "pin_dark",
+      "fit": "contain"
+     },
+     "parts": {
+      "badge": {
+       "visible": false
+      },
+      "ring": {
+       "visible": true
+      }
+     },
+     "anim": {
+      "idle": "none",
+      "press": "none"
+     }
+    }
+   }
+  },
+  "button.dispatch": {
+   "size": [
+    170,
+    62
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#9df046",
+    "to": "#3fae12",
+    "angle": 180
+   },
+   "border": {
+    "width": 4,
+    "color": "#1f5f06"
+   },
+   "radius": 22,
+   "shadow": "0 6px 0 #154204, 0 10px 18px rgba(0,0,0,0.35)",
+   "padding": [
+    0,
+    24
+   ],
+   "gap": 6,
+   "font": {
+    "size": 25,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 4,
+     "color": "#1f5f06"
+    }
+   },
+   "anim": {
+    "idle": "shine",
+    "enter": "pop",
+    "press": "squash"
+   },
+   "states": {
+    "ready": {},
+    "collect": {
+     "bg": {
+      "type": "gradient",
+      "from": "#ffe14d",
+      "to": "#ff9d1a",
+      "angle": 180
+     },
+     "border": {
+      "width": 4,
+      "color": "#7a3a00"
+     },
+     "shadow": "0 6px 0 #5a2a00, 0 10px 18px rgba(0,0,0,0.35)",
+     "font": {
+      "stroke": {
+       "width": 4,
+       "color": "#7a3a00"
+      }
+     },
+     "subIcon": {
+      "image": "icon_cash",
+      "size": 32
+     },
+     "anim": {
+      "idle": "pulse"
+     }
+    },
+    "disabled": {
+     "filter": "grayscale(1) brightness(0.92)",
+     "opacity": 0.8,
+     "anim": {
+      "idle": "none"
+     }
+    }
+   }
+  },
+  "tooltip": {
+   "size": [
+    0,
+    0
+   ],
+   "maxWidth": 320,
+   "bg": {
+    "type": "color",
+    "color": "@bubble"
+   },
+   "border": {
+    "width": 3,
+    "color": "#3b1d00"
+   },
+   "radius": 18,
+   "shadow": "@drop",
+   "padding": [
+    10,
+    18
+   ],
+   "font": {
+    "size": 20,
+    "weight": 900,
+    "color": "@ink"
+   },
+   "tail": "bottom",
+   "anim": {
+    "idle": "bob",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "hand": {
+   "size": [
+    88,
+    99
+   ],
+   "icon": {
+    "image": "hand_normal",
+    "pressed": "hand_clicked",
+    "tip": [
+     0.14,
+     0.1
+    ]
+   },
+   "offset": [
+    10,
+    6
+   ],
+   "anim": {
+    "idle": "tap",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "popup.reward": {
+   "font": {
+    "size": 36,
+    "weight": 900,
+    "color": "@gold",
+    "stroke": {
+     "width": 4,
+     "color": "#3b1d00"
+    }
+   },
+   "icon": {
+    "image": "icon_cash",
+    "size": 38,
+    "pos": "left"
+   },
+   "coins": 8,
+   "anim": {
+    "idle": "none",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "toast": {
+   "size": [
+    0,
+    46
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#a6f25a",
+    "to": "#3fae12",
+    "angle": 180
+   },
+   "border": {
+    "width": 3,
+    "color": "#1f5f06"
+   },
+   "radius": 999,
+   "shadow": "@soft",
+   "padding": [
+    0,
+    22
+   ],
+   "font": {
+    "size": 22,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 3,
+     "color": "#1f5f06"
+    }
+   },
+   "duration": 1.4,
+   "anim": {
+    "idle": "none",
+    "enter": "pop",
+    "press": "none"
+   }
+  },
+  "cta": {
+   "size": [
+    250,
+    74
+   ],
+   "bg": {
+    "type": "gradient",
+    "from": "#ffe14d",
+    "to": "#ff8a00",
+    "angle": 180
+   },
+   "border": {
+    "width": 4,
+    "color": "#7a3a00"
+   },
+   "radius": 26,
+   "shadow": "0 7px 0 #5a2a00, 0 12px 22px rgba(0,0,0,0.4)",
+   "padding": [
+    0,
+    32
+   ],
+   "font": {
+    "size": 32,
+    "weight": 900,
+    "color": "#ffffff",
+    "stroke": {
+     "width": 4,
+     "color": "#7a3a00"
+    },
+    "transform": "uppercase"
+   },
+   "anim": {
+    "idle": "shine",
+    "enter": "pop",
+    "press": "squash"
+   }
+  },
+  "endcard": {
+   "background": {
+    "bg": {
+     "type": "gradient",
+     "from": "rgba(255,170,40,0.45)",
+     "to": "rgba(40,16,0,0.82)",
+     "angle": 180,
+     "radial": true
+    },
+    "rays": true
+   },
+   "panel": {
+    "bg": {
+     "type": "none"
+    },
+    "padding": [
+     0,
+     0
+    ],
+    "gap": 14,
+    "maxWidth": 380
+   },
+   "logo": {
+    "icon": {
+     "image": "logo_airport"
+    },
+    "size": [
+     250,
+     243
+    ],
+    "anim": {
+     "idle": "bob"
+    }
+   },
+   "title": {
+    "font": {
+     "size": 34,
+     "weight": 900,
+     "color": "#ffffff",
+     "stroke": {
+      "width": 5,
+      "color": "#3b1d00"
+     }
+    }
+   },
+   "cash": {
+    "font": {
+     "size": 24,
+     "weight": 900,
+     "color": "@gold",
+     "stroke": {
+      "width": 4,
+      "color": "#3b1d00"
+     }
+    },
+    "icon": {
+     "image": "icon_cash",
+     "size": 34
+    }
+   },
+   "cta": {},
+   "retry": {
+    "size": [
+     120,
+     44
+    ],
+    "bg": {
+     "type": "color",
+     "color": "rgba(59,29,0,0.6)"
+    },
+    "border": {
+     "width": 2,
+     "color": "#ffcf4a"
+    },
+    "radius": 999,
+    "font": {
+     "size": 17,
+     "weight": 900,
+     "color": "#fff4d6"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,349 @@
+[
+ {
+  "id": "icon_cash",
+  "unity": "Assets/Linh tinh/Icn_Cash copy 7.png",
+  "file": "data/ui/icon_cash.webp",
+  "width": 107,
+  "height": 112,
+  "srcSize": [
+   160,
+   168
+  ],
+  "bytes": 3138,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "HUD MoneyBar coin, flying coin (Prefab/Money.prefab), price tags, plane collect bubble"
+ },
+ {
+  "id": "hand_normal",
+  "unity": "Assets/Art/UI/Normal_Hand.png",
+  "file": "data/ui/hand_normal.webp",
+  "width": 213,
+  "height": 240,
+  "srcSize": [
+   400,
+   450
+  ],
+  "bytes": 4794,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "tutorial hand Tut1 frame 0 (ImageTut1 0.3 s), end card hand"
+ },
+ {
+  "id": "hand_clicked",
+  "unity": "Assets/Art/UI/Clicked_Hand.png",
+  "file": "data/ui/hand_clicked.webp",
+  "width": 213,
+  "height": 240,
+  "srcSize": [
+   400,
+   450
+  ],
+  "bytes": 4094,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "tutorial hand frame 1"
+ },
+ {
+  "id": "pin_green",
+  "unity": "Assets/Linh tinh/Vector.png",
+  "file": "data/ui/pin_green.webp",
+  "width": 110,
+  "height": 124,
+  "srcSize": [
+   110,
+   124
+  ],
+  "bytes": 3466,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "plane bubble: ready to dispatch (SlotP_mes) / collect (Done)"
+ },
+ {
+  "id": "pin_orange",
+  "unity": "Assets/Linh tinh/Vector (1).png",
+  "file": "data/ui/pin_orange.webp",
+  "width": 110,
+  "height": 124,
+  "srcSize": [
+   110,
+   124
+  ],
+  "bytes": 3570,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "plane bubble: all gates busy (SlotP_mes_Busy)"
+ },
+ {
+  "id": "pin_dark",
+  "unity": "Assets/Linh tinh/Vector (2).png",
+  "file": "data/ui/pin_dark.webp",
+  "width": 110,
+  "height": 124,
+  "srcSize": [
+   110,
+   124
+  ],
+  "bytes": 1204,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "plane bubble: servicing, under the radial fill (InWork)"
+ },
+ {
+  "id": "pin_progress",
+  "unity": "Assets/Linh tinh/Group 159.png",
+  "file": "data/ui/pin_progress.webp",
+  "width": 110,
+  "height": 124,
+  "srcSize": [
+   110,
+   124
+  ],
+  "bytes": 2812,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "plane bubble radial fill (InWork/Fill, Image type Filled)"
+ },
+ {
+  "id": "pin_unlock",
+  "unity": "Assets/Art/UI/Group 127.png",
+  "file": "data/ui/pin_unlock.webp",
+  "width": 86,
+  "height": 101,
+  "srcSize": [
+   86,
+   101
+  ],
+  "bytes": 3000,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "unlock launcher pin over a locked gate / parking slot (SlotP_UP, UIPulse)"
+ },
+ {
+  "id": "bubble_white",
+  "unity": "Assets/Linh tinh/Vector (3).png",
+  "file": "data/ui/bubble_white.webp",
+  "width": 212,
+  "height": 169,
+  "srcSize": [
+   266,
+   212
+  ],
+  "bytes": 1976,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "price tag (BuyGas / BuyP, tint #FEE4D5) and the old Late popup"
+ },
+ {
+  "id": "bubble_speech",
+  "unity": "Assets/Art/UI/Vector (2).png",
+  "file": "data/ui/bubble_speech.webp",
+  "width": 120,
+  "height": 138,
+  "srcSize": [
+   120,
+   138
+  ],
+  "bytes": 2696,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "no-slot emoji bubble over a plane (BillboardUI)"
+ },
+ {
+  "id": "emoji_angry",
+  "unity": "Assets/Linh tinh/Reaction 1.png",
+  "file": "data/ui/emoji_angry.webp",
+  "width": 128,
+  "height": 128,
+  "srcSize": [
+   128,
+   128
+  ],
+  "bytes": 4598,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "angry face in the no-slot bubble"
+ },
+ {
+  "id": "icon_runner",
+  "unity": "Assets/Art/UI/Automation 2.png",
+  "file": "data/ui/icon_runner.webp",
+  "width": 80,
+  "height": 84,
+  "srcSize": [
+   80,
+   84
+  ],
+  "bytes": 2640,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "icon inside the dispatch bubble (SlotP_mes / Busy)"
+ },
+ {
+  "id": "bar_dark",
+  "unity": "Assets/Art/UI/Task/Rectangle 86.png",
+  "file": "data/ui/bar_dark.webp",
+  "width": 745,
+  "height": 29,
+  "srcSize": [
+   745,
+   29
+  ],
+  "bytes": 300,
+  "slice": [
+   10,
+   34,
+   10,
+   34
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "HUD MoneyBar / DiamondBar background (sliced; Unity tint black 58% baked)",
+  "tintBaked": [
+   0,
+   0,
+   0,
+   0.5803922
+  ]
+ },
+ {
+  "id": "icon_gem",
+  "unity": "Assets/Art/UI/Gemini_Generated_Image_66qggv66qggv66qg-removebg-preview.png",
+  "file": "data/ui/icon_gem.webp",
+  "width": 128,
+  "height": 128,
+  "srcSize": [
+   500,
+   500
+  ],
+  "bytes": 4018,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "HUD DiamondBar gem"
+ },
+ {
+  "id": "cloud",
+  "unity": "Assets/Map3/Cloud1.png",
+  "file": "data/ui/cloud.webp",
+  "width": 900,
+  "height": 618,
+  "srcSize": [
+   2248,
+   1544
+  ],
+  "bytes": 24466,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "cloud intro (4 clouds, CloudIntro)"
+ },
+ {
+  "id": "logo_airport",
+  "unity": "Assets/Linh tinh/Logo 4.png",
+  "file": "data/ui/logo_airport.webp",
+  "width": 640,
+  "height": 370,
+  "srcSize": [
+   712,
+   412
+  ],
+  "bytes": 59312,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "end card logo (ButtonTween pulse)"
+ },
+ {
+  "id": "endcard_panel",
+  "unity": "Assets/Linh tinh/BG.png",
+  "file": "data/ui/endcard_panel.webp",
+  "width": 185,
+  "height": 400,
+  "srcSize": [
+   894,
+   1928
+  ],
+  "bytes": 2598,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "end card sand band (rotated -90, 447x5839)"
+ },
+ {
+  "id": "endcard_stripe",
+  "unity": "Assets/Art/UI/Rectangle 55.png",
+  "file": "data/ui/endcard_stripe.webp",
+  "width": 360,
+  "height": 130,
+  "srcSize": [
+   719,
+   260
+  ],
+  "bytes": 8432,
+  "slice": [
+   21,
+   28,
+   21,
+   28
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "end card orange stripes (sliced; Unity tint #FFB100 baked)",
+  "tintBaked": [
+   1,
+   0.69461465,
+   0,
+   1
+  ]
+ },
+ {
+  "id": "endcard_plane",
+  "unity": "Assets/Linh tinh/Gemini_Generated_Image_qtxc58qtxc58qtxc-Photoroom.png",
+  "file": "data/ui/endcard_plane.webp",
+  "width": 1000,
+  "height": 541,
+  "srcSize": [
+   2400,
+   1298
+  ],
+  "bytes": 33230,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "end card hero plane"
+ },
+ {
+  "id": "button_green",
+  "unity": "Assets/Linh tinh/Button.png",
+  "file": "data/ui/button_green.webp",
+  "width": 208,
+  "height": 102,
+  "srcSize": [
+   208,
+   102
+  ],
+  "bytes": 6942,
+  "slice": [
+   34,
+   43,
+   41,
+   43
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "end card CTA \"PLAY NOW\" (sliced, ButtonTween pulse)"
+ }
+]

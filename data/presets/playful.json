@@ -1,0 +1,263 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "playful",
+  "name": {
+    "vi": "Vui nhộn",
+    "en": "Playful"
+  },
+  "desc": {
+    "vi": "Xe tải phản ứng tại chỗ: đèn pha chớp, còi kèm vòng sóng, nhún nhẹ, bong bóng emoji; xe nâng và thợ đốn nhảy; mùn cưa; banner lắc lư. CTA nhún vào. Xe không bao giờ chạy.",
+    "en": "Trucks react in place: headlight blink, horn with sound rings, a small cab bounce, emoji bubbles; the logger hops; sawdust; a wobbling banner. The CTA bounces in. Trucks never drive."
+  },
+  "look": {
+    "bg": "linear-gradient(160deg,#7fd8ff 0%,#b5f5a4 100%)",
+    "accent": "#ffffff",
+    "icon": "smile"
+  },
+  "intro": {
+    "handover": 1.3,
+    "skippable": true,
+    "scenes": [
+      {
+        "id": "w_cam1",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0,
+        "dur": 0.5,
+        "target": "sawmill",
+        "zoom": 0.8,
+        "minSize": 8,
+        "blend": 0
+      },
+      {
+        "id": "w_cam2",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0.5,
+        "dur": 0.55,
+        "target": "first",
+        "blend": 0.45,
+        "ease": "outCubic",
+        "zoom": 1.25,
+        "minSize": 8
+      },
+      {
+        "id": "w_cam3",
+        "track": "camera",
+        "kind": "gameplay",
+        "at": 1,
+        "dur": 0.75,
+        "ease": "inOutCubic"
+      },
+      {
+        "id": "w_punch",
+        "track": "camera",
+        "kind": "punch",
+        "at": 0.42,
+        "dur": 0.45,
+        "amp": 0.7
+      },
+      {
+        "id": "w_txt1",
+        "track": "text",
+        "kind": "caption",
+        "at": 0,
+        "dur": 0.5,
+        "text": {
+          "vi": "Zzz… xưởng gỗ ngủ quên!",
+          "en": "Zzz… the sawmill overslept!"
+        },
+        "pos": "top",
+        "anim": "fade",
+        "bg": "pill",
+        "size": 22,
+        "in": 0.12
+      },
+      {
+        "id": "w_txt2",
+        "track": "text",
+        "kind": "caption",
+        "at": 0.4,
+        "dur": 0.95,
+        "text": {
+          "vi": "DẬY ĐI NÀO!",
+          "en": "WAKE UP!"
+        },
+        "pos": "top",
+        "anim": "stamp",
+        "bg": "burst",
+        "size": 38,
+        "color": "#4a1f00",
+        "stroke": "#fff3b0",
+        "idle": "pulse"
+      },
+      {
+        "id": "w_tint",
+        "track": "vfx",
+        "kind": "tint",
+        "at": 0,
+        "dur": 0.8,
+        "color": "#1f2f6e",
+        "blend": "multiply",
+        "strength": 0.75,
+        "fadeIn": 0.01,
+        "fadeOut": 0.55
+      },
+      {
+        "id": "w_zzz",
+        "track": "vfx",
+        "kind": "zzz",
+        "at": 0,
+        "dur": 0.6,
+        "target": "sawmill",
+        "size": 30
+      },
+      {
+        "id": "w_spot",
+        "track": "vfx",
+        "kind": "spotlight",
+        "at": 0.45,
+        "dur": 1.65,
+        "target": "first",
+        "strength": 0.5,
+        "radius": 95
+      },
+      {
+        "id": "w_dust",
+        "track": "vfx",
+        "kind": "sawdust",
+        "at": 0.42,
+        "dur": 0.7,
+        "target": "sawmill",
+        "count": 26
+      },
+      {
+        "id": "w_point",
+        "track": "vfx",
+        "kind": "pointer",
+        "at": 0.9,
+        "dur": 1.3,
+        "target": "first"
+      },
+      {
+        "id": "w_log",
+        "track": "actor",
+        "kind": "logger",
+        "at": 0.42,
+        "dur": 0.7,
+        "action": "hop",
+        "times": 2,
+        "height": 1.3
+      },
+      {
+        "id": "w_mach",
+        "track": "actor",
+        "kind": "machine",
+        "at": 0.45,
+        "dur": 0.5,
+        "action": "wake",
+        "target": "all",
+        "stagger": 0.12,
+        "times": 2
+      },
+      {
+        "id": "w_truck",
+        "track": "actor",
+        "kind": "truck",
+        "at": 0.6,
+        "dur": 0.45,
+        "action": "honk",
+        "times": 2
+      },
+      {
+        "id": "w_sfx1",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.4,
+        "event": "tree.chop",
+        "volume": 1
+      },
+      {
+        "id": "w_sfx2",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.48,
+        "event": "unlock.build",
+        "volume": 0.9
+      },
+      {
+        "id": "w_sfx3",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.62,
+        "event": "truck.move",
+        "volume": 0.8
+      },
+      {
+        "id": "w_hand",
+        "track": "control",
+        "kind": "handover",
+        "at": 1.3
+      }
+    ]
+  },
+  "outro": {
+    "scenes": []
+  },
+  "strings": {
+    "endcard.title.completed": {
+      "vi": "Bạn đã làm được!",
+      "en": "You did it!"
+    },
+    "endcard.title.timer": {
+      "vi": "Nhà máy còn chờ bạn!",
+      "en": "The factory is waiting!"
+    }
+  },
+  "fx": {
+    "kind": "playful",
+    "params": {
+      "totalDuration": 4,
+      "maxOutro": 6,
+      "intensity": 100,
+      "cameraMove": {
+        "duration": null,
+        "ease": null
+      },
+      "ctaDelay": 2.2,
+      "toggles": {
+        "confetti": false,
+        "coinRain": false,
+        "stars": false,
+        "vignette": false,
+        "tint": false,
+        "flash": false,
+        "sawdust": true,
+        "logger": true,
+        "truckReact": true,
+        "emoji": true,
+        "sfx": true,
+        "zzz": false
+      },
+      "texts": {
+        "completed": {
+          "vi": "Cảm ơn bạn!",
+          "en": "Thank you!"
+        },
+        "timeout": {
+          "vi": "Quay lại nhé!",
+          "en": "Come back soon!"
+        },
+        "badge": {
+          "vi": "{orders} đơn hàng",
+          "en": "{orders} orders"
+        }
+      },
+      "emoji": [
+        "😄",
+        "🎉",
+        "👍"
+      ]
+    }
+  }
+}

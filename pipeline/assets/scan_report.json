@@ -1,0 +1,1557 @@
+{
+ "generated": "2026-10-19T04:08:56.885Z",
+ "roots": [
+  "Assets/Scenes/Map1_Long.unity",
+  "Assets/Prefabs/Bot1.prefab",
+  "Assets/Prefabs/Bot2.prefab",
+  "Assets/Prefabs/Bot3.prefab",
+  "Assets/Prefabs/Money.prefab"
+ ],
+ "counts": {
+  "asset": 39,
+  "material": 23,
+  "texture": 41,
+  "mesh": 24,
+  "font": 2,
+  "other": 1,
+  "audio": 12,
+  "anim": 2
+ },
+ "bytes": {
+  "asset": 25765601,
+  "material": 56029,
+  "texture": 33269658,
+  "mesh": 4574540,
+  "font": 425628,
+  "other": 4163,
+  "audio": 1999439,
+  "anim": 12445
+ },
+ "leaves": {
+  "asset": [
+   {
+    "path": "Assets/Scenes/Map1_Long.unity",
+    "bytes": 1341466,
+    "from": [
+     "ROOT:Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+    "bytes": 1551729,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/_Tree_2.prefab",
+    "bytes": 3516,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/_Tree_1.prefab",
+    "bytes": 12174,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_011.prefab",
+    "bytes": 2534,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.002.prefab",
+    "bytes": 3196,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/M2_Asset.001.prefab",
+    "bytes": 2540,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_012.prefab",
+    "bytes": 2536,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Text.prefab",
+    "bytes": 2548,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab",
+    "bytes": 33474,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+    "bytes": 2256862,
+    "from": [
+     "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab"
+    ]
+   },
+   {
+    "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+    "bytes": 549950,
+    "from": [
+     "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Prefab/Air_Tycoon/VFX_Helicopter.prefab",
+    "bytes": 735199,
+    "from": [
+     "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_FrameWork/Prefabs/helicopter.prefab",
+    "bytes": 251513,
+    "from": [
+     "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+    "bytes": 1400213,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.004.prefab",
+    "bytes": 2535,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_031.prefab",
+    "bytes": 7064,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_032.prefab",
+    "bytes": 7731,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_025.prefab",
+    "bytes": 2536,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_001.prefab",
+    "bytes": 3192,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_033.prefab",
+    "bytes": 2539,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/Assets_002.prefab",
+    "bytes": 3184,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Prefab/M2_Asset.009.prefab",
+    "bytes": 11187,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.001.prefab",
+    "bytes": 2535,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.003.prefab",
+    "bytes": 2539,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Font/MUSEOSANSROUNDED-1000 SDF.asset",
+    "bytes": 8443563,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/RoadsideVFX/Prefabs/vfx_glowZone_Station_VFX.prefab",
+    "bytes": 358283,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Prefabs/Bot1.prefab",
+    "bytes": 71387,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "ROOT:Assets/Prefabs/Bot1.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Prefab/SoundManager.prefab",
+    "bytes": 6790,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Resources/SoundDataSO.asset",
+    "bytes": 1530,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab",
+    "bytes": 20323,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Project/Resources/Datas/Players/PlayerCurrency.asset",
+    "bytes": 523,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Project/Resources/Datas/Globals/PlayerActionCountVariable.asset",
+    "bytes": 491,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Font/MUSEOSANSROUNDED-Nôuline.asset",
+    "bytes": 8443570,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/EndCard.prefab",
+    "bytes": 81618,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Prefabs/Bot2.prefab",
+    "bytes": 69742,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "ROOT:Assets/Prefabs/Bot2.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Prefabs/Bot3.prefab",
+    "bytes": 69744,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "ROOT:Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Resource/PAPlayableConfig.asset",
+    "bytes": 1293,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Prefabs/Money.prefab",
+    "bytes": 2252,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "ROOT:Assets/Prefabs/Money.prefab"
+    ]
+   }
+  ],
+  "material": [
+   {
+    "path": "Assets/Material/M_Wood.mat",
+    "bytes": 2238,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Grey.mat",
+    "bytes": 2288,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Grey 3.mat",
+    "bytes": 2285,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/M_Color 3.mat",
+    "bytes": 2324,
+    "from": [
+     "Assets/_Game/Art/Prefab/_Tree_2.prefab",
+     "Assets/_Game/Art/Prefab/_Tree_1.prefab",
+     "Assets/_Game/Art/Prefab/Assets_011.prefab",
+     "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.002.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Materials/pack_texture_base.mat",
+    "bytes": 933,
+    "from": [
+     "Assets/Anim & VFX/Prefab/Air_Tycoon/VFX_Helicopter.prefab",
+     "Assets/_FrameWork/Prefabs/helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Materials/$.mat",
+    "bytes": 2316,
+    "from": [
+     "Assets/Anim & VFX/Prefab/Air_Tycoon/VFX_Helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Materials/Zone_helicopter.mat",
+    "bytes": 2135,
+    "from": [
+     "Assets/Anim & VFX/Prefab/Air_Tycoon/VFX_Helicopter.prefab",
+     "Assets/RoadsideVFX/Prefabs/vfx_glowZone_Station_VFX.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Materials/wind_helicopter.mat",
+    "bytes": 2108,
+    "from": [
+     "Assets/_FrameWork/Prefabs/helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Model/Material/M_Helicopter.mat",
+    "bytes": 3493,
+    "from": [
+     "Assets/_FrameWork/Prefabs/helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber1.mat",
+    "bytes": 3845,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Grey 7.mat",
+    "bytes": 2341,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Lumber/M_Roadline 1.mat",
+    "bytes": 3292,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Lumber/M_Wood.mat",
+    "bytes": 2321,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber1 1.mat",
+    "bytes": 3688,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/Grey 4.mat",
+    "bytes": 2290,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Material/M_road_2.mat",
+    "bytes": 2323,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/RoadsideVFX/Materials/Blick.mat",
+    "bytes": 983,
+    "from": [
+     "Assets/RoadsideVFX/Prefabs/vfx_glowZone_Station_VFX.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Material/M_Color 3.mat",
+    "bytes": 2241,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Material/M_Character.mat",
+    "bytes": 2751,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_FrameWork/Scripts/Tutorial/Mat/UICutable.mat",
+    "bytes": 2226,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_FindNMerge/Font/MUSEOSANSROUNDED-1000 Atlas Material Outline black.mat",
+    "bytes": 3081,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Material/M_ground_1.mat",
+    "bytes": 2242,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Material/Grey 2.mat",
+    "bytes": 2285,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   }
+  ],
+  "texture": [
+   {
+    "path": "Assets/Texture/T_Wood.png",
+    "bytes": 259822,
+    "from": [
+     "Assets/Material/M_Wood.mat"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/New Parking Slot 1.png",
+    "bytes": 3881,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/T_color_palettes_3.tga",
+    "bytes": 3145772,
+    "from": [
+     "Assets/_Game/Art/Material/M_Color 3.mat"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/pack_texture_base.png",
+    "bytes": 93768,
+    "from": [
+     "Assets/Anim & VFX/Materials/pack_texture_base.mat"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/$.png",
+    "bytes": 7893,
+    "from": [
+     "Assets/Anim & VFX/Materials/$.mat"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/Noise_02.png",
+    "bytes": 5004463,
+    "from": [
+     "Assets/Anim & VFX/Materials/Zone_helicopter.mat"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/Noise51.png",
+    "bytes": 178820,
+    "from": [
+     "Assets/Anim & VFX/Materials/wind_helicopter.mat"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Model/Texture/T_Helicopter.tga",
+    "bytes": 12582956,
+    "from": [
+     "Assets/_Game/Art/Model/Material/M_Helicopter.mat"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/Lumber/T_Mask1.png",
+    "bytes": 48852,
+    "from": [
+     "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber1.mat"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/Lumber/T_Wood.png",
+    "bytes": 259822,
+    "from": [
+     "Assets/_Game/Art/Material/Lumber/M_Wood.mat"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/T_road_2.png",
+    "bytes": 176697,
+    "from": [
+     "Assets/_Game/Art/Material/M_road_2.mat"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/BillBoard_01.png",
+    "bytes": 1209326,
+    "from": [
+     "Assets/_Game/Art/Prefab/M2_Asset.009.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Group 127.png",
+    "bytes": 9214,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/lock.png",
+    "bytes": 3528,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/RoadsideVFX/Textures/Blick_b5b27ab1.png",
+    "bytes": 5026,
+    "from": [
+     "Assets/RoadsideVFX/Materials/Blick.mat"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Reaction 1.png",
+    "bytes": 16103,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Vector.png",
+    "bytes": 12481,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Icn_Cash copy 7.png",
+    "bytes": 20350,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Ord_Customize 1.png",
+    "bytes": 11519,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Vector (1).png",
+    "bytes": 12025,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/T_color_palettes_3.tga",
+    "bytes": 3145772,
+    "from": [
+     "Assets/Material/M_Color 3.mat",
+     "Assets/Material/M_Character.mat"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Rectangle 94.png",
+    "bytes": 1083,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Vector (3).png",
+    "bytes": 2751,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Vector (2).png",
+    "bytes": 3021,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_FrameWork/Sprites/UI_Maincenter.png",
+    "bytes": 366631,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Normal_Hand.png",
+    "bytes": 18510,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Clicked_Hand.png",
+    "bytes": 22564,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/T_ground_1.png",
+    "bytes": 951510,
+    "from": [
+     "Assets/Material/M_ground_1.mat"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Group 159.png",
+    "bytes": 12373,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/playnow.png",
+    "bytes": 1082555,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/3.png",
+    "bytes": 62867,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/Logo 4.png",
+    "bytes": 323479,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/Home.png",
+    "bytes": 1265093,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Texture/Icn_Cash copy 7.png",
+    "bytes": 20350,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/Rectangle 86.png",
+    "bytes": 745,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/AM_Icon2.png",
+    "bytes": 1294309,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/Button.png",
+    "bytes": 21553,
+    "from": [
+     "Assets/_Game/Art/NewOption/EndCard.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/NewOption/Texture/Home_2.png",
+    "bytes": 888749,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Lumber_Logo.png",
+    "bytes": 319811,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Iconlumber.png",
+    "bytes": 402869,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/Texture/UI/Rectangle 86.png",
+    "bytes": 745,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   }
+  ],
+  "mesh": [
+   {
+    "path": "Assets/3D/Wood.fbx",
+    "bytes": 29180,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity",
+     "Assets/Prefabs/Bot1.prefab",
+     "Assets/Prefabs/Bot2.prefab",
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/Asset_Slot.fbx",
+    "bytes": 13132,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+    "bytes": 491772,
+    "from": [
+     "Assets/_Game/Art/Prefab/_Tree_2.prefab",
+     "Assets/_Game/Art/Prefab/_Tree_1.prefab",
+     "Assets/_Game/Art/Prefab/Assets_011.prefab",
+     "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.002.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
+    "bytes": 1073676,
+    "from": [
+     "Assets/_Game/Art/Prefab/M2_Asset.001.prefab",
+     "Assets/_Game/Art/Prefab/M2_Asset.009.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/RoadTest.fbx",
+    "bytes": 151612,
+    "from": [
+     "Assets/_Game/Art/Prefab/Text.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/Heli_zone.fbx",
+    "bytes": 12716,
+    "from": [
+     "Assets/Anim & VFX/Prefab/Air_Tycoon/VFX_Helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/Anim & VFX/Texture/Tusk_M.fbx",
+    "bytes": 50144,
+    "from": [
+     "Assets/_FrameWork/Prefabs/helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Model/Mesh/Helicopter.fbx",
+    "bytes": 274220,
+    "from": [
+     "Assets/_FrameWork/Prefabs/helicopter.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Layout_Level0.fbx",
+    "bytes": 190172,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Machine_Sawmill_M1.fbx",
+    "bytes": 289836,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab",
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Building_CuttingWorkshop_M1_Break.fbx",
+    "bytes": 103404,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Machine_CuttingWorkshop_M1.fbx",
+    "bytes": 446300,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Building_Sawmill_M1_Break.fbx",
+    "bytes": 66236,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/_Game/Art/Mesh/Lumber/Building_CuttingWorkshop_M1.fbx",
+    "bytes": 51868,
+    "from": [
+     "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/Slot.fbx",
+    "bytes": 25436,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/3D/Assets_Map.fbx",
+    "bytes": 491772,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/RoadsideVFX/Meshes/Glow_Column.obj",
+    "bytes": 5731,
+    "from": [
+     "Assets/RoadsideVFX/Prefabs/vfx_glowZone_Station_VFX.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/Vehicle_Truck_3.fbx",
+    "bytes": 91660,
+    "from": [
+     "Assets/Prefabs/Bot1.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/Building_Sawmill_M1.fbx",
+    "bytes": 98412,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/3D/MC_Worker/AXE1.mesh",
+    "bytes": 41753,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/3D/MC_Worker/MC_Worker.fbx",
+    "bytes": 346064,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/3D/Vehicle_ForkLift.fbx",
+    "bytes": 73948,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/3D/Truck_2.fbx",
+    "bytes": 85756,
+    "from": [
+     "Assets/Prefabs/Bot2.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/Truck_1.fbx",
+    "bytes": 69740,
+    "from": [
+     "Assets/Prefabs/Bot3.prefab"
+    ]
+   }
+  ],
+  "font": [
+   {
+    "path": "Assets/TextMesh Pro/Fonts/LiberationSans.ttf",
+    "bytes": 350200,
+    "from": [
+     "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset"
+    ]
+   },
+   {
+    "path": "Assets/_FindNMerge/Font/MUSEOSANSROUNDED-1000.TTF",
+    "bytes": 75428,
+    "from": [
+     "Assets/Font/MUSEOSANSROUNDED-1000 SDF.asset",
+     "Assets/Font/MUSEOSANSROUNDED-Nôuline.asset"
+    ]
+   }
+  ],
+  "other": [
+   {
+    "path": "Assets/SFX/GameMixer.mixer",
+    "bytes": 4163,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab"
+    ]
+   }
+  ],
+  "audio": [
+   {
+    "path": "Assets/SFX/sfx_Upgrade Building 2.mp3",
+    "bytes": 38090,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab",
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_barrier open.mp3",
+    "bytes": 7579,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab",
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/SFX_DropCard.ogg",
+    "bytes": 5652,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab",
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_takeoff.mp3",
+    "bytes": 11340,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab",
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_unlock_building.mp3",
+    "bytes": 23461,
+    "from": [
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_Unlock Slot.mp3",
+    "bytes": 16356,
+    "from": [
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_chipping_machine.ogg",
+    "bytes": 21274,
+    "from": [
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_truck_move.ogg",
+    "bytes": 21656,
+    "from": [
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_click_bus.mp3",
+    "bytes": 2563,
+    "from": [
+     "Assets/Resources/SoundDataSO.asset"
+    ]
+   },
+   {
+    "path": "Assets/SFX/BGM Countryside.mp3",
+    "bytes": 1818178,
+    "from": [
+     "Assets/Anim & VFX/Prefab/SoundManager.prefab"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_cash fly.mp3",
+    "bytes": 24715,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   },
+   {
+    "path": "Assets/SFX/sfx_chop.ogg",
+    "bytes": 8575,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   }
+  ],
+  "anim": [
+   {
+    "path": "Assets/_FrameWork/Animation/Tut_hand.controller",
+    "bytes": 2028,
+    "from": [
+     "Assets/_FrameWork/Resources_Remote/UILayers/TutorialLayer.prefab"
+    ]
+   },
+   {
+    "path": "Assets/3D/MC_Worker/Worker.controller",
+    "bytes": 10417,
+    "from": [
+     "Assets/Scenes/Map1_Long.unity"
+    ]
+   }
+  ]
+ },
+ "renderers": [
+  {
+   "mesh": "Assets/3D/Wood.fbx",
+   "meshFileID": "-3481501719365375840",
+   "materials": [
+    "Assets/Material/M_Wood.mat"
+   ],
+   "names": [
+    "LogRaw"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity",
+    "Assets/Prefabs/Bot1.prefab",
+    "Assets/Prefabs/Bot2.prefab",
+    "Assets/Prefabs/Bot3.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/3D/Wood.fbx",
+   "meshFileID": "-3543464962014520387",
+   "materials": [
+    "Assets/Material/M_Wood.mat"
+   ],
+   "names": [
+    "LogRaw"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity"
+   ]
+  },
+  {
+   "mesh": "Assets/3D/Assets_Map.fbx",
+   "meshFileID": "4232465977419147944",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "goc_cay (6)",
+    "goc_cay",
+    "goc_cay (9)",
+    "goc_cay (1)",
+    "goc_cay (5)",
+    "goc_cay (7)",
+    "goc_cay (2)",
+    "goc_cay (12)",
+    "goc_cay (10)",
+    "goc_cay (11)",
+    "goc_cay (3)",
+    "goc_cay (8)"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity"
+   ]
+  },
+  {
+   "mesh": "Assets/3D/MC_Worker/AXE1.mesh",
+   "meshFileID": "4300000",
+   "materials": [
+    "Assets/Material/M_Character.mat"
+   ],
+   "names": [
+    "AXE1 (1)"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Lumber/Layout_Level0.fbx",
+   "meshFileID": "-8302102485596996044",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Plane.005 (1)"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity"
+   ]
+  },
+  {
+   "mesh": "Assets/3D/Asset_Slot.fbx",
+   "meshFileID": "6416302070336371891",
+   "materials": [
+    "Assets/Material/Grey 2.mat"
+   ],
+   "names": [
+    "Plane.002 (1)",
+    "Plane.002"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "-7124214933727128997",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_026"
+   ],
+   "files": [
+    "Assets/Scenes/Map1_Long.unity",
+    "Assets/_Game/Art/Prefab/_Tree_2.prefab"
+   ]
+  },
+  {
+   "mesh": "",
+   "meshFileID": "10206",
+   "materials": [
+    "Assets/_Game/Art/Material/Grey 3.mat"
+   ],
+   "names": [
+    "Cylinder"
+   ],
+   "files": [
+    "Assets/_Game/Prefabs/Map/Map0/Asset_Map000.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "255018267525254685",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_029"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/_Tree_1.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "3143473681143951256",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_016"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/_Tree_1.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "-8464897780942588793",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_022"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/_Tree_1.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "-4560274863927317041",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_023"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/_Tree_1.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "5621770030296410038",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_011"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_011.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "3413433994378329948",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "LB_Rock.002"
+   ],
+   "files": [
+    "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.002.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
+   "meshFileID": "7441556882180735409",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "M2_Asset.001"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/M2_Asset.001.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "8786980259807571094",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_012"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_012.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/RoadTest.fbx",
+   "meshFileID": "4882115322962003972",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Text"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Text.prefab"
+   ]
+  },
+  {
+   "mesh": "",
+   "meshFileID": "10206",
+   "materials": [
+    "Assets/_Game/Art/Material/Grey.mat"
+   ],
+   "names": [
+    "rer"
+   ],
+   "files": [
+    "Assets/_FrameWork/Prefabs/Helicopter_InMap.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Lumber/Layout_Level0.fbx",
+   "meshFileID": "-5495902117074765545",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Cube (1)"
+   ],
+   "files": [
+    "Assets/_Game/Prefabs/Map/Map0/Environment_Map0_New.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "4718094673961921568",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "LB_Rock.004"
+   ],
+   "files": [
+    "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.004.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "1157631072648245469",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_013"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_031.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "8470781747814240607",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_014"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_031.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "6030070585373627645",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_020"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_032.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "7103026042445126819",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_021"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_032.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "7346978116393092038",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_025"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_025.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "7783570253941113870",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_001"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_001.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "-7607971341170901829",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_033"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_033.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "3294457602273407049",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "Assets_002"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/Assets_002.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
+   "meshFileID": "1177014299226587889",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "M2_Asset.005"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/M2_Asset.009.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
+   "meshFileID": "1071798290098089251",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "M2_Asset.004"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/M2_Asset.009.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
+   "meshFileID": "5933631869378017022",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "M2_Asset.006"
+   ],
+   "files": [
+    "Assets/_Game/Art/Prefab/M2_Asset.009.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "-117864671765805534",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "LB_Rock.001"
+   ],
+   "files": [
+    "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.001.prefab"
+   ]
+  },
+  {
+   "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+   "meshFileID": "9033754122216279964",
+   "materials": [
+    "Assets/_Game/Art/Material/M_Color 3.mat"
+   ],
+   "names": [
+    "LB_Rock.003"
+   ],
+   "files": [
+    "Assets/_Game/Art/Mesh/Prefabs Lumber/LB_Rock.003.prefab"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+  "log_wood": {
+    "vi": "Khúc gỗ (LogRaw, Plank)",
+    "en": "Log (raw, plank)",
+    "category": "prop"
+  },
+  "truck_1": {
+    "vi": "Xe tải 1",
+    "en": "Truck 1",
+    "category": "prop"
+  },
+  "truck_2": {
+    "vi": "Xe tải 2",
+    "en": "Truck 2",
+    "category": "prop"
+  },
+  "truck_3": {
+    "vi": "Xe tải 3",
+    "en": "Truck 3",
+    "category": "prop"
+  },
+  "forklift": {
+    "vi": "Xe nâng",
+    "en": "Forklift",
+    "category": "prop"
+  },
+  "helicopter": {
+    "vi": "Trực thăng",
+    "en": "Helicopter",
+    "category": "prop"
+  },
+  "glow_column": {
+    "vi": "Cột phát sáng",
+    "en": "Glow column",
+    "category": "vfx"
+  },
+  "slot_asset": {
+    "vi": "Ô đỗ (Asset_Slot)",
+    "en": "Slot pad (Asset_Slot)",
+    "category": "slot"
+  },
+  "slot_pad": {
+    "vi": "Ô đế (Slot)",
+    "en": "Slot pad (Slot)",
+    "category": "slot"
+  },
+  "sawmill_layout": {
+    "vi": "Nền xưởng (Layout)",
+    "en": "Sawmill ground layout",
+    "category": "ground"
+  },
+  "sawmill_m1_machine": {
+    "vi": "Máy xẻ M1",
+    "en": "Sawmill M1 machine",
+    "category": "machine"
+  },
+  "cutting_machine": {
+    "vi": "Máy cắt",
+    "en": "Cutting machine",
+    "category": "machine"
+  },
+  "sawmill_m1_building": {
+    "vi": "Nhà xưởng M1",
+    "en": "Sawmill M1 building",
+    "category": "building"
+  },
+  "sawmill_m1_building_break": {
+    "vi": "Nhà xưởng M1 (hỏng)",
+    "en": "Sawmill M1 building (broken)",
+    "category": "building"
+  },
+  "cutting_building": {
+    "vi": "Nhà xưởng cắt",
+    "en": "Cutting workshop",
+    "category": "building"
+  },
+  "cutting_building_break": {
+    "vi": "Nhà xưởng cắt (hỏng)",
+    "en": "Cutting workshop (broken)",
+    "category": "building"
+  },
+  "machine_chipping_m2_lv1": {
+    "vi": "Máy băm M2 cấp 1",
+    "en": "Chipper M2 lv1",
+    "category": "machine"
+  },
+  "machine_chipping_m2_lv2": {
+    "vi": "Máy băm M2 cấp 2",
+    "en": "Chipper M2 lv2",
+    "category": "machine"
+  },
+  "machine_chipping_m2_lv3": {
+    "vi": "Máy băm M2 cấp 3",
+    "en": "Chipper M2 lv3",
+    "category": "machine"
+  },
+  "machine_debarking_yard_m1": {
+    "vi": "Bãi bóc vỏ M1",
+    "en": "Debarking yard M1",
+    "category": "machine"
+  },
+  "tree_props_a": {
+    "vi": "Cụm cây và đá (gộp)",
+    "en": "Trees and rocks (composite)",
+    "category": "nature"
+  },
+  "tree_props_m2": {
+    "vi": "Cụm cây M2 (gộp)",
+    "en": "Trees M2 (composite)",
+    "category": "nature"
+  },
+  "river_slot": {
+    "vi": "Ô đỗ Drop/Out (Slot.prefab)",
+    "en": "Drop/Out slot tile (Slot.prefab)",
+    "category": "slot"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- fx_airport demo (owner UI/AUDIO/FX). Served by demo_shots.mjs (needs /node_modules/three). ?fx=<name>&t=<seconds> renders one
+     deterministic frame; without params it loops every effect live. -->
+<meta charset="utf-8">
+<title>fx_airport demo</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#7ec8f0;overflow:hidden}#c{position:absolute;inset:0}#hud{position:absolute;right:16px;top:14px;padding:6px 16px 6px 54px;
+ background:rgba(0,0,0,.55);border-radius:18px;color:#fff;font:900 30px Arial;z-index:7}#hud i{position:absolute;left:10px;top:6px;width:34px;height:34px;border-radius:50%;background:#ffc83a;box-shadow:inset 0 -4px #d79a12}
+#lbl{position:absolute;left:12px;bottom:10px;color:#fff;font:700 18px Arial;text-shadow:0 2px 3px #0008;z-index:7}</style>
+<div id="c"></div><div id="hud"><i id="coin"></i><span id="cash">0</span></div><div id="lbl"></div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { coinBurst, fuelStream, takeoff, unlockReveal, celebration, boardHop, uiJuice } from './index.js';
+
+const box = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(box.clientWidth, box.clientHeight); box.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fd3ff);
+const camera = new THREE.PerspectiveCamera(40, box.clientWidth / box.clientHeight, 0.1, 500);
+const camBase = new THREE.Vector3(18, 22, 26); camera.position.copy(camBase); camera.lookAt(0, 1, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x88aa66, 1.4)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(10, 20, 8); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x9bd27a })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const runway = new THREE.Mesh(new THREE.PlaneGeometry(10, 120), new THREE.MeshStandardMaterial({ color: 0x5b6470 })); runway.rotation.x = -Math.PI / 2; runway.position.set(-6, 0.01, 0); scene.add(runway);
+// stand-in plane: fuselage + wings + tail
+function makePlane(color = 0xffffff) {
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color, roughness: 0.4 }), r = new THREE.MeshStandardMaterial({ color: 0xe8484a });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.8, 4.5, 6, 12), m); body.rotation.x = Math.PI / 2; body.position.y = 1.2; g.add(body);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.15, 1.3), r); wing.position.set(0, 1.0, 0.2); g.add(wing);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.4, 1), r); tail.position.set(0, 2.1, -2.4); g.add(tail);
+  return g;
+}
+const plane = makePlane(); plane.position.set(2, 0, 2); scene.add(plane);
+const gate = new THREE.Mesh(new THREE.BoxGeometry(3, 3, 2), new THREE.MeshStandardMaterial({ color: 0x4dabf7 })); gate.position.set(7, 1.5, 4); scene.add(gate);
+const pump = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 2, 12), new THREE.MeshStandardMaterial({ color: 0xff922b })); pump.position.set(-2.5, 1, 6); scene.add(pump);
+const slot = new THREE.Mesh(new THREE.BoxGeometry(5, 0.3, 7), new THREE.MeshStandardMaterial({ color: 0xffd43b })); slot.position.set(-8, 0.15, -8); scene.add(slot);
+
+const juice = uiJuice.create(document.body);
+const fx = {
+  coins: coinBurst.create(scene), fuel: fuelStream.create(scene), take: takeoff.create(scene), unlock: unlockReveal.create(scene),
+  party: celebration.create(scene), board: boardHop.create(scene),
+};
+const hudWorld = new THREE.Vector3();
+const hudTarget = () => { const r = document.getElementById('coin').getBoundingClientRect(); hudWorld.set((r.x + r.width / 2) / innerWidth * 2 - 1, -((r.y + r.height / 2) / innerHeight) * 2 + 1, 0.5).unproject(camera); return hudWorld.sub(camera.position).normalize().multiplyScalar(6).add(camera.position); };
+let cash = 0;
+const SCEN = {
+  coin_burst: { label: 'cash_spawn -> cash_collect: coin burst arcs to the wallet', start() { fx.coins.burst(plane.position.clone().setY(2), { target: hudTarget, onArrive: (i, n) => { if (i === n - 1) { cash += 600; juice.countTo(document.getElementById('cash'), cash); juice.bump(document.getElementById('hud')); } } });
+    const v = plane.position.clone().setY(4).project(camera); juice.floatText((v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, '+$600'); } },
+  fuel: { label: 'fuel_start / fuel_done: hose stream + radial gauge', start() { fx.fuel.start(pump.position.clone().setY(1.8), plane.position.clone().setY(1.3), plane.position); }, tick(t) { fx.fuel.setProgress(t / 1.6); if (t > 1.7) fx.fuel.stop(); } },
+  takeoff: { label: 'takeoff: dust, speed lines, contrails, camera nudge', start() { plane.position.set(2, 0, 16); fx.take.follow(plane); }, tick(t) { plane.position.z = 16 - 12 * t * t; plane.position.y = Math.max(0, (t - 0.7) * 5); plane.rotation.x = -Math.min(0.25, Math.max(0, t - 0.7) * 0.5); } },
+  unlock: { label: 'unlock: shockwave, light pillar, confetti, elastic pop', start() { fx.unlock.play(slot.position.clone().setY(0), slot); } },
+  board: { label: 'board_start -> board_done: passengers hop in', start() { fx.board.board(gate.position.clone().setY(0).add(new THREE.Vector3(-1.5, 0, 0)), plane.position.clone().setY(1.6)); } },
+  celebration: { label: 'goal / end: corner confetti cannons + fireworks', start() { fx.party.play(camera); } },
+};
+let cur = null, t = 0;
+function reset(name) {
+  plane.position.set(2, 0, 2); plane.rotation.set(0, 0, 0); plane.scale.set(1, 1, 1); slot.scale.set(1, 1, 1);
+  cur = SCEN[name]; t = 0; document.getElementById('lbl').textContent = name + ' - ' + cur.label; cur.start();
+}
+function step(dt) {
+  t += dt; if (cur.tick) cur.tick(t);
+  for (const f of Object.values(fx)) f.update(dt, camera);
+  juice.update(dt);
+  camera.position.copy(camBase).add(fx.take.cameraOffset); camera.lookAt(0, 1, 0);
+}
+const q = new URLSearchParams(location.search);
+if (q.get('fx')) {
+  reset(q.get('fx')); const T = +q.get('t') || 1;
+  for (let i = 0; i < Math.round(T * 60); i++) step(1 / 60);
+  renderer.render(scene, camera); window.fxReady = true;
+} else {
+  const names = Object.keys(SCEN); let k = 0, last = performance.now(); reset(names[0]);
+  renderer.setAnimationLoop((now) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); if (t > 3.2) reset(names[++k % names.length]); renderer.render(scene, camera); });
+}
+</script>

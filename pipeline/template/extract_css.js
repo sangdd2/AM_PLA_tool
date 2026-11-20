@@ -1,0 +1,10 @@
+const fs=require('fs');
+const src=fs.readFileSync(process.argv[2],'utf8');
+const s=src.indexOf('<style>'), e=src.indexOf('</style>', s);
+const css=src.slice(s+7,e);
+fs.writeFileSync('C:/prj/LumberCity_Tool/Tools/LumberCityStudio/data/_template/editor.extracted.css', css);
+console.log('css chars', css.length);
+const b1=src.indexOf('<body>'), b2=src.indexOf('<script id="sc-data"');
+fs.writeFileSync('C:/prj/LumberCity_Tool/Tools/LumberCityStudio/data/_template/body.extracted.html', src.slice(b1,b2));
+console.log('body chars', b2-b1);
+const h=src.slice(0, s); fs.writeFileSync('C:/prj/LumberCity_Tool/Tools/LumberCityStudio/data/_template/head.extracted.html', h);

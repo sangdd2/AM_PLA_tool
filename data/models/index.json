@@ -1,0 +1,792 @@
+{
+ "generated": "2026-11-19T12:44:29.922Z",
+ "units": "meters, Y-up (glTF); FBX cm -> m via UnitScaleFactor/100",
+ "models": [
+  {
+   "id": "m4_ground",
+   "cat": "ground",
+   "unity": "Assets/_Game/Art/Mesh/TestMap4.fbx",
+   "guid": "00fc1bd73837b57489159965eaa6edd3",
+   "note": "Airport ground, runway, terrain blocks, water (Asset_Map4/TestMap4)",
+   "file": "data/models/m4_ground.glb",
+   "bytes": 80936,
+   "meshCount": 19,
+   "verts": 5575,
+   "tris": 5562,
+   "bounds": {
+    "min": [
+     -805.6198,
+     -51.2717,
+     -522.0369
+    ],
+    "max": [
+     521.1485,
+     2.675,
+     685.7834
+    ],
+    "size": [
+     1326.7682,
+     53.9467,
+     1207.8203
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "m4_road",
+   "cat": "ground",
+   "unity": "Assets/_Game/Art/Mesh/Road.fbx",
+   "guid": "14a6d4b8abe875140a11480529856bbe",
+   "note": "Taxiway road strips",
+   "file": "data/models/m4_road.glb",
+   "bytes": 4636,
+   "meshCount": 6,
+   "verts": 12,
+   "tris": 6,
+   "bounds": {
+    "min": [
+     -167.4332,
+     -0.2342,
+     -184.1549
+    ],
+    "max": [
+     87.0105,
+     -0.1849,
+     199.1955
+    ],
+    "size": [
+     254.4436,
+     0.0492,
+     383.3504
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "m4_road_text",
+   "cat": "ground",
+   "unity": "Assets/_Game/Art/Mesh/RoadTest.fbx",
+   "guid": "973a0b03ca1a6c94997fde9689a61b49",
+   "note": "Asset_Map4/Text (runway lettering)",
+   "file": "data/models/m4_road_text.glb",
+   "bytes": 3320,
+   "meshCount": 8,
+   "verts": 76,
+   "tris": 74,
+   "bounds": {
+    "min": [
+     -73.1557,
+     -0.2344,
+     -76.2835
+    ],
+    "max": [
+     86.2002,
+     0.3151,
+     107.5036
+    ],
+    "size": [
+     159.3559,
+     0.5495,
+     183.787
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "m4_decor",
+   "cat": "decor",
+   "unity": "Assets/_Game/Art/Mesh/Assets_Map4.fbx",
+   "guid": "f3e801962bc3f6d44a32c7f4f2cccc5b",
+   "note": "M4_* decor prefabs: trees, rocks, fences, buoys, boats, lighthouses, umbrellas...",
+   "file": "data/models/m4_decor.glb",
+   "bytes": 422996,
+   "meshCount": 72,
+   "verts": 29750,
+   "tris": 26855,
+   "bounds": {
+    "min": [
+     -26.2392,
+     -1.0116,
+     -5.5153
+    ],
+    "max": [
+     17.9696,
+     5.4462,
+     3.9634
+    ],
+    "size": [
+     44.2088,
+     6.4578,
+     9.4787
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "m4_pack",
+   "cat": "props",
+   "unity": "Assets/_Game/Art/Mesh/Assets_pack.fbx",
+   "guid": "037d74a70fb4c5144ae459cce57ce03b",
+   "note": "Slot lock rubble, building props, worker hand equipment",
+   "file": "data/models/m4_pack.glb",
+   "bytes": 56728,
+   "meshCount": 93,
+   "verts": 1941,
+   "tris": 2346,
+   "bounds": {
+    "min": [
+     -81.2911,
+     -0.183,
+     -30.8326
+    ],
+    "max": [
+     67.0295,
+     6.739,
+     49.9661
+    ],
+    "size": [
+     148.3206,
+     6.922,
+     80.7987
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "m4_slot",
+   "cat": "gameplay",
+   "unity": "Assets/_Game/Art/Mesh/Asset_Slot.fbx",
+   "guid": "eea97bb1c3c09f74baaafdffc34a3eeb",
+   "note": "Parking slot / gas slot pad (Asset_Slot)",
+   "file": "data/models/m4_slot.glb",
+   "bytes": 3296,
+   "meshCount": 1,
+   "verts": 28,
+   "tris": 26,
+   "bounds": {
+    "min": [
+     -5.1975,
+     0,
+     -7.1685
+    ],
+    "max": [
+     5.1975,
+     0,
+     7.1685
+    ],
+    "size": [
+     10.395,
+     0,
+     14.337
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "plane_01",
+   "cat": "gameplay",
+   "unity": "Assets/Art/3d/Plane_01.fbx",
+   "guid": "62600155b2179064da5a99e4c6810220",
+   "note": "Plane (Bot_1.prefab = PAPlaneManager.planePrefabs[0]); nodes plane_01 + fan",
+   "file": "data/models/plane_01.glb",
+   "bytes": 85964,
+   "meshCount": 2,
+   "verts": 3028,
+   "tris": 4116,
+   "bounds": {
+    "min": [
+     -7.8699,
+     -0.0328,
+     -5.6925
+    ],
+    "max": [
+     7.8699,
+     4.5895,
+     8.6934
+    ],
+    "size": [
+     15.7398,
+     4.6223,
+     14.3859
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1.7,
+   "clips": [],
+   "embeddedTexture": true
+  },
+  {
+   "id": "worker",
+   "cat": "character",
+   "unity": "Assets/_Game/Animations/MC_Worker/MC_Worker.fbx",
+   "guid": "a36dd423db9694d468fe3c5eb93fdbcf",
+   "note": "Fuel attendant (Worker.prefab, skinned); clips baked by worker_clips.mjs",
+   "file": "data/models/worker.glb",
+   "bytes": 188556,
+   "meshCount": 1,
+   "verts": 1683,
+   "tris": 2030,
+   "bounds": {
+    "min": [
+     -0.7603,
+     0.0029,
+     -0.2199
+    ],
+    "max": [
+     0.7603,
+     1.5486,
+     0.2399
+    ],
+    "size": [
+     1.5205,
+     1.5457,
+     0.4598
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.01,
+   "clips": [
+    {
+     "name": "Idle",
+     "state": "Idle",
+     "duration": 2,
+     "source": "Assets/_Game/Animations/MC_Worker/MC_Worker_Idle.anim",
+     "baked": "scene.extras.lcClips"
+    },
+    {
+     "name": "Walking",
+     "state": "Walking",
+     "duration": 1.03333,
+     "source": "Assets/_Game/Animations/MC_Worker/MC_Worker_Walk.anim",
+     "baked": "scene.extras.lcClips"
+    },
+    {
+     "name": "Refueling",
+     "state": "Refueling",
+     "duration": 2,
+     "source": "Assets/_Game/Animations/MC_Worker/MC_Worker_GasStation.anim",
+     "baked": "scene.extras.lcClips"
+    },
+    {
+     "name": "Painting",
+     "state": "Painting",
+     "duration": 2,
+     "source": "Assets/_Game/Animations/MC_Worker/MC_Worker_Color.anim",
+     "baked": "scene.extras.lcClips"
+    }
+   ],
+   "embeddedTexture": true
+  },
+  {
+   "id": "scissor_up",
+   "cat": "gameplay",
+   "unity": "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx",
+   "guid": "a6da7a7405a73f04abc78388524151b3",
+   "note": "Scissor lift / fuel truck at the gas slots",
+   "file": "data/models/scissor_up.glb",
+   "bytes": 24300,
+   "meshCount": 6,
+   "verts": 587,
+   "tris": 506,
+   "bounds": {
+    "min": [
+     -1.4463,
+     -0.2257,
+     -1.1198
+    ],
+    "max": [
+     1.4463,
+     2.2373,
+     1.1198
+    ],
+    "size": [
+     2.8926,
+     2.4631,
+     2.2396
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.01,
+   "clips": [
+    {
+     "name": "Take 001",
+     "duration": 1.25,
+     "tracks": 15
+    }
+   ]
+  },
+  {
+   "id": "flag_fish",
+   "cat": "decor",
+   "unity": "Assets/_Game/Animations/FlagFish/FlagFishWind.fbx",
+   "guid": "8e790f8164bb0c74fae84441018adbe7",
+   "note": "Fish wind-sock flag",
+   "file": "data/models/flag_fish.glb",
+   "bytes": 32912,
+   "meshCount": 1,
+   "verts": 1251,
+   "tris": 1350,
+   "bounds": {
+    "min": [
+     -0.1782,
+     0,
+     -0.5692
+    ],
+    "max": [
+     2.6454,
+     3.6741,
+     0.4168
+    ],
+    "size": [
+     2.8236,
+     3.6741,
+     0.986
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.01,
+   "clips": [
+    {
+     "name": "Take 001",
+     "duration": 1.4333,
+     "tracks": 14
+    }
+   ]
+  },
+  {
+   "id": "bld_gas",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M3.fbx",
+   "guid": "47b3dcc5e6fbb4e42a04d831ae9c21d9",
+   "note": "Gas station (gates live here)",
+   "file": "data/models/bld_gas.glb",
+   "bytes": 113108,
+   "meshCount": 3,
+   "verts": 11872,
+   "tris": 9480,
+   "bounds": {
+    "min": [
+     -22.4386,
+     -0.108,
+     -25.4974
+    ],
+    "max": [
+     19.2257,
+     27.4925,
+     22.2425
+    ],
+    "size": [
+     41.6643,
+     27.6005,
+     47.7399
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_gas_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M3_Break.fbx",
+   "guid": "a4c2fb9f2f4225d46b1240f841087eeb",
+   "note": "Gas station locked/break visual",
+   "file": "data/models/bld_gas_break.glb",
+   "bytes": 23780,
+   "meshCount": 5,
+   "verts": 1276,
+   "tris": 908,
+   "bounds": {
+    "min": [
+     -14.9714,
+     -0.0568,
+     -10.0677
+    ],
+    "max": [
+     12.0174,
+     12.0441,
+     24.3276
+    ],
+    "size": [
+     26.9888,
+     12.1009,
+     34.3953
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_wash",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M3.fbx",
+   "guid": "ca40160d9a9b24d4b903e8eaf3a8f323",
+   "note": "Aircraft wash",
+   "file": "data/models/bld_wash.glb",
+   "bytes": 33168,
+   "meshCount": 2,
+   "verts": 2355,
+   "tris": 2676,
+   "bounds": {
+    "min": [
+     -42.5301,
+     -9.6905,
+     -13.3647
+    ],
+    "max": [
+     -7.1782,
+     17.943,
+     11.8128
+    ],
+    "size": [
+     35.3519,
+     27.6335,
+     25.1775
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.01,
+   "clips": [
+    {
+     "name": "Take 001",
+     "duration": 1,
+     "tracks": 12
+    }
+   ]
+  },
+  {
+   "id": "bld_wash_building",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_Building_M3.fbx",
+   "guid": "36c4071e02795e04b88fde95cddd4484",
+   "note": "Aircraft wash building",
+   "file": "data/models/bld_wash_building.glb",
+   "bytes": 42260,
+   "meshCount": 1,
+   "verts": 4596,
+   "tris": 2988,
+   "bounds": {
+    "min": [
+     -17.6466,
+     -0.0369,
+     -16.7633
+    ],
+    "max": [
+     11.3717,
+     28.9191,
+     15.5453
+    ],
+    "size": [
+     29.0183,
+     28.956,
+     32.3085
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_wash_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M3_Break.fbx",
+   "guid": "fac762751e336b64aba6c071d0165b9c",
+   "note": "Aircraft wash break",
+   "file": "data/models/bld_wash_break.glb",
+   "bytes": 18516,
+   "meshCount": 1,
+   "verts": 1666,
+   "tris": 1118,
+   "bounds": {
+    "min": [
+     -25.8077,
+     -0.0447,
+     -16.9928
+    ],
+    "max": [
+     9.9855,
+     13.8215,
+     15.5453
+    ],
+    "size": [
+     35.7932,
+     13.8663,
+     32.5381
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_post",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_PostOffice_M3.fbx",
+   "guid": "7f44d0a72e164e14393ed14bcd5c2d92",
+   "note": "Post office",
+   "file": "data/models/bld_post.glb",
+   "bytes": 48612,
+   "meshCount": 2,
+   "verts": 4959,
+   "tris": 3347,
+   "bounds": {
+    "min": [
+     -15.0067,
+     0.0144,
+     -9.1504
+    ],
+    "max": [
+     15.8835,
+     27.3503,
+     17.6635
+    ],
+    "size": [
+     30.8902,
+     27.3358,
+     26.8139
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_post_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_PostOffice_M3_Break.fbx",
+   "guid": "db38c6ef4ee7b3a4fafd6a12a5e14e8e",
+   "note": "Post office break",
+   "file": "data/models/bld_post_break.glb",
+   "bytes": 24040,
+   "meshCount": 2,
+   "verts": 2060,
+   "tris": 1449,
+   "bounds": {
+    "min": [
+     -16.389,
+     -0.1218,
+     -13.6389
+    ],
+    "max": [
+     16.9208,
+     16.7969,
+     17.5662
+    ],
+    "size": [
+     33.3098,
+     16.9186,
+     31.2051
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_paint",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M3.fbx",
+   "guid": "e3aadfa0f36bb3c4cabd1cbb411ddf7f",
+   "note": "Paint shop",
+   "file": "data/models/bld_paint.glb",
+   "bytes": 63156,
+   "meshCount": 7,
+   "verts": 5893,
+   "tris": 4579,
+   "bounds": {
+    "min": [
+     -12.8693,
+     -0.121,
+     -11.4465
+    ],
+    "max": [
+     14.6293,
+     22.0971,
+     14.0031
+    ],
+    "size": [
+     27.4986,
+     22.2181,
+     25.4497
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_paint_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M3_Break.fbx",
+   "guid": "720df2886b4dd0a44b5c5d25021209bf",
+   "note": "Paint shop break",
+   "file": "data/models/bld_paint_break.glb",
+   "bytes": 20924,
+   "meshCount": 1,
+   "verts": 2097,
+   "tris": 1612,
+   "bounds": {
+    "min": [
+     -11.626,
+     -0.1101,
+     -10.4012
+    ],
+    "max": [
+     11.626,
+     17.6885,
+     13.73
+    ],
+    "size": [
+     23.2521,
+     17.7987,
+     24.1312
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_food",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M3.fbx",
+   "guid": "41515dd0929b3f647b2699d847d3f1fd",
+   "note": "Food store",
+   "file": "data/models/bld_food.glb",
+   "bytes": 86240,
+   "meshCount": 4,
+   "verts": 7599,
+   "tris": 9407,
+   "bounds": {
+    "min": [
+     -12.6429,
+     -0.1611,
+     -12.6429
+    ],
+    "max": [
+     12.6429,
+     22.188,
+     29.13
+    ],
+    "size": [
+     25.2858,
+     22.3491,
+     41.7729
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_food_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M3_Break.fbx",
+   "guid": "0aa104a7ce4bddf43af95347f6246482",
+   "note": "Food store break",
+   "file": "data/models/bld_food_break.glb",
+   "bytes": 27848,
+   "meshCount": 2,
+   "verts": 2314,
+   "tris": 1879,
+   "bounds": {
+    "min": [
+     -12.2698,
+     -0.0558,
+     -11.7463
+    ],
+    "max": [
+     12.202,
+     9.7119,
+     26.7402
+    ],
+    "size": [
+     24.4718,
+     9.7677,
+     38.4865
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_cargo",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M3.fbx",
+   "guid": "b33b2ea94a893ae47b3876f0692e038d",
+   "note": "Cargo terminal",
+   "file": "data/models/bld_cargo.glb",
+   "bytes": 71900,
+   "meshCount": 1,
+   "verts": 8244,
+   "tris": 4930,
+   "bounds": {
+    "min": [
+     -21.6983,
+     0.0319,
+     -11.9691
+    ],
+    "max": [
+     23.925,
+     16.1198,
+     14.3693
+    ],
+    "size": [
+     45.6234,
+     16.0879,
+     26.3384
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  },
+  {
+   "id": "bld_cargo_break",
+   "cat": "building",
+   "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M3_Break.fbx",
+   "guid": "3dfb569899cae804c9b44f6be7672840",
+   "note": "Cargo terminal break",
+   "file": "data/models/bld_cargo_break.glb",
+   "bytes": 14872,
+   "meshCount": 1,
+   "verts": 1359,
+   "tris": 905,
+   "bounds": {
+    "min": [
+     -21.6724,
+     -0.1218,
+     -12.5258
+    ],
+    "max": [
+     23.824,
+     16.2457,
+     14.2677
+    ],
+    "size": [
+     45.4964,
+     16.3674,
+     26.7935
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": []
+  }
+ ],
+ "clipOnly": []
+}

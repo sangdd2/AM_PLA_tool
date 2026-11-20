@@ -1,0 +1,25 @@
+{
+  "name": "thomocstudio",
+  "version": "1.0.0",
+  "main": "build/build.mjs",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node tools/test_all.mjs --jobs 2",
+    "test:fast": "node tools/test_all.mjs --fast --jobs 2",
+    "export": "node build/export-cli.mjs",
+    "check": "node tools/check_tree.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "playwright-core": "^1.64.1",
+    "preact": "^11.0.1",
+    "sharp": "^0.35.5",
+    "three": "^0.186.1"
+  },
+  "private": true
+}

@@ -1,0 +1,55 @@
+{
+ "schema": "lumbercity.audiosize/1",
+ "generator": "tools/tests/audio_budget_test.mjs",
+ "budgetBinaryBytes": 250000,
+ "before": {
+  "clips": 9,
+  "binaryBytes": 74317,
+  "pageBytes": 99613,
+  "ogg": []
+ },
+ "after": {
+  "base": {
+   "clips": [
+    "bgm",
+    "cash",
+    "landing",
+    "sad",
+    "takeoff",
+    "tap",
+    "unlock",
+    "upgrade",
+    "upgrade_short"
+   ],
+   "binaryBytes": 74317,
+   "pageBytes": 99497,
+   "ogg": [],
+   "htmlBytes": 2192150,
+   "htmlBytesNoAudio": 2092657
+  },
+  "nhanh": {
+   "clips": [
+    "bgm",
+    "cash",
+    "landing",
+    "sad",
+    "takeoff",
+    "tap",
+    "unlock",
+    "upgrade",
+    "upgrade_short"
+   ],
+   "binaryBytes": 74317,
+   "pageBytes": 99497,
+   "ogg": [],
+   "htmlBytes": 2192154,
+   "htmlBytesNoAudio": 2092661
+  }
+ },
+ "delta": {
+  "binaryBytes": 0,
+  "pageBytes": -116,
+  "pct": 0
+ },
+ "note": "No clip is re-encoded by default (Original = source bytes). Edited clips become PCM WAV, usually larger: see data/audio/measure.json processing."
+}

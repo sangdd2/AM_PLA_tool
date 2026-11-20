@@ -1,0 +1,1250 @@
+{
+ "log_wood": {
+  "thumb": "data/textures/river_thumbs/log_wood.webp",
+  "bytes": 4586,
+  "meanSat": 0.5289,
+  "opaqueFrac": 0.1593
+ },
+ "truck_1": {
+  "thumb": "data/textures/river_thumbs/truck_1.webp",
+  "bytes": 4602,
+  "meanSat": 0.509,
+  "opaqueFrac": 0.1896
+ },
+ "truck_2": {
+  "thumb": "data/textures/river_thumbs/truck_2.webp",
+  "bytes": 5118,
+  "meanSat": 0.4006,
+  "opaqueFrac": 0.2147
+ },
+ "truck_3": {
+  "thumb": "data/textures/river_thumbs/truck_3.webp",
+  "bytes": 5416,
+  "meanSat": 0.329,
+  "opaqueFrac": 0.1938
+ },
+ "forklift": {
+  "thumb": "data/textures/river_thumbs/forklift.webp",
+  "bytes": 6444,
+  "meanSat": 0.5235,
+  "opaqueFrac": 0.2067
+ },
+ "helicopter": {
+  "thumb": "data/textures/river_thumbs/helicopter.webp",
+  "bytes": 6358,
+  "meanSat": 0.6029,
+  "opaqueFrac": 0.093
+ },
+ "river_slot": {
+  "thumb": "data/textures/river_thumbs/river_slot.webp",
+  "bytes": 3176,
+  "meanSat": 0.4586,
+  "opaqueFrac": 0.1791
+ },
+ "slot_asset": {
+  "thumb": "data/textures/river_thumbs/slot_asset.webp",
+  "bytes": 3176,
+  "meanSat": 0.4586,
+  "opaqueFrac": 0.1791
+ },
+ "slot_pad": {
+  "thumb": "data/textures/river_thumbs/slot_pad.webp",
+  "bytes": 3450,
+  "meanSat": 0.4137,
+  "opaqueFrac": 0.1643
+ },
+ "sawmill_layout": {
+  "thumb": "data/textures/river_thumbs/sawmill_layout.webp",
+  "bytes": 2236,
+  "meanSat": 0.4948,
+  "opaqueFrac": 0.112
+ },
+ "sawmill_m1_machine": {
+  "thumb": "data/textures/river_thumbs/sawmill_m1_machine.webp",
+  "bytes": 4550,
+  "meanSat": 0.4372,
+  "opaqueFrac": 0.1743
+ },
+ "cutting_machine": {
+  "thumb": "data/textures/river_thumbs/cutting_machine.webp",
+  "bytes": 5372,
+  "meanSat": 0.3941,
+  "opaqueFrac": 0.1722
+ },
+ "sawmill_m1_building": {
+  "thumb": "data/textures/river_thumbs/sawmill_m1_building.webp",
+  "bytes": 6348,
+  "meanSat": 0.6422,
+  "opaqueFrac": 0.324
+ },
+ "sawmill_m1_building_break": {
+  "thumb": "data/textures/river_thumbs/sawmill_m1_building_break.webp",
+  "bytes": 4112,
+  "meanSat": 0.0626,
+  "opaqueFrac": 0.2161
+ },
+ "cutting_building": {
+  "thumb": "data/textures/river_thumbs/cutting_building.webp",
+  "bytes": 7038,
+  "meanSat": 0.3379,
+  "opaqueFrac": 0.4841
+ },
+ "cutting_building_break": {
+  "thumb": "data/textures/river_thumbs/cutting_building_break.webp",
+  "bytes": 6070,
+  "meanSat": 0.1668,
+  "opaqueFrac": 0.2388
+ },
+ "machine_chipping_m2_lv1": {
+  "thumb": "data/textures/river_thumbs/machine_chipping_m2_lv1.webp",
+  "bytes": 4790,
+  "meanSat": 0.4095,
+  "opaqueFrac": 0.1733
+ },
+ "machine_chipping_m2_lv2": {
+  "thumb": "data/textures/river_thumbs/machine_chipping_m2_lv2.webp",
+  "bytes": 5010,
+  "meanSat": 0.396,
+  "opaqueFrac": 0.1917
+ },
+ "machine_chipping_m2_lv3": {
+  "thumb": "data/textures/river_thumbs/machine_chipping_m2_lv3.webp",
+  "bytes": 5560,
+  "meanSat": 0.4145,
+  "opaqueFrac": 0.1866
+ },
+ "machine_debarking_yard_m1": {
+  "thumb": "data/textures/river_thumbs/machine_debarking_yard_m1.webp",
+  "bytes": 5068,
+  "meanSat": 0.3244,
+  "opaqueFrac": 0.1912
+ },
+ "tree_props_a": {
+  "thumb": "data/textures/river_thumbs/tree_props_a.webp",
+  "bytes": 5388,
+  "meanSat": 0.6084,
+  "opaqueFrac": 0.1986
+ },
+ "tree_props_m2": {
+  "thumb": "data/textures/river_thumbs/tree_props_m2.webp",
+  "bytes": 7320,
+  "meanSat": 0.4654,
+  "opaqueFrac": 0.2531
+ },
+ "cr_001": {
+  "thumb": "data/textures/river_thumbs/cr_001.webp",
+  "bytes": 4108,
+  "meanSat": 0.7236,
+  "opaqueFrac": 0.1128
+ },
+ "cr_002": {
+  "thumb": "data/textures/river_thumbs/cr_002.webp",
+  "bytes": 4374,
+  "meanSat": 0.7231,
+  "opaqueFrac": 0.225
+ },
+ "cr_003": {
+  "thumb": "data/textures/river_thumbs/cr_003.webp",
+  "bytes": 5200,
+  "meanSat": 0.8248,
+  "opaqueFrac": 0.125
+ },
+ "cr_004": {
+  "thumb": "data/textures/river_thumbs/cr_004.webp",
+  "bytes": 2498,
+  "meanSat": 0.4536,
+  "opaqueFrac": 0.0528
+ },
+ "cr_005": {
+  "thumb": "data/textures/river_thumbs/cr_005.webp",
+  "bytes": 4332,
+  "meanSat": 0.7325,
+  "opaqueFrac": 0.3395
+ },
+ "cr_006": {
+  "thumb": "data/textures/river_thumbs/cr_006.webp",
+  "bytes": 816,
+  "meanSat": 0.4368,
+  "opaqueFrac": 0.0031
+ },
+ "cr_007": {
+  "thumb": "data/textures/river_thumbs/cr_007.webp",
+  "bytes": 2870,
+  "meanSat": 0.4647,
+  "opaqueFrac": 0.0771
+ },
+ "cr_008": {
+  "thumb": "data/textures/river_thumbs/cr_008.webp",
+  "bytes": 4334,
+  "meanSat": 0.7325,
+  "opaqueFrac": 0.3395
+ },
+ "cr_009": {
+  "thumb": "data/textures/river_thumbs/cr_009.webp",
+  "bytes": 4842,
+  "meanSat": 0.1129,
+  "opaqueFrac": 0.2028
+ },
+ "cr_010": {
+  "thumb": "data/textures/river_thumbs/cr_010.webp",
+  "bytes": 4978,
+  "meanSat": 0.7294,
+  "opaqueFrac": 0.2381
+ },
+ "cr_011": {
+  "thumb": "data/textures/river_thumbs/cr_011.webp",
+  "bytes": 5586,
+  "meanSat": 0.7518,
+  "opaqueFrac": 0.4263
+ },
+ "cr_012": {
+  "thumb": "data/textures/river_thumbs/cr_012.webp",
+  "bytes": 6222,
+  "meanSat": 0.7251,
+  "opaqueFrac": 0.083
+ },
+ "cr_013": {
+  "thumb": "data/textures/river_thumbs/cr_013.webp",
+  "bytes": 4678,
+  "meanSat": 0.7222,
+  "opaqueFrac": 0.224
+ },
+ "cr_014": {
+  "thumb": "data/textures/river_thumbs/cr_014.webp",
+  "bytes": 7806,
+  "meanSat": 0.7483,
+  "opaqueFrac": 0.6234
+ },
+ "cr_015": {
+  "thumb": "data/textures/river_thumbs/cr_015.webp",
+  "bytes": 4124,
+  "meanSat": 0.7268,
+  "opaqueFrac": 0.2987
+ },
+ "cr_016": {
+  "thumb": "data/textures/river_thumbs/cr_016.webp",
+  "bytes": 4224,
+  "meanSat": 0.7266,
+  "opaqueFrac": 0.3647
+ },
+ "cr_017": {
+  "thumb": "data/textures/river_thumbs/cr_017.webp",
+  "bytes": 8458,
+  "meanSat": 0.2624,
+  "opaqueFrac": 0.1871
+ },
+ "cr_018": {
+  "thumb": "data/textures/river_thumbs/cr_018.webp",
+  "bytes": 3260,
+  "meanSat": 0.2538,
+  "opaqueFrac": 0.2232
+ },
+ "cr_019": {
+  "thumb": "data/textures/river_thumbs/cr_019.webp",
+  "bytes": 4016,
+  "meanSat": 0.0747,
+  "opaqueFrac": 0.0795
+ },
+ "cr_020": {
+  "thumb": "data/textures/river_thumbs/cr_020.webp",
+  "bytes": 4784,
+  "meanSat": 0.7249,
+  "opaqueFrac": 0.0967
+ },
+ "cr_021": {
+  "thumb": "data/textures/river_thumbs/cr_021.webp",
+  "bytes": 4434,
+  "meanSat": 0.0113,
+  "opaqueFrac": 0.1289
+ },
+ "cr_022": {
+  "thumb": "data/textures/river_thumbs/cr_022.webp",
+  "bytes": 6380,
+  "meanSat": 0.7294,
+  "opaqueFrac": 0.4761
+ },
+ "cr_023": {
+  "thumb": "data/textures/river_thumbs/cr_023.webp",
+  "bytes": 5714,
+  "meanSat": 0.7293,
+  "opaqueFrac": 0.3215
+ },
+ "cr_024": {
+  "thumb": "data/textures/river_thumbs/cr_024.webp",
+  "bytes": 2370,
+  "meanSat": 0,
+  "opaqueFrac": 0.0908
+ },
+ "cr_025": {
+  "thumb": "data/textures/river_thumbs/cr_025.webp",
+  "bytes": 6818,
+  "meanSat": 0.7293,
+  "opaqueFrac": 0.6783
+ },
+ "cr_026": {
+  "thumb": "data/textures/river_thumbs/cr_026.webp",
+  "bytes": 4486,
+  "meanSat": 0.8428,
+  "opaqueFrac": 0.3804
+ },
+ "cr_027": {
+  "thumb": "data/textures/river_thumbs/cr_027.webp",
+  "bytes": 5056,
+  "meanSat": 0.7264,
+  "opaqueFrac": 0.3362
+ },
+ "cr_028": {
+  "thumb": "data/textures/river_thumbs/cr_028.webp",
+  "bytes": 5360,
+  "meanSat": 0.7407,
+  "opaqueFrac": 0.327
+ },
+ "cr_029": {
+  "thumb": "data/textures/river_thumbs/cr_029.webp",
+  "bytes": 4844,
+  "meanSat": 0.1129,
+  "opaqueFrac": 0.2028
+ },
+ "cr_030": {
+  "thumb": "data/textures/river_thumbs/cr_030.webp",
+  "bytes": 7314,
+  "meanSat": 0.7306,
+  "opaqueFrac": 0.6384
+ },
+ "cr_031": {
+  "thumb": "data/textures/river_thumbs/cr_031.webp",
+  "bytes": 1486,
+  "meanSat": 0,
+  "opaqueFrac": 0.0075
+ },
+ "cr_032": {
+  "thumb": "data/textures/river_thumbs/cr_032.webp",
+  "bytes": 5192,
+  "meanSat": 0.8249,
+  "opaqueFrac": 0.125
+ },
+ "cr_033": {
+  "thumb": "data/textures/river_thumbs/cr_033.webp",
+  "bytes": 5484,
+  "meanSat": 0.745,
+  "opaqueFrac": 0.171
+ },
+ "cr_034": {
+  "thumb": "data/textures/river_thumbs/cr_034.webp",
+  "bytes": 5740,
+  "meanSat": 0.7354,
+  "opaqueFrac": 0.3614
+ },
+ "cr_035": {
+  "thumb": "data/textures/river_thumbs/cr_035.webp",
+  "bytes": 4988,
+  "meanSat": 0.726,
+  "opaqueFrac": 0.3268
+ },
+ "cr_036": {
+  "thumb": "data/textures/river_thumbs/cr_036.webp",
+  "bytes": 1688,
+  "meanSat": 0.04,
+  "opaqueFrac": 0.0054
+ },
+ "cr_037": {
+  "thumb": "data/textures/river_thumbs/cr_037.webp",
+  "bytes": 172,
+  "meanSat": 0,
+  "opaqueFrac": 0
+ },
+ "cr_038": {
+  "thumb": "data/textures/river_thumbs/cr_038.webp",
+  "bytes": 4352,
+  "meanSat": 0.7263,
+  "opaqueFrac": 0.2557
+ },
+ "cr_039": {
+  "thumb": "data/textures/river_thumbs/cr_039.webp",
+  "bytes": 4850,
+  "meanSat": 0.1129,
+  "opaqueFrac": 0.2029
+ },
+ "cr_040": {
+  "thumb": "data/textures/river_thumbs/cr_040.webp",
+  "bytes": 2536,
+  "meanSat": 0.454,
+  "opaqueFrac": 0.0529
+ },
+ "cr_041": {
+  "thumb": "data/textures/river_thumbs/cr_041.webp",
+  "bytes": 7350,
+  "meanSat": 0.7508,
+  "opaqueFrac": 0.6702
+ },
+ "cr_042": {
+  "thumb": "data/textures/river_thumbs/cr_042.webp",
+  "bytes": 4332,
+  "meanSat": 0.7264,
+  "opaqueFrac": 0.255
+ },
+ "cr_043": {
+  "thumb": "data/textures/river_thumbs/cr_043.webp",
+  "bytes": 4108,
+  "meanSat": 0.7236,
+  "opaqueFrac": 0.1128
+ },
+ "cr_044": {
+  "thumb": "data/textures/river_thumbs/cr_044.webp",
+  "bytes": 5576,
+  "meanSat": 0.7356,
+  "opaqueFrac": 0.3587
+ },
+ "cr_045": {
+  "thumb": "data/textures/river_thumbs/cr_045.webp",
+  "bytes": 3780,
+  "meanSat": 0.727,
+  "opaqueFrac": 0.3314
+ },
+ "cr_046": {
+  "thumb": "data/textures/river_thumbs/cr_046.webp",
+  "bytes": 5716,
+  "meanSat": 0.7293,
+  "opaqueFrac": 0.3215
+ },
+ "cr_047": {
+  "thumb": "data/textures/river_thumbs/cr_047.webp",
+  "bytes": 7314,
+  "meanSat": 0.7306,
+  "opaqueFrac": 0.6384
+ },
+ "cr_048": {
+  "thumb": "data/textures/river_thumbs/cr_048.webp",
+  "bytes": 7456,
+  "meanSat": 0.7466,
+  "opaqueFrac": 0.6624
+ },
+ "cr_049": {
+  "thumb": "data/textures/river_thumbs/cr_049.webp",
+  "bytes": 3442,
+  "meanSat": 0.7053,
+  "opaqueFrac": 0.2503
+ },
+ "cr_050": {
+  "thumb": "data/textures/river_thumbs/cr_050.webp",
+  "bytes": 6264,
+  "meanSat": 0.0272,
+  "opaqueFrac": 0.1034
+ },
+ "cr_051": {
+  "thumb": "data/textures/river_thumbs/cr_051.webp",
+  "bytes": 5882,
+  "meanSat": 0.7303,
+  "opaqueFrac": 0.467
+ },
+ "cr_052": {
+  "thumb": "data/textures/river_thumbs/cr_052.webp",
+  "bytes": 4900,
+  "meanSat": 0.7273,
+  "opaqueFrac": 0.3038
+ },
+ "cr_053": {
+  "thumb": "data/textures/river_thumbs/cr_053.webp",
+  "bytes": 3868,
+  "meanSat": 0.862,
+  "opaqueFrac": 0.2362
+ },
+ "cr_054": {
+  "thumb": "data/textures/river_thumbs/cr_054.webp",
+  "bytes": 3378,
+  "meanSat": 0.4649,
+  "opaqueFrac": 0.1855
+ },
+ "cr_055": {
+  "thumb": "data/textures/river_thumbs/cr_055.webp",
+  "bytes": 3916,
+  "meanSat": 0.7366,
+  "opaqueFrac": 0.1401
+ },
+ "cr_056": {
+  "thumb": "data/textures/river_thumbs/cr_056.webp",
+  "bytes": 3770,
+  "meanSat": 0.0121,
+  "opaqueFrac": 0.0996
+ },
+ "cr_057": {
+  "thumb": "data/textures/river_thumbs/cr_057.webp",
+  "bytes": 3100,
+  "meanSat": 0.4451,
+  "opaqueFrac": 0.0429
+ },
+ "cr_058": {
+  "thumb": "data/textures/river_thumbs/cr_058.webp",
+  "bytes": 4934,
+  "meanSat": 0.3743,
+  "opaqueFrac": 0.2442
+ },
+ "cr_059": {
+  "thumb": "data/textures/river_thumbs/cr_059.webp",
+  "bytes": 4788,
+  "meanSat": 0.7299,
+  "opaqueFrac": 0.2912
+ },
+ "cr_060": {
+  "thumb": "data/textures/river_thumbs/cr_060.webp",
+  "bytes": 4890,
+  "meanSat": 0.7282,
+  "opaqueFrac": 0.1259
+ },
+ "cr_061": {
+  "thumb": "data/textures/river_thumbs/cr_061.webp",
+  "bytes": 4046,
+  "meanSat": 0.0529,
+  "opaqueFrac": 0.1277
+ },
+ "cr_062": {
+  "thumb": "data/textures/river_thumbs/cr_062.webp",
+  "bytes": 3834,
+  "meanSat": 0.7477,
+  "opaqueFrac": 0.1417
+ },
+ "cr_063": {
+  "thumb": "data/textures/river_thumbs/cr_063.webp",
+  "bytes": 1346,
+  "meanSat": 0.0241,
+  "opaqueFrac": 0.014
+ },
+ "cr_064": {
+  "thumb": "data/textures/river_thumbs/cr_064.webp",
+  "bytes": 6180,
+  "meanSat": 0.7289,
+  "opaqueFrac": 0.3757
+ },
+ "cr_065": {
+  "thumb": "data/textures/river_thumbs/cr_065.webp",
+  "bytes": 4064,
+  "meanSat": 0.1272,
+  "opaqueFrac": 0.1828
+ },
+ "cr_066": {
+  "thumb": "data/textures/river_thumbs/cr_066.webp",
+  "bytes": 3904,
+  "meanSat": 0.8621,
+  "opaqueFrac": 0.2362
+ },
+ "cr_067": {
+  "thumb": "data/textures/river_thumbs/cr_067.webp",
+  "bytes": 2772,
+  "meanSat": 0.0499,
+  "opaqueFrac": 0.0581
+ },
+ "cr_068": {
+  "thumb": "data/textures/river_thumbs/cr_068.webp",
+  "bytes": 4676,
+  "meanSat": 0.7321,
+  "opaqueFrac": 0.342
+ },
+ "cr_069": {
+  "thumb": "data/textures/river_thumbs/cr_069.webp",
+  "bytes": 172,
+  "meanSat": 0,
+  "opaqueFrac": 0
+ },
+ "cr_070": {
+  "thumb": "data/textures/river_thumbs/cr_070.webp",
+  "bytes": 4668,
+  "meanSat": 0.4013,
+  "opaqueFrac": 0.184
+ },
+ "cr_071": {
+  "thumb": "data/textures/river_thumbs/cr_071.webp",
+  "bytes": 4778,
+  "meanSat": 0.8381,
+  "opaqueFrac": 0.3606
+ },
+ "cr_072": {
+  "thumb": "data/textures/river_thumbs/cr_072.webp",
+  "bytes": 4626,
+  "meanSat": 0.1218,
+  "opaqueFrac": 0.2046
+ },
+ "cr_073": {
+  "thumb": "data/textures/river_thumbs/cr_073.webp",
+  "bytes": 2386,
+  "meanSat": 0,
+  "opaqueFrac": 0.0102
+ },
+ "cr_074": {
+  "thumb": "data/textures/river_thumbs/cr_074.webp",
+  "bytes": 6116,
+  "meanSat": 0.7365,
+  "opaqueFrac": 0.3784
+ },
+ "cr_075": {
+  "thumb": "data/textures/river_thumbs/cr_075.webp",
+  "bytes": 4346,
+  "meanSat": 0.7464,
+  "opaqueFrac": 0.2121
+ },
+ "cr_076": {
+  "thumb": "data/textures/river_thumbs/cr_076.webp",
+  "bytes": 6908,
+  "meanSat": 0.7301,
+  "opaqueFrac": 0.6452
+ },
+ "cr_077": {
+  "thumb": "data/textures/river_thumbs/cr_077.webp",
+  "bytes": 3524,
+  "meanSat": 0.7331,
+  "opaqueFrac": 0.2923
+ },
+ "cr_078": {
+  "thumb": "data/textures/river_thumbs/cr_078.webp",
+  "bytes": 6148,
+  "meanSat": 0.7254,
+  "opaqueFrac": 0.1354
+ },
+ "cr_079": {
+  "thumb": "data/textures/river_thumbs/cr_079.webp",
+  "bytes": 6064,
+  "meanSat": 0.7495,
+  "opaqueFrac": 0.4294
+ },
+ "cr_080": {
+  "thumb": "data/textures/river_thumbs/cr_080.webp",
+  "bytes": 1486,
+  "meanSat": 0,
+  "opaqueFrac": 0.0075
+ },
+ "cr_081": {
+  "thumb": "data/textures/river_thumbs/cr_081.webp",
+  "bytes": 4362,
+  "meanSat": 0.7258,
+  "opaqueFrac": 0.1402
+ },
+ "cr_082": {
+  "thumb": "data/textures/river_thumbs/cr_082.webp",
+  "bytes": 6436,
+  "meanSat": 0.7235,
+  "opaqueFrac": 0.4512
+ },
+ "cr_083": {
+  "thumb": "data/textures/river_thumbs/cr_083.webp",
+  "bytes": 4306,
+  "meanSat": 0.5716,
+  "opaqueFrac": 0.2157
+ },
+ "cr_084": {
+  "thumb": "data/textures/river_thumbs/cr_084.webp",
+  "bytes": 4228,
+  "meanSat": 0.7263,
+  "opaqueFrac": 0.2538
+ },
+ "cr_085": {
+  "thumb": "data/textures/river_thumbs/cr_085.webp",
+  "bytes": 4520,
+  "meanSat": 0.7306,
+  "opaqueFrac": 0.2659
+ },
+ "cr_086": {
+  "thumb": "data/textures/river_thumbs/cr_086.webp",
+  "bytes": 4780,
+  "meanSat": 0.7362,
+  "opaqueFrac": 0.2261
+ },
+ "cr_087": {
+  "thumb": "data/textures/river_thumbs/cr_087.webp",
+  "bytes": 4832,
+  "meanSat": 0.7261,
+  "opaqueFrac": 0.2826
+ },
+ "cr_088": {
+  "thumb": "data/textures/river_thumbs/cr_088.webp",
+  "bytes": 4936,
+  "meanSat": 0.7346,
+  "opaqueFrac": 0.1426
+ },
+ "cr_089": {
+  "thumb": "data/textures/river_thumbs/cr_089.webp",
+  "bytes": 5006,
+  "meanSat": 0.4912,
+  "opaqueFrac": 0.1718
+ },
+ "cr_090": {
+  "thumb": "data/textures/river_thumbs/cr_090.webp",
+  "bytes": 5296,
+  "meanSat": 0.7302,
+  "opaqueFrac": 0.3581
+ },
+ "cr_091": {
+  "thumb": "data/textures/river_thumbs/cr_091.webp",
+  "bytes": 4622,
+  "meanSat": 0.2587,
+  "opaqueFrac": 0.0143
+ },
+ "cr_092": {
+  "thumb": "data/textures/river_thumbs/cr_092.webp",
+  "bytes": 3808,
+  "meanSat": 0.731,
+  "opaqueFrac": 0.2104
+ },
+ "cr_093": {
+  "thumb": "data/textures/river_thumbs/cr_093.webp",
+  "bytes": 7712,
+  "meanSat": 0.457,
+  "opaqueFrac": 0.1935
+ },
+ "cr_094": {
+  "thumb": "data/textures/river_thumbs/cr_094.webp",
+  "bytes": 6202,
+  "meanSat": 0.7398,
+  "opaqueFrac": 0.34
+ },
+ "cr_095": {
+  "thumb": "data/textures/river_thumbs/cr_095.webp",
+  "bytes": 5474,
+  "meanSat": 0.7202,
+  "opaqueFrac": 0.1259
+ },
+ "cr_096": {
+  "thumb": "data/textures/river_thumbs/cr_096.webp",
+  "bytes": 3048,
+  "meanSat": 0,
+  "opaqueFrac": 0.2173
+ },
+ "cr_097": {
+  "thumb": "data/textures/river_thumbs/cr_097.webp",
+  "bytes": 2404,
+  "meanSat": 0.067,
+  "opaqueFrac": 0.0092
+ },
+ "cr_098": {
+  "thumb": "data/textures/river_thumbs/cr_098.webp",
+  "bytes": 4152,
+  "meanSat": 0.1291,
+  "opaqueFrac": 0.1829
+ },
+ "cr_099": {
+  "thumb": "data/textures/river_thumbs/cr_099.webp",
+  "bytes": 4872,
+  "meanSat": 0.1116,
+  "opaqueFrac": 0.2038
+ },
+ "cr_100": {
+  "thumb": "data/textures/river_thumbs/cr_100.webp",
+  "bytes": 4620,
+  "meanSat": 0.7287,
+  "opaqueFrac": 0.1545
+ },
+ "cr_101": {
+  "thumb": "data/textures/river_thumbs/cr_101.webp",
+  "bytes": 4598,
+  "meanSat": 0.7285,
+  "opaqueFrac": 0.1234
+ },
+ "cr_102": {
+  "thumb": "data/textures/river_thumbs/cr_102.webp",
+  "bytes": 4578,
+  "meanSat": 0.7322,
+  "opaqueFrac": 0.335
+ },
+ "cr_103": {
+  "thumb": "data/textures/river_thumbs/cr_103.webp",
+  "bytes": 4222,
+  "meanSat": 0.726,
+  "opaqueFrac": 0.1499
+ },
+ "cr_104": {
+  "thumb": "data/textures/river_thumbs/cr_104.webp",
+  "bytes": 5740,
+  "meanSat": 0.7267,
+  "opaqueFrac": 0.1131
+ },
+ "cr_105": {
+  "thumb": "data/textures/river_thumbs/cr_105.webp",
+  "bytes": 4564,
+  "meanSat": 0.5727,
+  "opaqueFrac": 0.1809
+ },
+ "cr_106": {
+  "thumb": "data/textures/river_thumbs/cr_106.webp",
+  "bytes": 5880,
+  "meanSat": 0.7289,
+  "opaqueFrac": 0.3712
+ },
+ "cr_107": {
+  "thumb": "data/textures/river_thumbs/cr_107.webp",
+  "bytes": 1412,
+  "meanSat": 0,
+  "opaqueFrac": 0.0057
+ },
+ "cr_108": {
+  "thumb": "data/textures/river_thumbs/cr_108.webp",
+  "bytes": 6212,
+  "meanSat": 0.7226,
+  "opaqueFrac": 0.0763
+ },
+ "cr_109": {
+  "thumb": "data/textures/river_thumbs/cr_109.webp",
+  "bytes": 4250,
+  "meanSat": 0.7263,
+  "opaqueFrac": 0.2558
+ },
+ "tp_001": {
+  "thumb": "data/textures/river_thumbs/tp_001.webp",
+  "bytes": 3692,
+  "meanSat": 0.5347,
+  "opaqueFrac": 0.2357
+ },
+ "tp_002": {
+  "thumb": "data/textures/river_thumbs/tp_002.webp",
+  "bytes": 4334,
+  "meanSat": 0.6969,
+  "opaqueFrac": 0.3114
+ },
+ "tp_003": {
+  "thumb": "data/textures/river_thumbs/tp_003.webp",
+  "bytes": 4224,
+  "meanSat": 0.6426,
+  "opaqueFrac": 0.092
+ },
+ "tp_004": {
+  "thumb": "data/textures/river_thumbs/tp_004.webp",
+  "bytes": 6200,
+  "meanSat": 0.655,
+  "opaqueFrac": 0.4769
+ },
+ "tp_005": {
+  "thumb": "data/textures/river_thumbs/tp_005.webp",
+  "bytes": 5468,
+  "meanSat": 0.4605,
+  "opaqueFrac": 0.1765
+ },
+ "tp_006": {
+  "thumb": "data/textures/river_thumbs/tp_006.webp",
+  "bytes": 5048,
+  "meanSat": 0.6534,
+  "opaqueFrac": 0.488
+ },
+ "tp_007": {
+  "thumb": "data/textures/river_thumbs/tp_007.webp",
+  "bytes": 6308,
+  "meanSat": 0.7566,
+  "opaqueFrac": 0.3917
+ },
+ "tp_008": {
+  "thumb": "data/textures/river_thumbs/tp_008.webp",
+  "bytes": 5776,
+  "meanSat": 0.4551,
+  "opaqueFrac": 0.2278
+ },
+ "tp_009": {
+  "thumb": "data/textures/river_thumbs/tp_009.webp",
+  "bytes": 4670,
+  "meanSat": 0.053,
+  "opaqueFrac": 0.3595
+ },
+ "tp_010": {
+  "thumb": "data/textures/river_thumbs/tp_010.webp",
+  "bytes": 3860,
+  "meanSat": 0.3713,
+  "opaqueFrac": 0.2034
+ },
+ "tp_011": {
+  "thumb": "data/textures/river_thumbs/tp_011.webp",
+  "bytes": 2958,
+  "meanSat": 0.4862,
+  "opaqueFrac": 0.1127
+ },
+ "tp_012": {
+  "thumb": "data/textures/river_thumbs/tp_012.webp",
+  "bytes": 3920,
+  "meanSat": 0.7618,
+  "opaqueFrac": 0.2386
+ },
+ "tp_013": {
+  "thumb": "data/textures/river_thumbs/tp_013.webp",
+  "bytes": 3346,
+  "meanSat": 0.5377,
+  "opaqueFrac": 0.1857
+ },
+ "tp_014": {
+  "thumb": "data/textures/river_thumbs/tp_014.webp",
+  "bytes": 3376,
+  "meanSat": 0.7138,
+  "opaqueFrac": 0.1189
+ },
+ "tp_015": {
+  "thumb": "data/textures/river_thumbs/tp_015.webp",
+  "bytes": 2860,
+  "meanSat": 0.4518,
+  "opaqueFrac": 0.0781
+ },
+ "tp_016": {
+  "thumb": "data/textures/river_thumbs/tp_016.webp",
+  "bytes": 4350,
+  "meanSat": 0.7032,
+  "opaqueFrac": 0.3913
+ },
+ "tp_017": {
+  "thumb": "data/textures/river_thumbs/tp_017.webp",
+  "bytes": 2712,
+  "meanSat": 0.8358,
+  "opaqueFrac": 0.1057
+ },
+ "tp_018": {
+  "thumb": "data/textures/river_thumbs/tp_018.webp",
+  "bytes": 4122,
+  "meanSat": 0.0614,
+  "opaqueFrac": 0.1384
+ },
+ "tp_019": {
+  "thumb": "data/textures/river_thumbs/tp_019.webp",
+  "bytes": 3582,
+  "meanSat": 0.4379,
+  "opaqueFrac": 0.1272
+ },
+ "tp_020": {
+  "thumb": "data/textures/river_thumbs/tp_020.webp",
+  "bytes": 2524,
+  "meanSat": 0.7722,
+  "opaqueFrac": 0.1196
+ },
+ "tp_021": {
+  "thumb": "data/textures/river_thumbs/tp_021.webp",
+  "bytes": 2926,
+  "meanSat": 0.688,
+  "opaqueFrac": 0.046
+ },
+ "tp_022": {
+  "thumb": "data/textures/river_thumbs/tp_022.webp",
+  "bytes": 6854,
+  "meanSat": 0.8292,
+  "opaqueFrac": 0.4387
+ },
+ "tp_023": {
+  "thumb": "data/textures/river_thumbs/tp_023.webp",
+  "bytes": 4446,
+  "meanSat": 0.6131,
+  "opaqueFrac": 0.3001
+ },
+ "tp_024": {
+  "thumb": "data/textures/river_thumbs/tp_024.webp",
+  "bytes": 1774,
+  "meanSat": 0.624,
+  "opaqueFrac": 0.0261
+ },
+ "tp_025": {
+  "thumb": "data/textures/river_thumbs/tp_025.webp",
+  "bytes": 3634,
+  "meanSat": 0.0536,
+  "opaqueFrac": 0.2612
+ },
+ "tp_026": {
+  "thumb": "data/textures/river_thumbs/tp_026.webp",
+  "bytes": 4124,
+  "meanSat": 0.6924,
+  "opaqueFrac": 0.1039
+ },
+ "tp_027": {
+  "thumb": "data/textures/river_thumbs/tp_027.webp",
+  "bytes": 4240,
+  "meanSat": 0.5772,
+  "opaqueFrac": 0.2883
+ },
+ "tp_028": {
+  "thumb": "data/textures/river_thumbs/tp_028.webp",
+  "bytes": 9402,
+  "meanSat": 0.5063,
+  "opaqueFrac": 0.6982
+ },
+ "tp_029": {
+  "thumb": "data/textures/river_thumbs/tp_029.webp",
+  "bytes": 4846,
+  "meanSat": 0.6572,
+  "opaqueFrac": 0.4943
+ },
+ "tp_030": {
+  "thumb": "data/textures/river_thumbs/tp_030.webp",
+  "bytes": 4924,
+  "meanSat": 0.6226,
+  "opaqueFrac": 0.1295
+ },
+ "tp_031": {
+  "thumb": "data/textures/river_thumbs/tp_031.webp",
+  "bytes": 3506,
+  "meanSat": 0.5587,
+  "opaqueFrac": 0.105
+ },
+ "tp_032": {
+  "thumb": "data/textures/river_thumbs/tp_032.webp",
+  "bytes": 6556,
+  "meanSat": 0.2405,
+  "opaqueFrac": 0.164
+ },
+ "tp_033": {
+  "thumb": "data/textures/river_thumbs/tp_033.webp",
+  "bytes": 3456,
+  "meanSat": 0.054,
+  "opaqueFrac": 0.2052
+ },
+ "tp_034": {
+  "thumb": "data/textures/river_thumbs/tp_034.webp",
+  "bytes": 4312,
+  "meanSat": 0.6897,
+  "opaqueFrac": 0.3379
+ },
+ "tp_035": {
+  "thumb": "data/textures/river_thumbs/tp_035.webp",
+  "bytes": 2274,
+  "meanSat": 0.6297,
+  "opaqueFrac": 0.0798
+ },
+ "tp_036": {
+  "thumb": "data/textures/river_thumbs/tp_036.webp",
+  "bytes": 3014,
+  "meanSat": 0.4462,
+  "opaqueFrac": 0.0426
+ },
+ "tp_037": {
+  "thumb": "data/textures/river_thumbs/tp_037.webp",
+  "bytes": 3950,
+  "meanSat": 0.0667,
+  "opaqueFrac": 0.1434
+ },
+ "lay_001": {
+  "thumb": "data/textures/river_thumbs/lay_001.webp",
+  "bytes": 3254,
+  "meanSat": 0.6293,
+  "opaqueFrac": 0.2257
+ },
+ "lay_002": {
+  "thumb": "data/textures/river_thumbs/lay_002.webp",
+  "bytes": 5112,
+  "meanSat": 0.6362,
+  "opaqueFrac": 0.4852
+ },
+ "lay_003": {
+  "thumb": "data/textures/river_thumbs/lay_003.webp",
+  "bytes": 1770,
+  "meanSat": 0.6178,
+  "opaqueFrac": 0
+ },
+ "lay_004": {
+  "thumb": "data/textures/river_thumbs/lay_004.webp",
+  "bytes": 3398,
+  "meanSat": 0.6685,
+  "opaqueFrac": 0.1856
+ },
+ "lay_005": {
+  "thumb": "data/textures/river_thumbs/lay_005.webp",
+  "bytes": 1322,
+  "meanSat": 0.4313,
+  "opaqueFrac": 0.0045
+ },
+ "lay_006": {
+  "thumb": "data/textures/river_thumbs/lay_006.webp",
+  "bytes": 4884,
+  "meanSat": 0.6354,
+  "opaqueFrac": 0.4928
+ },
+ "lay_007": {
+  "thumb": "data/textures/river_thumbs/lay_007.webp",
+  "bytes": 3550,
+  "meanSat": 0.2583,
+  "opaqueFrac": 0.3469
+ },
+ "lay_008": {
+  "thumb": "data/textures/river_thumbs/lay_008.webp",
+  "bytes": 4010,
+  "meanSat": 0.2568,
+  "opaqueFrac": 0.3905
+ },
+ "lay_009": {
+  "thumb": "data/textures/river_thumbs/lay_009.webp",
+  "bytes": 2836,
+  "meanSat": 0.4607,
+  "opaqueFrac": 0.1183
+ },
+ "lay_010": {
+  "thumb": "data/textures/river_thumbs/lay_010.webp",
+  "bytes": 3886,
+  "meanSat": 0.1887,
+  "opaqueFrac": 0.3225
+ },
+ "lay_011": {
+  "thumb": "data/textures/river_thumbs/lay_011.webp",
+  "bytes": 3406,
+  "meanSat": 0.3216,
+  "opaqueFrac": 0.2825
+ },
+ "lay_012": {
+  "thumb": "data/textures/river_thumbs/lay_012.webp",
+  "bytes": 3080,
+  "meanSat": 0.3869,
+  "opaqueFrac": 0.2413
+ },
+ "lay_013": {
+  "thumb": "data/textures/river_thumbs/lay_013.webp",
+  "bytes": 3428,
+  "meanSat": 0.3241,
+  "opaqueFrac": 0.2288
+ },
+ "lay_014": {
+  "thumb": "data/textures/river_thumbs/lay_014.webp",
+  "bytes": 3890,
+  "meanSat": 0.1827,
+  "opaqueFrac": 0.4013
+ },
+ "lay_015": {
+  "thumb": "data/textures/river_thumbs/lay_015.webp",
+  "bytes": 3948,
+  "meanSat": 0.2856,
+  "opaqueFrac": 0.339
+ },
+ "lay_016": {
+  "thumb": "data/textures/river_thumbs/lay_016.webp",
+  "bytes": 3720,
+  "meanSat": 0.1819,
+  "opaqueFrac": 0.4152
+ },
+ "lay_017": {
+  "thumb": "data/textures/river_thumbs/lay_017.webp",
+  "bytes": 1164,
+  "meanSat": 0.0086,
+  "opaqueFrac": 0.0048
+ },
+ "lay_018": {
+  "thumb": "data/textures/river_thumbs/lay_018.webp",
+  "bytes": 3176,
+  "meanSat": 0.3599,
+  "opaqueFrac": 0.2001
+ },
+ "lay_019": {
+  "thumb": "data/textures/river_thumbs/lay_019.webp",
+  "bytes": 3078,
+  "meanSat": 0.3586,
+  "opaqueFrac": 0.2559
+ },
+ "lay_020": {
+  "thumb": "data/textures/river_thumbs/lay_020.webp",
+  "bytes": 4456,
+  "meanSat": 0.2468,
+  "opaqueFrac": 0.4498
+ },
+ "lay_021": {
+  "thumb": "data/textures/river_thumbs/lay_021.webp",
+  "bytes": 4188,
+  "meanSat": 0.2605,
+  "opaqueFrac": 0.4093
+ },
+ "lay_022": {
+  "thumb": "data/textures/river_thumbs/lay_022.webp",
+  "bytes": 2940,
+  "meanSat": 0.3318,
+  "opaqueFrac": 0.2555
+ },
+ "lay_023": {
+  "thumb": "data/textures/river_thumbs/lay_023.webp",
+  "bytes": 3726,
+  "meanSat": 0.2702,
+  "opaqueFrac": 0.3132
+ },
+ "lay_024": {
+  "thumb": "data/textures/river_thumbs/lay_024.webp",
+  "bytes": 2680,
+  "meanSat": 0.4909,
+  "opaqueFrac": 0.1546
+ },
+ "lay_025": {
+  "thumb": "data/textures/river_thumbs/lay_025.webp",
+  "bytes": 4134,
+  "meanSat": 0.2533,
+  "opaqueFrac": 0.4343
+ },
+ "lay_026": {
+  "thumb": "data/textures/river_thumbs/lay_026.webp",
+  "bytes": 2720,
+  "meanSat": 0.6284,
+  "opaqueFrac": 0.0266
+ },
+ "lay_027": {
+  "thumb": "data/textures/river_thumbs/lay_027.webp",
+  "bytes": 4062,
+  "meanSat": 0.6331,
+  "opaqueFrac": 0.3979
+ },
+ "lay_028": {
+  "thumb": "data/textures/river_thumbs/lay_028.webp",
+  "bytes": 3664,
+  "meanSat": 0.6196,
+  "opaqueFrac": 0.2219
+ },
+ "lay_029": {
+  "thumb": "data/textures/river_thumbs/lay_029.webp",
+  "bytes": 3844,
+  "meanSat": 0.6317,
+  "opaqueFrac": 0.3123
+ },
+ "tm2_001": {
+  "thumb": "data/textures/river_thumbs/tm2_001.webp",
+  "bytes": 4276,
+  "meanSat": 0.4641,
+  "opaqueFrac": 0.3869
+ },
+ "tm2_002": {
+  "thumb": "data/textures/river_thumbs/tm2_002.webp",
+  "bytes": 3902,
+  "meanSat": 0.8296,
+  "opaqueFrac": 0.1137
+ },
+ "tm2_003": {
+  "thumb": "data/textures/river_thumbs/tm2_003.webp",
+  "bytes": 3902,
+  "meanSat": 0.8296,
+  "opaqueFrac": 0.1137
+ },
+ "tm2_004": {
+  "thumb": "data/textures/river_thumbs/tm2_004.webp",
+  "bytes": 3940,
+  "meanSat": 0.4626,
+  "opaqueFrac": 0.2983
+ },
+ "plane_builtin": {
+  "thumb": "data/textures/river_thumbs/plane_builtin.webp",
+  "bytes": 3224,
+  "meanSat": 0,
+  "opaqueFrac": 0.2577
+ },
+ "log_debarked": {
+  "thumb": "data/textures/river_thumbs/log_debarked.webp",
+  "bytes": 3674,
+  "meanSat": 0.4534,
+  "opaqueFrac": 0.1574
+ },
+ "log_raw": {
+  "thumb": "data/textures/river_thumbs/log_raw.webp",
+  "bytes": 3598,
+  "meanSat": 0.6811,
+  "opaqueFrac": 0.1575
+ },
+ "log_plank": {
+  "thumb": "data/textures/river_thumbs/log_plank.webp",
+  "bytes": 3414,
+  "meanSat": 0.456,
+  "opaqueFrac": 0.1208
+ },
+ "log_short": {
+  "thumb": "data/textures/river_thumbs/log_short.webp",
+  "bytes": 5452,
+  "meanSat": 0.6249,
+  "opaqueFrac": 0.3876
+ },
+ "cargo_box": {
+  "thumb": "data/textures/river_thumbs/cargo_box.webp",
+  "bytes": 6368,
+  "meanSat": 0.7328,
+  "opaqueFrac": 0.8282
+ },
+ "money": {
+  "thumb": "data/textures/river_thumbs/money.webp",
+  "bytes": 4674,
+  "meanSat": 0.9035,
+  "opaqueFrac": 0.2638
+ }
+}

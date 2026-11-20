@@ -1,0 +1,39 @@
+/* Model Lab (owner OPTIMIZE). Tokens from src/app/app.css; every rule is scoped under .ml */
+.ml { position: absolute; inset: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px; min-height: 0; background: var(--bg-0); }
+.ml-list, .ml-side { display: flex; flex-direction: column; min-height: 0; padding: 10px; background: var(--bg-1); gap: 8px; }
+.ml-list { border-right: 1px solid var(--line); }
+.ml-side { border-left: 1px solid var(--line); overflow: auto; }
+.ml-h { display: flex; align-items: center; gap: 7px; color: var(--acc); }
+.ml-h b { color: var(--tx); }
+.ml-rows { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 3px; }
+.ml-row { display: grid; grid-template-columns: 1fr auto; gap: 1px 6px; text-align: left; padding: 6px 8px; border-radius: var(--r-2); border: 1px solid transparent; background: none; color: var(--tx); cursor: pointer; }
+.ml-row:hover { background: var(--bg-3); }
+.ml-row.on { background: var(--bg-3); border-color: var(--acc); }
+.ml-row-n { font-weight: 600; font-size: 12.5px; }
+.ml-row-m { grid-column: 1; font-size: 11px; color: var(--tx-3); }
+.ml-det { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 600 11px var(--font-mono); padding: 2px 6px; border-radius: 10px; background: var(--bg-4); color: var(--tx-2); }
+.ml-det.low { background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); }
+.ml-tag { font-style: normal; font-size: 10px; margin-left: 6px; padding: 1px 5px; border-radius: 8px; background: color-mix(in srgb, var(--acc-2) 30%, transparent); color: var(--tx); }
+.ml-foot b { color: var(--tx); }
+.ml-view { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.ml-canvas { flex: 1; min-height: 0; position: relative; }
+.ml-canvas canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.ml-load { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 14px; background: var(--bg-3); color: var(--tx-2); font-size: 12px; }
+.ml-load.bad { color: var(--err); }
+.ml-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid var(--line); background: var(--bg-1); }
+.ml-clips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.ml-stat { color: var(--tx-2); font-size: 12px; }
+.ml-side h3 { margin: 0; font-size: 16px; }
+.ml-side p { margin: 0; }
+.ml-sl { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line-2); border-radius: var(--r-2); background: var(--bg-2); }
+.ml-sl input { width: 100%; accent-color: var(--acc); }
+.ml-ticks { display: flex; justify-content: space-between; font: 11px var(--font-mono); color: var(--tx-3); }
+.ml-ticks i { font-style: normal; }
+.ml-ticks i.on { color: var(--acc); font-weight: 700; }
+.ml-tab { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ml-tab th { text-align: left; color: var(--tx-3); font-weight: 500; padding: 4px; }
+.ml-tab td { padding: 5px 4px; border-top: 1px solid var(--line); }
+.ml-tab em { font-style: normal; margin-left: 4px; }
+.ml .good { color: var(--ok); }
+.ml .warmtx { color: var(--warm); }
+.ml-btns { display: flex; gap: 6px; }

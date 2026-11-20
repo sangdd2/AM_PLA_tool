@@ -1,0 +1,326 @@
+{
+  "name": "ThoMoc Studio",
+  "note": "sha256 and bytes of the delivered files. Rebuild: npm ci && npm run build (dist), node tools/make_samples.mjs (samples).",
+  "files": [
+    {
+      "path": "dist/ThoMocStudio.html",
+      "bytes": 9098241,
+      "sha256": "79e1ef97dcbec408f3900e928f9945952498f333a590c3f0dff8a9b1b2fc81c0"
+    },
+    {
+      "path": "samples/PREFLIGHT_base.applovin.md",
+      "bytes": 791,
+      "sha256": "f3f32d8649d454d100e24cc53b18cb6cafd341c3e0ae8e3060e5776e0d28260b"
+    },
+    {
+      "path": "samples/PREFLIGHT_base.generic.md",
+      "bytes": 663,
+      "sha256": "1b8ead8abaf2867b043605351493248c68ae1f4e0178bd5092d25da303e0732a"
+    },
+    {
+      "path": "samples/PREFLIGHT_base.google.md",
+      "bytes": 670,
+      "sha256": "5976a804e0458cada7c10b6204da3792cdc9b7f5c1337a55dd8f5edd4d82f3a0"
+    },
+    {
+      "path": "samples/PREFLIGHT_base.mintegral.md",
+      "bytes": 680,
+      "sha256": "03da5b0abdb485dcc86147818714df6c1e560387059d7db9736a8486b2ed1912"
+    },
+    {
+      "path": "samples/PREFLIGHT_base.unity.md",
+      "bytes": 665,
+      "sha256": "94ad9fc9a98f0025f788f4486ebef79d6e0860f1562c0d66daf88fac744075b5"
+    },
+    {
+      "path": "samples/PREFLIGHT_nhanh.applovin.md",
+      "bytes": 792,
+      "sha256": "33253ee6aa34929ecf89d8fd7019c0085b71d4d43966f35517717b7f58d58b0f"
+    },
+    {
+      "path": "samples/PREFLIGHT_nhanh.generic.md",
+      "bytes": 664,
+      "sha256": "e442b8ac9716d34cc0629229d18d16f6fd635f1ec0462f3d74ef5f2ac6c80007"
+    },
+    {
+      "path": "samples/PREFLIGHT_nhanh.google.md",
+      "bytes": 671,
+      "sha256": "8024277250bac2c8450ccc988e7a140a918777de24e34d7f818c93425117eb79"
+    },
+    {
+      "path": "samples/PREFLIGHT_nhanh.mintegral.md",
+      "bytes": 681,
+      "sha256": "b489c69e998c9ee9eceb3779a5783626b81f2805c30c07858eabfd2b3377f8f3"
+    },
+    {
+      "path": "samples/PREFLIGHT_nhanh.unity.md",
+      "bytes": 666,
+      "sha256": "e95c925cff5b7be1b98f527d18d74b55eefdf0e3f7e36ecb6ce513226f88b46e"
+    },
+    {
+      "path": "samples/SIZES.md",
+      "bytes": 2419,
+      "sha256": "75d137f2d2194387c5940789ee518237c41a457050feda4cc0bee37fe809ab48"
+    },
+    {
+      "path": "samples/play_report.json",
+      "bytes": 11112,
+      "sha256": "60e22f2dd4d2059702537b6d99e93bfa6536bfa0a1a7274c0dbea5fc5b323c64"
+    },
+    {
+      "path": "samples/thomoc_map1_base.applovin.html",
+      "bytes": 2191425,
+      "sha256": "1683f87471a1ccff48bebc0e9b14c8c93ad39be956b5b51e6f6c9978be643367"
+    },
+    {
+      "path": "samples/thomoc_map1_base.generic.html",
+      "bytes": 2191424,
+      "sha256": "24a5fa829f40a774ae1c7c70d1592795e478547f9de8d53cf63f510d26e82327"
+    },
+    {
+      "path": "samples/thomoc_map1_base.google.zip",
+      "bytes": 1762052,
+      "sha256": "669a6e8bfed3dd7a84e2bc11404b0b8f63e76ab34d35e7b0441c58c09a307d4f"
+    },
+    {
+      "path": "samples/thomoc_map1_base.mintegral.html",
+      "bytes": 2191661,
+      "sha256": "9d6ce9fdb6a4179c0e02b937e01fca542f176d2c5fcdaff93cee4a24ca62cf45"
+    },
+    {
+      "path": "samples/thomoc_map1_base.unity.html",
+      "bytes": 2191422,
+      "sha256": "a08ce2159dcecb7ffae439a9100f371196edd4d4f5e5c4238f95fbbeca1af972"
+    },
+    {
+      "path": "samples/thomoc_map1_nhanh.applovin.html",
+      "bytes": 2191429,
+      "sha256": "87f583a03f249dc7e0965d2f450db71e44ec3a791d0fdf607a2168fda27d3b22"
+    },
+    {
+      "path": "samples/thomoc_map1_nhanh.generic.html",
+      "bytes": 2191428,
+      "sha256": "3b46b338ddb5631e58b7f270836a9444c380eeb170ddd0c371cc9a6e3a137fdd"
+    },
+    {
+      "path": "samples/thomoc_map1_nhanh.google.zip",
+      "bytes": 1762085,
+      "sha256": "b34a9fef718ff7393c985dab77d4f450b25368a55d61096a93c8d55f9a43e38c"
+    },
+    {
+      "path": "samples/thomoc_map1_nhanh.mintegral.html",
+      "bytes": 2191665,
+      "sha256": "50e42c23356f9f58f9cdeadf034c2198a26a855e1b3d8db9fcf2e034c61aeba5"
+    },
+    {
+      "path": "samples/thomoc_map1_nhanh.unity.html",
+      "bytes": 2191426,
+      "sha256": "1f378c231f2c09abc7782275acf963111839f1a0883eea2ee062cb409c02a4a5"
+    },
+    {
+      "path": "docs/ASSETS.md",
+      "bytes": 4283,
+      "sha256": "084b0b2927a8e5b7d4a6657db2b20f2458024861ba0e6caaadaacaa51ac7a70b"
+    },
+    {
+      "path": "docs/AUDIO.md",
+      "bytes": 7077,
+      "sha256": "8687f4c42ebe65b0b9faca481dd38ebf2b4d11b41915413242cb24a092cda764"
+    },
+    {
+      "path": "docs/CONTRACTS.md",
+      "bytes": 17252,
+      "sha256": "a0c33c01118ac5f6f4f4f75aa0674142353f72b91ef9e1da4f171953599981a3"
+    },
+    {
+      "path": "docs/CONTRACTS_V10.md",
+      "bytes": 3400,
+      "sha256": "d77de5bc01ea84573e20fe0a63bc20cc94fa6d70456a758c3d207162c196347e"
+    },
+    {
+      "path": "docs/CONTRACTS_V11.md",
+      "bytes": 3003,
+      "sha256": "0952acda487894fcba361c03ef5f689e56f30e36af4579c485ad175a5775f120"
+    },
+    {
+      "path": "docs/CONTRACTS_V12.md",
+      "bytes": 7788,
+      "sha256": "56c49f56f705228f64715b07eee27b2710e8b69fdb16af3999573bb04655c611"
+    },
+    {
+      "path": "docs/CONTRACTS_V13.md",
+      "bytes": 5047,
+      "sha256": "f3020f208c0423ce9d60a1b182c09908eb80715401996564be664186aeb14390"
+    },
+    {
+      "path": "docs/CONTRACTS_V14.md",
+      "bytes": 5528,
+      "sha256": "4d2c8c9f19a1dbeeab74e82df854d2777a34dc4865acaf7e4ac63203f4f4df7e"
+    },
+    {
+      "path": "docs/CONTRACTS_V15.md",
+      "bytes": 3890,
+      "sha256": "dcda2f8d4f8b9d2e30ed53bd9193e609a1305b31e32aebef8fa4729e354a2c07"
+    },
+    {
+      "path": "docs/CONTRACTS_V16.md",
+      "bytes": 2905,
+      "sha256": "0ce127bc190058afe794cf02301f17af9a00e005783b8404e92bc3509962256f"
+    },
+    {
+      "path": "docs/CONTRACTS_V17.md",
+      "bytes": 10504,
+      "sha256": "d4a9be541b3541dd663d7ca3ec1ad9253a6e1bedc231afd96b556c2e6432748f"
+    },
+    {
+      "path": "docs/CONTRACTS_V2.md",
+      "bytes": 16778,
+      "sha256": "361489ec80b9b4138c3ed59b816ac88cdf4da071ffee2ae4afd22d269a5a5895"
+    },
+    {
+      "path": "docs/CONTRACTS_V3.md",
+      "bytes": 3545,
+      "sha256": "64fd05b23741637782a0ede4954172894643c616522dc0a5abe5f362262763bd"
+    },
+    {
+      "path": "docs/CONTRACTS_V4.md",
+      "bytes": 7788,
+      "sha256": "43451fc2f7ea6739211a719f70988678ba3e230fef814041ece0a33f70ed52b6"
+    },
+    {
+      "path": "docs/CONTRACTS_V5.md",
+      "bytes": 8337,
+      "sha256": "fed90ef7cdd03f76b8f951ff5400a8d35c221c90d624fc8822471b42b0ab4d5d"
+    },
+    {
+      "path": "docs/CONTRACTS_V6.md",
+      "bytes": 3271,
+      "sha256": "1ffe693673662d97efd985a990728b55ecc5b16971a13ec6aae629f71214f580"
+    },
+    {
+      "path": "docs/CONTRACTS_V7.md",
+      "bytes": 12847,
+      "sha256": "b7f67fcb4c4231c490e5dc74ca87c977a7b12961bf8c878e92f792996968867c"
+    },
+    {
+      "path": "docs/CONTRACTS_V8.md",
+      "bytes": 7351,
+      "sha256": "2c7a1d1da6a7877d9885868042b0f7321d4250f657d01e50bdcec85f1c4562f3"
+    },
+    {
+      "path": "docs/CONTRACTS_V9.md",
+      "bytes": 6210,
+      "sha256": "d970a47ed70c4603d889a8fc71719f0bdc421aced3ed0f59c8c2fead30c2e230"
+    },
+    {
+      "path": "docs/ECONOMY.md",
+      "bytes": 3675,
+      "sha256": "3811003fc71793c674648a5097c7bc647ee282b469eb98cbbfb9da8ba45ab883"
+    },
+    {
+      "path": "docs/EDITOR.md",
+      "bytes": 9922,
+      "sha256": "ffc255e46b2ced4e546cfd354dff5c8f7c73eec9a78c9e77bcfb48e15f4f891a"
+    },
+    {
+      "path": "docs/FX.md",
+      "bytes": 7893,
+      "sha256": "0ab86893ee0588d03a9cefa8c3789498201f0a7f99db61814cff9cae9c7cfd11"
+    },
+    {
+      "path": "docs/FX_PLAN.md",
+      "bytes": 7866,
+      "sha256": "ce1da89c3315cb3c8670f988db30b2b58e19afe211be44ec186d9d25178c750b"
+    },
+    {
+      "path": "docs/GAMEPLAY_REGISTRY.md",
+      "bytes": 8592,
+      "sha256": "41285717aad7052311be2f1246fe742bd260a9f5370275b1cfee03dea5558d6a"
+    },
+    {
+      "path": "docs/INTEGRATE.md",
+      "bytes": 4768,
+      "sha256": "2bafd6c74e5a296da04fb1db1f3aca6d4577d6c355c5ee9e25a61fea56aa5f5b"
+    },
+    {
+      "path": "docs/INTROOUTRO.md",
+      "bytes": 16165,
+      "sha256": "c8cd1fc3bea44ba3cca2498ac246cc1938d0ed8df16be4689ee3823e40bfedb4"
+    },
+    {
+      "path": "docs/NETWORKS.md",
+      "bytes": 16090,
+      "sha256": "c761ffad1cd089c0431b5f1c5fa21ef8ebb3d67c2ab791b35c1a21870058e1c1"
+    },
+    {
+      "path": "docs/NETWORKS_UI.md",
+      "bytes": 9675,
+      "sha256": "df7c935053f490c339a3f20a39176b01b061d6385d37b7fc5adf6f1314e1a435"
+    },
+    {
+      "path": "docs/OPTIMIZE.md",
+      "bytes": 7541,
+      "sha256": "72ff80e490a505618c9319bbe1a27807fbe10fb1e6fca29dded0dfe0547875b6"
+    },
+    {
+      "path": "docs/RULES.md",
+      "bytes": 8511,
+      "sha256": "b37adb98185d6f7afa686f11d70312a604b46da9a203efe02a191e376d283c51"
+    },
+    {
+      "path": "docs/RUNTIME.md",
+      "bytes": 13971,
+      "sha256": "4fd55a47d84fd3a6daa5c2792c4a2a9dea58eea42632db19b75025ca328f621a"
+    },
+    {
+      "path": "docs/SCENE.md",
+      "bytes": 8324,
+      "sha256": "061dd638796878863bd6ff5cf51b11d52574ded7e8aa2b632f1250f9456d666f"
+    },
+    {
+      "path": "docs/SCENE_EDITOR.md",
+      "bytes": 12242,
+      "sha256": "c8f245733ac7a06fe2d98f6929eeece432c4721641453f52d5b66136801a571e"
+    },
+    {
+      "path": "docs/SHELL.md",
+      "bytes": 8771,
+      "sha256": "ab6127f2716ef12ac8a51f7bc0c323b3583922485fc554057fed466c714b9046"
+    },
+    {
+      "path": "docs/SIM.md",
+      "bytes": 10822,
+      "sha256": "84b7c628f68374a774200cb24ff4c532b55ae4da5c9a4cdb5c76657123e17883"
+    },
+    {
+      "path": "docs/UI.md",
+      "bytes": 30342,
+      "sha256": "081c38eb48ca9dc9aac558ab9f6942436b87763dc6cac75ac86f88c594ab30fd"
+    },
+    {
+      "path": "docs/UI_ASSETS.md",
+      "bytes": 9064,
+      "sha256": "60e14652cbd972768cf543036e686ca04ce7d8b52292be76c5a5ec1134779a3f"
+    },
+    {
+      "path": "docs/VIEW.md",
+      "bytes": 8876,
+      "sha256": "bea0dc175c3cd8f752fd680f404cf095f904433c35891021f448edb6b5f15338"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3986,
+      "sha256": "2e6545b25c50cfa809a7a7306caa827a1a692dd4611254b280ccfea439c674cd"
+    },
+    {
+      "path": "NOTES.md",
+      "bytes": 4706,
+      "sha256": "aac17c343e129ccc9cb60b8e9950ea9576ce81bdd1cd903890150b19561317da"
+    },
+    {
+      "path": "source/ThoMocStudio_source.zip",
+      "bytes": 5917376,
+      "sha256": "224d83cb1805e1b22a70dea8bf46b9ef35e4e1aadb4d5573f1df4e4be098af7d"
+    }
+  ]
+}

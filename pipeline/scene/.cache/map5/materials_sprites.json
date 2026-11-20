@@ -1,0 +1,1695 @@
+{
+ "generated": "2026-10-19T08:34:08.551Z",
+ "note": "Colors are Unity linear-or-gamma values as stored (_Color). Textures are shipped as data/textures/*.webp (see pipeline/assets/convert_textures.mjs). Shader class: lit = Lambert/Standard, unlit, transparent (Mode 2/3 or blended). Match GLB material by name.",
+ "materials": [
+  {
+   "name": "M_Wood",
+   "unity": "Assets/Material/M_Wood.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/T_Wood.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_wood.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 2,
+    "meshes": [
+     "3D/Wood.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Grey",
+   "unity": "Assets/_Game/Art/Material/Grey.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#bcaf66",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     ""
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#bcaf66",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Grey 3",
+   "unity": "Assets/_Game/Art/Material/Grey 3.mat",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#848484",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     ""
+    ]
+   },
+   "shading": {
+    "shader": "builtin:46",
+    "color": "#848484",
+    "map": false,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "M_Color 3",
+   "unity": "Assets/_Game/Art/Material/M_Color 3.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 5,
+    "instances": 38,
+    "meshes": [
+     "3D/Assets_Map.fbx",
+     "_Game/Art/Mesh/Lumber/Layout_Level0.fbx",
+     "_Game/Art/Mesh/Assets_Map.fbx",
+     "_Game/Art/Mesh/Assets_Map_2.fbx",
+     "_Game/Art/Mesh/RoadTest.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "pack_texture_base",
+   "unity": "Assets/Anim & VFX/Materials/pack_texture_base.mat",
+   "shader": "builtin:10720",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Anim & VFX/Texture/pack_texture_base.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/pack_texture_base.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10720",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "$",
+   "unity": "Assets/Anim & VFX/Materials/$.mat",
+   "shader": "builtin:10720",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Anim & VFX/Texture/$.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/tex.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10720",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "Zone_helicopter",
+   "unity": "Assets/Anim & VFX/Materials/Zone_helicopter.mat",
+   "shader": "Assets/Anim & VFX/Shader/Thrust.shader",
+   "shaderClass": "transparent",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/RPG/ThrustEffect_FinalSoft_CustomData_UV2_LengthFade_Instanced",
+    "color": "#ffffff",
+    "map": false,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "wind_helicopter",
+   "unity": "Assets/Anim & VFX/Materials/wind_helicopter.mat",
+   "shader": "Assets/Anim & VFX/Shader/Thrust.shader",
+   "shaderClass": "transparent",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/RPG/ThrustEffect_FinalSoft_CustomData_UV2_LengthFade_Instanced",
+    "color": "#ffffff",
+    "map": false,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "M_Helicopter",
+   "unity": "Assets/_Game/Art/Model/Material/M_Helicopter.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Helicopter.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_helicopter.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Terrain_Lumber1",
+   "unity": "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber1.mat",
+   "shader": "Assets/_Game/Art/Shader/Terrain4details.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ada755",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/Lumber/T_Mask1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_terrain_lumber1_baked.webp",
+    "baked": "terrain colour layers lerped by _Mask in linear space"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Horus/Terrain with 4 detail layers",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Grey 7",
+   "unity": "Assets/_Game/Art/Material/Grey 7.mat",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#e7e684",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:46",
+    "color": "#e7e684",
+    "map": false,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "M_Roadline 1",
+   "unity": "Assets/_Game/Art/Material/Lumber/M_Roadline 1.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#bebd64",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#bebd64",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Wood",
+   "unity": "Assets/_Game/Art/Material/Lumber/M_Wood.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/Lumber/T_Wood.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_wood.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Terrain_Lumber1 1",
+   "unity": "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber1 1.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ebc27b",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#ebc27b",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Grey 4",
+   "unity": "Assets/_Game/Art/Material/Grey 4.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#5b5b5b",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#5b5b5b",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_road_2",
+   "unity": "Assets/_Game/Art/Material/M_road_2.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_road_2.png",
+    "tiling": [
+     2,
+     2
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_road_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Blick",
+   "unity": "Assets/RoadsideVFX/Materials/Blick.mat",
+   "shader": "Assets/RoadsideVFX/Shaders/Particle.shader",
+   "shaderClass": "transparent",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/RoadsideVFX/Textures/Blick_b5b27ab1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/blick_b5b27ab1.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "RoadsideVFX/Particle",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "M_Color 3",
+   "unity": "Assets/Material/M_Color 3.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Character",
+   "unity": "Assets/Material/M_Character.mat",
+   "shader": "Assets/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "3D/MC_Worker/AXE1.mesh"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "UICutable",
+   "unity": "Assets/_FrameWork/Scripts/Tutorial/Mat/UICutable.mat",
+   "shader": "builtin:10770",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10770",
+    "color": "#ffffff",
+    "map": false,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "MUSEOSANSROUNDED-1000 Atlas Material Outline black",
+   "unity": "Assets/_FindNMerge/Font/MUSEOSANSROUNDED-1000 Atlas Material Outline black.mat",
+   "shader": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+   "shaderClass": "transparent",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": null,
+   "shading": {
+    "shader": "TextMeshPro/Distance Field",
+    "color": "#ffffff",
+    "map": false,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "M_ground_1",
+   "unity": "Assets/Material/M_ground_1.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/T_ground_1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_ground_1.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Grey 2",
+   "unity": "Assets/Material/Grey 2.mat",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#8e8e8e",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 2,
+    "meshes": [
+     "3D/Asset_Slot.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:46",
+    "color": "#8e8e8e",
+    "map": false,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "M_ConveyorBelt",
+   "unity": "Assets/_Game/Art/Material/M_ConveyorBelt.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/Lumber/T_ConveyorBelt.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_conveyorbelt.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "Default-Material",
+   "unity": "Resources/unity_builtin_extra/Default-Material",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": null,
+   "shading": {
+    "kind": "standard",
+    "shader": "builtin:46",
+    "color": "#ffffff",
+    "map": false,
+    "metallic": 0,
+    "smoothness": 0.5
+   }
+  },
+  {
+   "name": "CR 1",
+   "unity": "Assets/Creative/Asset_new.fbx (embedded 1)",
+   "shader": "embedded",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#cccccc",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {},
+   "shading": {
+    "shader": "embedded",
+    "color": "#cccccc",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "CR 4",
+   "unity": "Assets/Creative/Asset_new.fbx (embedded 4)",
+   "shader": "embedded",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#808080",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {},
+   "shading": {
+    "shader": "embedded",
+    "color": "#808080",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Terrain_Lumber2",
+   "unity": "Assets/_Game/Art/Material/Lumber/M_Terrain_Lumber2.mat",
+   "shader": "builtin:standard",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#85a43f",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 0,
+    "instances": 0,
+    "meshes": [
+     "Assets/_Game/Art/Mesh/Lumber/Layout_Level1.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:standard",
+    "color": "#85a43f",
+    "map": false,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "Warter",
+   "unity": "Assets/_Game/Art/Material/Warter.mat",
+   "shader": "builtin:standard",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#3f65bc",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 0,
+    "instances": 0,
+    "meshes": [
+     "Assets/_Game/Art/Mesh/Lumber/Layout_Level1.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:standard",
+    "color": "#3f65bc",
+    "map": false,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "Material",
+   "riverOnly": true,
+   "unity": "Assets/_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv3.fbx (embedded Material)",
+   "shader": "builtin:46",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 8,
+    "instances": 8,
+    "meshes": [
+     "_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv3.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:46",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "standard",
+    "metallic": 0,
+    "smoothness": 0
+   }
+  },
+  {
+   "name": "M_road_3",
+   "unity": "Assets/_Game/Art/Material/M_road_3.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#cfe9f5",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_road_2.png",
+    "tiling": [
+     2,
+     2
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_road_2.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "_Game/Art/Mesh/Lumber/Layout_Level1.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#cfe9f5",
+    "map": true,
+    "kind": "lambert"
+   },
+   "source": "SCENE-R7: runtime dump, BezierCurve.011 (lay_005) renders M_road_3 (_Color 0.812,0.915,0.962, T_road_2 tiling 2x2). VIEW-R7: colour kept (a darker tint gave no gain in the asphalt check, docs/RIVER_RUNTIME.md Round 7). ROAD-R7: the road mesh was turned 180 deg (fixed in the GLB, pipeline/scene/river_layout_raw.mjs); with the neutral river light the road reads 89,113,115 vs Unity 88,111,114 (Pos_1 portrait, docs/RIVER_PARITY.md). Colour unchanged"
+  },
+  {
+   "name": "M_Money",
+   "unity": "Assets/Creative/M_Money.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Creative/thumb-Image_0.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/thumb_image_0.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 10,
+    "meshes": [
+     "Creative/Money.fbx"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "sprite:New Parking Slot 1",
+   "unity": "Assets/Texture/UI/New Parking Slot 1.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/UI/New Parking Slot 1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_new_parking_slot_1.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:Rectangle 94",
+   "unity": "Assets/Texture/UI/Rectangle 94.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/UI/Rectangle 94.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_rectangle_94.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:lock",
+   "unity": "Assets/Texture/UI/lock.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Texture/UI/lock.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_lock.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  },
+  {
+   "name": "sprite:BillBoard_01",
+   "unity": "Assets/_Game/Art/Texture/BillBoard_01.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/BillBoard_01.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_billboard_01.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
+  }
+ ],
+ "glbMaterialMap": {
+  "log_wood": {
+   "*": "M_Wood"
+  },
+  "tree_props_a": {
+   "*": "M_Color 3"
+  },
+  "tree_props_m2": {
+   "*": "M_Color 3"
+  },
+  "slot_asset": {
+   "*": "Grey"
+  },
+  "slot_pad": {
+   "*": "M_ground_1"
+  },
+  "sawmill_layout": {
+   "color3": "M_Color 3",
+   "color3.001": "M_Color 3",
+   "Material.004": "M_Terrain_Lumber1 1",
+   "Material.001": "M_Terrain_Lumber1",
+   "Wood": "M_Wood",
+   "*": null
+  },
+  "sawmill_m1_machine": {
+   "Conveyor": "M_ConveyorBelt",
+   "*": "M_Color 3"
+  },
+  "cutting_machine": {
+   "Conveyor": "M_ConveyorBelt",
+   "*": "M_Color 3"
+  },
+  "sawmill_m1_building": {
+   "Wood.001": "M_Wood",
+   "*": "M_Color 3"
+  },
+  "sawmill_m1_building_break": {
+   "*": "M_Color 3",
+   "Slot.001": "Default-Material",
+   "Material.004": "Default-Material",
+   "Slot.005": "Default-Material"
+  },
+  "cutting_building": {
+   "*": "M_Color 3"
+  },
+  "cutting_building_break": {
+   "*": "M_Color 3",
+   "Material.008": "Default-Material",
+   "Slot.007": "Default-Material"
+  },
+  "forklift": {
+   "*": "M_Color 3"
+  },
+  "truck_1": {
+   "*": "M_Color 3"
+  },
+  "truck_2": {
+   "*": "M_Color 3"
+  },
+  "truck_3": {
+   "*": "M_Color 3"
+  },
+  "logger": {
+   "Material": "M_Character",
+   "*": "M_Color 3"
+  },
+  "helicopter": {
+   "*": "M_Helicopter"
+  },
+  "road_test": {
+   "*": null
+  },
+  "glow_column": {
+   "*": null
+  },
+  "axe1": {
+   "*": "M_Character"
+  },
+  "machine_chipping_m2_lv1": {
+   "*": "M_Color 3"
+  },
+  "machine_chipping_m2_lv2": {
+   "*": "M_Color 3"
+  },
+  "machine_chipping_m2_lv3": {
+   "*": "M_Color 3"
+  },
+  "machine_debarking_yard_m1": {
+   "*": "M_Color 3"
+  },
+  "cr_001": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_002": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_003": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_004": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_005": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_006": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_007": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_008": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_009": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_010": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_011": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_012": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_013": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_014": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_015": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_016": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_017": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_018": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_019": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_020": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_021": {
+   "1": "CR 1",
+   "*": null
+  },
+  "cr_022": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_023": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_024": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_025": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_026": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_027": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_028": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_029": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_030": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_031": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_032": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_033": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_034": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_035": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_036": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_037": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_038": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_039": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_040": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_041": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_042": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_043": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_044": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_045": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_046": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_047": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_048": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_049": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_050": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_051": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_052": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_053": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_054": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_055": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_056": {
+   "4": "CR 4",
+   "*": null
+  },
+  "cr_057": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_058": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_059": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_060": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_061": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_062": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_063": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_064": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_065": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_066": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_067": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_068": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_069": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_070": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_071": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_072": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_073": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_074": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_075": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_076": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_077": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_078": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_079": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_080": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_081": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_082": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_083": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_084": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_085": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_086": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_087": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_088": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_089": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_090": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_091": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_092": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_093": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_094": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_095": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_096": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_097": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_098": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_099": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_100": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_101": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_102": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_103": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_104": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_105": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_106": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_107": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_108": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "cr_109": {
+   "*": null,
+   "Material.001": "M_Color 3"
+  },
+  "tp_001": {
+   "*": "M_Color 3"
+  },
+  "tp_002": {
+   "*": "M_Color 3"
+  },
+  "tp_003": {
+   "*": "M_Color 3"
+  },
+  "tp_004": {
+   "*": "M_Color 3"
+  },
+  "tp_005": {
+   "*": "M_Color 3"
+  },
+  "tp_006": {
+   "*": "M_Color 3"
+  },
+  "tp_007": {
+   "*": "M_Color 3"
+  },
+  "tp_008": {
+   "*": "M_Color 3"
+  },
+  "tp_009": {
+   "*": "M_Color 3"
+  },
+  "tp_010": {
+   "*": "M_Color 3"
+  },
+  "tp_011": {
+   "*": "M_Color 3"
+  },
+  "tp_012": {
+   "*": "M_Color 3"
+  },
+  "tp_013": {
+   "*": "M_Color 3"
+  },
+  "tp_014": {
+   "*": "M_Color 3"
+  },
+  "tp_015": {
+   "*": "M_Color 3"
+  },
+  "tp_016": {
+   "*": "M_Color 3"
+  },
+  "tp_017": {
+   "*": "M_Color 3"
+  },
+  "tp_018": {
+   "*": "M_Color 3"
+  },
+  "tp_019": {
+   "*": "M_Color 3"
+  },
+  "tp_020": {
+   "*": "M_Color 3"
+  },
+  "tp_021": {
+   "*": "M_Color 3"
+  },
+  "tp_022": {
+   "*": "M_Color 3"
+  },
+  "tp_023": {
+   "*": "M_Color 3"
+  },
+  "tp_024": {
+   "*": "M_Color 3"
+  },
+  "tp_025": {
+   "*": "M_Color 3"
+  },
+  "tp_026": {
+   "*": "M_Color 3"
+  },
+  "tp_027": {
+   "*": "M_Color 3"
+  },
+  "tp_028": {
+   "*": "M_Color 3"
+  },
+  "tp_029": {
+   "*": "M_Color 3"
+  },
+  "tp_030": {
+   "*": "M_Color 3"
+  },
+  "tp_031": {
+   "*": "M_Color 3"
+  },
+  "tp_032": {
+   "*": "M_Color 3"
+  },
+  "tp_033": {
+   "*": "M_Color 3"
+  },
+  "tp_034": {
+   "*": "M_Color 3"
+  },
+  "tp_035": {
+   "*": "M_Color 3"
+  },
+  "tp_036": {
+   "*": "M_Color 3"
+  },
+  "tp_037": {
+   "*": "M_Color 3"
+  },
+  "river_slot": {
+   "*": "Grey"
+  },
+  "Slot": {
+   "Grey": "Grey",
+   "M_Color 3": "M_Color 3",
+   "*": "Grey"
+  },
+  "lay_001": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_002": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_003": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_004": {
+   "*": "Warter"
+  },
+  "lay_005": {
+   "*": "M_road_3"
+  },
+  "lay_006": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_007": {
+   "*": "M_Color 3"
+  },
+  "lay_008": {
+   "*": "M_Color 3"
+  },
+  "lay_009": {
+   "*": "M_Color 3"
+  },
+  "lay_010": {
+   "*": "M_Color 3"
+  },
+  "lay_011": {
+   "*": "M_Color 3"
+  },
+  "lay_012": {
+   "*": "M_Color 3"
+  },
+  "lay_013": {
+   "*": "M_Color 3"
+  },
+  "lay_014": {
+   "*": "M_Color 3"
+  },
+  "lay_015": {
+   "*": "M_Color 3"
+  },
+  "lay_016": {
+   "*": "M_Color 3"
+  },
+  "lay_017": {
+   "*": "M_Color 3"
+  },
+  "lay_018": {
+   "*": "M_Color 3"
+  },
+  "lay_019": {
+   "*": "M_Color 3"
+  },
+  "lay_020": {
+   "*": "M_Color 3"
+  },
+  "lay_021": {
+   "*": "M_Color 3"
+  },
+  "lay_022": {
+   "*": "M_Color 3"
+  },
+  "lay_023": {
+   "*": "M_Color 3"
+  },
+  "lay_024": {
+   "*": "M_Color 3"
+  },
+  "lay_025": {
+   "*": "M_Color 3"
+  },
+  "lay_026": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_027": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_028": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "lay_029": {
+   "*": "M_Terrain_Lumber2"
+  },
+  "tm2_001": {
+   "*": "M_Color 3"
+  },
+  "tm2_002": {
+   "*": "M_Color 3"
+  },
+  "tm2_003": {
+   "*": "M_Color 3"
+  },
+  "tm2_004": {
+   "*": "M_Color 3"
+  },
+  "plane_builtin": {
+   "*": "Grey 2"
+  },
+  "slot_corners": {
+   "color3": "M_Color 3",
+   "*": "M_Color 3"
+  },
+  "conv_frame": {
+   "*": "M_Color 3"
+  },
+  "sawmill_m1_lv3": {
+   "Conveyor": "M_ConveyorBelt",
+   "*": "M_Color 3"
+  },
+  "cutting_m1_lv3": {
+   "Conveyor": "M_ConveyorBelt",
+   "*": "M_Color 3"
+  },
+  "cargo_box": {
+   "color3": "M_Color 3",
+   "*": "M_Color 3"
+  },
+  "money": {
+   "Material.003": "M_Money",
+   "*": "M_Money"
+  }
+ },
+ "glbFlatNodes": [
+  "sawmill_m1_building_break|Cube026",
+  "cutting_building_break|Cube024"
+ ]
+}

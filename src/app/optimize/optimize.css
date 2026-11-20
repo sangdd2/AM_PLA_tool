@@ -1,0 +1,73 @@
+/* Tối ưu tab + shared help bubble + tour (owner OPTIMIZE). Tokens from src/app/app.css. */
+.op-help { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-left: 5px; border-radius: 50%; font: 700 10px var(--font-ui); color: var(--bg-0); background: var(--tx-3); cursor: help; position: relative; vertical-align: middle; flex: none; }
+.op-help:hover, .op-help:focus { background: var(--acc); outline: none; }
+.op-help:hover::after, .op-help:focus::after { content: attr(data-tip); position: absolute; z-index: 50; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); width: max-content; max-width: 260px; padding: 7px 10px; border-radius: var(--r-2); background: var(--bg-4); color: var(--tx); font: 400 12px/1.4 var(--font-ui); box-shadow: var(--sh-2); white-space: normal; text-align: left; }
+
+.op { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; background: var(--bg-0); }
+.op-top { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg-1); flex: none; }
+.op-title { display: flex; align-items: center; gap: 9px; color: var(--acc); }
+.op-title h2 { margin: 0; font-size: 16px; color: var(--tx); }
+.op-title p { margin: 0; }
+.op-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 10px; padding: 10px; overflow: auto; }
+.op-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.op-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.op-preset { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 12px; border-radius: var(--r-3); border: 1px solid var(--line-2); background: var(--bg-2); color: var(--tx); cursor: pointer; transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.op-preset:hover { border-color: var(--line-3); transform: translateY(-1px); }
+.op-preset.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 10%, var(--bg-2)); box-shadow: 0 0 0 1px var(--acc) inset; }
+.op-preset-n { font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.op-preset-n em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 9px; background: var(--acc); color: var(--bg-0); }
+.op-preset-d { color: var(--tx-2); }
+.op-preset-b { font-size: 15px; font-weight: 700; color: var(--acc); }
+.op-preset-b small { font-size: 11px; color: var(--tx-3); font-weight: 500; }
+.op-card { padding: 10px 12px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--bg-1); }
+.op-card-h { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+.op-card h3 { margin: 0; font-size: 13.5px; }
+.op-card h4 { margin: 10px 0 4px; font-size: 12px; color: var(--tx-2); font-weight: 600; }
+.op-busy { color: var(--warm); }
+.op-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; flex-wrap: wrap; }
+.op-row-l { width: 120px; color: var(--tx-2); display: inline-flex; align-items: center; }
+.op .seg button small { display: block; font-size: 9.5px; color: var(--tx-3); font-weight: 400; }
+.op .seg button { line-height: 1.15; padding-top: 3px; padding-bottom: 3px; height: auto; }
+.op-sbar { display: grid; grid-template-columns: 70px minmax(0, 1fr) 76px; align-items: center; gap: 8px; margin: 4px 0; }
+.op-sbar-l { color: var(--tx-2); font-size: 12px; }
+.op-sbar-b { position: relative; height: 16px; border-radius: 5px; background: var(--bg-4); display: flex; overflow: visible; }
+.op-sbar-b i { display: block; height: 100%; }
+.op-sbar-b i:first-child { border-radius: 5px 0 0 5px; }
+.op-sbar-v { font-size: 12px; text-align: right; }
+.op-lim { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--err); opacity: .8; }
+.op-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--tx-2); margin-top: 6px; }
+.op-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+.op-legend b { color: var(--tx); font-weight: 600; }
+.op-legend em { font-style: normal; }
+.op .good { color: var(--ok); }
+.op .bad { color: var(--err); }
+.op-nets { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 3px 16px; }
+.op-net { display: grid; grid-template-columns: 112px minmax(60px, 1fr) 150px 44px; align-items: center; gap: 8px; font-size: 12px; }
+.op-net-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.op-net-b { position: relative; height: 8px; border-radius: 4px; background: var(--bg-4); }
+.op-net-b i { display: block; height: 100%; border-radius: 4px; background: var(--ok); }
+.op-net.warn .op-net-b i { background: var(--warm); }
+.op-net.over .op-net-b i { background: var(--err); }
+.op-net-v { text-align: right; color: var(--tx-2); }
+.op-net-v em { font-style: normal; color: var(--tx); }
+.op-pv { display: flex; flex-direction: column; min-height: 320px; }
+.op-pv-host { position: relative; flex: 1; min-height: 280px; border-radius: var(--r-2); overflow: hidden; background: #000; aspect-ratio: 9 / 16; max-height: 100%; }
+
+/* tour (start.jsx onboarding) */
+.tour-spot { position: fixed; z-index: 9000; border-radius: 10px; box-shadow: 0 0 0 9999px rgb(4 6 12 / .72), 0 0 0 3px var(--acc); pointer-events: none; transition: all .3s var(--ease); }
+.tour-card { position: fixed; z-index: 9001; width: 320px; padding: 14px 16px; border-radius: var(--r-3); background: var(--bg-3); border: 1px solid var(--line-3); color: var(--tx); box-shadow: var(--sh-3); transition: top .3s var(--ease), left .3s var(--ease); }
+.tour-card h3 { margin: 0 0 6px; font-size: 15px; }
+.tour-card p { margin: 0 0 10px; color: var(--tx-2); font-size: 13px; line-height: 1.45; }
+.tour-card footer { display: flex; align-items: center; gap: 8px; }
+.tour-dots { display: flex; gap: 5px; margin-right: auto; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-3); }
+.tour-dots i.on { background: var(--acc); }
+
+/* start page additions (start.jsx) */
+.st-hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.st-hero-cta .btn { height: 40px; padding: 0 18px; font-size: 14px; }
+.st-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.st-step { padding: 12px; border-radius: var(--r-3); background: var(--bg-2); border: 1px solid var(--line-2); }
+.st-step b { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 50%; background: var(--acc); color: var(--bg-0); margin-right: 8px; font-size: 12px; }
+.st-step strong { font-size: 13.5px; }
+.st-step p { margin: 6px 0 0; color: var(--tx-2); font-size: 12.5px; line-height: 1.4; }

@@ -1,0 +1,225 @@
+{
+ "generated": "from river_inventory.mjs + glb_inspect.mjs measurements; positions in GLB space (meters)",
+ "machines": {
+  "machine_chipping_m2_lv1": {
+   "anchors": [
+    {
+     "name": "input_hopper",
+     "pos": [
+      0,
+      2.26,
+      2.56
+     ],
+     "confidence": "low",
+     "evidence": "node mang (box at z 1.5..3.6, y 1.2..3.3)"
+    },
+    {
+     "name": "output_spout",
+     "pos": [
+      0,
+      4,
+      -4
+     ],
+     "confidence": "low",
+     "evidence": "node voi (spout z -5.4..-2.6, top y 4.42)"
+    }
+   ],
+   "notes": "lv1 chipper: mouth box = mang, spout = voi"
+  },
+  "machine_chipping_m2_lv2": {
+   "anchors": [
+    {
+     "name": "input_hopper",
+     "pos": [
+      0,
+      2.26,
+      2.56
+     ],
+     "confidence": "low",
+     "evidence": "node mang (box at z 1.5..3.6, y 1.2..3.3)"
+    },
+    {
+     "name": "output_spout",
+     "pos": [
+      0,
+      4,
+      -4
+     ],
+     "confidence": "low",
+     "evidence": "node voi (spout z -5.4..-2.6, top y 4.42)"
+    }
+   ],
+   "notes": "lv2 adds second spout voi001/voi002 and can_gat"
+  },
+  "machine_chipping_m2_lv3": {
+   "anchors": [
+    {
+     "name": "input_hopper",
+     "pos": [
+      0,
+      2.26,
+      2.56
+     ],
+     "confidence": "low",
+     "evidence": "node mang (box at z 1.5..3.6, y 1.2..3.3)"
+    },
+    {
+     "name": "output_spout",
+     "pos": [
+      0,
+      4,
+      -4
+     ],
+     "confidence": "low",
+     "evidence": "node voi (spout z -5.4..-2.6, top y 4.42)"
+    }
+   ],
+   "notes": "lv3 adds third spout voi003..005 and handrails"
+  },
+  "machine_debarking_yard_m1": {
+   "anchors": [
+    {
+     "name": "input_roll_start",
+     "pos": [
+      0,
+      0.9,
+      -3.58
+     ],
+     "confidence": "low",
+     "evidence": "ConveyorRoll rows z -3.58..-0.41 (lv1 rolls start at -z)"
+    },
+    {
+     "name": "output_roll_end",
+     "pos": [
+      0,
+      0.9,
+      3.59
+     ],
+     "confidence": "low",
+     "evidence": "ConveyorRoll rows up to z +3.59"
+    },
+    {
+     "name": "knife_centre",
+     "pos": [
+      0,
+      1.5,
+      1.35
+     ],
+     "confidence": "medium",
+     "evidence": "Dao knives at z 0.5..2.2, y 0.9..2.9"
+    }
+   ],
+   "variants": {
+    "lv1": [
+     "ConveyorRoll009",
+     "ConveyorRoll010",
+     "ConveyorRoll011",
+     "ConveyorRoll012",
+     "ConveyorRoll013",
+     "ConveyorRoll014",
+     "ConveyorRoll015",
+     "Cube016",
+     "Cube022",
+     "Dao009"
+    ],
+    "lv2": [
+     "Can gat003",
+     "ConveyorRoll016",
+     "ConveyorRoll017",
+     "ConveyorRoll018",
+     "ConveyorRoll019",
+     "ConveyorRoll020",
+     "ConveyorRoll021",
+     "ConveyorRoll022",
+     "Cube017",
+     "Cube018",
+     "Cube095",
+     "Dao010",
+     "Dao011"
+    ],
+    "lv3": [
+     "Can gat004",
+     "ConveyorRoll023",
+     "ConveyorRoll024",
+     "ConveyorRoll025",
+     "ConveyorRoll026",
+     "ConveyorRoll027",
+     "ConveyorRoll028",
+     "ConveyorRoll029",
+     "Cube019",
+     "Cube020",
+     "Cube021",
+     "Cube023",
+     "Cube135",
+     "Dao012",
+     "Dao013",
+     "Dao014"
+    ]
+   }
+  }
+ },
+ "variantNodes": {
+  "sawmill_m1_machine": {
+   "lv1": [
+    "Can gat",
+    "Conveyor006",
+    "ConveyorRoll",
+    "ConveyorRoll001",
+    "ConveyorRoll002",
+    "Cube004",
+    "Cube041",
+    "Dao006"
+   ],
+   "lv2": [
+    "Can gat001",
+    "Conveyor007",
+    "ConveyorRoll003",
+    "ConveyorRoll004",
+    "ConveyorRoll005",
+    "Cube009",
+    "Cube042",
+    "Dao007"
+   ],
+   "lv3": [
+    "Can gat002",
+    "Conveyor008",
+    "ConveyorRoll006",
+    "ConveyorRoll007",
+    "ConveyorRoll008",
+    "Cube011",
+    "Cube062",
+    "Dao008"
+   ]
+  },
+  "cutting_machine": {
+   "lv1": [
+    "Conveyor",
+    "Conveyor001",
+    "Cube010",
+    "Cube012",
+    "Cube029",
+    "Dao"
+   ],
+   "lv2": [
+    "Conveyor002",
+    "Conveyor003",
+    "Cube013",
+    "Cube014",
+    "Cube028",
+    "Cube117",
+    "Dao001",
+    "Dao002"
+   ],
+   "lv3": [
+    "Conveyor004",
+    "Conveyor005",
+    "Cube015",
+    "Cube024",
+    "Cube105",
+    "Dao003",
+    "Dao004",
+    "Dao005"
+   ]
+  }
+ }
+}

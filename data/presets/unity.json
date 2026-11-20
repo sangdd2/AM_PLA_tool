@@ -1,0 +1,79 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "unity",
+  "name": {
+    "vi": "Unity gốc",
+    "en": "Unity original"
+  },
+  "desc": {
+    "vi": "Đúng thời gian của Unity để tham chiếu: PAIntroCamera theo xe Bot1 3 s rồi về camera chơi 1 s (cosine); PAOutroCamera tới outroPoint 1.2 s + giữ 1 s rồi end card (PAEndCardAnimation); hết giờ hiện end card ngay.",
+    "en": "Unity timings for reference: PAIntroCamera follows truck Bot1 for 3 s, then 1 s cosine back to gameplay; PAOutroCamera to outroPoint in 1.2 s + 1 s hold, then the PAEndCardAnimation end card; timeout shows the end card at once."
+  },
+  "look": {
+    "bg": "linear-gradient(160deg,#2a2f3a 0%,#4a5466 100%)",
+    "accent": "#9fb8c8",
+    "icon": "unity"
+  },
+  "intro": {
+    "handover": 4,
+    "skippable": false,
+    "scenes": [
+      {
+        "id": "u_follow",
+        "track": "camera",
+        "kind": "follow",
+        "at": 0,
+        "dur": 3,
+        "target": "truck",
+        "offsetFrom": "introStart",
+        "blend": 0
+      },
+      {
+        "id": "u_back",
+        "track": "camera",
+        "kind": "gameplay",
+        "at": 3,
+        "dur": 1,
+        "ease": "cos"
+      },
+      {
+        "id": "u_hand",
+        "track": "control",
+        "kind": "handover",
+        "at": 4
+      }
+    ]
+  },
+  "outro": {
+    "scenes": [
+      {
+        "id": "u_out",
+        "track": "camera",
+        "kind": "point",
+        "point": "outro",
+        "at": 0,
+        "dur": 2.2,
+        "blend": 1.2,
+        "ease": "cos",
+        "when": "completed"
+      },
+      {
+        "id": "u_endc",
+        "track": "endcard",
+        "kind": "endcard",
+        "at": 2.2,
+        "style": "pop",
+        "when": "completed"
+      },
+      {
+        "id": "u_endt",
+        "track": "endcard",
+        "kind": "endcard",
+        "at": 0,
+        "style": "pop",
+        "when": "timeout"
+      }
+    ]
+  },
+  "strings": {}
+}

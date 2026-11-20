@@ -1,0 +1,47 @@
+/* Docking core. Uses the app.css variables (--bg-*, --line*, --tx*, --acc, --r-*, --sh-*, --font-ui). */
+.dk-host { position: relative; display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--bg-0); color: var(--tx); font-family: var(--font-ui); font-size: 12px; }
+.dk-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dk-centre { flex: 1; min-height: 0; min-width: 0; position: relative; overflow: hidden; }
+.dk-zone { position: relative; display: flex; flex-direction: column; flex: none; background: var(--bg-1); min-width: 0; min-height: 0; }
+.dk-left { border-right: 1px solid var(--line); } .dk-right { border-left: 1px solid var(--line); }
+.dk-top { border-bottom: 1px solid var(--line); } .dk-bottom { border-top: 1px solid var(--line); }
+.dk-head, .dk-whead { display: flex; align-items: center; gap: 2px; height: 28px; flex: none; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 0 4px; }
+.dk-tabs { flex: 1; display: flex; min-width: 0; overflow: hidden; height: 100%; }
+.dk-tab { display: flex; align-items: center; gap: 5px; padding: 0 8px; height: 100%; color: var(--tx-3); cursor: grab; user-select: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+.dk-tab:hover { color: var(--tx-2); background: var(--bg-3); }
+.dk-tab.on { color: var(--tx); border-bottom-color: var(--acc); }
+.dk-tab.drag { opacity: .5; }
+.dk-x { display: none; border: 0; background: none; color: var(--tx-4); cursor: pointer; padding: 0 2px; font-size: 13px; line-height: 1; }
+.dk-tab:hover .dk-x { display: inline; } .dk-x:hover { color: var(--err); }
+.dk-b { border: 0; background: none; color: var(--tx-3); cursor: pointer; min-width: 22px; height: 22px; border-radius: var(--r-1); font-size: 12px; }
+.dk-b:hover { background: var(--bg-4); color: var(--tx); }
+.dk-ic { display: inline-flex; } .dk-tt { overflow: hidden; text-overflow: ellipsis; }
+.dk-body { flex: 1; min-height: 0; overflow: auto; background: var(--bg-1); }
+.dk-err { padding: 8px; color: var(--err); font-family: var(--font-mono); }
+.dk-rail { flex: none; display: flex; gap: 2px; padding: 3px; background: var(--bg-2); }
+.dk-rail.dk-left, .dk-rail.dk-right { flex-direction: column; width: 28px; }
+.dk-rail.dk-top, .dk-rail.dk-bottom { flex-direction: row; height: 28px; }
+.dk-grip { position: absolute; z-index: 5; }
+.dk-grip-left { right: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; }
+.dk-grip-right { left: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; }
+.dk-grip-top { bottom: -3px; left: 0; right: 0; height: 6px; cursor: row-resize; }
+.dk-grip-bottom { top: -3px; left: 0; right: 0; height: 6px; cursor: row-resize; }
+.dk-grip:hover { background: var(--acc); opacity: .4; }
+.dk-win { position: absolute; display: flex; flex-direction: column; background: var(--bg-1); border: 1px solid var(--line-3); border-radius: var(--r-2); box-shadow: var(--sh-3); overflow: hidden; }
+.dk-win.pip { border-color: var(--acc); box-shadow: var(--sh-2); }
+.dk-win.drag { pointer-events: none; opacity: .85; }
+.dk-whead .dk-tt { flex: 1; padding-left: 6px; cursor: move; }
+.dk-whead { cursor: move; user-select: none; }
+.dk-size { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--line-3) 50%); }
+.dk-max { position: absolute; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: var(--bg-1); }
+@media (prefers-reduced-motion: no-preference) { .dk-tab, .dk-b { transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); } }
+/* higher-contrast dock headers / tabs */
+.dk-head, .dk-whead { height: 32px; background: var(--bg-3); border-bottom: 1px solid var(--line-2); }
+.dk-tab { color: var(--tx-2); font-size: 12.5px; padding: 0 10px; border-bottom-width: 3px; }
+.dk-tab:hover { color: var(--tx); background: var(--bg-4); }
+.dk-tab.on { color: var(--acc); font-weight: 700; background: var(--bg-1); border-bottom-color: var(--acc); }
+.dk-b { color: var(--tx-2); font-size: 13px; }
+.dk-b:hover { background: var(--bg-4); color: var(--acc); }
+.dk-whead .dk-tt { color: var(--tx); font-weight: 600; }
+.dk-rail { background: var(--bg-3); }
+.dk-rail .dk-b { color: var(--tx); }

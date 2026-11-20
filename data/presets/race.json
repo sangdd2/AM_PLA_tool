@@ -1,0 +1,514 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "race",
+  "name": {
+    "vi": "Đơn hàng gấp!",
+    "en": "Rush order!"
+  },
+  "desc": {
+    "vi": "Bảng đơn 'ĐƠN 600$ TRONG 60s!' rơi xuống, xe tải bóp còi sốt ruột, cắt cảnh nhanh qua thợ đốn → xe nâng → máy cưa theo nhịp 3-2-1-CHẠY. Kết: bảng điểm với sao và tiền.",
+    "en": "An order board drops ('ORDER: $600 IN 60s!'), the truck honks impatiently, punchy cuts logger → forklift → sawmill on a 3-2-1-GO beat. Outro: a scoreboard with stars and cash."
+  },
+  "look": {
+    "bg": "linear-gradient(160deg,#ff5a5a 0%,#ff8a2e 50%,#ffd23a 100%)",
+    "accent": "#ffffff",
+    "icon": "timer"
+  },
+  "intro": {
+    "handover": 1.2,
+    "skippable": true,
+    "scenes": [
+      {
+        "id": "r_cam1",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0,
+        "dur": 0.45,
+        "target": "truck",
+        "zoom": 0.75,
+        "minSize": 5,
+        "blend": 0
+      },
+      {
+        "id": "r_cam2",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0.45,
+        "dur": 0.25,
+        "target": "logger",
+        "minSize": 5,
+        "blend": 0.1,
+        "ease": "outCubic"
+      },
+      {
+        "id": "r_cam3",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0.7,
+        "dur": 0.25,
+        "target": "forklift",
+        "minSize": 5,
+        "blend": 0.1,
+        "ease": "outCubic"
+      },
+      {
+        "id": "r_cam4",
+        "track": "camera",
+        "kind": "shot",
+        "at": 0.95,
+        "dur": 0.3,
+        "target": "sawmill",
+        "minSize": 6,
+        "blend": 0.1,
+        "ease": "outCubic"
+      },
+      {
+        "id": "r_cam5",
+        "track": "camera",
+        "kind": "gameplay",
+        "at": 1.25,
+        "dur": 0.45,
+        "ease": "outCubic"
+      },
+      {
+        "id": "r_shake",
+        "track": "camera",
+        "kind": "shake",
+        "at": 0,
+        "dur": 0.4,
+        "amp": 0.25
+      },
+      {
+        "id": "r_p1",
+        "track": "camera",
+        "kind": "punch",
+        "at": 0.45,
+        "dur": 0.3,
+        "amp": 0.35
+      },
+      {
+        "id": "r_p2",
+        "track": "camera",
+        "kind": "punch",
+        "at": 0.7,
+        "dur": 0.3,
+        "amp": 0.35
+      },
+      {
+        "id": "r_p3",
+        "track": "camera",
+        "kind": "punch",
+        "at": 0.95,
+        "dur": 0.3,
+        "amp": 0.45
+      },
+      {
+        "id": "r_board",
+        "track": "text",
+        "kind": "caption",
+        "at": 0,
+        "dur": 1.55,
+        "text": {
+          "vi": "ĐƠN {goal} TRONG {time}!",
+          "en": "ORDER: {goal} IN {time}!"
+        },
+        "textNoGoal": {
+          "vi": "ĐƠN GẤP! {time}",
+          "en": "RUSH ORDER! {time}"
+        },
+        "pos": "top",
+        "anim": "drop",
+        "bg": "board",
+        "size": 28,
+        "color": "#fff4c2",
+        "stroke": "#4a250a"
+      },
+      {
+        "id": "r_beep",
+        "track": "text",
+        "kind": "caption",
+        "at": 0.05,
+        "dur": 0.55,
+        "text": {
+          "vi": "BÍP BÍP!",
+          "en": "BEEP BEEP!"
+        },
+        "pos": "target",
+        "target": "truck",
+        "anim": "pop",
+        "size": 34,
+        "color": "#ffe14d",
+        "rot": -8
+      },
+      {
+        "id": "r_count",
+        "track": "text",
+        "kind": "countdown",
+        "at": 0.45,
+        "dur": 0.85,
+        "from": 3,
+        "go": {
+          "vi": "CHẠY!",
+          "en": "GO!"
+        },
+        "pos": {
+          "portrait": [
+            0.5,
+            0.72
+          ],
+          "landscape": [
+            0.18,
+            0.62
+          ]
+        },
+        "size": 64,
+        "color": "#ffffff",
+        "stroke": "#c6282b"
+      },
+      {
+        "id": "r_speed",
+        "track": "vfx",
+        "kind": "speedlines",
+        "at": 0.4,
+        "dur": 0.9,
+        "strength": 0.35
+      },
+      {
+        "id": "r_dust",
+        "track": "vfx",
+        "kind": "sawdust",
+        "at": 0.95,
+        "dur": 0.45,
+        "target": "sawmill",
+        "count": 22
+      },
+      {
+        "id": "r_point",
+        "track": "vfx",
+        "kind": "pointer",
+        "at": 1.15,
+        "dur": 1.1,
+        "target": "first"
+      },
+      {
+        "id": "r_honk",
+        "track": "actor",
+        "kind": "truck",
+        "at": 0,
+        "dur": 0.42,
+        "action": "honk",
+        "times": 2
+      },
+      {
+        "id": "r_chop",
+        "track": "actor",
+        "kind": "logger",
+        "at": 0.45,
+        "dur": 0.3,
+        "action": "clip",
+        "clip": "Chopping",
+        "rate": 1.4
+      },
+      {
+        "id": "r_fork",
+        "track": "actor",
+        "kind": "forklift",
+        "at": 0.7,
+        "dur": 0.25,
+        "action": "hop",
+        "times": 1,
+        "height": 0.8
+      },
+      {
+        "id": "r_saw",
+        "track": "actor",
+        "kind": "machine",
+        "at": 0.95,
+        "dur": 0.3,
+        "action": "pulse",
+        "target": "first",
+        "times": 1
+      },
+      {
+        "id": "r_s1",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0,
+        "event": "truck.move",
+        "volume": 0.9
+      },
+      {
+        "id": "r_s2",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.45,
+        "event": "ui.tap"
+      },
+      {
+        "id": "r_s3",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.66,
+        "event": "ui.tap"
+      },
+      {
+        "id": "r_s4",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.88,
+        "event": "ui.tap"
+      },
+      {
+        "id": "r_s5",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 1.1,
+        "event": "unlock"
+      },
+      {
+        "id": "r_hand",
+        "track": "control",
+        "kind": "handover",
+        "at": 1.2
+      }
+    ]
+  },
+  "outro": {
+    "scenes": [
+      {
+        "id": "rc_cam1",
+        "track": "camera",
+        "kind": "point",
+        "point": "outro",
+        "at": 0,
+        "dur": 1.2,
+        "blend": 1.2,
+        "ease": "inOutCubic",
+        "when": "completed"
+      },
+      {
+        "id": "rc_flash",
+        "track": "vfx",
+        "kind": "flash",
+        "at": 0,
+        "dur": 0.25,
+        "strength": 0.5,
+        "when": "completed"
+      },
+      {
+        "id": "rc_honk",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0,
+        "event": "truck.arrive",
+        "volume": 0.8,
+        "when": "completed"
+      },
+      {
+        "id": "rc_conf",
+        "track": "vfx",
+        "kind": "confetti",
+        "at": 0.3,
+        "dur": 2.6,
+        "origin": "top",
+        "count": 80,
+        "when": "completed"
+      },
+      {
+        "id": "rc_txt",
+        "track": "text",
+        "kind": "caption",
+        "at": 0.1,
+        "dur": 1.45,
+        "text": {
+          "vi": "GIAO HÀNG XONG!",
+          "en": "ORDER DELIVERED!"
+        },
+        "pos": "top",
+        "anim": "stamp",
+        "bg": "burst",
+        "size": 34,
+        "color": "#4a1f00",
+        "stroke": "#fff3b0",
+        "when": "completed"
+      },
+      {
+        "id": "rc_stars",
+        "track": "vfx",
+        "kind": "stars",
+        "at": 1.7,
+        "dur": 30,
+        "count": "auto",
+        "when": "completed"
+      },
+      {
+        "id": "rc_s1",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.1,
+        "event": "cash.collect",
+        "when": "completed"
+      },
+      {
+        "id": "rc_s2",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.4,
+        "event": "truck.move",
+        "when": "completed"
+      },
+      {
+        "id": "rc_s3",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 1.75,
+        "event": "unlock.build",
+        "when": "completed"
+      },
+      {
+        "id": "rc_end",
+        "track": "endcard",
+        "kind": "endcard",
+        "at": 1.6,
+        "style": "drop",
+        "countUp": 0.9,
+        "when": "completed",
+        "cash": "earned"
+      },
+      {
+        "id": "rt_shake",
+        "track": "camera",
+        "kind": "shake",
+        "at": 0,
+        "dur": 0.5,
+        "amp": 0.6,
+        "when": "timeout"
+      },
+      {
+        "id": "rt_cam",
+        "track": "camera",
+        "kind": "point",
+        "point": "outro",
+        "at": 0,
+        "dur": 1.2,
+        "blend": 1.2,
+        "ease": "inOutCubic",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_vig",
+        "track": "vfx",
+        "kind": "vignette",
+        "at": 0,
+        "dur": 1.5,
+        "color": "#6a0000",
+        "strength": 0.5,
+        "when": "timeout"
+      },
+      {
+        "id": "rt_txt1",
+        "track": "text",
+        "kind": "caption",
+        "at": 0,
+        "dur": 1.1,
+        "text": {
+          "vi": "HẾT GIỜ!",
+          "en": "TIME'S UP!"
+        },
+        "pos": "top",
+        "anim": "stamp",
+        "bg": "ribbon",
+        "size": 42,
+        "stroke": "#7d1517",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_txt2",
+        "track": "text",
+        "kind": "caption",
+        "at": 0.55,
+        "dur": 1,
+        "text": {
+          "vi": "Nhà máy còn chờ bạn!",
+          "en": "The factory is waiting for you!"
+        },
+        "pos": "bottom",
+        "anim": "slide",
+        "bg": "pill",
+        "size": 22,
+        "when": "timeout"
+      },
+      {
+        "id": "rt_honk",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.2,
+        "event": "truck.arrive",
+        "volume": 0.8,
+        "when": "timeout"
+      },
+      {
+        "id": "rt_beep",
+        "track": "text",
+        "kind": "caption",
+        "at": 0.25,
+        "dur": 1.2,
+        "text": {
+          "vi": "BÍP! BÍP! BÍP!",
+          "en": "BEEP! BEEP! BEEP!"
+        },
+        "pos": "target",
+        "target": "slot",
+        "anim": "wobble",
+        "size": 26,
+        "color": "#ffe14d",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_s1",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.3,
+        "event": "truck.move",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_s2",
+        "track": "sfx",
+        "kind": "sfx",
+        "at": 0.75,
+        "event": "truck.move",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_stars",
+        "track": "vfx",
+        "kind": "stars",
+        "at": 1.7,
+        "dur": 30,
+        "count": "auto",
+        "when": "timeout"
+      },
+      {
+        "id": "rt_end",
+        "track": "endcard",
+        "kind": "endcard",
+        "at": 1.6,
+        "style": "pop",
+        "countUp": 0.9,
+        "when": "timeout",
+        "cash": "earned"
+      }
+    ]
+  },
+  "strings": {
+    "endcard.title.completed": {
+      "vi": "Đơn hàng hoàn tất!",
+      "en": "Order complete!"
+    },
+    "endcard.title.timer": {
+      "vi": "Nhà máy còn chờ bạn!",
+      "en": "The factory is waiting!"
+    }
+  }
+}

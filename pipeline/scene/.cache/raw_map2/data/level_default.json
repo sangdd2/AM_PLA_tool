@@ -1,0 +1,7955 @@
+{
+ "schemaVersion": 1,
+ "generator": "pipeline/scene/build_level.mjs",
+ "sources": {
+  "scene": "Assets/Scenes/Map2_Long.unity",
+  "config": "Assets/Resource/PAPlayableConfig.asset",
+  "sceneJson": "data/scene.json",
+  "renderersJson": "data/scene_renderers.json",
+  "models": "data/models/index.json"
+ },
+ "units": {
+  "length": "metres",
+  "angle": "degrees, Unity euler order R = Ry * Rx * Rz",
+  "space": "Unity left-handed world; runtime maps three.z = -unity.z",
+  "normalized": "HUD anchors in [0,1] of the reference canvas"
+ },
+ "map": {
+  "worldBoundsOfRendererPivots": {
+   "note": "renderer transform pivots, not mesh bounds",
+   "min": [
+    -203.6366,
+    -10.6,
+    -109.8173
+   ],
+   "max": [
+    115.6676,
+    16.0288,
+    213.0475
+   ]
+  }
+ },
+ "view": {
+  "reference": {
+   "width": 886,
+   "height": 1920,
+   "scaler": {
+    "uiScaleMode": 1,
+    "referenceResolution": [
+     886,
+     1920
+    ],
+    "matchWidthOrHeight": 1,
+    "screenMatchMode": 0
+   },
+   "authoredOrientation": "portrait",
+   "landscape": null,
+   "note": "No landscape layout in the scene or playable scripts"
+  },
+  "camera": {
+   "gameplay": {
+    "pos": [
+     -12.7,
+     116,
+     -207.3
+    ],
+    "rot": [
+     40,
+     0,
+     0
+    ],
+    "projection": "orthographic",
+    "orthographicSize": 60,
+    "fovDeg": 60,
+    "nearClip": 0.3,
+    "farClip": 1000
+   },
+   "intro": {
+    "startPoint": [
+     -12.7,
+     116,
+     -207.3
+    ],
+    "gameplayPoint": [
+     2.7,
+     149.7,
+     -179
+    ],
+    "followTarget": "Bot1",
+    "introTime": 3,
+    "moveBackTime": 1,
+    "orthographicSize": 20,
+    "fovDeg": 20
+   },
+   "outro": {
+    "point": [
+     17.68,
+     137.2,
+     -189.5
+    ],
+    "moveDuration": 1.2,
+    "holdDuration": 1,
+    "orthographicSize": 20,
+    "fovDeg": 20
+   },
+   "drag": {
+    "minX": -42.8,
+    "maxX": -2.8,
+    "dragDistancePerScreen": 30,
+    "invertDrag": false,
+    "dragThreshold": 12
+   }
+  },
+  "hud": [
+   {
+    "path": "Canvas/MoneyBar/Image",
+    "active": true,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -87,
+     -6
+    ],
+    "sizeDelta": [
+     150,
+     150
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.4018058690744921,
+     0.496875
+    ]
+   },
+   {
+    "path": "Canvas/Hand/Hand",
+    "active": true,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     30.6,
+     -40.2
+    ],
+    "sizeDelta": [
+     200,
+     200
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5345372460496614,
+     0.4790625
+    ]
+   },
+   {
+    "path": "Canvas/MoneyBar/Text (TMP)",
+    "active": true,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     19.0651,
+     0
+    ],
+    "sizeDelta": [
+     161.8699,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5215181715575621,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/Hand",
+    "active": true,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     200,
+     200
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/MoneyBar",
+    "active": true,
+    "anchorMin": [
+     1,
+     1
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     -155.89667,
+     -73.77515
+    ],
+    "sizeDelta": [
+     211.7933,
+     63.9751
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.8240443905191873,
+     0.9615754427083333
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Tut_Hand/Hand/Image",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Tut_Hand/Drag",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     385.5944,
+     192.7972
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Tut_Hand",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     -460
+    ],
+    "sizeDelta": [
+     187.5515,
+     187.5515
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.26041666666666663
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Tut_Hand/Hand",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     187.5515,
+     187.5515
+    ],
+    "pivot": [
+     0.15583524,
+     0.9279049
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Tut_Hand/Hand/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -60.6,
+     68.8
+    ],
+    "sizeDelta": [
+     75,
+     75
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.43160270880361173,
+     0.5358333333333334
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     -264
+    ],
+    "sizeDelta": [
+     -686,
+     -1720
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     -0.1375
+    ]
+   },
+   {
+    "path": "Canvas/TutorialLayer/Panel/TutMove/Dim/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     -265
+    ],
+    "sizeDelta": [
+     544.4907,
+     170.6395
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.36197916666666663
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     886,
+     1920
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real/Button",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -2.1983,
+     -521
+    ],
+    "sizeDelta": [
+     358.4,
+     119.525
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.497518848758465,
+     0.22864583333333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     83.09065
+    ],
+    "sizeDelta": [
+     802.4885,
+     786.657
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5432763802083334
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real/FullButton",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     5.6541,
+     -13
+    ],
+    "sizeDelta": [
+     205.6483,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5063816027088036,
+     0.49322916666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/FullButton",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     0,
+     0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     648
+    ],
+    "sizeDelta": [
+     608,
+     592
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.8375
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     3,
+     -13
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5033860045146726,
+     0.49322916666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -258,
+     -0.5109
+    ],
+    "sizeDelta": [
+     140.7316,
+     115.3783
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.208803611738149,
+     0.49973390625
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)/Image (1)/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     30,
+     0
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5338600451467269,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)/Image (1)/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -66,
+     0
+    ],
+    "sizeDelta": [
+     100,
+     100
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.4255079006772009,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     -73
+    ],
+    "sizeDelta": [
+     722.389,
+     151.2142
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.46197916666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     3,
+     -13
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5033860045146726,
+     0.49322916666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     111
+    ],
+    "sizeDelta": [
+     722.389,
+     151.2142
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5578125
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image/Image (1)/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -66,
+     0
+    ],
+    "sizeDelta": [
+     100,
+     100
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.4255079006772009,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real/Name_Game",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     -273
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.3578125
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -260,
+     -2
+    ],
+    "sizeDelta": [
+     136.4,
+     108
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.20654627539503384,
+     0.49895833333333334
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real/Image (1)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     79
+    ],
+    "sizeDelta": [
+     400,
+     400
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.5411458333333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)/Image (1)/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     30,
+     0
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5338600451467269,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard_real",
+    "active": false,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     886,
+     1920
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -253,
+     -0.029
+    ],
+    "sizeDelta": [
+     142.1586,
+     116.342
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.21444695259593677,
+     0.49998489583333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0.0021362,
+     275
+    ],
+    "sizeDelta": [
+     802.48,
+     163.8494
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5000024110609481,
+     0.6432291666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)/Image (1)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     223,
+     -9.2372
+    ],
+    "sizeDelta": [
+     229.0474,
+     97.9256
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.7516930022573363,
+     0.4951889583333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)/Image (1)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     223,
+     -9.2372
+    ],
+    "sizeDelta": [
+     229.0474,
+     97.9256
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.7516930022573363,
+     0.4951889583333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image/Image (1)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     223,
+     -9.2372
+    ],
+    "sizeDelta": [
+     229.0474,
+     97.9256
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.7516930022573363,
+     0.4951889583333333
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (1)/Image (1)/Image",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     -66,
+     0
+    ],
+    "sizeDelta": [
+     100,
+     100
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.4255079006772009,
+     0.5
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)",
+    "active": true,
+    "anchorMin": [
+     0,
+     0
+    ],
+    "anchorMax": [
+     1,
+     1
+    ],
+    "anchoredPosition": [
+     0,
+     0
+    ],
+    "sizeDelta": [
+     -886,
+     -1920
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0,
+     0
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image (2)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     0,
+     -253
+    ],
+    "sizeDelta": [
+     722.389,
+     151.2142
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5,
+     0.36822916666666666
+    ]
+   },
+   {
+    "path": "Canvas/EndCard (1)/EndCard/Image/Image/Image (1)/Text (TMP)",
+    "active": false,
+    "anchorMin": [
+     0.5,
+     0.5
+    ],
+    "anchorMax": [
+     0.5,
+     0.5
+    ],
+    "anchoredPosition": [
+     30,
+     0
+    ],
+    "sizeDelta": [
+     200,
+     50
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "normalizedCenter": [
+     0.5338600451467269,
+     0.5
+    ]
+   }
+  ],
+  "outroEnd": {
+   "endCard": "Canvas/EndCard (1)/EndCard",
+   "endCardReal": "Canvas/EndCard (1)/EndCard_real",
+   "hideDuringOutro": [
+    "Canvas/MoneyBar"
+   ]
+  },
+  "tutorial": {
+   "go": "GameManager/Tutorial",
+   "waitForIntro": 1,
+   "hand": "Canvas/Hand",
+   "handCanvasOffset": {
+    "x": 30,
+    "y": -35
+   },
+   "freeUnlockTarget": "Asset_Map001/Enviroment_Map1/Canvas (2)/ShowButton",
+   "targetTruck": null,
+   "introCamera": "Main Camera"
+  }
+ },
+ "config": {
+  "startingCash": 0,
+  "playableDuration": 1000,
+  "orderReward": 120,
+  "machineUpgradeCost": 50,
+  "secondForkliftCost": 100,
+  "logsPerTree": 6,
+  "treeChopDuration": 3,
+  "treeFallDuration": 1.2,
+  "treeRegrowDuration": 10,
+  "sourceStorageCapacity": 36,
+  "loggerMoveSpeed": 6,
+  "loggerTurnSpeed": 540,
+  "loggerCarryCapacity": 6,
+  "loggerDeliverDuration": 0.3,
+  "forkliftMoveSpeed": 12,
+  "forkliftTurnSpeed": 540,
+  "forkliftCarryCapacity": 4,
+  "forkliftLoadDuration": 0.4,
+  "forkliftUnloadDuration": 0.4,
+  "machineInputStorageCapacity": 10,
+  "logsPerOrder": 1,
+  "outputPerLog": 1,
+  "machineLevel1": {
+   "level": 1,
+   "laneCount": 1,
+   "processDurationPerLog": 0.4,
+   "orderReward": 120
+  },
+  "machineLevel2": {
+   "level": 1,
+   "laneCount": 1,
+   "processDurationPerLog": 1,
+   "orderReward": 120
+  },
+  "finalTransferDuration": 0.4,
+  "finalTransferTimeout": 2,
+  "maxActiveTrucks": 6,
+  "truckSpawnInterval": 5,
+  "truckMoveSpeed": 20,
+  "truckTurnSpeed": 360,
+  "moveTimeout": 30
+ },
+ "trees": [
+  {
+   "id": "#4330128588442220689",
+   "name": "_Tree_2 (1)",
+   "pos": [
+    -13.4573,
+    0.1204,
+    67.4642
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "logsPerTree": 4,
+   "fallDuration": 1.2,
+   "regrowDuration": 4,
+   "standPoint": [
+    -11.7373,
+    0.1204,
+    66.5842
+   ],
+   "route": {
+    "toTree": {
+     "id": "#4330128588442220689.PATreeController.routeToTree",
+     "name": "_Tree_2 (1) / PATreeController.routeToTree",
+     "holes": 0,
+     "lengthM": 14.0629
+    },
+    "fromTreeToSource": {
+     "id": "#4330128588442220689.PATreeController.routeFromTreeToSource",
+     "name": "_Tree_2 (1) / PATreeController.routeFromTreeToSource",
+     "holes": 0,
+     "lengthM": 7.3756
+    }
+   },
+   "renderers": [
+    {
+     "id": "#73958081",
+     "path": "_Tree_2 (1)/Wood (45)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#279753948",
+     "path": "_Tree_2 (1)/Wood (41)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#394762254",
+     "path": "_Tree_2 (1)/Wood (43)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#962456044",
+     "path": "_Tree_2 (1)/Wood (40)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1300493846",
+     "path": "_Tree_2 (1)/Wood (44)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1498676764",
+     "path": "_Tree_2 (1)/Wood (42)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1787588341",
+     "path": "_Tree_2 (1)/goc_cay",
+     "model": "tree_props_a",
+     "mesh": "Assets/3D/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1.1159,
+       1.1159,
+       1.1159
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    },
+    {
+     "id": "#5117184259189945860",
+     "path": "_Tree_2 (1)/Assets_026",
+     "model": "tree_props_a",
+     "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#847542240",
+   "name": "_Tree_2 (2)",
+   "pos": [
+    -17.6,
+    0.1204,
+    72.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "logsPerTree": 4,
+   "fallDuration": 1.2,
+   "regrowDuration": 4,
+   "standPoint": [
+    -15.68,
+    0.1204,
+    72.52
+   ],
+   "route": {
+    "toTree": {
+     "id": "#847542240.PATreeController.routeToTree",
+     "name": "_Tree_2 (2) / PATreeController.routeToTree",
+     "holes": 0,
+     "lengthM": 21.7554
+    },
+    "fromTreeToSource": {
+     "id": "#847542240.PATreeController.routeFromTreeToSource",
+     "name": "_Tree_2 (2) / PATreeController.routeFromTreeToSource",
+     "holes": 0,
+     "lengthM": 10.4553
+    }
+   },
+   "renderers": [
+    {
+     "id": "#98292074",
+     "path": "_Tree_2 (2)/Wood (40)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#118841897",
+     "path": "_Tree_2 (2)/Wood (41)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#267423356",
+     "path": "_Tree_2 (2)/Wood (42)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1205237772",
+     "path": "_Tree_2 (2)/Wood (43)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1444486565",
+     "path": "_Tree_2 (2)/Assets_026",
+     "model": "tree_props_a",
+     "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1485977100",
+     "path": "_Tree_2 (2)/Wood (44)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1623072063",
+     "path": "_Tree_2 (2)/Wood (45)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#2058431728",
+     "path": "_Tree_2 (2)/goc_cay",
+     "model": "tree_props_a",
+     "mesh": "Assets/3D/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1.1159,
+       1.1159,
+       1.1159
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1876261605",
+   "name": "_Tree_2 (3)",
+   "pos": [
+    -19.11,
+    0.1204,
+    65.46
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "logsPerTree": 4,
+   "fallDuration": 1.2,
+   "regrowDuration": 4,
+   "standPoint": [
+    -17.36,
+    0.1204,
+    64.87
+   ],
+   "route": {
+    "toTree": {
+     "id": "#1876261605.PATreeController.routeToTree",
+     "name": "_Tree_2 (3) / PATreeController.routeToTree",
+     "holes": 0,
+     "lengthM": 16.914
+    },
+    "fromTreeToSource": {
+     "id": "#1876261605.PATreeController.routeFromTreeToSource",
+     "name": "_Tree_2 (3) / PATreeController.routeFromTreeToSource",
+     "holes": 0,
+     "lengthM": 7.3191
+    }
+   },
+   "renderers": [
+    {
+     "id": "#229929441",
+     "path": "_Tree_2 (3)/goc_cay",
+     "model": "tree_props_a",
+     "mesh": "Assets/3D/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1.1159,
+       1.1159,
+       1.1159
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    },
+    {
+     "id": "#451972189",
+     "path": "_Tree_2 (3)/Wood (43)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#829358756",
+     "path": "_Tree_2 (3)/Wood (42)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1180010240",
+     "path": "_Tree_2 (3)/Wood (41)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1312045549",
+     "path": "_Tree_2 (3)/Wood (45)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1510722719",
+     "path": "_Tree_2 (3)/Wood (40)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1548520215",
+     "path": "_Tree_2 (3)/Wood (44)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0.2573,
+       4.33,
+       -0.25
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.056,
+       0.88,
+       0.88
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1731431120",
+     "path": "_Tree_2 (3)/Assets_026",
+     "model": "tree_props_a",
+     "mesh": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+     "local": {
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "rot": [
+       0,
+       147.8766,
+       0
+      ],
+      "scale": [
+       1,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Color 3",
+       "path": "Assets/_Game/Art/Material/M_Color 3.mat"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "logSource": {
+  "id": "#636393862",
+  "name": "GameManager/LoggingSource",
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "trees": [
+   "_Tree_2 (1)",
+   "_Tree_2 (2)",
+   "_Tree_2 (3)"
+  ],
+  "sourceStorage": "Asset_Slot",
+  "loggerOriginPoint": [
+   -0.08,
+   0.1204,
+   62.41
+  ],
+  "loggerDeliveryPoint": [
+   -3.39,
+   0.1204,
+   55.81
+  ],
+  "forkliftServicePoint": [
+   -15.16,
+   0.1204,
+   47.81
+  ],
+  "forkliftWaitingRoute": {
+   "id": "#636393862.PALoggingSourceController.forkliftWaitingPoints",
+   "name": "GameManager/LoggingSource / PALoggingSourceController.forkliftWaitingPoints",
+   "holes": 0,
+   "lengthM": 5.5068
+  }
+ },
+ "logger": {
+  "id": "#2014889042",
+  "name": "Logger",
+  "pos": [
+   -5.31,
+   0,
+   62.18
+  ],
+  "loggerId": 1,
+  "moveSpeed": 5,
+  "turnSpeed": 540,
+  "carryCapacityVisuals": 6,
+  "renderers": []
+ },
+ "forkliftGroup": {
+  "id": "#612132291",
+  "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup",
+  "forklifts": [
+   "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)",
+   "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift"
+  ],
+  "loggingSource": "GameManager/LoggingSource"
+ },
+ "forklifts": [
+  {
+   "id": "#1201996698",
+   "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)",
+   "pos": [
+    14.7867,
+    0,
+    39.6052
+   ],
+   "rot": [
+    0,
+    96.93,
+    0
+   ],
+   "forkliftId": 2,
+   "unlockedByDefault": 0,
+   "moveSpeed": 5,
+   "turnSpeed": 540,
+   "homePoint": [
+    15.3943,
+    0,
+    39.6321
+   ],
+   "routeToSource": {
+    "id": "#1201996698.PAForkliftController.routeToSource",
+    "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1) / PAForkliftController.routeToSource",
+    "holes": 0,
+    "lengthM": 0
+   },
+   "renderers": [
+    {
+     "id": "#95310304",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)/Wood (12)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       1.67,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#144749214",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)/Wood (11)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       0.74,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#658536755",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)/Wood (14)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       3.44,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1854087917",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1)/Wood (13)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       2.55,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1492147778",
+   "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift",
+   "pos": [
+    -35.1799,
+    0,
+    33.7916
+   ],
+   "rot": [
+    0,
+    96.93,
+    0
+   ],
+   "forkliftId": 1,
+   "unlockedByDefault": 1,
+   "moveSpeed": 5,
+   "turnSpeed": 540,
+   "homePoint": [
+    -34.9813,
+    0,
+    33.7674
+   ],
+   "routeToSource": {
+    "id": "#1492147778.PAForkliftController.routeToSource",
+    "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift / PAForkliftController.routeToSource",
+    "holes": 0,
+    "lengthM": 0
+   },
+   "renderers": [
+    {
+     "id": "#70531149",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift/Wood (11)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       0.74,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#693197000",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift/Wood (13)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       2.55,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1298600916",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift/Wood (12)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       1.67,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    },
+    {
+     "id": "#1934024599",
+     "path": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift/Wood (14)/LogRaw",
+     "model": "log_wood",
+     "mesh": "Assets/3D/Wood.fbx",
+     "local": {
+      "pos": [
+       0,
+       3.44,
+       2.56
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "scale": [
+       1.2,
+       1,
+       1
+      ]
+     },
+     "materials": [
+      {
+       "name": "M_Wood",
+       "path": "Assets/Material/M_Wood.mat"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "machines": [
+  {
+   "id": "/1428236074#fbx:919132149155446097",
+   "name": "Machine_Sawmill_M1 (6)",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "machineIndex": 2,
+   "unlockedByDefault": 0,
+   "unlockCost": 250,
+   "outputStorageCapacity": 20,
+   "outputPerInputLog": 1,
+   "alwaysWorking": 1,
+   "inputStorage": "Input",
+   "forkliftUnloadPoint": [
+    4.3465,
+    0,
+    -40.5604
+   ],
+   "routes": {
+    "fromSourceToMachine": {
+     "id": "/1428236074#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+     "name": "Machine_Sawmill_M1 (6) / PASawmillMachine.routeFromSourceToMachine",
+     "holes": 0,
+     "lengthM": 10.2453
+    },
+    "returnFromMachineToSource": {
+     "id": "/1428236074#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+     "name": "Machine_Sawmill_M1 (6) / PASawmillMachine.routeReturnFromMachineToSource",
+     "holes": 0,
+     "lengthM": 26.4138
+    },
+    "toExit": null
+   },
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton",
+   "renderers": []
+  },
+  {
+   "id": "/1818261350#fbx:919132149155446097",
+   "name": "Machine_Sawmill_M1 (4)",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "machineIndex": 2,
+   "unlockedByDefault": 0,
+   "unlockCost": 50,
+   "outputStorageCapacity": 20,
+   "outputPerInputLog": 1,
+   "alwaysWorking": 1,
+   "inputStorage": "Input",
+   "forkliftUnloadPoint": [
+    -3.2435,
+    0,
+    -28.7604
+   ],
+   "routes": {
+    "fromSourceToMachine": {
+     "id": "/1818261350#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+     "name": "Machine_Sawmill_M1 (4) / PASawmillMachine.routeFromSourceToMachine",
+     "holes": 0,
+     "lengthM": 10.2453
+    },
+    "returnFromMachineToSource": {
+     "id": "/1818261350#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+     "name": "Machine_Sawmill_M1 (4) / PASawmillMachine.routeReturnFromMachineToSource",
+     "holes": 0,
+     "lengthM": 26.4138
+    },
+    "toExit": null
+   },
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton",
+   "renderers": []
+  },
+  {
+   "id": "/1905402218#fbx:919132149155446097",
+   "name": "Machine_Sawmill_M1 (5)",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "machineIndex": 2,
+   "unlockedByDefault": 0,
+   "unlockCost": 150,
+   "outputStorageCapacity": 20,
+   "outputPerInputLog": 1,
+   "alwaysWorking": 1,
+   "inputStorage": "Input",
+   "forkliftUnloadPoint": [
+    0.6565,
+    0,
+    -34.9604
+   ],
+   "routes": {
+    "fromSourceToMachine": {
+     "id": "/1905402218#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+     "name": "Machine_Sawmill_M1 (5) / PASawmillMachine.routeFromSourceToMachine",
+     "holes": 0,
+     "lengthM": 10.2453
+    },
+    "returnFromMachineToSource": {
+     "id": "/1905402218#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+     "name": "Machine_Sawmill_M1 (5) / PASawmillMachine.routeReturnFromMachineToSource",
+     "holes": 0,
+     "lengthM": 26.4138
+    },
+    "toExit": null
+   },
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton",
+   "renderers": []
+  },
+  {
+   "id": "/5179835252727218724#fbx:919132149155446097",
+   "name": "Machine_Sawmill_M1 (3)",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "machineIndex": 1,
+   "unlockedByDefault": 0,
+   "unlockCost": 0,
+   "outputStorageCapacity": 20,
+   "outputPerInputLog": 2,
+   "alwaysWorking": 1,
+   "inputStorage": "Input",
+   "forkliftUnloadPoint": [
+    -6.8935,
+    0,
+    -22.8904
+   ],
+   "routes": {
+    "fromSourceToMachine": {
+     "id": "/5179835252727218724#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+     "name": "Machine_Sawmill_M1 (3) / PASawmillMachine.routeFromSourceToMachine",
+     "holes": 0,
+     "lengthM": 10.2453
+    },
+    "returnFromMachineToSource": {
+     "id": "/5179835252727218724#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+     "name": "Machine_Sawmill_M1 (3) / PASawmillMachine.routeReturnFromMachineToSource",
+     "holes": 0,
+     "lengthM": 26.4138
+    },
+    "toExit": null
+   },
+   "unlockButton": "Asset_Map001/Enviroment_Map1/Canvas (2)/Unlock",
+   "showUnlockButton": "Asset_Map001/Enviroment_Map1/Canvas (2)/ShowButton",
+   "renderers": []
+  }
+ ],
+ "truckSlots": [
+  {
+   "id": "#175318211",
+   "name": "GameManager/TrunkManager/Park",
+   "pos": [
+    17.1554,
+    0,
+    -34.4506
+   ],
+   "rot": [
+    0,
+    324.8,
+    0
+   ],
+   "slotIndex": 0,
+   "unlockedByDefault": 1,
+   "unlockCost": 0,
+   "lockedVisual": "GameManager/TrunkManager/Park/Lock",
+   "unlockedVisual": "GameManager/TrunkManager/Park/Model",
+   "routes": {
+    "toMachine1": null,
+    "toMachine2": null,
+    "toMachine3": null
+   },
+   "unlockButton": null,
+   "showUnlockButton": null,
+   "renderers": [
+    {
+     "id": "#7896428575626439625",
+     "path": "GameManager/TrunkManager/Park/Plane.002",
+     "model": "slot_asset",
+     "mesh": "Assets/3D/Asset_Slot.fbx",
+     "local": {
+      "pos": [
+       0.13,
+       0.2,
+       -0.34
+      ],
+      "rot": [
+       90,
+       360,
+       0
+      ],
+      "scale": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "materials": [
+      {
+       "name": "Grey 2",
+       "path": "Assets/Material/Grey 2.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1863078968",
+   "name": "GameManager/TrunkManager/Park (1)",
+   "pos": [
+    12.7764,
+    0,
+    -37.7844
+   ],
+   "rot": [
+    0,
+    324.8,
+    0
+   ],
+   "slotIndex": 0,
+   "unlockedByDefault": 0,
+   "unlockCost": 100,
+   "lockedVisual": "GameManager/TrunkManager/Park (1)/Lock (1)",
+   "unlockedVisual": "GameManager/TrunkManager/Park (1)/Model",
+   "routes": {
+    "toMachine1": null,
+    "toMachine2": null,
+    "toMachine3": null
+   },
+   "unlockButton": "GameManager/TrunkManager/Park (1)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (1)/Canvas (3)/ShowButton",
+   "renderers": [
+    {
+     "id": "#1306733518",
+     "path": "GameManager/TrunkManager/Park (1)/Plane.002 (1)",
+     "model": "slot_asset",
+     "mesh": "Assets/3D/Asset_Slot.fbx",
+     "local": {
+      "pos": [
+       -0.03,
+       0.2,
+       -0.12
+      ],
+      "rot": [
+       90,
+       360,
+       0
+      ],
+      "scale": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "materials": [
+      {
+       "name": "Grey 2",
+       "path": "Assets/Material/Grey 2.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#365383495",
+   "name": "GameManager/TrunkManager/Park (2)",
+   "pos": [
+    8.3204,
+    0,
+    -41.1479
+   ],
+   "rot": [
+    0,
+    324.8,
+    0
+   ],
+   "slotIndex": 0,
+   "unlockedByDefault": 0,
+   "unlockCost": 200,
+   "lockedVisual": "GameManager/TrunkManager/Park (2)/Lock (1)",
+   "unlockedVisual": "GameManager/TrunkManager/Park (2)/Model",
+   "routes": {
+    "toMachine1": null,
+    "toMachine2": null,
+    "toMachine3": null
+   },
+   "unlockButton": "GameManager/TrunkManager/Park (2)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (2)/Canvas (3)/ShowButton",
+   "renderers": [
+    {
+     "id": "#1994893644",
+     "path": "GameManager/TrunkManager/Park (2)/Plane.002 (1)",
+     "model": "slot_asset",
+     "mesh": "Assets/3D/Asset_Slot.fbx",
+     "local": {
+      "pos": [
+       -0.03,
+       0.2,
+       -0.12
+      ],
+      "rot": [
+       90,
+       360,
+       0
+      ],
+      "scale": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "materials": [
+      {
+       "name": "Grey 2",
+       "path": "Assets/Material/Grey 2.mat"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#987111933",
+   "name": "GameManager/TrunkManager/Park (3)",
+   "pos": [
+    3.75,
+    0,
+    -44.37
+   ],
+   "rot": [
+    0,
+    324.8,
+    0
+   ],
+   "slotIndex": 0,
+   "unlockedByDefault": 0,
+   "unlockCost": 300,
+   "lockedVisual": "GameManager/TrunkManager/Park (3)/Lock (1)",
+   "unlockedVisual": "GameManager/TrunkManager/Park (3)/Model",
+   "routes": {
+    "toMachine1": null,
+    "toMachine2": null,
+    "toMachine3": null
+   },
+   "unlockButton": "GameManager/TrunkManager/Park (3)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (3)/Canvas (3)/ShowButton",
+   "renderers": [
+    {
+     "id": "#36044852",
+     "path": "GameManager/TrunkManager/Park (3)/Plane.002 (1)",
+     "model": "slot_asset",
+     "mesh": "Assets/3D/Asset_Slot.fbx",
+     "local": {
+      "pos": [
+       -0.03,
+       0.2,
+       -0.12
+      ],
+      "rot": [
+       90,
+       360,
+       0
+      ],
+      "scale": [
+       0.4,
+       0.4,
+       0.4
+      ]
+     },
+     "materials": [
+      {
+       "name": "Grey 2",
+       "path": "Assets/Material/Grey 2.mat"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "truckManager": {
+  "id": "#1404634060",
+  "name": "GameManager/TrunkManager",
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "truckPrefabs": [
+   "Assets/Prefabs/Bot1.prefab",
+   "Assets/Prefabs/Bot2.prefab",
+   "Assets/Prefabs/Bot3.prefab"
+  ],
+  "initialPoolSize": 6,
+  "spawnPoint": [
+   -10.71,
+   0,
+   -70.2
+  ],
+  "finalExitPoint": [
+   27.4,
+   0,
+   85.9
+  ],
+  "slotOrder": [
+   "GameManager/TrunkManager/Park",
+   "GameManager/TrunkManager/Park (1)",
+   "GameManager/TrunkManager/Park (2)",
+   "GameManager/TrunkManager/Park (3)"
+  ],
+  "routes": {
+   "spawnToSlot1": null,
+   "spawnToSlot2": null,
+   "spawnToSlot3": null,
+   "spawnToFinalExit": null
+  }
+ },
+ "trucks": {
+  "controllerGo": "Bot1",
+  "controllerPos": [
+   -11.5,
+   0,
+   -68.6
+  ],
+  "controllerRot": [
+   0,
+   56.84,
+   0
+  ],
+  "truckId": 1,
+  "requiredCargoCount": 12,
+  "collectAll": 1,
+  "reverseCurveStrength": 0.5,
+  "serviceAlignmentSpeed": 720,
+  "renderers": [
+   {
+    "id": "/207696879#37773852978215223",
+    "path": "Bot1/Wood (9)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      3.53,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#289579376819080228",
+    "path": "Bot1/Wood (13)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      2.45,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#1226658333029534816",
+    "path": "Bot1/Wood (8)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      2.95,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#1268944201191722888",
+    "path": "Bot1/Wood (7)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      2.45,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#2225549854583912359",
+    "path": "Bot1/Wood (15)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      3.53,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#2258020244194451803",
+    "path": "Bot1/Wood (16)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      4.15,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#3428020308117060382",
+    "path": "Bot1/Wood (5)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      1.48,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#5840250281629233355",
+    "path": "Bot1/Wood (14)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      2.95,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#5890317144520064630",
+    "path": "Bot1/Wood (10)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      4.15,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#6225329664900026797",
+    "path": "Bot1/Wood (6)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      -0.59,
+      1.97,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#6572968286573771202",
+    "path": "Bot1/Wood (11)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      1.48,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   },
+   {
+    "id": "/207696879#8300590016669136092",
+    "path": "Bot1/Wood (12)/LogRaw",
+    "model": "log_wood",
+    "mesh": "Assets/3D/Wood.fbx",
+    "local": {
+     "pos": [
+      0.74,
+      1.97,
+      -1.32
+     ],
+     "rot": [
+      0,
+      90,
+      180
+     ],
+     "scale": [
+      1.68,
+      1.4,
+      1.4
+     ]
+    },
+    "materials": [
+     {
+      "name": "M_Wood",
+      "path": "Assets/Material/M_Wood.mat"
+     }
+    ]
+   }
+  ]
+ },
+ "storage": [
+  {
+   "id": "/154729082#fbx:919132149155446097",
+   "name": "Input",
+   "active": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "capacity": 10,
+   "currentCount": 0,
+   "stackVisuals": [
+    {
+     "id": "#1229077195",
+     "pos": [
+      -44.4874,
+      0.956,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#859601692",
+       "path": "WoodPos/Wood/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1111775794",
+     "pos": [
+      -44.4396,
+      0.956,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#2073382242",
+       "path": "WoodPos/Wood (3)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#6249331",
+     "pos": [
+      -44.3904,
+      0.956,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#160366806",
+       "path": "WoodPos/Wood (4)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1315893442",
+     "pos": [
+      -44.3439,
+      0.956,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1028181821",
+       "path": "WoodPos/Wood (7)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#537209735",
+     "pos": [
+      -44.2955,
+      0.956,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#811527942",
+       "path": "WoodPos/Wood (8)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#922265003",
+     "pos": [
+      -44.4874,
+      1.796,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#516976666",
+       "path": "WoodPos/Wood (1)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#675746179",
+     "pos": [
+      -44.4396,
+      1.796,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#641997982",
+       "path": "WoodPos/Wood (6)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#569454125",
+     "pos": [
+      -44.3904,
+      1.796,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1762391364",
+       "path": "WoodPos/Wood (2)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1995377745",
+     "pos": [
+      -44.3439,
+      1.796,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#299027465",
+       "path": "WoodPos/Wood (9)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1351812140",
+     "pos": [
+      -44.2955,
+      1.796,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1452883028",
+       "path": "WoodPos/Wood (5)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/919476271#fbx:919132149155446097",
+   "name": "Input",
+   "active": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "capacity": 10,
+   "currentCount": 0,
+   "stackVisuals": [
+    {
+     "id": "#2077561172",
+     "pos": [
+      -44.4874,
+      0.956,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#620884137",
+       "path": "WoodPos/Wood/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#945791816",
+     "pos": [
+      -44.4396,
+      0.956,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#745870451",
+       "path": "WoodPos/Wood (3)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1098121010",
+     "pos": [
+      -44.3904,
+      0.956,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#2059206653",
+       "path": "WoodPos/Wood (4)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1847542841",
+     "pos": [
+      -44.3439,
+      0.956,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#686334071",
+       "path": "WoodPos/Wood (7)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1081045875",
+     "pos": [
+      -44.2955,
+      0.956,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1774166294",
+       "path": "WoodPos/Wood (8)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1215420435",
+     "pos": [
+      -44.4874,
+      1.796,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#982146237",
+       "path": "WoodPos/Wood (1)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1573820132",
+     "pos": [
+      -44.4396,
+      1.796,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1016311684",
+       "path": "WoodPos/Wood (6)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#52310757",
+     "pos": [
+      -44.3904,
+      1.796,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#2083742226",
+       "path": "WoodPos/Wood (2)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#967512800",
+     "pos": [
+      -44.3439,
+      1.796,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1628165949",
+       "path": "WoodPos/Wood (9)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#884571500",
+     "pos": [
+      -44.2955,
+      1.796,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#390742765",
+       "path": "WoodPos/Wood (5)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1052497052#fbx:919132149155446097",
+   "name": "Input",
+   "active": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "capacity": 10,
+   "currentCount": 0,
+   "stackVisuals": [
+    {
+     "id": "#2077236646",
+     "pos": [
+      -44.4874,
+      0.956,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#756628428",
+       "path": "WoodPos/Wood/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#287222180",
+     "pos": [
+      -44.4396,
+      0.956,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1761628068",
+       "path": "WoodPos/Wood (3)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#851215461",
+     "pos": [
+      -44.3904,
+      0.956,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1038101344",
+       "path": "WoodPos/Wood (4)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#122680637",
+     "pos": [
+      -44.3439,
+      0.956,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1228036780",
+       "path": "WoodPos/Wood (7)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1149860690",
+     "pos": [
+      -44.2955,
+      0.956,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1804215279",
+       "path": "WoodPos/Wood (8)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#513414450",
+     "pos": [
+      -44.4874,
+      1.796,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1640865648",
+       "path": "WoodPos/Wood (1)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#564253109",
+     "pos": [
+      -44.4396,
+      1.796,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1751363790",
+       "path": "WoodPos/Wood (6)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#194942661",
+     "pos": [
+      -44.3904,
+      1.796,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#576478743",
+       "path": "WoodPos/Wood (2)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1387493120",
+     "pos": [
+      -44.3439,
+      1.796,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1653613009",
+       "path": "WoodPos/Wood (9)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1003640638",
+     "pos": [
+      -44.2955,
+      1.796,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#842552573",
+       "path": "WoodPos/Wood (5)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1297107081#fbx:919132149155446097",
+   "name": "Asset_Slot",
+   "active": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "capacity": 6,
+   "currentCount": 0,
+   "stackVisuals": [
+    {
+     "id": "#807620912552296314",
+     "pos": [
+      -11.5197,
+      0.9536,
+      48.3742
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#8011398452955389921",
+       "path": "WoodPos/Wood/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#510168257",
+     "pos": [
+      -10.7923,
+      0.9536,
+      48.8849
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#228460735",
+       "path": "WoodPos/Wood (3)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#24216461",
+     "pos": [
+      -10.072,
+      0.9536,
+      49.3905
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#957371243",
+       "path": "WoodPos/Wood (4)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#925141037",
+     "pos": [
+      -9.3014,
+      0.9536,
+      49.9315
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#178309236",
+       "path": "WoodPos/Wood (7)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1185926874",
+     "pos": [
+      -8.5019,
+      0.9536,
+      50.4928
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#213933909",
+       "path": "WoodPos/Wood (8)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1807405173",
+     "pos": [
+      -7.6881,
+      0.9536,
+      51.0641
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1001319846",
+       "path": "WoodPos/Wood (11)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#730604834",
+     "pos": [
+      -6.8958,
+      0.9536,
+      51.6203
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#2044977096",
+       "path": "WoodPos/Wood (12)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1706470984",
+     "pos": [
+      -5.9811,
+      0.9536,
+      52.2625
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1103773466",
+       "path": "WoodPos/Wood (15)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#528070814",
+     "pos": [
+      -5.1456,
+      0.9536,
+      52.849
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1432953858",
+       "path": "WoodPos/Wood (16)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#148214186",
+     "pos": [
+      -13.249,
+      0.9536,
+      50.8374
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1965390082",
+       "path": "WoodPos/Wood (1)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#595404029",
+     "pos": [
+      -12.5215,
+      0.9536,
+      51.3481
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#243957111",
+       "path": "WoodPos/Wood (2)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1804784615",
+     "pos": [
+      -11.8013,
+      0.9536,
+      51.8537
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1970569047",
+       "path": "WoodPos/Wood (5)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1259133641",
+     "pos": [
+      -11.0306,
+      0.9536,
+      52.3947
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#537444028",
+       "path": "WoodPos/Wood (6)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1294629444",
+     "pos": [
+      -10.2312,
+      0.9536,
+      52.956
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#206979605",
+       "path": "WoodPos/Wood (9)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1842399211",
+     "pos": [
+      -9.4173,
+      0.9536,
+      53.5273
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#35519071",
+       "path": "WoodPos/Wood (10)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1054862415",
+     "pos": [
+      -8.625,
+      0.9536,
+      54.0835
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#886749099",
+       "path": "WoodPos/Wood (13)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#559538024",
+     "pos": [
+      -7.7103,
+      0.9536,
+      54.7257
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#42454820",
+       "path": "WoodPos/Wood (14)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#2078161453",
+     "pos": [
+      -6.8749,
+      0.9536,
+      55.3122
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#113408642",
+       "path": "WoodPos/Wood (17)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#341239153",
+     "pos": [
+      -11.5217,
+      1.744,
+      48.3728
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1978763832",
+       "path": "WoodPos/Wood (25)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#627769670",
+     "pos": [
+      -10.7942,
+      1.744,
+      48.8835
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1582926818",
+       "path": "WoodPos/Wood (18)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#16525136",
+     "pos": [
+      -10.074,
+      1.744,
+      49.3891
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1734800790",
+       "path": "WoodPos/Wood (26)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#483192999",
+     "pos": [
+      -9.3033,
+      1.744,
+      49.9301
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1522571114",
+       "path": "WoodPos/Wood (19)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1747053449",
+     "pos": [
+      -8.5039,
+      1.744,
+      50.4914
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#715796351",
+       "path": "WoodPos/Wood (27)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#465284643",
+     "pos": [
+      -7.69,
+      1.744,
+      51.0628
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#973150805",
+       "path": "WoodPos/Wood (20)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#80269355",
+     "pos": [
+      -6.8978,
+      1.744,
+      51.6189
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#376760969",
+       "path": "WoodPos/Wood (28)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#2136725534",
+     "pos": [
+      -5.9831,
+      1.744,
+      52.2611
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1369308490",
+       "path": "WoodPos/Wood (21)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1545197290",
+     "pos": [
+      -5.1476,
+      1.744,
+      52.8476
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#534696727",
+       "path": "WoodPos/Wood (29)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#609306400",
+     "pos": [
+      -13.2509,
+      1.744,
+      50.836
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#37873946",
+       "path": "WoodPos/Wood (30)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1108357780",
+     "pos": [
+      -12.5235,
+      1.744,
+      51.3467
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#408185881",
+       "path": "WoodPos/Wood (32)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#141940858",
+     "pos": [
+      -11.8032,
+      1.744,
+      51.8523
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1224811038",
+       "path": "WoodPos/Wood (31)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#2105860932",
+     "pos": [
+      -11.0326,
+      1.744,
+      52.3934
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#643222761",
+       "path": "WoodPos/Wood (33)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1333909122",
+     "pos": [
+      -10.2331,
+      1.744,
+      52.9546
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#2047461125",
+       "path": "WoodPos/Wood (22)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#593435349",
+     "pos": [
+      -9.4193,
+      1.744,
+      53.526
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#1976802742",
+       "path": "WoodPos/Wood (34)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#568499189",
+     "pos": [
+      -8.627,
+      1.744,
+      54.0822
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#947662461",
+       "path": "WoodPos/Wood (23)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1111655178",
+     "pos": [
+      -7.7123,
+      1.744,
+      54.7243
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#425310088",
+       "path": "WoodPos/Wood (35)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1210725794",
+     "pos": [
+      -6.8768,
+      1.744,
+      55.3108
+     ],
+     "rot": [
+      90,
+      234.93,
+      0
+     ],
+     "scale": [
+      0.88,
+      0.88,
+      0.88
+     ],
+     "renderers": [
+      {
+       "id": "#776634830",
+       "path": "WoodPos/Wood (24)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1756366158#fbx:919132149155446097",
+   "name": "Input",
+   "active": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "capacity": 10,
+   "currentCount": 0,
+   "stackVisuals": [
+    {
+     "id": "#1509295944",
+     "pos": [
+      -44.4874,
+      0.956,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1357723435",
+       "path": "WoodPos/Wood/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1486576193",
+     "pos": [
+      -44.4396,
+      0.956,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#393562557",
+       "path": "WoodPos/Wood (3)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#231774294",
+     "pos": [
+      -44.3904,
+      0.956,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1627197537",
+       "path": "WoodPos/Wood (4)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1789173922",
+     "pos": [
+      -44.3439,
+      0.956,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#239243182",
+       "path": "WoodPos/Wood (7)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1424438524",
+     "pos": [
+      -44.2955,
+      0.956,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#803514105",
+       "path": "WoodPos/Wood (8)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1273363704",
+     "pos": [
+      -44.4874,
+      1.796,
+      10.0865
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#605015552",
+       "path": "WoodPos/Wood (1)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1501843334",
+     "pos": [
+      -44.4396,
+      1.796,
+      9.2278
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1536687707",
+       "path": "WoodPos/Wood (6)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#874214362",
+     "pos": [
+      -44.3904,
+      1.796,
+      8.3452
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#2014362842",
+       "path": "WoodPos/Wood (2)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#1254693652",
+     "pos": [
+      -44.3439,
+      1.796,
+      7.5105
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#1788913786",
+       "path": "WoodPos/Wood (9)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "#364593045",
+     "pos": [
+      -44.2955,
+      1.796,
+      6.6398
+     ],
+     "rot": [
+      90,
+      356.8118,
+      0
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "renderers": [
+      {
+       "id": "#952194386",
+       "path": "WoodPos/Wood (5)/LogRaw",
+       "model": "log_wood",
+       "mesh": "Assets/3D/Wood.fbx",
+       "local": {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ],
+        "scale": [
+         1.2,
+         1,
+         1
+        ]
+       },
+       "materials": [
+        {
+         "name": "M_Wood",
+         "path": "Assets/Material/M_Wood.mat"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "unlockButtons": [
+  {
+   "owner": "GameManager/TrunkManager/Park (1)",
+   "kind": "truckSlot",
+   "unlockCost": 100,
+   "unlockButton": "GameManager/TrunkManager/Park (1)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (1)/Canvas (3)/ShowButton"
+  },
+  {
+   "owner": "GameManager/TrunkManager/Park (2)",
+   "kind": "truckSlot",
+   "unlockCost": 200,
+   "unlockButton": "GameManager/TrunkManager/Park (2)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (2)/Canvas (3)/ShowButton"
+  },
+  {
+   "owner": "GameManager/TrunkManager/Park (3)",
+   "kind": "truckSlot",
+   "unlockCost": 300,
+   "unlockButton": "GameManager/TrunkManager/Park (3)/Canvas (3)/Unlock",
+   "showUnlockButton": "GameManager/TrunkManager/Park (3)/Canvas (3)/ShowButton"
+  },
+  {
+   "owner": "Machine_Sawmill_M1 (6)",
+   "kind": "sawmillMachine",
+   "unlockCost": 250,
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton"
+  },
+  {
+   "owner": "Machine_Sawmill_M1 (4)",
+   "kind": "sawmillMachine",
+   "unlockCost": 50,
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton"
+  },
+  {
+   "owner": "Machine_Sawmill_M1 (5)",
+   "kind": "sawmillMachine",
+   "unlockCost": 150,
+   "unlockButton": "Canvas (4)/Unlock",
+   "showUnlockButton": "Canvas (4)/ShowButton"
+  },
+  {
+   "owner": "Machine_Sawmill_M1 (3)",
+   "kind": "sawmillMachine",
+   "unlockCost": 0,
+   "unlockButton": "Asset_Map001/Enviroment_Map1/Canvas (2)/Unlock",
+   "showUnlockButton": "Asset_Map001/Enviroment_Map1/Canvas (2)/ShowButton"
+  },
+  {
+   "owner": "RuntimeServices",
+   "kind": "forklift2",
+   "unlockCost": 100,
+   "unlockButton": "Asset_Map001/Enviroment_Map1/Canvas (3)/Unlock",
+   "showUnlockButton": "Asset_Map001/Enviroment_Map1/Canvas (3)/ShowButton"
+  }
+ ],
+ "routes": [
+  {
+   "id": "#4666726200808286162.PABuildingController.routeReturnFromMachine1",
+   "name": "Asset_Map001/Enviroment_Map1/ProductionVisuals / PABuildingController.routeReturnFromMachine1",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 26.4138,
+   "points": [
+    {
+     "name": "Pos1 (4)",
+     "pos": [
+      -12.8217,
+      0,
+      17.1725
+     ]
+    },
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1818261350#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+   "name": "Machine_Sawmill_M1 (4) / PASawmillMachine.routeFromSourceToMachine",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 10.2453,
+   "points": [
+    {
+     "name": "ForkLift_1",
+     "pos": [
+      -15.16,
+      0.1204,
+      47.81
+     ]
+    },
+    {
+     "name": "Pos1 (2)",
+     "pos": [
+      -11.2565,
+      0,
+      38.3383
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1818261350#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+   "name": "Machine_Sawmill_M1 (4) / PASawmillMachine.routeReturnFromMachineToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 26.4138,
+   "points": [
+    {
+     "name": "Pos1 (4)",
+     "pos": [
+      -12.8217,
+      0,
+      17.1725
+     ]
+    },
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1905402218#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+   "name": "Machine_Sawmill_M1 (5) / PASawmillMachine.routeFromSourceToMachine",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 10.2453,
+   "points": [
+    {
+     "name": "ForkLift_1",
+     "pos": [
+      -15.16,
+      0.1204,
+      47.81
+     ]
+    },
+    {
+     "name": "Pos1 (2)",
+     "pos": [
+      -11.2565,
+      0,
+      38.3383
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1905402218#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+   "name": "Machine_Sawmill_M1 (5) / PASawmillMachine.routeReturnFromMachineToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 26.4138,
+   "points": [
+    {
+     "name": "Pos1 (4)",
+     "pos": [
+      -12.8217,
+      0,
+      17.1725
+     ]
+    },
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#636393862.PALoggingSourceController.forkliftWaitingPoints",
+   "name": "GameManager/LoggingSource / PALoggingSourceController.forkliftWaitingPoints",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 5.5068,
+   "points": [
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    },
+    {
+     "name": "ForkLift_2",
+     "pos": [
+      -20.77,
+      0.1204,
+      43.72
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#847542240.PATreeController.routeToTree",
+   "name": "_Tree_2 (2) / PATreeController.routeToTree",
+   "holes": 0,
+   "pointCount": 3,
+   "lengthM": 21.7554,
+   "points": [
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.47,
+      0.1204,
+      55.83
+     ]
+    },
+    {
+     "name": "Pos_1 (1)",
+     "pos": [
+      -6.61,
+      0.1204,
+      65.84
+     ]
+    },
+    {
+     "name": "StandPoint",
+     "pos": [
+      -15.68,
+      0.1204,
+      72.52
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#847542240.PATreeController.routeFromTreeToSource",
+   "name": "_Tree_2 (2) / PATreeController.routeFromTreeToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 10.4553,
+   "points": [
+    {
+     "name": "Pos_1 (3)",
+     "pos": [
+      -6.65,
+      0.1204,
+      65.79
+     ]
+    },
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.47,
+      0.1204,
+      55.83
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1201996698.PAForkliftController.routeToSource",
+   "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift (1) / PAForkliftController.routeToSource",
+   "holes": 0,
+   "pointCount": 1,
+   "lengthM": 0,
+   "points": [
+    {
+     "name": "Pos1 (3)",
+     "pos": [
+      -2.0908,
+      0,
+      27.5536
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1404634060.PATruckRoadNetwork.entryTrunk",
+   "name": "GameManager/TrunkManager / PATruckRoadNetwork.entryTrunk",
+   "holes": 0,
+   "pointCount": 5,
+   "lengthM": 200.3632,
+   "points": [
+    {
+     "name": "SpawnPoint",
+     "pos": [
+      -10.71,
+      0,
+      -70.2
+     ]
+    },
+    {
+     "name": "P",
+     "pos": [
+      7.27,
+      0,
+      -57.53
+     ]
+    },
+    {
+     "name": "P (1)",
+     "pos": [
+      68.79,
+      0,
+      -13.92
+     ]
+    },
+    {
+     "name": "P (25)",
+     "pos": [
+      68.69,
+      0,
+      -2.38
+     ]
+    },
+    {
+     "name": "P (24)",
+     "pos": [
+      17.87,
+      0,
+      72.53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1404634060.PATruckRoadNetwork.serviceTrunk",
+   "name": "GameManager/TrunkManager / PATruckRoadNetwork.serviceTrunk",
+   "holes": 0,
+   "pointCount": 17,
+   "lengthM": 196.1052,
+   "points": [
+    {
+     "name": 1,
+     "pos": [
+      4.4355,
+      0,
+      -53.7582
+     ]
+    },
+    {
+     "name": "1 (2)",
+     "pos": [
+      9.1026,
+      0,
+      -50.2987
+     ]
+    },
+    {
+     "name": "1 (3)",
+     "pos": [
+      14.1317,
+      0,
+      -46.5673
+     ]
+    },
+    {
+     "name": "1 (4)",
+     "pos": [
+      18.0593,
+      0,
+      -43.6098
+     ]
+    },
+    {
+     "name": "1 (1)",
+     "pos": [
+      30.9765,
+      0,
+      -34.7617
+     ]
+    },
+    {
+     "name": "1 (5)",
+     "pos": [
+      25.3316,
+      0,
+      -16.2418
+     ]
+    },
+    {
+     "name": "1 (6)",
+     "pos": [
+      19.2595,
+      0,
+      -11.8199
+     ]
+    },
+    {
+     "name": "1 (16)",
+     "pos": [
+      15.9647,
+      0,
+      -12.3219
+     ]
+    },
+    {
+     "name": "1 (7)",
+     "pos": [
+      12.9218,
+      0,
+      -14.2803
+     ]
+    },
+    {
+     "name": "1 (15)",
+     "pos": [
+      8.9479,
+      0,
+      -17.3836
+     ]
+    },
+    {
+     "name": "1 (8)",
+     "pos": [
+      6.3225,
+      0,
+      -19.4786
+     ]
+    },
+    {
+     "name": "1 (14)",
+     "pos": [
+      2.5439,
+      0,
+      -22.362
+     ]
+    },
+    {
+     "name": "1 (13)",
+     "pos": [
+      -1.7446,
+      0,
+      -25.672
+     ]
+    },
+    {
+     "name": "1 (9)",
+     "pos": [
+      -20.0246,
+      0,
+      -37.9935
+     ]
+    },
+    {
+     "name": "1 (10)",
+     "pos": [
+      -29.144,
+      0,
+      -34.2015
+     ]
+    },
+    {
+     "name": "1 (11)",
+     "pos": [
+      -64.0787,
+      0,
+      15.7768
+     ]
+    },
+    {
+     "name": "1 (12)",
+     "pos": [
+      -76.7969,
+      0,
+      18.1345
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1428236074#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+   "name": "Machine_Sawmill_M1 (6) / PASawmillMachine.routeFromSourceToMachine",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 10.2453,
+   "points": [
+    {
+     "name": "ForkLift_1",
+     "pos": [
+      -15.16,
+      0.1204,
+      47.81
+     ]
+    },
+    {
+     "name": "Pos1 (2)",
+     "pos": [
+      -11.2565,
+      0,
+      38.3383
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/1428236074#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+   "name": "Machine_Sawmill_M1 (6) / PASawmillMachine.routeReturnFromMachineToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 26.4138,
+   "points": [
+    {
+     "name": "Pos1 (4)",
+     "pos": [
+      -12.8217,
+      0,
+      17.1725
+     ]
+    },
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1492147778.PAForkliftController.routeToSource",
+   "name": "Asset_Map001/Enviroment_Map1/ForkLiftGroup/ForkLift / PAForkliftController.routeToSource",
+   "holes": 0,
+   "pointCount": 1,
+   "lengthM": 0,
+   "points": [
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/5179835252727218724#fbx:919132149155446097.PASawmillMachine.routeFromSourceToMachine",
+   "name": "Machine_Sawmill_M1 (3) / PASawmillMachine.routeFromSourceToMachine",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 10.2453,
+   "points": [
+    {
+     "name": "ForkLift_1",
+     "pos": [
+      -15.16,
+      0.1204,
+      47.81
+     ]
+    },
+    {
+     "name": "Pos1 (2)",
+     "pos": [
+      -11.2565,
+      0,
+      38.3383
+     ]
+    }
+   ]
+  },
+  {
+   "id": "/5179835252727218724#fbx:919132149155446097.PASawmillMachine.routeReturnFromMachineToSource",
+   "name": "Machine_Sawmill_M1 (3) / PASawmillMachine.routeReturnFromMachineToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 26.4138,
+   "points": [
+    {
+     "name": "Pos1 (4)",
+     "pos": [
+      -12.8217,
+      0,
+      17.1725
+     ]
+    },
+    {
+     "name": "ForkLift_3",
+     "pos": [
+      -25.23,
+      0.1204,
+      40.49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1876261605.PATreeController.routeToTree",
+   "name": "_Tree_2 (3) / PATreeController.routeToTree",
+   "holes": 0,
+   "pointCount": 3,
+   "lengthM": 16.914,
+   "points": [
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.48,
+      0.1204,
+      55.8
+     ]
+    },
+    {
+     "name": "Pos_1 (1)",
+     "pos": [
+      -8.55,
+      0.1204,
+      61.09
+     ]
+    },
+    {
+     "name": "StandPoint",
+     "pos": [
+      -17.36,
+      0.1204,
+      64.87
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#1876261605.PATreeController.routeFromTreeToSource",
+   "name": "_Tree_2 (3) / PATreeController.routeFromTreeToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 7.3191,
+   "points": [
+    {
+     "name": "Pos_1 (3)",
+     "pos": [
+      -8.59,
+      0.1204,
+      61.04
+     ]
+    },
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.48,
+      0.1204,
+      55.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#4330128588442220689.PATreeController.routeToTree",
+   "name": "_Tree_2 (1) / PATreeController.routeToTree",
+   "holes": 0,
+   "pointCount": 3,
+   "lengthM": 14.0629,
+   "points": [
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.4073,
+      0.1204,
+      55.8242
+     ]
+    },
+    {
+     "name": "Pos_1 (1)",
+     "pos": [
+      -6.4073,
+      0.1204,
+      62.5942
+     ]
+    },
+    {
+     "name": "StandPoint",
+     "pos": [
+      -11.7373,
+      0.1204,
+      66.5842
+     ]
+    }
+   ]
+  },
+  {
+   "id": "#4330128588442220689.PATreeController.routeFromTreeToSource",
+   "name": "_Tree_2 (1) / PATreeController.routeFromTreeToSource",
+   "holes": 0,
+   "pointCount": 2,
+   "lengthM": 7.3756,
+   "points": [
+    {
+     "name": "Pos_1 (3)",
+     "pos": [
+      -6.4473,
+      0.1204,
+      62.5442
+     ]
+    },
+    {
+     "name": "Pos_1 (2)",
+     "pos": [
+      -3.4073,
+      0.1204,
+      55.8242
+     ]
+    }
+   ]
+  }
+ ],
+ "fbxInternalModels": {
+  "Assets/3D/Asset_Slot.fbx": {
+   "model": "slot_asset",
+   "count": 9,
+   "materials": {
+    "Grey": 9
+   }
+  },
+  "Assets/3D/Vehicle_Truck_3.fbx": {
+   "model": "truck_3",
+   "count": 5,
+   "materials": {
+    "M_Color 3": 5
+   }
+  },
+  "Assets/3D/Building_Sawmill_M1.fbx": {
+   "model": "sawmill_m1_building",
+   "count": 3,
+   "materials": {
+    "M_Wood": 2,
+    "M_Color 3": 1
+   }
+  },
+  "Assets/3D/Slot.fbx": {
+   "model": "slot_pad",
+   "count": 12,
+   "materials": {
+    "M_ground_1": 12
+   }
+  },
+  "Assets/3D/Vehicle_ForkLift.fbx": {
+   "model": "forklift",
+   "count": 10,
+   "materials": {
+    "M_Color 3": 10
+   }
+  },
+  "Assets/_Game/Art/Mesh/Lumber/Building_Sawmill_M1_Break.fbx": {
+   "model": "sawmill_m1_building_break",
+   "count": 4,
+   "materials": {
+    "M_Color 3": 4
+   }
+  },
+  "Assets/_Game/Art/Mesh/Lumber/Toy.fbx": {
+   "model": "m2_toy",
+   "count": 3,
+   "materials": {
+    "M_Color 3": 3
+   }
+  },
+  "Assets/_Game/Art/Model/Mesh/Helicopter.fbx": {
+   "model": "helicopter",
+   "count": 3,
+   "materials": {
+    "M_Helicopter": 3
+   }
+  },
+  "Assets/_Game/Art/Mesh/Lumber/Layout_Level1_1.fbx": {
+   "model": "m2_layout_level1_1",
+   "count": 40,
+   "materials": {
+    "M_Color 3": 26,
+    "M_Terrain_Lumber2": 2,
+    "M_Roadline 1": 5,
+    "Grey 6": 5,
+    "Grey 4": 1,
+    "M_road_3": 1
+   }
+  },
+  "Assets/3D/MC_Worker/MC_Worker.fbx": {
+   "model": "logger",
+   "count": 2,
+   "materials": {
+    "M_Character": 1,
+    "M_Color 3": 1
+   }
+  }
+ },
+ "gaps": [
+  "FBX-internal sub-meshes (fbxInternalModels) have no transform in YAML; place their model at the owning instance root.",
+  "Routes with holes (PATruckParkingSlot.routeToMachine1 on Park and Park (1)/(2); PATruckManager.routeFromSpawnToSlot1/2/FinalExit) skip null entries; the runtime must decide how to treat them.",
+  "PATreeController.logsPerTree (scene) = 4 but PAPlayableConfig.logsPerTree = 6; not resolved which one the runtime uses.",
+  "PAWaypointMover.moveSpeed (scene) = 5 vs config forkliftMoveSpeed 12 / loggerMoveSpeed 6 / truckMoveSpeed 20; scene values kept as-is.",
+  "PAForkliftController.routeToSource has 1 point (length 0) on both forklifts.",
+  "No portrait/landscape switch besides the canvas reference (886x1920 portrait)."
+ ]
+}

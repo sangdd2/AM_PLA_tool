@@ -1,0 +1,1592 @@
+{
+ "sawmill_m1_machine": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_Sawmill_M1.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -2.1686,
+    -0.0002,
+    -3.5837
+   ],
+   "max": [
+    1.5975,
+    3.4022,
+    3.7093
+   ],
+   "size": [
+    3.7661,
+    3.4024,
+    7.293
+   ]
+  },
+  "meshes": [
+   {
+    "name": "ConveyorRoll001",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao006",
+    "skinned": false,
+    "verts": 2220,
+    "tris": 740,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Can_gat",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube004",
+    "skinned": false,
+    "verts": 2382,
+    "tris": 794,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor006",
+    "skinned": false,
+    "verts": 66,
+    "tris": 22,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube041",
+    "skinned": false,
+    "verts": 1464,
+    "tris": 488,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll002",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll004",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao007",
+    "skinned": false,
+    "verts": 4380,
+    "tris": 1460,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Can_gat001",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor007",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll005",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube009",
+    "skinned": false,
+    "verts": 2226,
+    "tris": 742,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube042",
+    "skinned": false,
+    "verts": 2580,
+    "tris": 860,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll003",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube062",
+    "skinned": false,
+    "verts": 2580,
+    "tris": 860,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao008",
+    "skinned": false,
+    "verts": 6108,
+    "tris": 2036,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll006",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Can_gat002",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll008",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll007",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube011",
+    "skinned": false,
+    "verts": 2988,
+    "tris": 996,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor008",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 29,
+  "nodeNames": [
+   "sawmill_m1_machine",
+   "(unnamed)",
+   "Machine_Sawmill_M1_lv1",
+   "ConveyorRoll001",
+   "Dao006",
+   "Can_gat",
+   "Cube004",
+   "ConveyorRoll",
+   "Conveyor006",
+   "Cube041",
+   "ConveyorRoll002",
+   "Machine_Sawmill_M1_lv2",
+   "ConveyorRoll004",
+   "Dao007",
+   "Can_gat001",
+   "Conveyor007",
+   "ConveyorRoll005",
+   "Cube009",
+   "Cube042",
+   "ConveyorRoll003",
+   "Machine_Sawmill_M1_lv3",
+   "Cube062",
+   "Dao008",
+   "ConveyorRoll006",
+   "Can_gat002",
+   "ConveyorRoll008",
+   "ConveyorRoll007",
+   "Cube011",
+   "Conveyor008"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "sawmill_m1_machine",
+  "src": "_Game/Art/Mesh/Lumber/Machine_Sawmill_M1.fbx",
+  "cat": "sawmill",
+  "note": "Sawmill machine, level 1 (scene prefab instance)",
+  "mode": "glb"
+ },
+ "cutting_machine": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_CuttingWorkshop_M1.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.6916,
+    -0.0073,
+    -3.6849
+   ],
+   "max": [
+    2.4305,
+    3.4437,
+    3.7093
+   ],
+   "size": [
+    4.1221,
+    3.451,
+    7.3942
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube024",
+    "skinned": false,
+    "verts": 11994,
+    "tris": 3998,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube105",
+    "skinned": false,
+    "verts": 5148,
+    "tris": 1716,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao005",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube015",
+    "skinned": false,
+    "verts": 3354,
+    "tris": 1118,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor005",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor004",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao004",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao003",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao001",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor002",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao002",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube014",
+    "skinned": false,
+    "verts": 408,
+    "tris": 136,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube028",
+    "skinned": false,
+    "verts": 5760,
+    "tris": 1920,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor003",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube013",
+    "skinned": false,
+    "verts": 1680,
+    "tris": 560,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube117",
+    "skinned": false,
+    "verts": 5946,
+    "tris": 1982,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube010",
+    "skinned": false,
+    "verts": 2916,
+    "tris": 972,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor001",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube029",
+    "skinned": false,
+    "verts": 4542,
+    "tris": 1514,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Conveyor",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Conveyor"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube012",
+    "skinned": false,
+    "verts": 1485,
+    "tris": 495,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 27,
+  "nodeNames": [
+   "cutting_machine",
+   "(unnamed)",
+   "Machine_CuttingWorkshop_M1_lv3",
+   "Cube024",
+   "Cube105",
+   "Dao005",
+   "Cube015",
+   "Conveyor005",
+   "Conveyor004",
+   "Dao004",
+   "Dao003",
+   "Machine_CuttingWorkshop_M1_lv2",
+   "Dao001",
+   "Conveyor002",
+   "Dao002",
+   "Cube014",
+   "Cube028",
+   "Conveyor003",
+   "Cube013",
+   "Cube117",
+   "Machine_CuttingWorkshop_M1_lv1",
+   "Dao",
+   "Cube010",
+   "Conveyor001",
+   "Cube029",
+   "Conveyor",
+   "Cube012"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "cutting_machine",
+  "src": "_Game/Art/Mesh/Lumber/Machine_CuttingWorkshop_M1.fbx",
+  "cat": "sawmill",
+  "note": "Cutting workshop machine (Environment prefab)",
+  "mode": "glb"
+ },
+ "machine_chipping_m2_lv1": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv1.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.8861,
+    0.0006,
+    -5.4161
+   ],
+   "max": [
+    1.7492,
+    4.4168,
+    3.6505
+   ],
+   "size": [
+    3.6353,
+    4.4162,
+    9.0666
+   ]
+  },
+  "meshes": [
+   {
+    "name": "xoay",
+    "skinned": false,
+    "verts": 1248,
+    "tris": 416,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube007",
+    "skinned": false,
+    "verts": 642,
+    "tris": 214,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "voi",
+    "skinned": false,
+    "verts": 552,
+    "tris": 184,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube003",
+    "skinned": false,
+    "verts": 1512,
+    "tris": 504,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "mang",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 7,
+  "nodeNames": [
+   "machine_chipping_m2_lv1",
+   "Machine_Chipping_M2_lv1",
+   "xoay",
+   "Cube007",
+   "voi",
+   "Cube003",
+   "mang"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "machine_chipping_m2_lv1",
+  "src": "_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv1.fbx",
+  "cat": "river_machine",
+  "note": "Chipping machine M2 level 1 (river candidate)",
+  "mode": "glb"
+ },
+ "machine_chipping_m2_lv2": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv2.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.8782,
+    0.0006,
+    -5.4161
+   ],
+   "max": [
+    2.0797,
+    4.4168,
+    3.6505
+   ],
+   "size": [
+    3.9579,
+    4.4162,
+    9.0666
+   ]
+  },
+  "meshes": [
+   {
+    "name": "can_gat",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "voi002",
+    "skinned": false,
+    "verts": 426,
+    "tris": 142,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "mang001",
+    "skinned": false,
+    "verts": 492,
+    "tris": 164,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube021",
+    "skinned": false,
+    "verts": 642,
+    "tris": 214,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube017",
+    "skinned": false,
+    "verts": 1950,
+    "tris": 650,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "xoay001",
+    "skinned": false,
+    "verts": 1248,
+    "tris": 416,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "voi001",
+    "skinned": false,
+    "verts": 426,
+    "tris": 142,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 9,
+  "nodeNames": [
+   "machine_chipping_m2_lv2",
+   "Machine_Chipping_M2_lv2",
+   "can_gat",
+   "voi002",
+   "mang001",
+   "Cube021",
+   "Cube017",
+   "xoay001",
+   "voi001"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "machine_chipping_m2_lv2",
+  "src": "_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv2.fbx",
+  "cat": "river_machine",
+  "note": "Chipping machine M2 level 2 (river candidate)",
+  "mode": "glb"
+ },
+ "machine_chipping_m2_lv3": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv3.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.8782,
+    0.0006,
+    -5.4161
+   ],
+   "max": [
+    2.0797,
+    4.4168,
+    4.0699
+   ],
+   "size": [
+    3.9579,
+    4.4162,
+    9.486
+   ]
+  },
+  "meshes": [
+   {
+    "name": "voi003",
+    "skinned": false,
+    "verts": 738,
+    "tris": 246,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "voi004",
+    "skinned": false,
+    "verts": 738,
+    "tris": 246,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "mang002",
+    "skinned": false,
+    "verts": 1356,
+    "tris": 452,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube033",
+    "skinned": false,
+    "verts": 3024,
+    "tris": 1008,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "xoay002",
+    "skinned": false,
+    "verts": 1392,
+    "tris": 464,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube036",
+    "skinned": false,
+    "verts": 642,
+    "tris": 214,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "can_gat001",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "voi005",
+    "skinned": false,
+    "verts": 738,
+    "tris": 246,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 10,
+  "nodeNames": [
+   "machine_chipping_m2_lv3",
+   "Machine_Chipping_M2_lv3",
+   "voi003",
+   "voi004",
+   "mang002",
+   "Cube033",
+   "xoay002",
+   "Cube036",
+   "can_gat001",
+   "voi005"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "machine_chipping_m2_lv3",
+  "src": "_Game/Art/Mesh/Lumber/Machine_Chipping_M2_lv3.fbx",
+  "cat": "river_machine",
+  "note": "Chipping machine M2 level 3 (river candidate)",
+  "mode": "glb"
+ },
+ "machine_debarking_yard_m1": {
+  "url": "http://127.0.0.1:56974/src/_Game/Art/Mesh/Lumber/Machine_DebarkingYard_M1.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.8521,
+    0.0144,
+    -3.5837
+   ],
+   "max": [
+    1.9377,
+    3.5606,
+    3.5901
+   ],
+   "size": [
+    3.7897,
+    3.5463,
+    7.1738
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube022",
+    "skinned": false,
+    "verts": 1032,
+    "tris": 344,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao009",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll012",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll011",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll010",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube016",
+    "skinned": false,
+    "verts": 3300,
+    "tris": 1100,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll009",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll014",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll013",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll015",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll016",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube095",
+    "skinned": false,
+    "verts": 1152,
+    "tris": 384,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll021",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll020",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao010",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube017",
+    "skinned": false,
+    "verts": 3498,
+    "tris": 1166,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll017",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll018",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao011",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Can_gat003",
+    "skinned": false,
+    "verts": 276,
+    "tris": 92,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll022",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube018",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll019",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao013",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube021",
+    "skinned": false,
+    "verts": 546,
+    "tris": 182,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll029",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube023",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube020",
+    "skinned": false,
+    "verts": 546,
+    "tris": 182,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao014",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Dao012",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll026",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll027",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll024",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube135",
+    "skinned": false,
+    "verts": 1152,
+    "tris": 384,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll025",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube019",
+    "skinned": false,
+    "verts": 4530,
+    "tris": 1510,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Can_gat004",
+    "skinned": false,
+    "verts": 276,
+    "tris": 92,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll028",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "ConveyorRoll023",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 44,
+  "nodeNames": [
+   "machine_debarking_yard_m1",
+   "(unnamed)",
+   "Machine_DebarkingYard_M1_lv1",
+   "Cube022",
+   "Dao009",
+   "ConveyorRoll012",
+   "ConveyorRoll011",
+   "ConveyorRoll010",
+   "Cube016",
+   "ConveyorRoll009",
+   "ConveyorRoll014",
+   "ConveyorRoll013",
+   "ConveyorRoll015",
+   "Machine_DebarkingYard_M1_lv2",
+   "ConveyorRoll016",
+   "Cube095",
+   "ConveyorRoll021",
+   "ConveyorRoll020",
+   "Dao010",
+   "Cube017",
+   "ConveyorRoll017",
+   "ConveyorRoll018",
+   "Dao011",
+   "Can_gat003",
+   "ConveyorRoll022",
+   "Cube018",
+   "ConveyorRoll019",
+   "Machine_DebarkingYard_M1_lv3",
+   "Dao013",
+   "Cube021",
+   "ConveyorRoll029",
+   "Cube023",
+   "Cube020",
+   "Dao014",
+   "Dao012",
+   "ConveyorRoll026",
+   "ConveyorRoll027",
+   "ConveyorRoll024",
+   "Cube135",
+   "ConveyorRoll025",
+   "Cube019",
+   "Can_gat004",
+   "ConveyorRoll028",
+   "ConveyorRoll023"
+  ],
+  "animations": [],
+  "glbBytes": 0,
+  "id": "machine_debarking_yard_m1",
+  "src": "_Game/Art/Mesh/Lumber/Machine_DebarkingYard_M1.fbx",
+  "cat": "river_machine",
+  "note": "Debarking yard M1 (river candidate)",
+  "mode": "glb"
+ }
+}

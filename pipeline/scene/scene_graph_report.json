@@ -1,0 +1,449 @@
+{
+ "materialPaths": [
+  "Assets/Art/Material/Grey.mat",
+  "Assets/Art/Material/M_Color 3.mat",
+  "Assets/Art/Material/M_ground_1.mat",
+  "Assets/Material/M_Plane_01.mat",
+  "Assets/_Game/Art/Material/M_Roadline_4.mat",
+  "Assets/_Game/Art/Material/M_Terrain_4.mat",
+  "Assets/_Game/Art/Material/M_ground_3.mat",
+  "Assets/_Game/Art/Material/M_roadPlane.mat",
+  "Assets/_Game/Art/Material/M_road_4.mat",
+  "Assets/_Game/Art/Material/Warter.mat",
+  "Assets/_Game/Art/Mesh/Building_PostOffice_M3_Break.fbx",
+  "Assets/_Game/Art/Model/Material/M_Character.mat"
+ ],
+ "usedNodes": {
+  "m4_pack": [
+   "BreakSlotnew_002",
+   "BreakSlotnew_003",
+   "Cube.380",
+   "Cube.381",
+   "Cube.382",
+   "Cylinder.114",
+   "Gas_Can",
+   "Plane.032",
+   "Plane.033",
+   "breakslot_4",
+   "rock_1",
+   "rock_2",
+   "rock_3",
+   "rock_4",
+   "trash_1",
+   "trash_2",
+   "trash_3"
+  ],
+  "m4_road": [
+   "arrow_2",
+   "line_2"
+  ],
+  "m4_ground": [
+   "PlaneRoad",
+   "Road",
+   "RoadLine",
+   "Terrain_002",
+   "Terrain_003",
+   "Terrain_004",
+   "Terrain_008",
+   "Terrain_009",
+   "Terrain_010",
+   "Terrain_011",
+   "Terrain_012",
+   "Terrain_013",
+   "Terrain_014",
+   "Terrain_015",
+   "Terrain_016",
+   "Terrain_017",
+   "Terrain_018",
+   "Terrain_019",
+   "Water"
+  ],
+  "bld_post": [
+   "Cube.730",
+   "Cube.843"
+  ],
+  "bld_gas_break": [
+   "Cube.796",
+   "Cube.831",
+   "Cube.845",
+   "Cube.850",
+   "Plane.065"
+  ],
+  "m4_decor": [
+   "M4_BBQ",
+   "M4_BBQ.001",
+   "M4_Bicyle_1",
+   "M4_Car_1",
+   "M4_Car_2",
+   "M4_Chair_1",
+   "M4_Chair_2",
+   "M4_Chair_3",
+   "M4_Fish_1",
+   "M4_Fish_2",
+   "M4_Phao_1",
+   "M4_Phao_2",
+   "M4_Phao_3",
+   "M4_Phao_4",
+   "M4_Phao_5",
+   "M4_Phao_6",
+   "M4_Phao_7",
+   "M4_Rock_1",
+   "M4_Rock_2",
+   "M4_Rock_4",
+   "M4_Rock_5",
+   "M4_Rock_6",
+   "M4_Rock_7",
+   "M4_Suft_1",
+   "M4_Suft_2",
+   "M4_Suft_3",
+   "M4_Table_1",
+   "M4_Table_2",
+   "M4_Tham_1",
+   "M4_Tham_2",
+   "M4_Tham_3",
+   "M4_Tham_4",
+   "M4_Tree_1",
+   "M4_Tree_2",
+   "M4_Tree_3",
+   "M4_WC_1",
+   "M4_WC_2",
+   "M4_WC_3",
+   "M4_asset_1",
+   "M4_asset_10",
+   "M4_asset_11",
+   "M4_asset_2",
+   "M4_asset_3",
+   "M4_asset_4",
+   "M4_asset_8",
+   "M4_asset_9",
+   "M4_ball",
+   "M4_boat",
+   "M4_buoy_1",
+   "M4_buoy_2",
+   "M4_fence_1",
+   "M4_fence_2",
+   "M4_fence_3",
+   "M4_fence_4",
+   "M4_fence_5",
+   "M4_laudaicat",
+   "M4_lighthouse_1",
+   "M4_lighthouse_2",
+   "M4_sign",
+   "M4_trash",
+   "M4_umbrela_1",
+   "M4_umbrela_2",
+   "M4_umbrela_3",
+   "M4_woolplus_1",
+   "M4_woolplus_2",
+   "M4_woolplus_3"
+  ],
+  "bld_post_break": [
+   "Building_Break",
+   "Cube.843"
+  ],
+  "bld_gas": [
+   "Cube.809",
+   "Cube.838",
+   "Cylinder.213"
+  ],
+  "m4_slot": [
+   "Plane.002"
+  ],
+  "bld_food": [
+   "Circle",
+   "Cylinder.034",
+   "Cylinder.044",
+   "Cylinder.047"
+  ],
+  "bld_food_break": [
+   "Circle.001",
+   "Cylinder.235"
+  ],
+  "bld_wash_break": [
+   "Cube.862"
+  ],
+  "scissor_up": [
+   "Scissor_11",
+   "Scissor_12",
+   "Scissor_13",
+   "Scissor_15",
+   "Scissor_2",
+   "Scissor_5"
+  ],
+  "bld_wash": [
+   "Pump",
+   "water"
+  ],
+  "bld_cargo_break": [
+   "Cube.848"
+  ],
+  "bld_paint": [
+   "Cube.128",
+   "Cylinder.215",
+   "Cylinder.224",
+   "Cylinder.225",
+   "Cylinder.228",
+   "Cylinder.229",
+   "Cylinder.230"
+  ],
+  "worker": [
+   "MC_Worker1_2k3"
+  ],
+  "plane_01": [
+   "fan",
+   "plane_01"
+  ],
+  "bld_wash_building": [
+   "Cube.751"
+  ],
+  "m4_road_text": [
+   "Text.001"
+  ],
+  "bld_paint_break": [
+   "Plane.066"
+  ],
+  "bld_cargo": [
+   "Plane.010"
+  ],
+  "flag_fish": [
+   "M4_FlagFish"
+  ]
+ },
+ "stats": {
+  "nodes": 1412,
+  "renderers": 1041,
+  "visibleRenderers": 817,
+  "rendererNodes": 1088,
+  "rendererExceptions": 26,
+  "meshMatrices": 145,
+  "meshMatrixMaxRotDeg": 12.53199,
+  "meshMatrixWorst": "scissor_up|Scissor_12",
+  "fbxIds": {
+   "total": 1636,
+   "resolved": 1635,
+   "stale": 1,
+   "unresolved": 0
+  },
+  "fbxSources": [
+   "Assets/_Game/Art/Mesh/Asset_Slot.fbx: artifact",
+   "Assets/_Game/Animations/MC_Worker/MC_Worker.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Cargo_Box.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_GasStation_M3_Break.fbx: artifact",
+   "Assets/Art/3d/Building_Aircraft Wash_M2_Break.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_AircraftWash_M3_Break.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_GasStation_M3.fbx: artifact",
+   "Assets/Linh tinh/car-lowpoly/source/pedro.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_PostOffice_M3_Break.fbx: artifact",
+   "Assets/Linh tinh/free-retro-france-car-cartoon-low-poly/source/OldCar/OldCar.fbx: artifact",
+   "Assets/Art/3d/BackGround.fbx: artifact",
+   "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_AircraftWash_M3.fbx: artifact",
+   "Assets/_Game/Art/Mesh/TestMap4.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_CargoTerminal_M3_Break.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_PaintShop_M3.fbx: artifact",
+   "Assets/Map3/TestMap3_5.fbx: artifact",
+   "Assets/Map3/Gas2.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_AircraftWash_Building_M3.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_PostOffice_M3.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_FoodStore_M3_Break.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_PaintShop_M3_Break.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_CargoTerminal_M3.fbx: artifact",
+   "Assets/Art/3d/Station.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_FoodStore_M3.fbx: artifact",
+   "Assets/Map3/Building_M3.fbx: artifact",
+   "Assets/_Game/Animations/FlagFish/FlagFishWind.fbx: artifact"
+  ],
+  "sprites": 73,
+  "visibleSprites": 67,
+  "layers": {
+   "gameplay": 336,
+   "props": 912,
+   "ground": 70,
+   "trees": 56,
+   "road": 3,
+   "buildings": 35
+  },
+  "entities": 0,
+  "expand": {
+   "staleMods": 75,
+   "bugMods": 0,
+   "staleRefs": 0,
+   "bugRefs": 0,
+   "staleStripped": 0,
+   "bugStripped": 0,
+   "fbxInternalStripped": 24,
+   "fbxInternalRefs": 24
+  }
+ },
+ "fbxRefs": {
+  "total": 1636,
+  "resolved": 1635,
+  "stale": [
+   "Assets/_Game/Prefabs/Worker.prefab -> Assets/_Game/Animations/MC_Worker/MC_Worker.fbx -41492948485395478 (absent from Unity's own import: stale, ignored by Unity)"
+  ],
+  "unresolved": [],
+  "staleByKind": {
+   "Worker.prefab -> MC_Worker.fbx target m_Materials": 1
+  }
+ },
+ "luna": null,
+ "entityCheck": [],
+ "exceptions": [
+  {
+   "id": "#6149421582251518423",
+   "path": "Asset_Map4/TestMap4/model_1.018 (10)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1075656215832464299",
+   "path": "Asset_Map4/TestMap4/model_1.018 (15)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#5902564673812770145",
+   "path": "Asset_Map4/TestMap4/model_1.018 (22)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#8666042745419250196",
+   "path": "Asset_Map4/TestMap4/model_1.018 (21)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#8581493467872919578",
+   "path": "Asset_Map4/TestMap4/model_1.018 (4)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#812700847589632721",
+   "path": "Asset_Map4/TestMap4/model_1.018 (6)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#5313368534528558428",
+   "path": "Asset_Map4/TestMap4/model_1.018 (20)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#3195794769892039208",
+   "path": "Asset_Map4/TestMap4/model_1.018 (16)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#5777036796626693945",
+   "path": "Asset_Map4/TestMap4/model_1.018 (8)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#6877218768299669261",
+   "path": "Asset_Map4/TestMap4/model_1.018 (14)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1495199408170902532",
+   "path": "Asset_Map4/TestMap4/model_1.018 (18)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#8975526571875902804",
+   "path": "Asset_Map4/TestMap4/model_1.018 (13)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#4117885703600983711",
+   "path": "Asset_Map4/TestMap4/model_1.018 (17)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#2594681696545510638",
+   "path": "Asset_Map4/TestMap4/model_1.018 (26)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#7661424785124589757",
+   "path": "Asset_Map4/TestMap4/model_1.018 (3)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#3405257293213651009",
+   "path": "Asset_Map4/TestMap4/model_1.018 (25)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1746519930851926851",
+   "path": "Asset_Map4/TestMap4/model_1.018 (7)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#826460208519567970",
+   "path": "Asset_Map4/TestMap4/model_1.018 (19)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1447998630729446266",
+   "path": "Asset_Map4/TestMap4/model_1.018 (2)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#4701642132740843217",
+   "path": "Asset_Map4/TestMap4/model_1.018 (24)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1639228171352613967",
+   "path": "Asset_Map4/TestMap4/model_1.018 (12)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#2970407802871668161",
+   "path": "Asset_Map4/TestMap4/model_1.018 (9)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#1186255205728794062",
+   "path": "Asset_Map4/TestMap4/model_1.018 (23)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#4519161211674829840",
+   "path": "Asset_Map4/TestMap4/model_1.018 (11)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#2477890892926190228",
+   "path": "Asset_Map4/TestMap4/model_1.018 (1)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "#5384749114804063783",
+   "path": "Asset_Map4/TestMap4/model_1.018 (5)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  }
+ ]
+}
