@@ -276,7 +276,14 @@ export function createSequence(level, view, opts = {}) {
       const y = b.y != null ? +b.y : b.pos === 'bottom' ? 0.8 : b.pos === 'center' ? 0.45 : 0.18;
       const age = t - b.at, k = Math.min(1, age / 0.25, (b.end - t) / 0.25);
       el.style.top = (y * 100).toFixed(1) + '%';
-      el.style.fontSize = ((+b.size || 34) * sc).toFixed(1) + 'px';
+      // fit: a long name (nowrap ribbon) shrinks to the stage width instead of being cut off; measured once per size/text/width
+      const Wst = root.clientWidth || 1, fk = `${b.size}|${txt}|${sc.toFixed(3)}|${Wst}`;
+      if (el._fk !== fk) {
+        el._fk = fk; let fs = (+b.size || 34) * sc; el.style.fontSize = fs.toFixed(1) + 'px';
+        const w = el.offsetWidth; if (w > Wst * 0.94) fs *= (Wst * 0.94) / w;
+        el._fs = fs;
+      }
+      el.style.fontSize = el._fs.toFixed(1) + 'px';
       el.style.color = b.color || '#fff';
       el.style.opacity = Math.max(0, Math.min(1, (b.end - t) / 0.25, age / 0.1)).toFixed(2);
       if (b.anim === 'letters') {
