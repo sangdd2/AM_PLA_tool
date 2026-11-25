@@ -205,7 +205,7 @@ export const edEn = {
   'ud.st.servicing': 'Refuelling',
   'ud.st.ready': 'Waiting',
   'ud.st.collect': 'Collect',
-  'ud.st.busy': 'Gates busy',
+  'ud.st.busy': 'Pump busy',
   'ud.st.emoji': 'Angry emoji',
   'ud.st.tap': 'Tap area',
   'ud.st.pin': 'Unlock pin',
