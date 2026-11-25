@@ -4,7 +4,9 @@ import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { UIEditorPanel } from '../../../src/app/ui_editor/editor.jsx';
 import { defaultLevel } from '../../../src/shared/index.js';
-import { ensureFont } from '../../../src/ui/index.js';
+import { ensureFont, createUI, overridesFor, mergeTheme, resolveTheme } from '../../../src/ui/index.js';
+import { previewFrames } from '../../../src/app/ui_editor/preview.js';
+window.__rt = { createUI, overridesFor, mergeTheme, resolveTheme, previewFrames }; // runtime render check (ui_endcard_split_test)
 import { loadGameplay } from '../../../src/games/loader.js';
 await loadGameplay('airport'); // ThoMoc: register the airport gameplay before any sim/normalize
 

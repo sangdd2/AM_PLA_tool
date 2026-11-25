@@ -183,12 +183,21 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
 
   const base = DEVICES.find((d) => d.id === devId) || DEVICES[1];
   const dev = landscape ? { ...base, w: base.h, h: base.w, safe: { top: base.safe.right, right: base.safe.top, bottom: base.safe.left, left: base.safe.bottom } } : base;
-  const orient = 'portrait'; // Map4 UI is portrait only (CLAUDE.md)
+  // Only the END CARD has a landscape design: with the preview rotated its elements read/write overridesBy.landscape + layouts.landscape,
+  // everything else (and every portrait preview) stays on the portrait side.
+  const selMeta = elementById(sel);
+  const isEndSel = !!selMeta && /^endcard/.test(selMeta.comp || selMeta.id || '');
+  const orient = landscape && isEndSel ? 'landscape' : 'portrait';
   const themeId = level?.ui?.theme || 'lumber_classic';
   const allThemes = { ...BUILTIN_THEMES, ...themes };
   const baseTheme = resolveTheme(allThemes[themeId] || themeId);
-  const overrides = drag && drag.ov ? drag.ov : overridesFor(level?.ui, orient); // per orientation: edits in one never touch the other
-  const theme = useMemo(() => (overrides ? mergeTheme(baseTheme, overrides) : baseTheme), [themeId, JSON.stringify(overrides), JSON.stringify(allThemes[themeId] || null)]);
+  const ovOf = (o) => (drag && drag.ov && o === orient ? drag.ov : overridesFor(level?.ui, o)); // per orientation: edits in one never touch the other
+  const ovP = ovOf('portrait'), ovL = ovOf('landscape');
+  const overrides = orient === 'landscape' ? ovL : ovP;
+  const tkey = JSON.stringify(allThemes[themeId] || null);
+  const themeP = useMemo(() => (ovP ? mergeTheme(baseTheme, ovP) : baseTheme), [themeId, JSON.stringify(ovP), tkey]);
+  const themeL = useMemo(() => (ovL ? mergeTheme(baseTheme, ovL) : baseTheme), [themeId, JSON.stringify(ovL), tkey]);
+  const theme = orient === 'landscape' ? themeL : themeP;
   const layouts = drag ? drag.layouts : (level?.view?.layouts || defaultLayouts(level));
   const uiLang = 'en';
   const strings = englishHudStrings(level?.ui?.strings);
@@ -196,7 +205,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
   // createUI instance (same code as the ad)
   useEffect(() => {
     if (!screenRef.current) return undefined;
-    const ui = createUI({ root: screenRef.current, theme, layout: layouts, strings, lang: uiLang, assets: ASSETS, orientation: orient, safeArea: dev.safe, editMode: true });
+    const ui = createUI({ root: screenRef.current, theme: themeP, themeLandscape: themeL, layout: layouts, strings, lang: uiLang, assets: ASSETS, orientation: orient, safeArea: dev.safe, editMode: true });
     uiRef.current = ui;
     window.__ueUI = ui;
     return () => { ui.destroy(); uiRef.current = null; };
@@ -205,7 +214,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
     const ui = uiRef.current;
     if (!ui || !active || !level) return;
     ui.setSafeArea(dev.safe);
-    ui.setTheme(theme);
+    ui.setTheme(themeP, themeL);
     ui.setStrings(strings, uiLang);
     ui.setLayout(layouts);
     // UIBTN: truck buttons sit above their trucks: the gameplay camera of this orientation projected into the frame
@@ -218,7 +227,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
     for (const it of m) r[it.elementId] = it;
     setRects(r);
     setChecks(checksFromMeasure(m));
-  }, [active, level, theme, layouts, devId, landscape, scen, ustate, tstate, tbCard, tbMs, JSON.stringify(strings), uiLang]);
+  }, [active, level, themeP, themeL, layouts, devId, landscape, scen, ustate, tstate, tbCard, tbMs, JSON.stringify(strings), uiLang]);
 
   // fit the device into the stage
   useEffect(() => {
@@ -232,7 +241,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
   }, [dev.w, dev.h]);
 
   if (!level) return <div class="ue"><p class="ue-note">{L(lang, 'Chưa có level.', 'No level.')}</p></div>;
-  const meta = elementById(sel);
+  const meta = selMeta;
   const rootId = rootOf(sel);
   const isTruckSel = !!meta && meta.comp === 'button.truck';
   const curState = isTruckSel ? tstate : ustate;
@@ -295,7 +304,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
     setSaving(null);
     if (!name) return;
     const id = (name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'theme') + '_' + Date.now().toString(36).slice(-4);
-    const t = { ...clone(theme), id, name };
+    const t = { ...clone(themeP), id, name };
     delete t.__rev;
     if (saveTheme) saveTheme(t);
     if (applyTheme) applyTheme(id);
@@ -455,6 +464,12 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
             {DEVICES.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.w}×{d.h})</option>)}
           </select>
           <button class="ue-btn" data-ue-rotate="1" title={L(lang, 'Xoay màn hình xem trước', 'Rotate preview')} onClick={() => setLandscape(!landscape)}>{landscape ? L(lang, 'Màn hình ngang', 'Landscape') : L(lang, 'Màn hình dọc', 'Portrait')}</button>
+          {isEndSel ? (
+            <span class="ue-seg" data-ue-side={orient} title={L(lang, 'Bản đang sửa của EndCard', 'End card version being edited')}>
+              <button class={orient === 'portrait' ? 'on' : ''} onClick={() => setLandscape(false)} data-ue-side-btn="portrait">{L(lang, 'Dọc', 'Portrait')}</button>
+              <button class={orient === 'landscape' ? 'on' : ''} onClick={() => setLandscape(true)} data-ue-side-btn="landscape">{L(lang, 'Ngang', 'Landscape')}</button>
+            </span>
+          ) : landscape ? <span class="ue-muted" data-ue-landhint="1">{L(lang, 'Chỉ EndCard có bản ngang', 'Only the end card has a landscape version')}</span> : null}
           <button class={'ue-btn' + (showSafe ? ' on' : '')} onClick={() => setShowSafe(!showSafe)}>{L(lang, 'Vùng an toàn', 'Safe area')}</button>
           <button class={'ue-btn' + (anim ? ' on' : '')} onClick={() => setAnim(!anim)}>{L(lang, 'Hiệu ứng', 'Animate')}</button>
           <span class="ue-grow" />

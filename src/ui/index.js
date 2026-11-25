@@ -188,6 +188,8 @@ export function createUI(opts = {}) {
   const doc = host.ownerDocument || document;
   injectCss(doc);
   let theme = resolveTheme(opts.theme || 'lumber_classic');
+  // END CARD only has its own landscape design: themeLandscape (theme + ui.overridesBy.landscape) and layouts.landscape, used when the stage is wide
+  let themeL = opts.themeLandscape ? resolveTheme(opts.themeLandscape) : null;
   let layouts = opts.layout || null;
   let orientation = opts.orientation === 'landscape' ? 'landscape' : 'portrait';
   let lang = opts.lang || 'en';
@@ -654,7 +656,14 @@ export function createUI(opts = {}) {
     return spec;
   }
 
+  const endWide = () => W > H * 1.15;
   function applyEndTheme() {
+    const themeP = theme;
+    end.wide = endWide();
+    if (end.wide && themeL) theme = themeL;
+    try { applyEndTheme1(); } finally { theme = themeP; }
+  }
+  function applyEndTheme1() {
     const bgSpec = componentSpec(theme, 'endcard.background');
     end.w.style.cssText = specCss(bgSpec, tokens(), imageUrl, imageMeta, { W, H }).box + ';display:' + (end.shown ? 'flex' : 'none');
     end.w.classList.toggle('lcui-rays', !!bgSpec.rays);
@@ -728,12 +737,13 @@ export function createUI(opts = {}) {
     }
   }
   const toStage = (p) => (p && scaler ? { ...p, x: p.x / ks, y: p.y / ks } : p); // host px -> stage px
-  function layoutFor() {
-    const L = layouts ? (layouts.portrait || layouts.landscape ? layouts[orientation] || layouts.portrait : layouts) : null;
+  function layoutFor(id) {
+    const o = id === 'endcard' && endWide() ? 'landscape' : orientation;
+    const L = layouts ? (layouts.portrait || layouts.landscape ? layouts[o] || layouts.portrait : layouts) : null;
     return L || { hud: {} };
   }
   function hudOf(id) {
-    const L = layoutFor();
+    const L = layoutFor(id);
     const h = L.hud && L.hud[id];
     if (h) return h;
     const ex = EXTRA_HUD[orientation][id];
@@ -1358,6 +1368,7 @@ export function createUI(opts = {}) {
     { const bx = bleedPx() ? -bleedPx() + 'px' : ''; if (end.w.style.left !== bx && (bx || end.w._bx)) { end.w.style.left = bx; end.w.style.right = bx; } end.w._bx = bx; } // landscape: the end card background / rays fill the whole window
     { const bw = W + 2 * bleedPx(), rs = Math.ceil(2.1 * Math.hypot(Math.max(bw / 2, bw / 2), 0.58 * H)); if (end.w._rs !== rs) { end.w._rs = rs; end.w.style.setProperty('--lcui-rs', rs + 'px'); } } // rays: a square big enough to cover the (landscape-widened) box when it rotates, in stage px (240vmax fell short in the scaled stage: bare diamonds)
     end.w.classList.toggle('lcui-fun', !!(endOn && endInfo.fun));
+    if (endOn && end.wide !== endWide()) applyEndTheme(); // the stage turned landscape / portrait: the end card swaps its own design
     if (endOn) {
       const reason = endInfo.reason === 'completed' ? 'completed' : 'timer';
       const ex = S.__explicit || {};
@@ -1467,7 +1478,7 @@ export function createUI(opts = {}) {
     root,
     update,
     measure,
-    setTheme(t) { theme = resolveTheme(t); theme.__rev = (theme.__rev || 0) + 1 + Math.random(); rerender(); },
+    setTheme(t, tl) { theme = resolveTheme(t); theme.__rev = (theme.__rev || 0) + 1 + Math.random(); themeL = tl ? resolveTheme(tl) : null; if (themeL) themeL.__rev = Math.random() + 7; rerender(); },
     setLayout(l) { layouts = l; rerender(); },
     setOrientation(o) { orientation = o === 'landscape' ? 'landscape' : 'portrait'; rerender(); },
     setStrings(s, l) { if (l) lang = l; S = resolveStrings(s, lang); rerender(); },

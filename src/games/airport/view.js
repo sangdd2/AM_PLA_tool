@@ -29,10 +29,10 @@ const FAN_AXIS = new THREE.Vector3(0, 0, 1); // propeller spin axis in the fan n
 // Canvas (1..3) is raised 6.2 m (RectTransform anchoredPosition y) over the gate pos; the template offsets (pin 11.4 m ...) add on top.
 const UNLOCK_CANVAS_LIFT = { slot: 0, gate: 6.2 };
 
-function themeFor(level, options) {
+function themeFor(level, options, orient = 'portrait') {
   const t = options.theme || level.ui?.theme || 'lumber_classic';
   const base = typeof t === 'string' ? (options.themes?.[t] || t) : t;
-  const ov = overridesFor(level.ui, 'portrait');
+  const ov = overridesFor(level.ui, orient);
   return ov ? mergeTheme(resolveTheme(base), ov) : base;
 }
 const stringsFor = (level) => ({ ...(level.config?.ad?.ctaText ? { cta: level.config.ad.ctaText } : {}), ...(level.ui?.strings || {}) });
@@ -315,7 +315,7 @@ export function createAirportView(level, ctx) {
   };
   function uiAssets() { return options.uiAssets ? chainAssets(uiAssetsFrom(options.uiAssets), uiAssetsFromBank(bank)) : uiAssetsFromBank(bank); }
   const ui = createUI({
-    root: hud, theme: themeFor(level, options), layout: level.view?.layouts, strings: stringsFor(level), lang: 'en',
+    root: hud, theme: themeFor(level, options), themeLandscape: themeFor(level, options, 'landscape'), layout: level.view?.layouts, strings: stringsFor(level), lang: 'en',
     assets: uiAssets(), orientation: 'portrait', project: projectPx, worldAnchor: (id) => anchors.get(id) || null,
     unlockBelowTruck: () => level.ui?.unlockBelowTruck !== false, // an unaffordable launcher never covers a plane pin
     scaler: true, worldDoc: worldUi, extraMeasure: () => (wd ? wd.measure() : []),
@@ -327,7 +327,7 @@ export function createAirportView(level, ctx) {
     H = Math.max(1, root.clientHeight || container.clientHeight || 1);
     renderer.setSize(W, H, false);
     setAirportFrustum(camera, level, W / H);
-    ui.setTheme && ui.setTheme(themeFor(level, options));
+    ui.setTheme && ui.setTheme(themeFor(level, options), themeFor(level, options, 'landscape')); // only the end card reads the landscape theme
   }
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { resize(); if (last) update(last, lastT); }) : null;
   if (ro) ro.observe(root);
