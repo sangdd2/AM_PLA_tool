@@ -140,7 +140,7 @@ export function createAirportView(level, ctx) {
   // the scene's static attendants' gas cans: shown on the animated attendant only while refueling (fuelHose path)
   const gasCans = (layout.gates || []).map((g) => {
     if (!g.fuelHose) return null;
-    for (const id of world.nodeIds()) { const i = world.nodeInfo(id); if (i && i.name === 'Gas_Can' && g.fuelWorker && i.parentId && world.nodeInfo(i.parentId)?.parentId === world.nodeInfo(g.fuelWorker.node)?.parentId) return world.getNodeObject(id); }
+    for (const id of world.nodeIds()) { const i = world.nodeInfo(id); if (i && i.name === 'Gas_Can' && g.fuelWorker && i.parentId && world.nodeInfo(i.parentId)?.parentId === world.nodeInfo(g.fuelWorker.node)?.parentId) { const o = world.getNodeObject(id); o.userData.unityLocal = i.local; return o; } }
     return null;
   });
 
@@ -238,7 +238,19 @@ export function createAirportView(level, ctx) {
         w.update(g.worker, dt);
       } else if (w) { w.obj.removeFromParent(); workers.delete(g.index); }
       const can = gasCans[g.index];
-      if (can) can.visible = !!(g.worker && g.worker.hose);
+      if (can) {
+        can.visible = !!(g.worker && g.worker.hose);
+        // Unity: the can is a child of the worker's right-hand equipment; the scene's copy stays at the static worker, so carry it on the animated one
+        if (can.visible && w && w.hand && can.parent !== w.hand) {
+          const L = can.userData.unityLocal, hs = new THREE.Vector3();
+          w.hand.updateWorldMatrix(true, false);
+          w.hand.add(can);
+          can.matrixAutoUpdate = true;
+          can.position.set(L.pos[0], L.pos[1], -L.pos[2]); // Unity -> three (z flip), offset in hand-bone units
+          can.quaternion.set(-L.rot[0], -L.rot[1], L.rot[2], L.rot[3]);
+          can.scale.setScalar(1 / (hs.setFromMatrixScale(w.hand.matrixWorld).x || 1)); // the hand bone is 0.055 m per unit: keep the can at its scene size
+        }
+      }
     }
     for (const [kind, list] of [['slot', snap.slots || []], ['gate', snap.gates || []]]) {
       for (const x of list) {
@@ -430,6 +442,7 @@ export function createAirportView(level, ctx) {
       bubbles: wd ? wd.rects().map((r) => r.id) : [],
       locked: Object.fromEntries([...lockState].map(([k, v]) => [k, !v])) }),
     screenshot: () => { render(); return canvas.toDataURL('image/png'); },
+    debugCans: () => gasCans.map((c, i) => ({ can: c, hand: workers.get(i)?.hand || null })),
     get camera() { return camera; },
     get scene() { return scene; },
     get ui() { return ui; },

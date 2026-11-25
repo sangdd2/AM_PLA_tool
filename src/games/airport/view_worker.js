@@ -78,6 +78,7 @@ export function createWorkerView(bank) {
   }
   return {
     obj, rig,
+    hand: rig.getObjectByName('Wrist_R'), // GeneratedRightHandEquipment follows this bone
     get clip() { return curName; },
     get rate() { return cur ? cur.getEffectiveTimeScale() : 0; },
     update(w, dt) {

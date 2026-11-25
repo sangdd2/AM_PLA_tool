@@ -35,7 +35,7 @@ try {
   const { page, errors } = await openPage(browser, `http://127.0.0.1:${server.address().port}/`, { width: 400, height: 400 });
   await page.evaluate(() => window.__ready);
   out.stats = await page.evaluate(() => window.__stats);
-  for (const [name, spec] of [['scene_map4', { w: 886, h: 1920 }], ['scene_map4_landscape', { w: 1920, h: 886 }], ['scene_map4_intro', { w: 886, h: 1920, view: 'start' }]]) {
+  for (const [name, spec] of [['scene_map4', { w: 886, h: 1920 }], ['scene_map4_landscape', { w: 1920, h: 886 }], ['scene_map4_wide', { w: 747, h: 891, fov: 60, pos: [-200, 250, -90] }], ['scene_map4_intro', { w: 886, h: 1920, view: 'start' }]]) {
     const data = await page.evaluate((s) => window.__shot(s), spec);
     fs.writeFileSync(path.join(SHOTS, name + '.png'), Buffer.from(data.split(',')[1], 'base64'));
   }

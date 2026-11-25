@@ -17,10 +17,10 @@ window.__ready = (async () => {
   // Unity camera clearFlags 1 = Skybox (default procedural sky); the gameplay view looks down at the ground, so a flat
   // sky-horizon colour stands in for it. shortcut: no procedural skybox; upgrade if the sky becomes visible in a shot.
   scene.background = new THREE.Color().setRGB(0.62, 0.78, 0.92, THREE.SRGBColorSpace);
-  window.__shot = ({ w, h, view = 'gameplay' }) => {
+  window.__shot = ({ w, h, view = 'gameplay', fov, pos }) => {
     canvas.width = w; canvas.height = h;
     renderer.setSize(w, h, false);
-    const v = layout.camera[view];
+    const v = { ...layout.camera[view], ...(fov ? { fov } : {}), ...(pos ? { pos } : {}) };
     const c = new THREE.PerspectiveCamera(v.fov, w / h, layout.camera.start.near, layout.camera.start.far);
     c.matrixAutoUpdate = false;
     c.matrix.copy(unityTRS(v.pos, v.rot));

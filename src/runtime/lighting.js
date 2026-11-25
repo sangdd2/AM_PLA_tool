@@ -12,6 +12,10 @@ import * as THREE from 'three';
 
 const srgbToLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); // Unity GammaToLinearSpace
 
+// Pixel-fitted to the Unity Scene-view reference (docs: color2 shots; sand/rock/palm S,V within ~8 %): the nominal values
+// (sun 1, trilight ambient 1 with a blue sky) clip blue and wash sand/rock out; Unity's trilight is SH-projected, weaker.
+const SUN_GAIN = 1.2, TRILIGHT_GAIN = 0.5;
+
 export function createLighting(environment) {
   const group = new THREE.Group();
   group.name = 'lighting';
@@ -24,7 +28,7 @@ export function createLighting(environment) {
     const linearIntensity = env.lightsUseLinearIntensity !== false && env.lightsUseLinearIntensity !== undefined;
     const col = linearIntensity ? new THREE.Color().setRGB(...l.color, THREE.SRGBColorSpace)
       : new THREE.Color(...l.color.map((c) => srgbToLinear(c * l.intensity)));
-    const light = new THREE.DirectionalLight(col, Math.PI * (linearIntensity ? l.intensity : 1));
+    const light = new THREE.DirectionalLight(col, Math.PI * SUN_GAIN * (linearIntensity ? l.intensity : 1));
     const q = new THREE.Quaternion(...l.world.rot);
     const f = new THREE.Vector3(0, 0, 1).applyQuaternion(q); // Unity forward = direction the light travels
     const dir = new THREE.Vector3(f.x, f.y, -f.z).normalize();
@@ -55,7 +59,7 @@ export function createLighting(environment) {
   } else {
     const c = (v) => new THREE.Color().setRGB(...(v || [0.2, 0.2, 0.2]), THREE.SRGBColorSpace);
     // ambient colours are irradiance/π in Unity terms -> * π for three
-    group.add(new THREE.HemisphereLight(c(a.sky), c(a.ground), Math.PI * (a.intensity ?? 1)));
+    group.add(new THREE.HemisphereLight(c(a.sky), c(a.ground), Math.PI * TRILIGHT_GAIN * (a.intensity ?? 1)));
     info.hemisphere = true;
   }
   const fog = env.fog?.enabled ? env.fog : null;

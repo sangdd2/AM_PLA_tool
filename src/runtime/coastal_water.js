@@ -92,8 +92,8 @@ void main() {
   float swell = sin(dot(p,vec2(.18,.11))-time*1.2 + drift*6.);
   float ripples = sin(dot(p,vec2(-.25,.58))+time*1.45 + swell*.9 + 3.8*noise2(sea*.095));
   float lagoon = noise2(sea*.018+vec2(time*.013,0.));
-  vec3 water = mix(vec3(.018,.32,.46),vec3(.042,.55,.61),lagoon);
-  water = mix(water,vec3(.26,.84,.76),shelf*.9);
+  vec3 water = mix(vec3(.105,.21,.74),vec3(.12,.24,.80),lagoon);
+  water = mix(water,vec3(.24,.30,.74),shelf*.9);
   float glint = smoothstep(.64,.98,.56*swell+.44*ripples);
   water += vec3(.08,.14,.14)*glint*smoothstep(.15,.72,drift);
   // Refracted highlights are only visible through the shallow, clear shelf.
@@ -111,7 +111,7 @@ void main() {
   float radius = .10+.13*seed;
   float rim = 1.-smoothstep(.022,.085+min(.08,fwidth(cell.x)),abs(length(bubble)-radius));
   foam += rim*(1.-smoothstep(1.,5.6,d))*smoothstep(.28,.7,bend)*.72;
-  gl_FragColor = vec4(mix(water,vec3(.88,1.,.97),clamp(foam,0.,.97)), mix(.93,.73,shelf)+.07*clamp(foam,0.,1.));
+  gl_FragColor = vec4(mix(water,vec3(.88,1.,.97),clamp(foam,0.,.97)), mix(1.,.8,shelf)+.07*clamp(foam,0.,1.));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
