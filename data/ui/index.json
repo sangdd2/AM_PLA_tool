@@ -435,5 +435,223 @@
   "alpha": true,
   "use": "green \"PLAY NOW\" button, wide variant (3:1)",
   "label": "Nút PLAY NOW (dài)"
+ },
+ {
+  "id": "task_bar",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/Task bar_1.png",
+  "file": "data/ui/task_bar.webp",
+  "width": 512,
+  "height": 31,
+  "srcSize": [
+   732,
+   44
+  ],
+  "bytes": 530,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "task bar track (Slider/Root/FillBackground, stretched)"
+ },
+ {
+  "id": "task_fill",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UI/Rectangle 88.png",
+  "file": "data/ui/task_fill.webp",
+  "width": 130,
+  "height": 76,
+  "srcSize": [
+   260,
+   152
+  ],
+  "bytes": 876,
+  "slice": [
+   15,
+   15,
+   15,
+   15
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "task bar fill (Slider/Fill, sliced 30, Unity tint #88DC38 baked)",
+  "tintBaked": [
+   0.53333336,
+   0.8627451,
+   0.21960786,
+   1
+  ]
+ },
+ {
+  "id": "task_icon",
+  "unity": "Assets/../../LumberCity_Tool/Assets/Resources/NewUI/Task/Icn_Task 1.png",
+  "file": "data/ui/task_icon.webp",
+  "width": 128,
+  "height": 128,
+  "srcSize": [
+   128,
+   128
+  ],
+  "bytes": 5178,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "task bar clipboard icon (TaskBoard/IconTaskBoard)"
+ },
+ {
+  "id": "task_card",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/TaskBg.png",
+  "file": "data/ui/task_card.webp",
+  "width": 248,
+  "height": 140,
+  "srcSize": [
+   248,
+   140
+  ],
+  "bytes": 750,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "task card (TaskItem root)"
+ },
+ {
+  "id": "task_track",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/TaskFill.png",
+  "file": "data/ui/task_track.webp",
+  "width": 212,
+  "height": 28,
+  "srcSize": [
+   212,
+   28
+  ],
+  "bytes": 422,
+  "slice": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "task card progress track (TaskItem/Slider/Background)"
+ },
+ {
+  "id": "task_fill_card",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UI/Box_Task_3 1.png",
+  "file": "data/ui/task_fill_card.webp",
+  "width": 123,
+  "height": 17,
+  "srcSize": [
+   123,
+   17
+  ],
+  "bytes": 334,
+  "slice": [
+   10,
+   40,
+   10,
+   40
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "task card progress fill (TaskItem/Slider/Fill)"
+ },
+ {
+  "id": "task_claim",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/Component 6.png",
+  "file": "data/ui/task_claim.webp",
+  "width": 248,
+  "height": 140,
+  "srcSize": [
+   248,
+   140
+  ],
+  "bytes": 840,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "task card claim state (CompleteBtn)"
+ },
+ {
+  "id": "task_claim_glow",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UI/Rectangle 97.png",
+  "file": "data/ui/task_claim_glow.webp",
+  "width": 150,
+  "height": 92,
+  "srcSize": [
+   300,
+   184
+  ],
+  "bytes": 2884,
+  "slice": [
+   30,
+   30,
+   30,
+   30
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "task card claim glow (CompleteBtn/Outline, sliced 60)"
+ },
+ {
+  "id": "task_ms_box",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/TaskReward.png",
+  "file": "data/ui/task_ms_box.webp",
+  "width": 68,
+  "height": 76,
+  "srcSize": [
+   68,
+   76
+  ],
+  "bytes": 790,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "milestone box, locked (Milestone/Brown)"
+ },
+ {
+  "id": "task_ms_done",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/Task bar_4.png",
+  "file": "data/ui/task_ms_done.webp",
+  "width": 68,
+  "height": 76,
+  "srcSize": [
+   68,
+   76
+  ],
+  "bytes": 942,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "milestone box, reached (Milestone/CompleteMark/Green)"
+ },
+ {
+  "id": "task_ms_tick",
+  "unity": "Assets/../../LumberCity_Tool/Assets/_Game/Art/UILayers/Task/Tick 4.png",
+  "file": "data/ui/task_ms_tick.webp",
+  "width": 44,
+  "height": 36,
+  "srcSize": [
+   44,
+   36
+  ],
+  "bytes": 1188,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "milestone tick (CompleteMark/Image)"
+ },
+ {
+  "id": "task_ms_icon",
+  "unity": "Assets/../../LumberCity_Tool/Assets/Resources/NewUI/Icn_Diamond_Header 1.png",
+  "file": "data/ui/task_ms_icon.webp",
+  "width": 68,
+  "height": 64,
+  "srcSize": [
+   68,
+   64
+  ],
+  "bytes": 2290,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "milestone reward diamond (Milestone/Icon)"
  }
 ]

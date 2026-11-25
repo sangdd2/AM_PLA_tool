@@ -30,7 +30,7 @@ export { ensureFont, fontCovers, UI_FONT, FONT_LIST, fontsIn } from './fonts.js'
 
 // Default anchors for elements that level/1 layouts do not have.
 const EXTRA_HUD = {
-  portrait: { wait: [0.5, 0.115], toast: [0.5, 0.155], taskBar: [0.5, 0.2], upgrade: [0.5, 0.8] },
+  portrait: { wait: [0.5, 0.115], toast: [0.5, 0.155], taskBar: [0.5, 0.19], upgrade: [0.5, 0.8] },
   landscape: { wait: [0.5, 0.17], toast: [0.5, 0.28], taskBar: [0.5, 0.3], upgrade: [0.5, 0.8] },
 };
 const UNLOCK_IDS = ['unlock.0', 'unlock.1', 'unlock.2', 'unlock.3', 'unlock.4'];
@@ -81,6 +81,8 @@ button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:in
 .lcui-tbtrk>i{position:absolute;left:0;top:50%;transform:translateY(-50%);border-radius:99px;transition:width .25s}
 .lcui-tbclaim{inset:0;display:none;background-size:100% 100%;background-repeat:no-repeat}
 .lcui-tbclaim>*{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;white-space:nowrap}
+.lcui-tbclaim>.lcui-tbglow{transform:none;display:block;pointer-events:none;animation:lcuiGlow 1s ease-in-out infinite}
+.lcui-tbclaim>.lcui-tbbtn{inset:0;left:0;transform:none;display:block;background-size:100% 100%;background-repeat:no-repeat}
 .lcui-tbclaim .lcui-tx{transform:none;white-space:nowrap}
 .lcui-tbcard[data-btn]{pointer-events:auto;cursor:pointer}
 .lcui-end{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto}
@@ -151,6 +153,7 @@ button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:in
 @keyframes lcuiBuild{to{background-position:22.6px 0}}
 @keyframes lcuiFlip{0%{transform:perspective(300px) rotateY(90deg) scale(.7)}100%{transform:perspective(300px) rotateY(0) scale(1)}}
 @keyframes lcuiRing{0%{transform:translate(-50%,-50%) scale(.85);opacity:1}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+@keyframes lcuiGlow{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes lcuiPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 @keyframes lcuiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes lcuiGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 8px rgba(255,230,120,.9))}}
@@ -371,6 +374,8 @@ export function createUI(opts = {}) {
     o.trkFill = mk('i', '', o.trk);
     o.cnt = mk('span', 'lcui-tx', o.card);
     o.claim = mk('div', 'lcui-tbclaim', o.card);
+    o.glow = mk('div', 'lcui-tbglow', o.claim); // CompleteBtn/Outline: sliced glow behind the button, pulsing
+    o.btn = mk('div', 'lcui-tbbtn', o.claim); // CompleteBtn: the claim face
     if (!i) o.claim.dataset.part = 'cardDone';
     o.rwRow = mk('span', '', o.claim);
     o.rwIc = img('lcui-ic', o.rwRow);
@@ -471,54 +476,68 @@ export function createUI(opts = {}) {
   // UIBTN truck button: theme of the pin (label pill box, badge, ring) lives in truck_pin.js (WSBTN factory)
   const styleTruck = (e, spec, P) => styleTruckPin(e, spec, P, { tokens, imageUrl, imageMeta });
 
-  // Layout in px from Unity's reference canvas (bar frame 864x55 -> spec.size[0] wide, task card 228x146 -> 42% of it).
+  // Layout from Unity TaskLayer.prefab (1080x1920 ref; read-only parse, see docs/UI_ASSETS.md). The bar lives in Slider (scale 0.8) so q = author px per
+  // Root unit = spec.size[0] / 864.3 (default 304 = 864.3 * 0.8 * 844/1920); the task cards sit outside Slider: u = q / 0.8 (TaskItem 258.5 x 152.4).
+  // Positions are Unity centre offsets (x right, y up) turned into left/top. Text outline = TMP "Baloo Outline - Black (Thin)" materials (black, ~0.06-0.08 em).
+  const outl = (fs, k = 0.07) => 'text-shadow:' + strokeShadow({ width: Math.max(0.8, fs * k), color: '#000' }, tokens());
   function styleTaskBar(e, P, spec) {
     const tk = tokens(), col = (v, d) => tokenValue(v, tk) || d;
     const f = P.fill || {}, c = P.card || {}, r = P.reward || {}, ic = P.icon || {}, ph = P.phase || {}, pc = P.percent || {};
-    const bw = Math.round((spec.size && spec.size[0]) || 300), k = bw / 864, barH = Math.round(55 * k * (f.height ? f.height / 19 : 1));
-    const iz = Math.round(163 * k * ((ic.size || 57) / 57)), cw = Math.round(bw * 0.42), ch = Math.round(cw * 146.5 / 228.2), kc = cw / 228.2;
-    e.k = { bw, barH, cw, ch, iz };
-    const font = (ps, size, color) => `font-size:${Math.round(size)}px;font-weight:900;color:${color};` + textCss(ps && ps.font, tk) + (ps && ps.visible === false ? ';display:none' : '');
-    const at = (x, y) => `left:${x}px;top:${y}px`;
+    const bw = Math.round((spec.size && spec.size[0]) || 304), q = bw / 864.3, u = q / 0.8, barH = Math.round(55 * q * (f.height ? f.height / 19 : 1) * 10) / 10;
+    const iz = Math.round(162.9 * q * ((ic.size || 57) / 57)), cw = Math.round(258.5 * u * 10) / 10, ch = Math.round(152.4 * u * 10) / 10;
+    e.k = { bw, barH, cw, ch, iz, q, u };
+    const font = (ps, size, color, k) => `font-size:${+size.toFixed(2)}px;font-weight:400;color:${color};` + textCss(ps && ps.font, tk) + (ps && ps.visible === false ? ';display:none' : '') + (k === 0 ? '' : ';' + outl(size, k));
+    const at = (x, y) => `left:${+x.toFixed(2)}px;top:${+y.toFixed(2)}px`;
+    const cx0 = bw / 2, cy0 = barH / 2; // Root centre; InfoInSlide children are offsets from it
     e.body.style.width = bw + 'px';
     e.body.style.overflow = 'visible'; // the task icon hangs over the bar's left edge
-    e.top.style.cssText = `width:${bw}px;height:${barH}px;margin:${Math.round(26 * k * 2)}px 0 ${Math.round(46 * k)}px`;
+    // Slider/Root centre -> TaskParent centre: 167.3 ref px = 209.1 q; the card row starts 86.4 q below the bar's lower edge
+    e.top.style.cssText = `width:${bw}px;height:${barH}px;margin:0 0 ${+(86.4 * q).toFixed(2)}px`;
     const bu = imageUrl(f.image);
-    e.prog.style.cssText = `display:${f.visible === false ? 'none' : 'block'};height:${barH}px;` + (bu ? `background-image:url("${bu}")` : `border-radius:99px;background:${col(f.track, '#b0552b')}`);
-    // fill inset [left, top, right, bottom] px inside the track (prefab: Fill Area, delta -7.2 x -16.2, +4.5 up on a 864x55 frame)
-    const ins = Array.isArray(f.inset) ? f.inset.map((v) => +v || 0) : [1.3, 1.3, 1.3, 4.4];
+    // Root (SharedRoundedRect tinted black, sliced 60 / ppu x2 = 30 px corners) under FillBackground (Task bar_1 stretched over the whole Root)
+    e.prog.style.cssText = `display:${f.visible === false ? 'none' : 'block'};height:${barH}px;border-radius:${+Math.min(30 * q, barH / 2).toFixed(2)}px;background-color:#000;` + (bu ? `background-image:url("${bu}")` : `background-color:${col(f.track, '#b0552b')}`);
+    // Fill: Fill Area delta -7.2 x -16.2 and +4.5 up on the 864.3 x 55 Root = inset [3.6, 3.6, 3.6, 12.6] q (the theme's `fill.inset` is in author px and keeps working)
+    const ins = Array.isArray(f.inset) ? f.inset.map((v) => +v || 0) : [3.6 * q, 3.6 * q, 3.6 * q, 12.6 * q];
     const il = ins[0] || 0, it = ins[1] || 0, ir = ins[2] || 0, ib = ins[3] || 0, fw = Math.max(1, bw - il - ir), fh = Math.max(1, barH - it - ib);
-    e.clip.style.cssText = `left:${il}px;top:${it}px;width:${fw}px;height:${fh}px`;
-    e.bar.style.cssText = `background:${col(f.color, '#62d41b')}`;
-    e.barMax = fw;
-    e.k.il = il; e.k.fw = fw;
+    e.clip.style.cssText = `left:${+il.toFixed(2)}px;top:${+it.toFixed(2)}px;width:${+fw.toFixed(2)}px;height:${+fh.toFixed(2)}px;border-radius:0`;
+    const fu = imageUrl(f.fillImage === undefined ? 'task_fill' : f.fillImage), fb = +(4.92 * q).toFixed(2); // Rectangle 88: sliced 30 / ppu x6.1
+    e.bar.style.cssText = fu ? `box-sizing:border-box;border:${fb}px solid transparent;border-image:url("${fu}") ${(imageMeta(f.fillImage === undefined ? 'task_fill' : f.fillImage) || { slice: [15] }).slice[0]} fill / ${fb}px stretch;border-radius:0` : `background:${col(f.color, '#88dc38')};border-radius:${+(4.9 * q).toFixed(2)}px`;
+    e.k.il = il; e.k.ir = ir; e.k.fw = fw;
     e.msSig = '';
     imgPart(e.icon, { ...ic, size: undefined });
-    e.icon.style.cssText += `;position:absolute;width:${iz}px;height:${iz}px;${at(-iz / 2, barH / 2 - 5 - iz / 2)}`;
-    e.ph.style.cssText = at(bw / 2 - 254 * k, barH / 2 - 22 * 1) + ';' + font(ph, 37 * k * 1.1, '#fff');
-    e.pc.style.cssText = at(6, barH / 2 + 19) + ';' + font(pc, 43 * k * 1.1, '#fff');
-    for (const n of [e.ph, e.pc]) n.style.textShadow = n.style.textShadow && n.style.textShadow !== 'none' ? n.style.textShadow : strokeShadow({ width: 1.5, color: '#3a2a1a' }, tk);
+    e.icon.style.cssText += `;position:absolute;width:${iz}px;height:${+(iz * 163.6 / 162.9).toFixed(2)}px;${at(cx0 - 430.2 * q - iz / 2, cy0 - 20.8 * q - iz * 163.6 / 162.9 / 2)}`;
+    const phs = 37 * q, pcs = 43.1 * q; // TMP size, auto-size max = base
+    e.ph.style.cssText = at(cx0 - 360.1 * q, cy0 - 71.5 * q) + ';transform:translate(0,-50%);' + font(ph, phs, '#fff');
+    e.pc.style.cssText = at(cx0 - 415.1 * q, cy0 + 51.7 * q) + ';' + font(pc, pcs, '#fff') + ';letter-spacing:0.0364em';
     e.fonts = { cnt: c.countFont, rw: r.font, clm: P.cardDone && P.cardDone.font, ph: ph.font, pc: pc.font }; // each text gets the same family lookup as the description (familyFor)
-    const fx = cw * 0.475; // the card / claim sprites carry a drop shadow on the right and bottom: centre on the face
     const d = P.cardDone || {}; // completed form (data-btn taskclaim); `card` = normal form
+    const X = (x) => cw / 2 + x * u, Y = (y) => ch / 2 - y * u; // TaskItem-local Unity offsets
     e.cards.forEach((o, i) => {
       const cc = i ? { ...c, ...(P.card2 || {}) } : c; // 2nd card = same layout (text, progress, count) with its own card2 look; falls back to card
       if (i) e.f2 = cc.font || spec.font;
       const cu = imageUrl(cc.image);
-      o.card.style.cssText = `width:${cw}px;height:${ch}px;display:${cc.visible === false ? 'none' : 'block'}` + (cu ? `;background-image:url("${cu}")` : `;border-radius:8px;background:${col(cc.color, '#fffae1')}`);
+      o.card.style.cssText = `width:${cw}px;height:${ch}px;display:${cc.visible === false ? 'none' : 'block'}` + (cu ? `;background-image:url("${cu}")` : `;border-radius:${+(10 * u).toFixed(1)}px;background:${col(cc.color, '#fffae1')}`);
       const df = cc.font || spec.font;
-      o.tx.style.cssText = `${at(fx, ch * 0.3)};width:${cw * 0.84}px;max-height:${ch * 0.45}px;overflow:hidden;` + textCss(df, tk) + (df && df.size ? '' : `;font-size:${Math.round(27 * kc)}px`) + (df && df.color ? '' : ';color:#5b3a1e');
-      const tu = imageUrl(cc.trackImage === undefined ? 'task_track' : cc.trackImage);
-      o.trk.style.cssText = `left:${cw * 0.03}px;top:${ch * 0.72 - 7 * kc * 1.6}px;width:${cw * 0.88}px;height:${14 * kc * 2.2}px` + (tu ? `;background-image:url("${tu}")` : `;background:${col(cc.track, '#b0552b')};border-radius:99px`);
-      o.trkFill.style.cssText = `left:${3 * kc}px;max-width:${cw * 0.88 - 6 * kc}px;height:${14 * kc * 2.2 - 6 * kc}px;background:${col(cc.fill, '#62d41b')}`;
-      o.trkMax = cw * 0.88 - 6 * kc;
-      o.cnt.style.cssText = `${at(fx, ch * 0.72)};` + font({ font: cc.countFont }, 31.65 * kc, '#fff') + ';text-shadow:' + strokeShadow({ width: 1.2, color: '#3a2a1a' }, tk);
+      // TaskDescriptionTMP: stretch, delta -33.7 x -79.1, (-3.2, +28.6); 27.05 (auto-size 20..36), colour #793B1D, no outline
+      o.tx.style.cssText = `${at(X(-3.2), Y(28.6))};width:${+(224.8 * u).toFixed(2)}px;max-height:${+(73.3 * u).toFixed(2)}px;overflow:hidden;` + textCss(df, tk) + (df && df.size ? '' : `;font-size:${+(27.05 * u).toFixed(2)}px`) + (df && df.color ? '' : ';color:#793b1d') + ';font-weight:400;line-height:1.05;text-shadow:none';
+      // Slider 209.8 x 53 at (-2.4, -32.4): Background = TaskFill (anchors .25-.75 -> 26.5 tall), Fill = Box_Task_3 inset 3
+      const tu = imageUrl(cc.trackImage === undefined ? 'task_track' : cc.trackImage), tw = 209.8 * u, th = 26.5 * u;
+      o.trk.style.cssText = `${at(X(-2.4) - tw / 2, Y(-32.4) - th / 2)};width:${+tw.toFixed(2)}px;height:${+th.toFixed(2)}px` + (tu ? `;background-image:url("${tu}")` : `;background:${col(cc.track, '#b0552b')};border-radius:99px`);
+      const fiu = imageUrl(cc.fillImage === undefined ? 'task_fill_card' : cc.fillImage);
+      o.trkFill.style.cssText = `left:${+(3 * u).toFixed(2)}px;height:${+(20.5 * u).toFixed(2)}px;border-radius:99px;` + (fiu ? `background:url("${fiu}") 0 0/100% 100% no-repeat` : `background:${col(cc.fill, '#62d41b')}`);
+      o.trkW = tw; o.trkSub = 6 * u;
+      o.cnt.style.cssText = `${at(X(-2.4), Y(-32.6))};` + font({ font: cc.countFont }, 31.65 * u, '#fff', 0.075);
+      o.claim.style.cssText = '';
       const ku = imageUrl(d.image !== undefined ? d.image : cc.claimImage || 'task_claim');
-      o.claim.style.cssText = ku ? `background-image:url("${ku}")` : `background:${col(d.color, '#ffa900')};border-radius:8px`;
-      o.rwRow.style.cssText = `${at(fx, ch * 0.3)};gap:${Math.round(4 * kc * 2)}px`;
-      imgPart(o.rwIc, { image: d.cashImage || 'icon_cash', size: 44 * kc * 1.1 });
-      o.rw.style.cssText = font(r, 44 * kc, '#fff') + ';text-shadow:' + strokeShadow({ width: 1.5, color: '#7a4300' }, tk);
-      o.clm.style.cssText = `${at(fx, ch * 0.73)};transform:translate(-50%,-50%);` + font(d, 24.75 * kc, '#fff') + ';text-shadow:' + strokeShadow({ width: 1.2, color: '#7a4300' }, tk);
+      o.btn.style.cssText = ku ? `background-image:url("${ku}")` : `background:${col(d.color, '#ffa900')};border-radius:${+(10 * u).toFixed(1)}px`;
+      // CompleteBtn/Outline: stretch +15 x +16, (-2.5, +2), Rectangle 97 sliced 60 / ppu x1.8
+      const gu = imageUrl(d.glowImage === undefined ? 'task_claim_glow' : d.glowImage), gb = +(33.3 * u).toFixed(2);
+      o.glow.style.cssText = gu ? `left:${+(-10 * u).toFixed(2)}px;top:${+(-10 * u).toFixed(2)}px;width:${+(cw + 15 * u).toFixed(2)}px;height:${+(ch + 16 * u).toFixed(2)}px;box-sizing:border-box;border:${gb}px solid transparent;border-image:url("${gu}") ${(imageMeta(d.glowImage === undefined ? 'task_claim_glow' : d.glowImage) || { slice: [30] }).slice[0]} fill / ${gb}px stretch` : 'display:none';
+      // CountTMP (reward): 44 (auto 0..53), #9DFD25, spacing 4.5, thin outline, cash sprite at 160 % of the size; ClaimTMP: 24.75 UPPERCASE, spacing 6.04, outline 0.381
+      o.rwRow.style.cssText = `${at(X(-0.7), Y(28.9))};gap:${+(4 * u).toFixed(2)}px`;
+      imgPart(o.rwIc, { image: d.cashImage || 'icon_cash', size: 44 * u * 1.6 });
+      o.rw.style.cssText = font(r, 44 * u, '#9dfd25', 0.07) + ';letter-spacing:0.045em';
+      o.clm.style.cssText = `${at(X(-3.8), Y(-33.2))};transform:translate(-50%,-50%);text-transform:uppercase;letter-spacing:0.0604em;` + font(d, 24.75 * u, '#fff', 0.08);
     });
     // hand: image/pressed from the theme's tutorial hand unless the part sets its own; size = width px (height keeps the hand's 76:86), offset moves the fingertip
     const hs = componentSpec(theme, 'hand'), hi = hs.icon || {}, hp = P.hand || {};
@@ -528,39 +547,45 @@ export function createUI(opts = {}) {
     setImg(e.hn, hp.image || hi.image); setImg(e.hc, hp.pressed || hi.pressed || hp.image || hi.image);
     e.hn.style.width = e.hc.style.width = '100%'; e.hn.style.height = e.hc.style.height = '100%';
   }
-  // milestone reward boxes on the bar (Unity Milestone.prefab: box 82x91 + icon 63x72 + count; claimed = reached box + tick).
+  // milestone reward boxes on the bar (Unity Milestone.prefab x3 in TaskLayer: Brown 82.4x91 + Icon 62.7x71.5 (+2.1) + CountTMP 46 at icon-28; the LAST one is the big prize:
+  // Brown 113.7x122, Icon 81.1x95 x1.1, count at icon-33, Green 117.2x120, tick 81.7x69.7; reached = Green + tick (claimed hides icon + count)).
   // Parts: `milestone` = locked form (+ scale of the WHOLE box; old `size` = scale*27 still works), `milestoneDone` = reached / claimed form.
+  // x: the prefab places them at -121.7 / 158.4 / 455.7 on the 864.3 bar = about frac * 866.1 - 410.4 for 3, 6, 9 of 9 (frac 1/3, 2/3, 1)
   function setMilestones(e, list) {
     const mp = (e.spec.parts || {}).milestone || {}, md = (e.spec.parts || {}).milestoneDone || {}, tk = tokens();
     const sig = list.map((m) => m.at + m.state + m.count).join() + '|' + e.styleKey;
     if (e.msSig === sig) return;
     e.msSig = sig;
     const sc = mp.scale > 0 ? mp.scale : mp.size > 0 ? mp.size / 27 : 1;
-    const km = (e.k.bw / 864) * 1.25 * sc, bwid = 82 * km, bh = 91 * km, barH = e.k.barH;
+    const q = e.k.q * sc, barH = e.k.barH, last = list.length - 1;
     while (e.msBox.children.length > list.length) e.msBox.lastChild.remove();
     while (e.msBox.children.length < list.length) { const d = mk('div', '', e.msBox); d.__o = { box: img('', d), ic: img('', d), tick: img('', d), tx: mk('span', '', d) }; }
-    const place1 = (n, w, h, y = 0) => { n.style.width = w + 'px'; n.style.height = h + 'px'; n.style.left = `calc(50% - ${w / 2}px)`; n.style.top = `calc(50% - ${h / 2 - y}px)`; };
+    // centre-anchored child: (dx, dy) = Unity offset from the box centre (y up)
+    const put = (n, w, h, dx = 0, dy = 0) => { n.style.width = w + 'px'; n.style.height = h + 'px'; n.style.left = `calc(50% + ${dx - w / 2}px)`; n.style.top = `calc(50% + ${-dy - h / 2}px)`; };
     let firstL = true, firstD = true;
     list.forEach((m, i) => {
-      const d = e.msBox.children[i], o = d.__o, done = m.state !== 'locked', claimed = m.state === 'claimed';
+      const d = e.msBox.children[i], o = d.__o, done = m.state !== 'locked', claimed = m.state === 'claimed', big = i === last;
       const ps = done ? { ...mp, ...md } : mp; // reached form falls back to the locked form's values, then to the old doneImage
       const boxImg = done ? (md.boxImage !== undefined ? md.boxImage : mp.doneImage) : mp.boxImage;
       const icon = done ? (md.image !== undefined ? md.image : mp.image) : mp.image;
       const fnt = done ? (md.font || mp.font) : mp.font;
       const isc = ps.iconScale > 0 ? ps.iconScale : 1;
-      d.style.cssText = `width:${bwid}px;height:${bh}px;left:${e.k.il + m.frac * e.k.fw - bwid / 2}px;top:${barH * 0.45 - bh / 2}px` + (mp.visible === false ? ';display:none' : '');
+      const bwid = (done ? (big ? 117.2 : 82.4) : big ? 113.7 : 82.4) * q, bh = (done ? (big ? 120 : 91) : big ? 122 : 91) * q;
+      const cxp = e.k.bw / 2 + (-410.4 + m.frac * 866.1) * e.k.q, cyp = barH / 2 - (i === 0 ? 3.1 : 4.7) * e.k.q;
+      d.style.cssText = `width:${+bwid.toFixed(2)}px;height:${+bh.toFixed(2)}px;left:${+(cxp - bwid / 2).toFixed(2)}px;top:${+(cyp - bh / 2).toFixed(2)}px` + (mp.visible === false ? ';display:none' : '');
       const bu = imageUrl(boxImg);
-      if (bu) { setImg(o.box, boxImg); place1(o.box, bwid, bh); o.box.style.borderRadius = ''; o.box.style.background = ''; }
+      if (bu) { setImg(o.box, boxImg); put(o.box, bwid, bh, done && big ? 0.3 * q : 0); o.box.style.borderRadius = ''; o.box.style.background = ''; }
       else { o.box.style.display = 'none'; }
       d.style.background = bu ? '' : tokenValue(done ? md.boxColor : mp.boxColor, tk) || (done ? '#62d41b' : '#e8dfd8');
-      d.style.borderRadius = bu ? '' : `${12 * km}px`;
+      d.style.borderRadius = bu ? '' : `${12 * q}px`;
       imgPart(o.ic, { image: icon, visible: !claimed && ps.visible !== false });
-      place1(o.ic, 62.7 * km * isc, 71.5 * km * isc, -2.1 * km);
+      const iw = (big ? 81.1 * 1.1 : 62.7) * q * isc, ih = (big ? 95 * 1.1 : 71.5) * q * isc;
+      put(o.ic, iw, ih, 0, 2.1 * q);
       imgPart(o.tick, { image: md.tickImage || mp.tickImage, visible: claimed });
-      place1(o.tick, 57 * km, 44.4 * km, -4 * km);
+      put(o.tick, (big ? 81.7 : 57.1) * q, (big ? 69.7 : 44.4) * q, 0.3 * q, 4 * q);
       o.tx.textContent = m.count;
-      const fs = fnt && fnt.size ? fnt.size * sc : Math.max(8, Math.round(46 * km * 0.5));
-      o.tx.style.cssText = `left:50%;top:${bh * 0.8}px;transform:translate(-50%,-50%);font-weight:900;color:#fff;` + textCss(fnt, tk) + `;font-size:${Math.round(fs)}px;text-shadow:` + strokeShadow({ width: 1.3, color: '#4a2a12' }, tk) + (claimed ? ';display:none' : '');
+      const fs = fnt && fnt.size ? fnt.size * sc : 46 * q;
+      o.tx.style.cssText = `left:50%;top:calc(50% + ${+((big ? 30.9 : 25.9) * q).toFixed(2)}px);transform:translate(-50%,-50%);font-weight:400;color:#fff;` + textCss(fnt, tk) + `;font-size:${+fs.toFixed(2)}px;` + outl(fs, 0.068) + (claimed ? ';display:none' : '');
       o.tx.style.fontFamily = familyFor(m.count, famOf(fnt));
       delete d.dataset.part;
       if (done ? firstD : firstL) { d.dataset.part = done ? 'milestoneDone' : 'milestone'; if (done) firstD = false; else firstL = false; }
@@ -1009,7 +1034,7 @@ export function createUI(opts = {}) {
     styleEl(taskBar);
     if (tbOn) {
       const K = taskBar.k;
-      taskBar.bar.style.width = (taskBar.barMax * tbv.pct).toFixed(1) + 'px';
+      taskBar.bar.style.width = Math.max(0, K.bw * tbv.pct - K.il - K.ir).toFixed(1) + 'px'; // Slider: width = value * 864.3 - 7.2 (Fill delta)
       setMilestones(taskBar, tbv.milestones);
       taskBar.pc.textContent = Math.round(tbv.pct * 100) + '%';
       taskBar.ph.textContent = fmt(S['taskbar.phase'], { n: tbv.phase });
@@ -1020,7 +1045,7 @@ export function createUI(opts = {}) {
           const p2 = (taskBar.spec.parts || {}).card2 || {};
           o.card.style.display = p2.visible !== false ? 'block' : 'none';
           o.tx.textContent = tbv.second.text; textFont(o.tx, tbv.second.text, taskBar.f2);
-          o.trkFill.style.width = (o.trkMax * tbv.second.frac).toFixed(1) + 'px'; o.cnt.textContent = tbv.second.count;
+          o.trkFill.style.width = Math.max(0, o.trkW * tbv.second.frac - o.trkSub).toFixed(1) + 'px'; o.cnt.textContent = tbv.second.count;
           textFont(o.cnt, tbv.second.count, taskBar.fonts.cnt);
           return;
         }
@@ -1028,7 +1053,7 @@ export function createUI(opts = {}) {
         o.card.style.display = shown ? 'block' : 'none';
         if (!cd) { if (!i) setText(taskBar, ''); return; }
         if (i) o.tx.textContent = cd.text; else setText(taskBar, cd.text);
-        o.trkFill.style.width = (o.trkMax * cd.frac).toFixed(1) + 'px';
+        o.trkFill.style.width = Math.max(0, o.trkW * cd.frac - o.trkSub).toFixed(1) + 'px';
         o.cnt.textContent = cd.count;
         o.claim.style.display = cd.complete ? 'block' : 'none';
         o.rw.textContent = cd.reward;
@@ -1043,7 +1068,7 @@ export function createUI(opts = {}) {
       const hs = taskBar.hs, hc = tbv.hand != null ? taskBar.cards[tbv.hand] : null, hon = !!hc && hc.card.style.display !== 'none' && hs.visible;
       taskBar.hand.style.display = hon ? 'block' : 'none';
       if (hon) {
-        const cl = hc.card.offsetLeft + K.cw * 0.475, ct = hc.card.offsetTop + K.ch * 0.6;
+        const cl = hc.card.offsetLeft + K.cw * 0.5, ct = hc.card.offsetTop + K.ch * 0.6;
         taskBar.hand.style.left = (cl - hs.tip[0] * hs.w + (hs.off[0] || 0)) + 'px';
         taskBar.hand.style.top = (ct - hs.tip[1] * hs.w * 86 / 76 + (hs.off[1] || 0)) + 'px';
       }

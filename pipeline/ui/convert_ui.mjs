@@ -25,9 +25,11 @@ const UNITY = argUnity > 0 ? process.argv[argUnity + 1] : path.resolve(ROOT, '..
 const UI_SRC = path.join(UNITY, 'Assets');
 const OUT_UI = path.join(ROOT, 'data/ui');
 const OUT_FONT = path.join(ROOT, 'data/fonts');
+const UI_KEYS = ['image', 'pressed', 'trackImage', 'boxImage', 'tickImage', 'fillImage', 'glowImage', 'cashImage', 'claimImage']; // theme keys that name a data/ui sprite
 
 // id, source file (under Assets), max output size (longest side, px), optional slice heuristic (top,right,bottom,left in SOURCE px),
 // use (where Map4 shows it), tint [r,g,b,a] baked into the pixels (the Unity Image colour; studio-ui has no tint). Ids shared with LumberCity Studio keep the same art role (same Unity sprite family), so its themes resolve.
+const LC = '../../LumberCity_Tool/Assets/';
 const SPRITES = [
   ['icon_cash', 'Linh tinh/Icn_Cash copy 7.png', 112, null, 'HUD MoneyBar coin, flying coin (Prefab/Money.prefab), price tags, plane collect bubble'],
   ['hand_normal', 'Art/UI/Normal_Hand.png', 240, null, 'tutorial hand Tut1 frame 0 (ImageTut1 0.3 s), end card hand'],
@@ -55,6 +57,19 @@ const SPRITES = [
   ['ring_green', 'Linh tinh/Bubble Progress_2 1.png', 512, null, 'green ring (progress ring)'],
   ['icon_game', 'Linh tinh/thumb-Iconn.png', 360, null, 'game app icon (store thumbnail, 360x360)'],
   ['button_playnow', 'Linh tinh/playnow.png', 512, null, 'green "PLAY NOW" button, wide variant (3:1)'],
+  // Task bar (TaskLayer.prefab / TaskItem.prefab / Milestone.prefab of the LumberCity Unity project, read-only; paths relative to this project's Assets/)
+  ['task_bar', LC + '_Game/Art/UILayers/Task/Task bar_1.png', 512, null, 'task bar track (Slider/Root/FillBackground, stretched)'],
+  ['task_fill', LC + '_Game/Art/UI/Rectangle 88.png', 130, null, 'task bar fill (Slider/Fill, sliced 30, Unity tint #88DC38 baked)', [0.53333336, 0.8627451, 0.21960786, 1]],
+  ['task_icon', LC + 'Resources/NewUI/Task/Icn_Task 1.png', 128, null, 'task bar clipboard icon (TaskBoard/IconTaskBoard)'],
+  ['task_card', LC + '_Game/Art/UILayers/Task/TaskBg.png', 248, null, 'task card (TaskItem root)'],
+  ['task_track', LC + '_Game/Art/UILayers/Task/TaskFill.png', 212, null, 'task card progress track (TaskItem/Slider/Background)'],
+  ['task_fill_card', LC + '_Game/Art/UI/Box_Task_3 1.png', 123, null, 'task card progress fill (TaskItem/Slider/Fill)'],
+  ['task_claim', LC + '_Game/Art/UILayers/Task/Component 6.png', 248, null, 'task card claim state (CompleteBtn)'],
+  ['task_claim_glow', LC + '_Game/Art/UI/Rectangle 97.png', 150, null, 'task card claim glow (CompleteBtn/Outline, sliced 60)'],
+  ['task_ms_box', LC + '_Game/Art/UILayers/Task/TaskReward.png', 76, null, 'milestone box, locked (Milestone/Brown)'],
+  ['task_ms_done', LC + '_Game/Art/UILayers/Task/Task bar_4.png', 76, null, 'milestone box, reached (Milestone/CompleteMark/Green)'],
+  ['task_ms_tick', LC + '_Game/Art/UILayers/Task/Tick 4.png', 44, null, 'milestone tick (CompleteMark/Image)'],
+  ['task_ms_icon', LC + 'Resources/NewUI/Icn_Diamond_Header 1.png', 68, null, 'milestone reward diamond (Milestone/Icon)'],
 ];
 // Vietnamese picker labels (shown as the tooltip of each sprite in the UI editor picker); ids without one show their id
 const VI_LABEL = { panel_white: 'Khung trắng bo góc', bubble_dark: 'Bong bóng xám', ring_green: 'Vòng tròn xanh', button_playnow: 'Nút PLAY NOW (dài)', icon_game: 'Icon game (thumb-Iconn)' };
@@ -99,7 +114,7 @@ async function convertSprites() {
   fs.writeFileSync(path.join(OUT_UI, 'embedded.json'), JSON.stringify(embedded) + '\n');
   // core = every image id referenced by the built-in themes (bundled into the runtime by src/ui/builtin_assets.js)
   const used = new Set();
-  const walk = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (['image', 'pressed'].includes(k) && typeof v === 'string' && v) used.add(v); else walk(v); } };
+  const walk = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (UI_KEYS.includes(k) && typeof v === 'string' && v) used.add(v); else walk(v); } };
   const tdir = path.join(ROOT, 'data/themes');
   if (fs.existsSync(tdir)) for (const f of fs.readdirSync(tdir).filter((x) => x.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(tdir, f), 'utf8')));
   const meta = Object.fromEntries(index.map((e) => [e.id, { w: e.width, h: e.height, slice: e.slice, ...(e.label ? { label: e.label } : {}) }]));
@@ -367,7 +382,7 @@ function convertFonts() {
 if (process.argv.includes('--core-only')) {
   const all = JSON.parse(fs.readFileSync(path.join(OUT_UI, 'embedded.json'), 'utf8'));
   const used = new Set();
-  const walk = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (['image', 'pressed'].includes(k) && typeof v === 'string' && v) used.add(v); else walk(v); } };
+  const walk = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (UI_KEYS.includes(k) && typeof v === 'string' && v) used.add(v); else walk(v); } };
   const tdir = path.join(ROOT, 'data/themes');
   for (const f of fs.readdirSync(tdir).filter((x) => x.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(tdir, f), 'utf8')));
   const ids = Object.keys(all.data).filter((k) => used.has(k));

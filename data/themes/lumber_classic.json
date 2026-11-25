@@ -138,7 +138,7 @@
   },
   "hud.taskbar": {
    "size": [
-    300,
+    304,
     0
    ],
    "bg": {
@@ -146,43 +146,47 @@
    },
    "padding": 0,
    "font": {
-    "weight": 900,
-    "color": "#5b3a1e"
+    "weight": 400,
+    "color": "#793b1d"
    },
    "parts": {
     "fill": {
-     "image": "bar_dark",
-     "color": "#62d41b",
+     "image": "task_bar",
+     "fillImage": "task_fill",
+     "color": "#88dc38",
      "track": "#b0552b",
      "height": 19,
      "inset": [
-      1.3,
-      1.3,
-      1.3,
-      4.4
+      1.27,
+      1.27,
+      1.27,
+      4.43
      ]
     },
     "card": {
-     "image": "bubble_white",
-     "trackImage": "task_track"
+     "image": "task_card",
+     "trackImage": "task_track",
+     "fillImage": "task_fill_card"
     },
     "reward": {
      "font": {
-      "weight": 900,
-      "color": "#ffffff"
+      "weight": 400,
+      "color": "#9dfd25"
      }
     },
     "card2": {
-     "image": "bubble_white"
+     "image": "task_card"
     },
     "cardDone": {
-     "image": "button_green"
+     "image": "task_claim",
+     "glowImage": "task_claim_glow",
+     "cashImage": "icon_cash"
     },
     "milestone": {
-     "image": "icon_gem",
+     "image": "task_ms_icon",
      "boxImage": "task_ms_box",
      "font": {
-      "weight": 900,
+      "weight": 400,
       "color": "#ffffff"
      }
     },
@@ -198,18 +202,18 @@
      ]
     },
     "icon": {
-     "image": "icon_cash",
+     "image": "task_icon",
      "size": 57
     },
     "phase": {
      "font": {
-      "weight": 900,
+      "weight": 400,
       "color": "#ffffff"
      }
     },
     "percent": {
      "font": {
-      "weight": 900,
+      "weight": 400,
       "color": "#ffffff"
      }
     }

@@ -16,7 +16,7 @@ export const HUD_IDS = ['money', 'unlock.0', 'unlock.1', 'unlock.2', 'unlock.3',
 const PORTRAIT_HUD = {
   money: [0.05, 0.04], timer: [0.95, 0.04], 'unlock.0': [0.5, 0.22], 'unlock.1': [0.5, 0.3], 'unlock.2': [0.5, 0.38],
   'unlock.3': [0.5, 0.46], 'unlock.4': [0.5, 0.54], tutorialText: [0.5, 0.62], hand: [0.5, 0.7], cta: [0.5, 0.78],
-  dispatch: [0.5, 0.88], endcard: [0.5, 0.5], taskBar: [0.5, 0.11],
+  dispatch: [0.5, 0.88], endcard: [0.5, 0.5], taskBar: [0.5, 0.19],
 };
 const LANDSCAPE_HUD = {
   money: [0.04, 0.06], timer: [0.96, 0.06], 'unlock.0': [0.1, 0.85], 'unlock.1': [0.28, 0.85], 'unlock.2': [0.46, 0.85],
