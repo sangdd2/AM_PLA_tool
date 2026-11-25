@@ -53,10 +53,11 @@ const SPRITES = [
   ['panel_white', 'Linh tinh/Group 148.png', 512, null, 'white rounded panel with black outline (sliced 36 px, Unity spriteBorder)'],
   ['bubble_dark', 'Linh tinh/Bubble Progress_1 1.png', 512, null, 'dark grey speech bubble with tail (plane bubble base)'],
   ['ring_green', 'Linh tinh/Bubble Progress_2 1.png', 512, null, 'green ring (progress ring)'],
+  ['icon_game', 'Linh tinh/thumb-Iconn.png', 360, null, 'game app icon (store thumbnail, 360x360)'],
   ['button_playnow', 'Linh tinh/playnow.png', 512, null, 'green "PLAY NOW" button, wide variant (3:1)'],
 ];
 // Vietnamese picker labels (shown as the tooltip of each sprite in the UI editor picker); ids without one show their id
-const VI_LABEL = { panel_white: 'Khung trắng bo góc', bubble_dark: 'Bong bóng xám', ring_green: 'Vòng tròn xanh', button_playnow: 'Nút PLAY NOW (dài)' };
+const VI_LABEL = { panel_white: 'Khung trắng bo góc', bubble_dark: 'Bong bóng xám', ring_green: 'Vòng tròn xanh', button_playnow: 'Nút PLAY NOW (dài)', icon_game: 'Icon game (thumb-Iconn)' };
 
 
 function metaBorder(file) {

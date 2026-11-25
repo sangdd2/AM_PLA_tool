@@ -403,6 +403,23 @@
   "label": "Vòng tròn xanh"
  },
  {
+  "id": "icon_game",
+  "unity": "Assets/Linh tinh/thumb-Iconn.png",
+  "file": "data/ui/icon_game.webp",
+  "width": 360,
+  "height": 360,
+  "srcSize": [
+   360,
+   360
+  ],
+  "bytes": 32064,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "game app icon (store thumbnail, 360x360)",
+  "label": "Icon game (thumb-Iconn)"
+ },
+ {
   "id": "button_playnow",
   "unity": "Assets/Linh tinh/playnow.png",
   "file": "data/ui/button_playnow.webp",

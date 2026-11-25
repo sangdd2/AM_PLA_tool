@@ -179,6 +179,12 @@ export function deletePoint(lo, name) {
 }
 export const setRouteSpeed = (lo, group, mult) => { lo.routeSpeed = { toSlot: 1, slotToGate: 1, gateToExit: 1, bypass: 1, ...(lo.routeSpeed || {}), [group]: mult }; return true; };
 export const routeSpeedOf = (lo, group) => { const v = lo?.routeSpeed?.[group]; return v > 0 ? v : 1; };
+// "Đồng bộ scene": whole layout (poses, workers, routes, costs) back to `base` = the current Map4.unity export; a saved project keeps the layout of the day it was created
+export function resetLayout(lo, base) {
+  for (const k of Object.keys(lo)) delete lo[k];
+  Object.assign(lo, JSON.parse(JSON.stringify(base)));
+  return true;
+}
 // "Khôi phục": routing data back to `base` (the Unity layout), keeping slot/gate poses and everything else
 export function resetRoutes(lo, base) {
   const b = JSON.parse(JSON.stringify(base));

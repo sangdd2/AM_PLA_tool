@@ -5,7 +5,7 @@ import { M } from '../store.js';
 import { useStore } from '../ui.jsx';
 import { getLang } from '../i18n.js';
 import { attachRouteEditor, rtState, setRt } from './overlay.js';
-import { routeIds, routeLabel, routeLayout, movePoint, deletePoint, toggleCurve, setRouteSpeed, routeSpeedOf, protectedNames, resetRoutes, GROUP_LABEL, ROUTE_GROUPS } from '../../games/airport/routes.js';
+import { routeIds, routeLabel, routeLayout, movePoint, deletePoint, toggleCurve, setRouteSpeed, routeSpeedOf, protectedNames, resetRoutes, resetLayout, GROUP_LABEL, ROUTE_GROUPS } from '../../games/airport/routes.js';
 import { AIRPORT_LAYOUT } from '../../games/airport/level.js';
 
 const L = (vi, en) => (getLang() === 'en' ? en : vi);
@@ -48,6 +48,7 @@ export function RoutePanel() {
         <button class={'sh-btn' + (st.add ? ' on' : '')} data-route-act="add" onClick={() => setRt({ add: !st.add })}>{st.add ? L('Bấm vào đường…', 'Click the route…') : L('+ Thêm điểm', '+ Add point')}</button>
         <button class="sh-btn" data-route-act="del" disabled={!sp || prot.has(st.pt)} onClick={del}>{L('Xóa điểm', 'Delete point')}</button>
         <button class="sh-btn" data-route-act="reset" onClick={() => edit(L('Khôi phục đường gốc', 'Reset routes'), (l2) => resetRoutes(l2, AIRPORT_LAYOUT))}>{L('Khôi phục gốc', 'Reset')}</button>
+        <button class="sh-btn" data-route-act="sync" title={L('Lấy lại toàn bộ đường đi, vị trí worker, ô đỗ, cổng từ Scene gốc mới nhất (bỏ chỉnh sửa đường đi của bạn)', 'Reload routes, worker spots, slots and gates from the latest source scene (drops your route edits)')} onClick={() => { if (confirm(L('Đồng bộ lại từ Scene gốc? Các chỉnh sửa đường đi/vị trí sẽ mất.', 'Resync from the source scene? Your route/position edits will be lost.'))) edit(L('Đồng bộ từ scene', 'Sync from scene'), (l2) => resetLayout(l2, AIRPORT_LAYOUT)); }}>{L('Đồng bộ từ Scene', 'Sync from scene')}</button>
       </div>
       {ROUTE_GROUPS.map((g) => (
         <section class="pn-card" key={g} data-route-group={g}>
