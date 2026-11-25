@@ -8,7 +8,7 @@
 //   gate) -> command('unlock', kind, i); a tap on a locked slot / gate in 3D = its unlock; the CTA / end card -> ctx.options.onCta.
 // Camera: level.view.camera.gameplay; the sequence layer (src/runtime/sequence_play.js, EDITOR) poses view.camera for the
 // intro / outro before update(): update() and resize() never re-apply the gameplay pose.
-import { planeModel } from './plane_models.js';
+import { planeModel, liftPlane } from './plane_models.js';
 import * as THREE from 'three';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
@@ -149,6 +149,7 @@ export function createAirportView(level, ctx) {
     const rig = bank && bank.cloneScene ? bank.cloneScene(id) : null;
     const g = new THREE.Group();
     g.matrixAutoUpdate = false;
+    if (rig && id.startsWith('plane_')) liftPlane(rig);
     if (rig) g.add(rig); // plane_01.glb: nose (fan node) at -z = Unity +z, so NO extra flip (a 180 deg flip flew planes tail first) else g.add(placeholder(size, color));
     actors.add(g);
     return g;
