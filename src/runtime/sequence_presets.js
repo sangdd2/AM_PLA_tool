@@ -5,6 +5,7 @@ import race from '../../data/presets/race.json' with { type: 'json' };
 import unity from '../../data/presets/unity.json' with { type: 'json' };
 import celebration from '../../data/presets/celebration.json' with { type: 'json' }; // OUTROFX (parametric outro)
 import playful from '../../data/presets/playful.json' with { type: 'json' }; // OUTROFX (parametric outro)
+import fun from '../../data/presets/fun.json' with { type: 'json' }; // FUN (parametric intro + outro, airport)
 import { registerPresets } from '../shared/introoutro.js';
 
 // EDITOR: the airport (Map4) preset: PAIntroCamera (follow the first entering plane <= 3 s, cut when it parks, 1 s cosine
@@ -30,5 +31,5 @@ export const AIRPORT_PRESET = {
   strings: {},
 };
 
-export const BUILTIN_PRESETS = { airport: AIRPORT_PRESET, wake, race, unity, celebration, playful };
+export const BUILTIN_PRESETS = { airport: AIRPORT_PRESET, fun, wake, race, unity, celebration, playful };
 registerPresets(BUILTIN_PRESETS);

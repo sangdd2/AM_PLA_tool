@@ -265,7 +265,7 @@ function ImageCtl({ v, set, assets, lang }) {
   return (
     <div class="ue-imgs">
       <button title={L(lang, 'Không có ảnh', 'No image')} class={!v ? 'on' : ''} onClick={() => set('')}>∅</button>
-      {assets.ids().map((id) => <button key={id} title={id} class={v === id ? 'on' : ''} data-ue-img={id} style={`background-image:url("${assets.image(id)}")`} onClick={() => set(id)} />)}
+      {assets.ids().map((id) => <button key={id} title={assets.meta(id)?.label || id} class={v === id ? 'on' : ''} data-ue-img={id} style={`background-image:url("${assets.image(id)}")`} onClick={() => set(id)} />)}
     </div>
   );
 }

@@ -98,6 +98,7 @@ export const DEFAULTS = {
   flash: { dur: 0.3, strength: 0.6, color: '#ffffff' },
   speedlines: { dur: 0.8, strength: 0.4 },
   sfx: { dur: 0, event: 'unlock', volume: 1 },
+  funfx: { dur: 1.5, fx: 'confetti', count: 40 },
   handover: { dur: 0 },
   endcard: { dur: 0, style: 'pop', cash: 'earned' },
 };

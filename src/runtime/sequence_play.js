@@ -16,6 +16,7 @@ import { prepare, ease } from './sequence_core.js';
 import { createAdRules, endCardRules } from './sequence_rules.js';
 import { uiScale } from '../ui/scaler.js';
 import { createUi } from '../playable/ui/runtime.js';
+import { createFunFx } from './fun_fx.js'; // FUN: procedural clouds / confetti / fireworks of the 'fun' preset
 import { docOn, docOf, docBank } from '../playable/ui/airport_doc.js';
 
 const CSS = `
@@ -25,6 +26,8 @@ const CSS = `
 .sq-hand img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .sq-text{position:absolute;left:50%;width:max-content;max-width:min(calc(280px*var(--sq-s,1)),86%);transform:translateX(-50%);display:none;padding:calc(10px*var(--sq-s,1)) calc(16px*var(--sq-s,1));border-radius:calc(14px*var(--sq-s,1));background:rgba(10,18,32,.78);color:#fff;font-size:calc(22px*var(--sq-s,1));line-height:1.15;text-align:center;-webkit-text-stroke:0;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .sq-cap{position:absolute;left:50%;transform:translateX(-50%);white-space:pre-line;text-align:center;color:#fff;font-size:34px;line-height:1.1;text-shadow:0 3px 0 #000,0 0 10px rgba(0,0,0,.7);-webkit-text-stroke:calc(1.5px*var(--sq-s,1)) #000;paint-order:stroke fill}
+.sq-ribbon{padding:.06em .55em .1em;border-radius:.45em;background:linear-gradient(#ff6a5c,#c9252d);border:calc(3px*var(--sq-s,1)) solid #fff3b0;box-shadow:0 calc(5px*var(--sq-s,1)) 0 #7d1517,0 8px 18px rgba(0,0,0,.4);-webkit-text-stroke:calc(2px*var(--sq-s,1)) #7d1517;white-space:nowrap}
+.sq-pill{padding:.12em .6em;border-radius:99px;background:rgba(10,18,32,.7)}
 @keyframes sq-tap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-4px,-6px) scale(.9)}}
 @keyframes sq-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes sq-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -39,10 +42,11 @@ function poseOf(c) {
   const m = Array.isArray(c.rot) && c.rot.length === 4 ? unityTRS(c.pos, c.rot) : unityMatrix(c.pos, c.rot || [0, 0, 0]);
   const p = new THREE.Vector3(), q = new THREE.Quaternion();
   m.decompose(p, q, new THREE.Vector3());
-  return { p, q, fov: +c.fov || 40 };
+  return { p, q, fov: +c.fov || 40, roll: 0 };
 }
-const lerpPose = (a, b, k) => ({ p: a.p.clone().lerp(b.p, k), q: a.q.clone().slerp(b.q, k), fov: a.fov + (b.fov - a.fov) * k });
-const copyPose = (a) => ({ p: a.p.clone(), q: a.q.clone(), fov: a.fov });
+const lerpPose = (a, b, k) => ({ p: a.p.clone().lerp(b.p, k), q: a.q.clone().slerp(b.q, k), fov: a.fov + (b.fov - a.fov) * k, roll: (a.roll || 0) + ((b.roll || 0) - (a.roll || 0)) * k });
+const copyPose = (a) => ({ p: a.p.clone(), q: a.q.clone(), fov: a.fov, roll: a.roll || 0 });
+const ROLL = new THREE.Quaternion(), ZAX = new THREE.Vector3(0, 0, 1), YAX = new THREE.Vector3(0, 1, 0);
 
 // the airport level's intro/outro preset (null = Map4 default camera behaviour: none)
 export function airportPreset(level) {
@@ -70,9 +74,9 @@ export function createSequence(level, view, opts = {}) {
   if (introCamera?.startPoint) start.p.copy(V(introCamera.startPoint));
   const ref = lay.intro && lay.intro.followReference && lay.intro.followReference.pos;
   const followOff = lay.start && ref ? [start.p.x - ref[0], -start.p.z - ref[2]] : null;
-  let outro = null, goalAt = null;
+  let outro = null, goalAt = null, lastTi = 0, outClk = 0; // outClk: outro clock; the sim time stops at the sim's own end (goal + outroMove + outroHold), a longer outro keeps running on frame dt
   let shift = 0; // intro time skipped by a 'follow' block cut short (Unity: the followed plane parked)
-  let cur = copyPose(G), from = null, blockId = null, followSeq = null, followCut = new Set();
+  let skipFrom = null, cur = copyPose(G), from = null, blockId = null, followSeq = null, followCut = new Set();
 
   // ---- overlay DOM
   ensureFont(doc, opts.uiAssets ? uiAssetsFrom(opts.uiAssets).fonts() : builtinUIAssets().fonts()); // Liberation Sans for Vietnamese glyphs (per-glyph fallback)
@@ -104,11 +108,27 @@ export function createSequence(level, view, opts = {}) {
   if (ro) ro.observe(root);
   opts.container.classList.add('sq-on'); // the tutorial hand / text are this layer's: the built-in ones stay hidden
   if (dui) { opts.container.classList.add('sq-doc'); dui.root.style.zIndex = '1'; dui.ready.then(() => { dui.show('hud'); if (level.ui && level.ui.docIntro) dui.show('intro'); }); }
-  let cashShown = null, docEnd = null;
+  let cashShown = null, docEnd = null, introSkip = null; // introSkip: time a tap skipped the intro
+  if (intro && intro.skippable) opts.container.addEventListener('pointerdown', () => { if (introSkip === null && lastTi < handover && goalAt === null) introSkip = lastTi; });
   const strings = (level.ui && level.ui.strings) || {};
   const ctaText = strings.cta || (level.config && level.config.ad && level.config.ad.ctaText) || 'PLAY NOW';
 
   // ---- camera
+  // FUN: pose relative to the gameplay camera: zoom (x, <1 = higher / wider), pan [x, y] (fractions of the view half height), roll and
+  // yaw (deg, yaw orbits the ground point the gameplay camera looks at)
+  function relPose(b) {
+    const P = copyPose(G), top = view.camera.top;
+    const pan = b.pan || [0, 0];
+    P.p.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(G.q), (+pan[0] || 0) * top).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(G.q), (+pan[1] || 0) * top);
+    if (+b.yaw) {
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(G.q), foc = G.p.clone().addScaledVector(fwd, fwd.y < -0.05 ? G.p.y / -fwd.y : 400);
+      const r = new THREE.Quaternion().setFromAxisAngle(YAX, (+b.yaw * Math.PI) / 180);
+      P.p.sub(foc).applyQuaternion(r).add(foc); P.q.premultiply(r);
+    }
+    P.fov = 2 * Math.atan(Math.tan((G.fov * Math.PI) / 360) / Math.max(0.05, +b.zoom || 1)) * 180 / Math.PI;
+    P.roll = +b.roll || 0;
+    return P;
+  }
   function blockTarget(b, snap) {
     if (b.kind === 'gameplay') return G;
     if (b.kind === 'follow') {
@@ -122,6 +142,7 @@ export function createSequence(level, view, opts = {}) {
     if (b.id === 'a_out' && outroCamera?.anchorKind === 'custom') {
       return poseOf({ pos: outroCamera.point || b.pos, rot: outroCamera.rot || b.rot, fov: fovForSize(outroCamera.orthographicSize, b.fov) });
     }
+    if (b.zoom !== undefined || b.pan || b.roll !== undefined || b.yaw !== undefined) return relPose(b);
     if (Array.isArray(b.pos)) return poseOf({ pos: b.pos, rot: b.rot || [0, 0, 0], fov: b.fov ?? G.fov });
     return null; // sawmill-only kinds (ortho shot/point): ignored here
   }
@@ -144,6 +165,7 @@ export function createSequence(level, view, opts = {}) {
   function applyPose(cam, P) {
     if (!cam) return;
     cam.position.copy(P.p); cam.quaternion.copy(P.q);
+    if (P.roll) cam.quaternion.multiply(ROLL.setFromAxisAngle(ZAX, (P.roll * Math.PI) / 180));
     if (Math.abs(cam.fov - P.fov) > 1e-6) { cam.fov = P.fov;
       cam.zoom = Math.tan(G.fov * Math.PI / 360) / Math.tan(P.fov * Math.PI / 360);
       cam.updateProjectionMatrix(); }
@@ -237,47 +259,65 @@ export function createSequence(level, view, opts = {}) {
     }
   }
   const capEls = new Map();
+  const gameName = String((level.config && level.config.ad && level.config.ad.endCard && level.config.ad.endCard.name) || 'Airport');
+  const funfx = createFunFx(doc, root);
   function drawCaptions(tl, t) {
-    const live = new Set();
+    const live = new Set(), sc = scaleNow();
     if (tl) for (const b of tl.blocks) {
       if (b.track !== 'text' || b.kind !== 'caption' || t < b.at || t > b.end) continue;
       live.add(b.id);
       let el = capEls.get(b.id);
-      if (!el) { el = doc.createElement('div'); el.className = 'sq-cap'; el.dataset.sq = 'caption'; caps.appendChild(el); capEls.set(b.id, el); }
-      el.textContent = textOf(b.text, lang);
+      if (!el) { el = doc.createElement('div'); el.className = 'sq-cap' + (b.bg === 'ribbon' ? ' sq-ribbon' : b.bg === 'pill' ? ' sq-pill' : ''); el.dataset.sq = 'caption'; caps.appendChild(el); capEls.set(b.id, el); }
+      const txt = textOf(b.text, lang).replace(/\{game\}/g, gameName);
+      if (el._tx !== txt) { // 'letters': one span per letter (bouncy title)
+        el._tx = txt; el.textContent = '';
+        if (b.anim === 'letters') for (const ch of txt) { const sp = doc.createElement('span'); sp.style.display = 'inline-block'; sp.textContent = ch === ' ' ? '\u00a0' : ch; el.appendChild(sp); } else el.textContent = txt;
+      }
       const y = b.y != null ? +b.y : b.pos === 'bottom' ? 0.8 : b.pos === 'center' ? 0.45 : 0.18;
-      const k = Math.min(1, (t - b.at) / 0.25, (b.end - t) / 0.25);
+      const age = t - b.at, k = Math.min(1, age / 0.25, (b.end - t) / 0.25);
       el.style.top = (y * 100).toFixed(1) + '%';
-      el.style.fontSize = ((+b.size || 34) * scaleNow()).toFixed(1) + 'px';
+      el.style.fontSize = ((+b.size || 34) * sc).toFixed(1) + 'px';
       el.style.color = b.color || '#fff';
-      el.style.opacity = k.toFixed(2);
-      el.style.transform = `translateX(-50%) scale(${(0.8 + 0.2 * k).toFixed(3)})`;
+      el.style.opacity = Math.max(0, Math.min(1, (b.end - t) / 0.25, age / 0.1)).toFixed(2);
+      if (b.anim === 'letters') {
+        el.style.transform = 'translateX(-50%)';
+        [...el.children].forEach((sp, i) => {
+          const a = Math.max(0, Math.min(1, (age - i * 0.05) / 0.5)), idle = a >= 1 ? Math.sin(age * 6 - i * 0.6) * 0.1 : 0;
+          sp.style.transform = `translateY(${((-(1 - a) * 46 + idle * 12) * sc).toFixed(1)}px) scale(${ease('outBack', a).toFixed(3)}) rotate(${(((1 - a) * -25) + idle * 6).toFixed(1)}deg)`;
+        });
+      } else if (b.anim === 'squash') { // scale-squash: elastic pop, then a breathing squash / stretch
+        const e = ease('outElastic', age / 0.7), w = age > 0.7 ? Math.sin(age * 7) * 0.06 : 0;
+        el.style.transform = `translateX(-50%) scale(${(e * (1 - w)).toFixed(3)},${(e * (1 + w)).toFixed(3)})`;
+      } else el.style.transform = `translateX(-50%) scale(${(0.8 + 0.2 * k).toFixed(3)})`;
     }
     for (const [id, el] of capEls) if (!live.has(id)) { el.remove(); capEls.delete(id); }
   }
 
   // ---- per frame (called by the wrapped view.update)
   const log = [];
-  function frame(snap, t, evs, cmds, instant) {
+  function frame(snap, t, evs, cmds, instant, dt = 0) {
     if (instant) { cur = copyPose(G); blockId = null; } // after a seek: re-start the camera from the gameplay pose
     const st = rules.frame(snap, t, evs || [], cmds);
-    for (const e of evs || []) if (e.type === 'goal' && goalAt === null) { goalAt = e.t ?? t; outro = preset ? prepare(preset, 'outro', { reason: e.reason === 'Timeout' ? 'timeout' : 'completed' }) : null; blockId = null; }
-    const ti = t + shift;
+    for (const e of evs || []) if (e.type === 'goal' && goalAt === null) { goalAt = e.t ?? t; outClk = 0; outro = preset ? prepare(preset, 'outro', { reason: e.reason === 'Timeout' ? 'timeout' : 'completed' }) : null; blockId = null; }
+    if (goalAt !== null) outClk = Math.max(t - goalAt, outClk + dt);
+    const ti = t + shift; lastTi = ti;
     const introOn = !!intro && ti < handover && goalAt === null;
     let pose = null;
-    if (goalAt !== null && outro) pose = cameraAt(outro, t - goalAt, snap);
-    else if (intro && ti < Math.max(handover, intro.camEnd)) pose = cameraAt(intro, ti, snap);
+    if (goalAt !== null && outro) pose = cameraAt(outro, outClk, snap);
+    else if (intro && introSkip !== null && ti < introSkip + 0.35) { const k = ease('outCubic', (ti - introSkip) / 0.35); pose = lerpPose(skipFrom || (skipFrom = copyPose(cur)), G, k); }
+    else if (intro && introSkip === null && ti < Math.max(handover, intro.camEnd)) pose = cameraAt(intro, ti, snap);
     else if (blockId !== null || instant) { blockId = null; pose = G; }
     if (pose) { cur = pose; applyPose(view.camera, pose); }
     // the end card of a goal waits for the outro's endcard block (sim end = Unity outroMove + outroHold otherwise)
     const ecAt = outro && outro.endcard ? outro.endcard.at : 0;
-    const endNow = st.endCard && !(st.endReason === 'goal' || st.endReason === 'fail') ? true : st.endCard && (goalAt === null || t - goalAt >= ecAt - 1e-6);
+    const endNow = st.endCard && !(st.endReason === 'goal' || st.endReason === 'fail') ? true : st.endCard && (goalAt === null || outClk >= ecAt - 1e-6);
     for (const e of st.track) { log.push({ t: +t.toFixed(2), name: e.name, data: e.data }); if (log.length > 200) log.shift(); if (opts.onTrack) try { opts.onTrack(e.name, e.data); } catch (x) { /* host hook */ } }
-    const shown = { ...snap, intro: introOn, phase: endNow ? 'ended' : snap.phase === 'ended' ? 'ending' : snap.phase, tutorial: { step: snap.tutorial && snap.tutorial.step, target: viewTarget(st), done: !st.active }, unlockShow: st.unlockShow }; // the rules' target: world buttons show their guided / hint state
+    const shown = { ...snap, intro: introOn && introSkip === null, endStyle: outro && outro.endcard ? outro.endcard.style : undefined, phase: endNow ? 'ended' : snap.phase === 'ended' ? 'ending' : snap.phase, tutorial: { step: snap.tutorial && snap.tutorial.step, target: viewTarget(st), done: !st.active }, unlockShow: st.unlockShow }; // the rules' target: world buttons show their guided / hint state
     return { shown, st, endNow, introOn, ti };
   }
   const tut = { show: false, text: '' };
   function draw(f, snap, t, dt) {
+    const ot = outClk;
     drawTutorial(f.st, snap, f.endNow || f.introOn);
     if (dui) {
       const cash = view.walletCash ? view.walletCash(snap) : snap.cash; // INTEGRATE: FX coins still flying are not in the wallet yet
@@ -288,9 +328,11 @@ export function createSequence(level, view, opts = {}) {
       dui.update(dt || 0, { cashShown: Math.round(cashShown), gems: 0, hudVisible: !f.introOn && !f.endNow, tutorial: { show: tut.show, text: tut.text, target: null },
         reward: (level.params && level.params.rewardPerPlane) || 600, price: 0, texts: { cta: ctaText, title: strings['endcard.title'] || '' } });
     }
-    drawCaptions(goalAt !== null ? outro : intro, goalAt !== null ? t - goalAt : f.ti);
+    const tl = goalAt !== null ? outro : intro, tt = goalAt !== null ? ot : f.ti;
+    drawCaptions(introSkip !== null && goalAt === null ? null : tl, tt);
+    funfx.draw(tl && (introSkip === null || goalAt !== null) ? tl.blocks : [], tt, root.clientWidth || 1, root.clientHeight || 1, scaleNow());
   }
-  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
+  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
 }
 
 // wraps the descriptor's createGameView once (idempotent). ctx.options.sequence === false turns the layer off.
@@ -320,7 +362,7 @@ export function installSequence(gp) {
       // shortcut: a seek forward replays no events into the rules (tutorial restarts at the first unfinished step); fine for the Studio timeline
       if (t < lastT - 1e-6 || instant) { seq.destroy(); seq = make(); cmds = []; }
       lastT = t;
-      const f = seq.frame(snap, t, evs, cmds.splice(0), instant);
+      const f = seq.frame(snap, t, evs, cmds.splice(0), instant, dt);
       update(f.shown, t, dt, evs);
       seq.draw(f, snap, t, dt);
     };

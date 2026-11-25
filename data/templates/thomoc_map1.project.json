@@ -651,16 +651,20 @@
       153.0454
      ],
      "yaw": -89.9989,
-     "fuelPoint": null,
+     "fuelPoint": [
+      -31.9367,
+      0.4799,
+      149.5454
+     ],
      "station": [
       -23.5767,
       0.4799,
       148.1154
      ],
      "idle": [
-      -31.9367,
+      -23.5767,
       0.4799,
-      149.5454
+      148.1154
      ],
      "hasWorker": true,
      "branch": {
@@ -698,7 +702,7 @@
      "unlockCost": 15,
      "servicePoint": "Slot/Slot (3)",
      "serviceIsGateTransform": true,
-     "fuelPointIsServicePoint": true,
+     "fuelPointIsServicePoint": false,
      "fuelWorker": {
       "node": "#ha191e8a986",
       "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (3)/Worker/MC_Worker",
@@ -736,17 +740,17 @@
       ]
      },
      "fuelWorkerIdle": {
-      "name": "Worker_WorkingPosition",
+      "name": "Worker_HomePosition",
       "pos": [
-       -31.9367,
+       -23.5767,
        0.4799,
-       149.5454
+       148.1154
       ],
       "rot": [
        0,
-       -0.0092,
+       -0.7071,
        0,
-       1
+       0.7071
       ]
      },
      "fuelHose": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (3)/Worker/GeneratedRightHandEquipment/Gas_Can",
@@ -775,7 +779,7 @@
       "active": true
      },
      "unlockVfx": null,
-     "fuelPointName": "Slot/Slot (3)",
+     "fuelPointName": "Slot (3)/Worker_WorkingPosition",
      "gatePos": [
       -28.8067,
       0.4799,
@@ -797,16 +801,20 @@
       171.6629
      ],
      "yaw": 89.9989,
-     "fuelPoint": null,
+     "fuelPoint": [
+      -63.3767,
+      0.48,
+      175.1629
+     ],
      "station": [
       -73.1967,
       0.48,
       176.5929
      ],
      "idle": [
-      -63.3767,
+      -73.1967,
       0.48,
-      175.1629
+      176.5929
      ],
      "hasWorker": true,
      "branch": {
@@ -844,7 +852,7 @@
      "unlockCost": 200,
      "servicePoint": "Slot/Slot",
      "serviceIsGateTransform": true,
-     "fuelPointIsServicePoint": true,
+     "fuelPointIsServicePoint": false,
      "fuelWorker": {
       "node": "#hf04ac4e5ad",
       "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot/Worker/MC_Worker",
@@ -882,17 +890,17 @@
       ]
      },
      "fuelWorkerIdle": {
-      "name": "Worker_WorkingPosition",
+      "name": "Worker_HomePosition",
       "pos": [
-       -63.3767,
+       -73.1967,
        0.48,
-       175.1629
+       176.5929
       ],
       "rot": [
        0,
-       1,
+       0.7071,
        0,
-       0.0092
+       0.7071
       ]
      },
      "fuelHose": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot/Worker/GeneratedRightHandEquipment/Gas_Can",
@@ -921,7 +929,7 @@
       "active": true
      },
      "unlockVfx": null,
-     "fuelPointName": "Slot/Slot",
+     "fuelPointName": "Slot/Worker_WorkingPosition",
      "gatePos": [
       -66.5067,
       0.48,
@@ -943,16 +951,20 @@
       153.7629
      ],
      "yaw": 89.9989,
-     "fuelPoint": null,
+     "fuelPoint": [
+      -31.9367,
+      0.4799,
+      168.1629
+     ],
      "station": [
       -73.7267,
       0.4799,
       158.6929
      ],
      "idle": [
-      -63.3767,
+      -23.9067,
       0.4799,
-      157.2629
+      166.7629
      ],
      "hasWorker": true,
      "branch": {
@@ -990,7 +1002,7 @@
      "unlockCost": 250,
      "servicePoint": "Slot/Slot (1)",
      "serviceIsGateTransform": true,
-     "fuelPointIsServicePoint": true,
+     "fuelPointIsServicePoint": false,
      "fuelWorker": {
       "node": "#h1f6c850f07",
       "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (1)/Worker/MC_Worker",
@@ -1028,17 +1040,17 @@
       ]
      },
      "fuelWorkerIdle": {
-      "name": "Worker_WorkingPosition",
+      "name": "Worker_HomePosition",
       "pos": [
-       -63.3767,
+       -23.9067,
        0.4799,
-       157.2629
+       166.7629
       ],
       "rot": [
        0,
-       1,
+       -0.7071,
        0,
-       0.0092
+       0.7071
       ]
      },
      "fuelHose": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (1)/Worker/GeneratedRightHandEquipment/Gas_Can",
@@ -1067,7 +1079,7 @@
       "active": true
      },
      "unlockVfx": null,
-     "fuelPointName": "Slot/Slot (1)",
+     "fuelPointName": "Slot (2)/Worker_WorkingPosition",
      "gatePos": [
       -66.5067,
       0.4799,
@@ -2539,6 +2551,20 @@
      ],
      "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (3)"
     },
+    "Slot (3)/Worker_WorkingPosition": {
+     "pos": [
+      -31.9367,
+      0.4799,
+      149.5454
+     ],
+     "rot": [
+      0,
+      -0.0092,
+      0,
+      1
+     ],
+     "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot (3)/Worker_WorkingPosition"
+    },
     "Slot/Slot": {
      "pos": [
       -66.5067,
@@ -2552,6 +2578,20 @@
       0.7071
      ],
      "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot"
+    },
+    "Slot/Worker_WorkingPosition": {
+     "pos": [
+      -63.3767,
+      0.48,
+      175.1629
+     ],
+     "rot": [
+      0,
+      1,
+      0,
+      0.0092
+     ],
+     "path": "Asset_Map4/BuildingManager/Gas/body/Slot/Slot/Worker_WorkingPosition"
     },
     "BypassExit": {
      "pos": [
@@ -29323,7 +29363,7 @@
    }
   },
   "introOutro": {
-   "active": "airport",
+   "active": "fun",
    "presets": {}
   },
   "sceneOverrides": {},

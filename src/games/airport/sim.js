@@ -37,29 +37,36 @@ export function hashString(s) {
 // wp < reverseUntil), approached like Unity: Slerp by 1 - exp(-14 dt), then at most turnSpeed*dt deg (PAWaypointMover.Tick).
 // boostFrom / reverseUntil are indexes in `pts`; leading points on the actor (< 0.01 m, DuplicatePointEpsilonSqr) are dropped.
 const RESPONSIVENESS = 14; // PAWaypointMover.rotationResponsiveness default (no mover is serialized in Map4)
-function moveAlong(a, pts, speed, { boostFrom = -1, mult = 1, reverseUntil = -1, turnSpeed = 360, onArrive = null, faceStart = false } = {}) {
+function moveAlong(a, pts, speed, { boostFrom = -1, mult = 1, launchTo = -1, launchMul = 1, launchDecay = 2, reverseUntil = -1, turnSpeed = 360, onArrive = null, faceStart = false } = {}) {
   const path = [];
-  let prev = a.pos, boostAt = -1, revAt = 0;
+  let prev = a.pos, boostAt = -1, revAt = 0, launchAt = 0, lTot = 0, lp = a.pos;
   for (let i = 0; i < pts.length; i++) {
     if (d3(prev, pts[i]) > 0.01) { path.push(pts[i]); prev = pts[i]; }
+    if (i <= launchTo) { lTot += d3(lp, pts[i]); lp = pts[i]; }
+    if (i === launchTo) launchAt = path.length; // launch boost while targeting a waypoint before this count
     if (i === boostFrom) boostAt = path.length;  // speed x mult once the actor targets a waypoint after this one
     if (i === reverseUntil) revAt = path.length; // the first leg is driven backwards (reverseOutOfSlot)
   }
   if (!path.length) { a.moving = false; return false; }
   if (faceStart && Math.hypot(path[0][0] - a.pos[0], path[0][2] - a.pos[2]) > 1e-6) a.yaw = yawOf(a.pos, path[0]); // spawn already pointing down the road (no swing from the SpawnPoint rotation)
-  Object.assign(a, { path, wp: 0, seg0: [...a.pos], speed, mult, boostAt, reverseUntil: revAt, turnSpeed, onArrive, moving: true });
+  Object.assign(a, { path, wp: 0, seg0: [...a.pos], speed, mult, boostAt, reverseUntil: revAt, turnSpeed, onArrive, moving: true, launchAt: launchMul > 1 ? launchAt : 0, lTot, lDone: 0, launchMul, launchDecay });
   return true;
 }
 function tickMover(a, dt) {
   if (!a.moving) { a.curSpeed = 0; return; }
-  const sp = a.boostAt >= 0 && a.wp >= a.boostAt ? a.speed * a.mult : a.speed;
-  let rem = sp * dt, dir = null, rev = false;
+  let sp = a.boostAt >= 0 && a.wp >= a.boostAt ? a.speed * a.mult : a.speed;
+  // launch boost: ease-out from launchMul down to 1 over the launch distance (u = share travelled; pure function of position -> deterministic)
+  if (a.wp < a.launchAt && a.lTot > 0) sp *= 1 + (a.launchMul - 1) * Math.pow(Math.max(0, 1 - a.lDone / a.lTot), a.launchDecay);
+  let rem = sp * dt;
+  const rem0 = rem;
+  let dir = null, rev = false;
   while (rem > 0 && a.wp < a.path.length) {
     const tg = a.path[a.wp], d = d3(a.pos, tg);
     if (Math.hypot(tg[0] - a.seg0[0], tg[2] - a.seg0[2]) > 1e-6) { dir = yawOf(a.seg0, tg); rev = a.wp < a.reverseUntil; }
     if (rem >= d) { a.pos = [...tg]; a.seg0 = [...tg]; rem -= d; a.wp++; } else { const k = rem / d; a.pos = a.pos.map((v, i) => v + (tg[i] - v) * k); rem = 0; }
   }
   if (a.wp < a.path.length) { const tg = a.path[a.wp]; if (Math.hypot(tg[0] - a.seg0[0], tg[2] - a.seg0[2]) > 1e-6) { dir = yawOf(a.seg0, tg); rev = a.wp < a.reverseUntil; } }
+  a.lDone += rem0 - rem;
   if (dir != null) {
     const want = dir + (rev ? 180 : 0), diff = angDiff(a.yaw, want), lim = a.turnSpeed * dt;
     a.yaw += Math.max(-lim, Math.min(lim, diff * (1 - Math.exp(-RESPONSIVENESS * dt))));
@@ -195,7 +202,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     if (slot) {
       const r = routeToSlot(LO, slot.d);
       p.slot = slot; slot.plane = p; p.state = 'Entering';
-      const ok = moveAlong(p, r ? r.pts : [slot.d.pos], spd('toSlot'), { boostFrom: r ? r.boostFrom : -1, mult: P.entryBoost, turnSpeed: P.planeTurnSpeed, faceStart: true, onArrive: () => { if (p.state === 'Entering') enterWaiting(p); } });
+      const ok = moveAlong(p, r ? r.pts : [slot.d.pos], spd('toSlot'), { boostFrom: r ? r.boostFrom : -1, mult: P.entryBoost, launchTo: r ? r.launchTo : -1, launchMul: P.entryBoostMul, launchDecay: P.entryBoostDecay, turnSpeed: P.planeTurnSpeed, faceStart: true, onArrive: () => { if (p.state === 'Entering') enterWaiting(p); } });
       active.push(p);
       if (!ok) { returnToPool(p); return false; }
       ledger.spawned++;

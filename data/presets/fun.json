@@ -1,0 +1,15 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "fun",
+  "airport": true,
+  "name": { "vi": "Vui nhộn 🎉", "en": "Fun 🎉" },
+  "desc": {
+    "vi": "Mở đầu ~3 s: camera lao từ trên cao xuống có nảy + nghiêng, mây và tia nắng lướt qua, banner tên game nhảy từng chữ, lấp lánh, gợi ý Chạm để chơi (chạm để bỏ qua). Kết: camera lùi và xoay nhẹ, pháo giấy, pháo hoa, sao, mưa tiền, chữ nảy; end card rơi vào, icon lắc, CTA nhấp nháy.",
+    "en": "~3 s intro: camera swoops down from high with a bouncy overshoot and roll, clouds and sun rays sweep by, a game-name banner with bouncing letters, sparkles and a Tap-to-play hint (tap skips). Outro: pull-back orbit, confetti, fireworks, star bursts, coin rain, squashing text; the end card drops in, icon wobbles, CTA pulses with a shine."
+  },
+  "look": { "bg": "linear-gradient(160deg,#ff9a5c 0%,#ffd23f 50%,#5ad1ff 100%)", "accent": "#ffffff", "icon": "smile" },
+  "fx": { "kind": "fun", "params": {} },
+  "intro": { "handover": 3, "skippable": true, "scenes": [] },
+  "outro": { "scenes": [] },
+  "strings": {}
+}

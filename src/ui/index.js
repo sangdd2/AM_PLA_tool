@@ -165,6 +165,14 @@ button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:in
 @keyframes lcuiBump{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
 @keyframes lcuiFloat{0%{opacity:0;margin-top:12px;scale:.5}14%{opacity:1;scale:1.18}28%{scale:1}75%{opacity:1}100%{opacity:0;margin-top:-72px}}
 @keyframes lcuiSpin{to{transform:rotate(360deg)}}
+@keyframes lcuiDrop{0%{transform:translateY(-130%) scale(.7);opacity:0}45%{transform:translateY(8%) scale(1.08,.9);opacity:1}62%{transform:translateY(-6%) scale(.96,1.05)}80%{transform:translateY(2%) scale(1.02,.98)}100%{transform:none;opacity:1}}
+@keyframes lcuiWob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
+@keyframes lcuiPopIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+.lcui-fun [data-ui="endcard.logo"]{animation:lcuiDrop .85s both}
+.lcui-fun [data-ui="endcard.icon"]{animation:lcuiDrop .85s .15s both,lcuiWob 1.5s 1.1s ease-in-out infinite}
+.lcui-fun [data-ui="endcard.name"],.lcui-fun [data-ui="endcard.title"],.lcui-fun [data-ui="endcard.cash"]{animation:lcuiPopIn .55s .4s both}
+.lcui-fun [data-ui="endcard.cta"]{animation:lcuiPopIn .6s .7s both,lcuiPulse 1s 1.4s ease-in-out infinite;overflow:hidden}
+.lcui-fun [data-ui="endcard.cta"]::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:lcuiShine 1.8s 1.4s ease-in-out infinite;pointer-events:none}
 `;
 
 function injectCss(doc) {
@@ -1349,6 +1357,7 @@ export function createUI(opts = {}) {
     if (endOn !== end.shown) { end.shown = endOn; end.w.style.display = endOn ? 'flex' : 'none'; }
     { const bx = bleedPx() ? -bleedPx() + 'px' : ''; if (end.w.style.left !== bx && (bx || end.w._bx)) { end.w.style.left = bx; end.w.style.right = bx; } end.w._bx = bx; } // landscape: the end card background / rays fill the whole window
     { const bw = W + 2 * bleedPx(), rs = Math.ceil(2.1 * Math.hypot(Math.max(bw / 2, bw / 2), 0.58 * H)); if (end.w._rs !== rs) { end.w._rs = rs; end.w.style.setProperty('--lcui-rs', rs + 'px'); } } // rays: a square big enough to cover the (landscape-widened) box when it rotates, in stage px (240vmax fell short in the scaled stage: bare diamonds)
+    end.w.classList.toggle('lcui-fun', !!(endOn && endInfo.fun));
     if (endOn) {
       const reason = endInfo.reason === 'completed' ? 'completed' : 'timer';
       const ex = S.__explicit || {};

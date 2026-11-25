@@ -24,6 +24,8 @@ export const DEFAULT_PARAMS = {
   planeTurnSpeed: 360,              // asset:22 (visual turn only)
   serviceAlignSpeed: 360,           // PAPlaneController.cs:13 serviceAlignmentSpeed (prefab default)
   entryBoost: 2,                    // Map4.unity PAPlaneRoadNetwork entryTrunkBoostMultiplier
+  entryBoostMul: 6,                 // studio: launch boost spawn -> parking junction (x planeMoveSpeed at the SpawnPoint; 1 = off)
+  entryBoostDecay: 0.5,               // studio: ease-out power of that boost: mult = 1 + (mul-1)*(1-u)^decay, u = distance share (1 linear, <1 holds longer)
   serviceBoost: 2,                  // Map4.unity serviceTrunkBoostMultiplier (its point is on no route: never applies)
   fuelWorkerMoveSpeed: 8,           // asset:23
   refuelDuration: 3,                // Map4.unity PAGateController refuelDuration
@@ -117,7 +119,11 @@ const RS = (lo) => lo.routesSampled || {};
 export function routeToSlot(lo, slot, si = lo.slots.indexOf(slot)) {
   const t = trunkSlice(lo.entryTrunk, 0, slot.entry?.junction ?? -1);
   if (!t) return null;
-  return routeOf([...t, ...(slot.entry.points || []), slot.pos], lo.entryTrunk[lo.entryBoostIndex], RS(lo).toSlot?.[si]);
+  const r = routeOf([...t, ...(slot.entry.points || []), slot.pos], lo.entryTrunk[lo.entryBoostIndex], RS(lo).toSlot?.[si]);
+  // launch segment: SpawnPoint -> the trunk point where the plane turns into the parking area (junction, or entryBoostIndex if earlier)
+  const e = lo.entryBoostIndex >= 0 ? Math.min(lo.entryBoostIndex, slot.entry.junction) : slot.entry.junction;
+  const k = r.pts.findIndex((q) => near(q, lo.entryTrunk[e]));
+  return { ...r, launchTo: e > 0 ? k : -1 };
 }
 export function routeSlotToGate(lo, slot, gate, si = lo.slots.indexOf(slot), gi = lo.gates.indexOf(gate)) {
   const t = trunkSlice(lo.serviceTrunk, slot.join?.junction ?? -1, gate.branch?.junction ?? -1);
@@ -156,6 +162,8 @@ export const AIRPORT_FIELDS = [
   F('params.planeSpawnInterval', 'planes', 's', 0.1, 30, 0.1, 'Máy bay mới mỗi', 'New plane every'),
   F('params.maxActivePlanes', 'planes', 'máy bay', 1, 8, 1, 'Số máy bay tối đa', 'Max active planes'),
   F('params.planeMoveSpeed', 'planes', 'm/s', 1, 120, 1, 'Tốc độ máy bay', 'Plane speed'),
+  F('params.entryBoostMul', 'planes', 'x', 1, 8, 0.1, 'Tăng tốc lúc vào bãi đỗ (từ Spawn)', 'Spawn-to-parking launch boost'),
+  F('params.entryBoostDecay', 'planes', '', 0.3, 4, 0.1, 'Độ giảm tốc của lần tăng tốc (ease-out)', 'Launch boost decay (ease-out power)'),
   F('params.entryBoost', 'planes', 'x', 1, 5, 0.1, 'Tăng tốc khi cất cánh', 'Take-off speed boost'),
   F('params.emojiPauseDuration', 'planes', 's', 0.1, 5, 0.1, 'Dừng khi hết chỗ đỗ', 'No-slot emoji pause'),
   F('params.refuelDuration', 'fuel', 's', 0, 30, 0.1, 'Thời gian đổ xăng', 'Refuel time'),

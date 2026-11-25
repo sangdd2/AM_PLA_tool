@@ -2,7 +2,7 @@
 
 Owner: SIM agent. Files: `index.js` (registry entry `airport`), `level.js` (defaults, fallback layout, normalise,
 routes, editor fields), `sim.js`, `bot.js`, `economy.js`, `validate.js`. Test: `node tools/tests/airport_sim_test.mjs`
-(14 checks, ~0.2 s). Rules: `RULES.md`; numbers + sources: `ECONOMY.md`. Pure ESM, no DOM, no THREE.
+(17 checks, ~0.3 s). Rules: `RULES.md`; numbers + sources: `ECONOMY.md`. Pure ESM, no DOM, no THREE.
 
 ## API
 ```js
@@ -21,6 +21,18 @@ Commands apply at once (call them between steps, as Unity reads taps in Update b
 Registry descriptor (`airportGameplay`): id 'airport', createSim, createBot, validateLevel, estimateEconomy,
 pacingReport, defaultLevel, normalizeLevel, schema {groups, fields}, tutorialSteps, inputMode 'tap',
 endReasons ['Completed','Timeout'], events = AIRPORT_EVENTS.
+
+## Launch boost (studio-only, spawn -> parking lot)
+`params.entryBoostMul` (x, default 6, 1 = off, 1..8) and `params.entryBoostDecay` (ease-out power, default 0.5, 0.3..4). Unity has no
+such field (its `entryTrunkBoostMultiplier` x2 applies only after Lane_3, which no slot route passes), so this is a studio addition.
+On a SpawnPoint -> slot route the plane starts at `planeMoveSpeed * routeSpeed * mul` and the multiplier falls to 1 by the end of the
+boost segment: `m(u) = 1 + (mul-1) * (1-u)^decay`, u = share of the segment length travelled (decay 1 linear, <1 holds the speed
+longer, >1 drops sooner). Segment = SpawnPoint -> trunk point `min(entryBoostIndex, slot.entry.junction)` (the turn into the parking
+area; `routeToSlot().launchTo`, an index in the route points). The branch into the slot and bypass/emoji planes run at base speed.
+u depends only on distance travelled, so it is deterministic; snapshot `speed` includes it. Validator: `airport.param.boost`
+(mul < 1), `airport.param.positive` (decay <= 0). Intro check (seed 1, slot 0, 302 m route, 249 m to the junction): first park
+10.08 s no boost, 7.38 s at x3/decay 2, 6.34 s at x3/linear, **3.90 s at the default x6/0.5**; intro ends 4.0 s (introTime 3 +
+introMoveBack 1; the camera cut happens at park if earlier). x3 cannot arrive in time: the 53 m slot branch alone costs 1.8 s.
 
 ## Snapshot (what the view reads)
 ```

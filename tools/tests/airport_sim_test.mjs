@@ -152,4 +152,36 @@ test('validator flags broken params', () => {
   assert.ok(bad.includes('airport.param.positive') && bad.includes('airport.param.max_planes'));
 });
 
+// launch boost (entryBoostMul/entryBoostDecay): spawn -> parking junction, ease-out back to planeMoveSpeed
+function firstPlaneTrace(params, secs = 12) {
+  const sim = createSim({ ...L0, params: { ...L0.params, ...params } }, { seed: 1 }), sp = [];
+  let park = null;
+  for (let i = 0; i < T(secs) && park == null; i++) {
+    sim.step();
+    const p = sim.snapshot().planes[0];
+    if (p && p.state === 'Entering') sp.push(p.speed);
+    if (sim.drainEvents().some((e) => e.type === 'plane_park')) park = sim.t;
+  }
+  return { park, sp, intro: sim.snapshot().intro, introEnd: L0.params.introTime + L0.params.introMoveBack };
+}
+test('launch boost: faster than no boost, first plane parks before the intro ends', () => {
+  const off = firstPlaneTrace({ entryBoostMul: 1 }), on = firstPlaneTrace({});
+  assert.ok(on.park < off.park - 1, `boost ${on.park} vs none ${off.park}`);
+  assert.ok(on.park <= on.introEnd + 1e-9, `parks ${on.park} <= intro end ${on.introEnd}`);
+  console.log(`   first park: no boost ${off.park}s, boost ${on.park}s, intro ends ${on.introEnd}s`);
+});
+test('launch boost: starts at mul x speed, decays monotonically to the base speed', () => {
+  const { sp } = firstPlaneTrace({ entryBoostMul: 3, entryBoostDecay: 2 });
+  assert.ok(Math.abs(sp[0] - 90) < 2, `start ${sp[0]}`);
+  const k = sp.findIndex((v) => v < 30.5);
+  assert.ok(k > 0 && sp.slice(k).every((v) => v < 30.5 && v >= 29.99), 'ends at base speed');
+  for (let i = 1; i < k; i++) assert.ok(sp[i] <= sp[i - 1] + 1e-9, 'non-increasing');
+});
+test('launch boost: deterministic and validated', () => {
+  const a = runBot(L0).digests, b = runBot(L0).digests;
+  assert.deepEqual(a, b);
+  const bad = validateAirportLevel({ ...L0, params: { ...L0.params, entryBoostMul: 0.5, entryBoostDecay: 0 } }).map((x) => x.code);
+  assert.ok(bad.includes('airport.param.boost') && bad.includes('airport.param.positive'));
+});
+
 console.log(`airport_sim_test: ${pass} passed`);

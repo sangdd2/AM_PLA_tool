@@ -49,7 +49,14 @@ const SPRITES = [
   ['endcard_stripe', 'Art/UI/Rectangle 55.png', 360, null, 'end card orange stripes (sliced; Unity tint #FFB100 baked)', [1, 0.69461465, 0, 1]],
   ['endcard_plane', 'Linh tinh/Gemini_Generated_Image_qtxc58qtxc58qtxc-Photoroom.png', 1000, null, 'end card hero plane'],
   ['button_green', 'Linh tinh/Button.png', 208, null, 'end card CTA "PLAY NOW" (sliced, ButtonTween pulse)'],
+  // Linh tinh extras (UI art not used by Map4 yet; the UI editor picker offers them)
+  ['panel_white', 'Linh tinh/Group 148.png', 512, null, 'white rounded panel with black outline (sliced 36 px, Unity spriteBorder)'],
+  ['bubble_dark', 'Linh tinh/Bubble Progress_1 1.png', 512, null, 'dark grey speech bubble with tail (plane bubble base)'],
+  ['ring_green', 'Linh tinh/Bubble Progress_2 1.png', 512, null, 'green ring (progress ring)'],
+  ['button_playnow', 'Linh tinh/playnow.png', 512, null, 'green "PLAY NOW" button, wide variant (3:1)'],
 ];
+// Vietnamese picker labels (shown as the tooltip of each sprite in the UI editor picker); ids without one show their id
+const VI_LABEL = { panel_white: 'Khung trắng bo góc', bubble_dark: 'Bong bóng xám', ring_green: 'Vòng tròn xanh', button_playnow: 'Nút PLAY NOW (dài)' };
 
 
 function metaBorder(file) {
@@ -83,7 +90,7 @@ async function convertSprites() {
       // slice in OUTPUT pixels (CSS border-image order: top, right, bottom, left)
       slice: slice ? slice.map((v) => Math.round(v * k)) : null,
       sliceSource: border ? 'unity.spriteBorder' : heur ? 'heuristic' : null,
-      alpha: !!meta.hasAlpha, use, ...(tint ? { tintBaked: tint } : {}),
+      alpha: !!meta.hasAlpha, use, ...(tint ? { tintBaked: tint } : {}), ...(VI_LABEL[id] ? { label: VI_LABEL[id] } : {}),
     });
     embedded[id] = buf.toString('base64');
   }
@@ -94,7 +101,7 @@ async function convertSprites() {
   const walk = (o) => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (['image', 'pressed'].includes(k) && typeof v === 'string' && v) used.add(v); else walk(v); } };
   const tdir = path.join(ROOT, 'data/themes');
   if (fs.existsSync(tdir)) for (const f of fs.readdirSync(tdir).filter((x) => x.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(tdir, f), 'utf8')));
-  const meta = Object.fromEntries(index.map((e) => [e.id, { w: e.width, h: e.height, slice: e.slice }]));
+  const meta = Object.fromEntries(index.map((e) => [e.id, { w: e.width, h: e.height, slice: e.slice, ...(e.label ? { label: e.label } : {}) }]));
   const core = Object.fromEntries(Object.entries(embedded).filter(([k]) => used.has(k)));
   fs.writeFileSync(path.join(OUT_UI, 'embedded_core.json'), JSON.stringify({ meta: Object.fromEntries(Object.entries(meta).filter(([k]) => used.has(k))), data: core }) + '\n');
   fs.writeFileSync(path.join(OUT_UI, 'embedded.json'), JSON.stringify({ meta, data: embedded }) + '\n');

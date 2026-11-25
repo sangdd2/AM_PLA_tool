@@ -18,7 +18,7 @@
 // rotate or reverse a truck (docs/OUTROLOGIC.md). Caps: confetti 140, coinRain 60, sawdust 40, rings 4, bubbles 3.
 import { outroAnchor, OUTRO_EASES, ctaDelayOf } from './outro.js';
 
-export const OUTROFX_KINDS = ['celebration', 'playful'];
+export const OUTROFX_KINDS = ['celebration', 'playful', 'fun']; // fun = FUN preset (airport): generates intro AND outro
 export const TRUCK_REACT_MAX = 0.05; // m, cab bounce amplitude limit (outro.truck_react_limit)
 export const OUTRO_MAX_DEFAULT = 10; // s, CTA time limit when a preset does not set maxOutro (outro.too_long)
 export const INTENSITY_MAX = 200;
@@ -40,6 +40,14 @@ export const OUTROFX_DEFAULTS = {
     texts: { completed: { vi: 'Cảm ơn bạn!', en: 'Thank you!' }, timeout: { vi: 'Quay lại nhé!', en: 'Come back soon!' }, badge: { vi: '{orders} đơn hàng', en: '{orders} orders' } },
     emoji: ['😄', '🎉', '👍'],
   },
+  // FUN (airport, docs/FX.md "Intro/Outro Vui nhộn"): totalDuration = effects length, introDuration = s before the player can tap
+  fun: {
+    totalDuration: 3.2, maxOutro: 6, intensity: 100, cameraMove: { duration: 2.2, ease: null }, ctaDelay: 1, introDuration: 3,
+    toggles: { clouds: true, sunrays: true, sparkle: true, confetti: true, coinRain: true, stars: true, fireworks: true },
+    texts: { completed: { vi: 'Bạn thật giỏi!', en: 'Great job!' }, timeout: { vi: 'Quay lại nhé!', en: 'Come back soon!' }, badge: { vi: '', en: '' },
+      title: { vi: '{game}', en: '{game}' }, hint: { vi: 'Chạm để chơi!', en: 'Tap to play!' } },
+    emoji: [],
+  },
 };
 
 // Full parameter set for a kind: stored values over the defaults (deep for toggles / texts / cameraMove).
@@ -57,8 +65,10 @@ export function paramsOf(kind, stored) {
       ease: OUTRO_EASES.includes(cm.ease) ? cm.ease : null,
     },
     ctaDelay: clamp(num(s.ctaDelay, d.ctaDelay), 0, 30),
+    introDuration: clamp(num(s.introDuration, d.introDuration ?? 3), 1.5, 6),
     toggles: { ...d.toggles, ...(s.toggles && typeof s.toggles === 'object' ? Object.fromEntries(Object.entries(s.toggles).filter(([, v]) => typeof v === 'boolean')) : {}) },
-    texts: { completed: txt(s.texts && s.texts.completed, d.texts.completed), timeout: txt(s.texts && s.texts.timeout, d.texts.timeout), badge: txt(s.texts && s.texts.badge, d.texts.badge) },
+    texts: { completed: txt(s.texts && s.texts.completed, d.texts.completed), timeout: txt(s.texts && s.texts.timeout, d.texts.timeout), badge: txt(s.texts && s.texts.badge, d.texts.badge),
+      title: txt(s.texts && s.texts.title, d.texts.title || { vi: '{game}', en: '{game}' }), hint: txt(s.texts && s.texts.hint, d.texts.hint || { vi: '', en: '' }) },
     emoji: Array.isArray(s.emoji) && s.emoji.length ? s.emoji.filter((e) => typeof e === 'string' && e.length <= 8).slice(0, 3) : d.emoji.slice(),
   };
 }
@@ -75,6 +85,7 @@ export function expandOutroFx(preset, level) {
   const kind = OUTROFX_KINDS.includes(preset.fx.kind) ? preset.fx.kind : 'celebration';
   const P = paramsOf(kind, preset.fx.params);
   const anchor = outroAnchor(level);
+  if (kind === 'fun') return expandFun(preset, level, P);
   const explicit = P.cameraMove.duration !== null || P.cameraMove.ease !== null;
   const arrival = P.cameraMove.duration !== null ? P.cameraMove.duration : anchor.moveDuration;
   const ease = P.cameraMove.ease || anchor.ease;
@@ -152,6 +163,44 @@ export function expandOutroFx(preset, level) {
     scenes.push({ id: `${ending[0]}_end`, track: 'endcard', kind: 'endcard', at: round3(cta), style: kind === 'celebration' ? 'pop' : 'drop', rays: kind === 'celebration' && ending === 'completed', when: ending, cash: 'earned', countUp: kind === 'celebration' ? 1.2 : 0.6 });
   }
   return { ...preset, outro: { ...(preset.outro || {}), scenes } };
+}
+
+// FUN: intro (swoop down from high over the island with a bouncy overshoot, roll, clouds, sun rays, bouncy title banner, sparkles,
+// 'tap to play' hint) + outro (pull-back orbit, squash text, confetti / fireworks / star bursts / coin rain, end card 'fun').
+// Camera blocks are relative to the gameplay camera (zoom, pan, roll, yaw) so they fit any level; effects are canvas 2D (src/runtime/fun_fx.js).
+function expandFun(preset, level, P) {
+  const I = P.intensity / 100, tg = P.toggles, H = P.introDuration, u = H / 3, land = Math.max(0.8, H - 0.6);
+  const fx = (id, fxk, at, dur, extra = {}) => ({ id, track: 'vfx', kind: 'funfx', fx: fxk, at: round3(at), dur: round3(dur), ...extra });
+  const n = (v, cap = 140) => Math.round(clamp(v * I, 1, cap));
+  const intro = [
+    { id: 'f_c0', track: 'camera', kind: 'pose', at: 0, dur: 0, zoom: 0.5, pan: [0.1, 0.32], roll: -9, yaw: 14 },
+    { id: 'f_c1', track: 'camera', kind: 'gameplay', at: 0.1, dur: round3(land - 0.1), ease: 'outBack' },
+    { id: 'f_t', track: 'text', kind: 'caption', at: 0.45, dur: round3(H - 0.45), text: P.texts.title, pos: 'top', y: 0.17, size: 38, anim: 'letters', bg: 'ribbon' },
+    { id: 'f_h', track: 'text', kind: 'caption', at: round3(land - 0.2), dur: round3(H - land + 0.2), text: P.texts.hint, pos: 'bottom', y: 0.82, size: 26, anim: 'squash', bg: 'pill' },
+    { id: 'f_hand', track: 'control', kind: 'handover', at: H },
+  ];
+  if (tg.clouds) intro.push(fx('f_cl', 'clouds', 0, 1.7 * u, { count: n(7, 12) }));
+  if (tg.sunrays) intro.push(fx('f_sr', 'sunrays', 0.2, 2.2 * u));
+  if (tg.sparkle) intro.push(fx('f_sp', 'sparkle', land - 0.3, 1.1, { count: n(16, 40) }));
+  if (tg.confetti) intro.push(fx('f_cf', 'confetti', land - 0.1, 0.6, { count: n(30, 60) }));
+  const T = P.totalDuration, arrival = P.cameraMove.duration ?? 2.2;
+  const outro = [];
+  for (const ending of ['completed', 'timeout']) {
+    const w = { when: ending }, done = ending === 'completed';
+    const lv = ctaDelayOf(level), cta = round3(arrival + (lv !== null ? lv : P.ctaDelay)), lim = Math.min(T, cta - 0.05);
+    const F = (id, k, at, dur, ex) => { if (at < lim) outro.push({ ...fx(`${ending[0]}_${id}`, k, at, Math.min(dur, lim - at), ex), ...w }); };
+    outro.push({ id: `${ending[0]}_cam`, track: 'camera', kind: 'pose', at: 0, dur: round3(arrival), ease: P.cameraMove.ease || 'inOutCubic', ...(done ? { zoom: 0.78, pan: [0, 0.06], roll: 2.5, yaw: 9 } : { zoom: 0.9, pan: [0, 0.03], roll: 0, yaw: 4 }), ...w });
+    outro.push({ id: `${ending[0]}_title`, track: 'text', kind: 'caption', at: 0.15, dur: round3(cta - 0.25), text: done ? P.texts.completed : P.texts.timeout, pos: 'center', y: 0.4, size: done ? 44 : 34, anim: 'squash', bg: 'ribbon', ...w });
+    if (done) {
+      if (tg.stars) F('stars', 'stars', 0.1, 1.6, { count: n(24, 48) });
+      if (tg.confetti) F('conf', 'confetti', 0.1, 2.0, { count: n(90) });
+      if (tg.fireworks) F('fw', 'fireworks', 0.4, 1.8, { count: n(4, 8) });
+      if (tg.coinRain) F('coins', 'coins', 0.8, 1.8, { count: n(30, 60) });
+      if (tg.sparkle) F('sp', 'sparkle', 0.2, 2, { count: n(16, 40) });
+    } else if (tg.sparkle) F('sp', 'sparkle', 0.3, 1.5, { count: n(8, 20) });
+    outro.push({ id: `${ending[0]}_end`, track: 'endcard', kind: 'endcard', at: cta, style: 'fun', rays: done, cash: 'earned', countUp: 1.2, ...w });
+  }
+  return { ...preset, airport: true, intro: { ...(preset.intro || {}), handover: H, skippable: true, scenes: intro }, outro: { ...(preset.outro || {}), scenes: outro } };
 }
 
 function round3(v) { return Math.round(v * 1000) / 1000; }

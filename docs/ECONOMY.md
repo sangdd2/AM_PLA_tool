@@ -21,6 +21,7 @@ guid aaa60c0767eb2ee4692b892a95d093fc). Cost arrays are hex int32 little-endian.
 | planeTurnSpeed | 360 deg/s | asset:22 (visual) | 360 |
 | serviceAlignSpeed | 360 deg/s | Prefab/Bot_1.prefab:478 | 360 |
 | entryBoost | x2 after Lane_3 | Map4.unity:6865 (+ entryTrunkBoostPoint &1720448549) | 2 |
+| entryBoostMul / entryBoostDecay | studio launch boost spawn -> parking junction, x6 eased out (decay 0.5) | docs/SIM.md Launch boost | 6 / 0.5 |
 | serviceBoost | x2, never applies | Map4.unity:6885 point &1028642820 is on no route | 2 |
 | fuelWorkerMoveSpeed | 8 m/s | asset:23 | 8 |
 | refuelDuration | 3 s | Map4.unity:11268 (PAGateController) | 3 |

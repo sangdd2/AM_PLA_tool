@@ -345,5 +345,78 @@
   "sliceSource": "unity.spriteBorder",
   "alpha": true,
   "use": "end card CTA \"PLAY NOW\" (sliced, ButtonTween pulse)"
+ },
+ {
+  "id": "panel_white",
+  "unity": "Assets/Linh tinh/Group 148.png",
+  "file": "data/ui/panel_white.webp",
+  "width": 268,
+  "height": 157,
+  "srcSize": [
+   268,
+   157
+  ],
+  "bytes": 1162,
+  "slice": [
+   36,
+   36,
+   36,
+   36
+  ],
+  "sliceSource": "unity.spriteBorder",
+  "alpha": true,
+  "use": "white rounded panel with black outline (sliced 36 px, Unity spriteBorder)",
+  "label": "Khung trắng bo góc"
+ },
+ {
+  "id": "bubble_dark",
+  "unity": "Assets/Linh tinh/Bubble Progress_1 1.png",
+  "file": "data/ui/bubble_dark.webp",
+  "width": 112,
+  "height": 128,
+  "srcSize": [
+   112,
+   128
+  ],
+  "bytes": 2114,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "dark grey speech bubble with tail (plane bubble base)",
+  "label": "Bong bóng xám"
+ },
+ {
+  "id": "ring_green",
+  "unity": "Assets/Linh tinh/Bubble Progress_2 1.png",
+  "file": "data/ui/ring_green.webp",
+  "width": 104,
+  "height": 104,
+  "srcSize": [
+   104,
+   104
+  ],
+  "bytes": 2774,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "green ring (progress ring)",
+  "label": "Vòng tròn xanh"
+ },
+ {
+  "id": "button_playnow",
+  "unity": "Assets/Linh tinh/playnow.png",
+  "file": "data/ui/button_playnow.webp",
+  "width": 512,
+  "height": 171,
+  "srcSize": [
+   2172,
+   724
+  ],
+  "bytes": 11928,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "green \"PLAY NOW\" button, wide variant (3:1)",
+  "label": "Nút PLAY NOW (dài)"
  }
 ]

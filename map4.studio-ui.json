@@ -1,0 +1,1326 @@
+{
+ "format": "studio-ui/1",
+ "design": {
+  "w": 1080,
+  "h": 1920
+ },
+ "assets": {
+  "icon_cash": "data/ui/icon_cash.webp",
+  "hand_normal": "data/ui/hand_normal.webp",
+  "hand_clicked": "data/ui/hand_clicked.webp",
+  "pin_green": "data/ui/pin_green.webp",
+  "pin_orange": "data/ui/pin_orange.webp",
+  "pin_dark": "data/ui/pin_dark.webp",
+  "pin_progress": "data/ui/pin_progress.webp",
+  "pin_unlock": "data/ui/pin_unlock.webp",
+  "bubble_white": "data/ui/bubble_white.webp",
+  "bubble_speech": "data/ui/bubble_speech.webp",
+  "icon_runner": "data/ui/icon_runner.webp",
+  "bar_dark": "data/ui/bar_dark.webp",
+  "icon_gem": "data/ui/icon_gem.webp",
+  "cloud": "data/ui/cloud.webp",
+  "logo_airport": "data/ui/logo_airport.webp",
+  "endcard_panel": "data/ui/endcard_panel.webp",
+  "endcard_stripe": "data/ui/endcard_stripe.webp",
+  "endcard_plane": "data/ui/endcard_plane.webp",
+  "button_green": "data/ui/button_green.webp"
+ },
+ "fonts": {
+  "main": {
+   "family": "TM Lilita One",
+   "src": "data/fonts/lilita_one.woff2",
+   "fallback": "\"Arial Rounded MT Bold\", Arial, sans-serif"
+  }
+ },
+ "nineSlice": {
+  "bar_dark": [
+   10,
+   34,
+   10,
+   34
+  ],
+  "endcard_stripe": [
+   21,
+   28,
+   21,
+   28
+  ],
+  "button_green": [
+   34,
+   43,
+   41,
+   43
+  ]
+ },
+ "screens": {
+  "hud": [
+   {
+    "id": "moneyBar",
+    "type": "image",
+    "name": "MoneyBar",
+    "anchor": "tr",
+    "x": -203,
+    "y": 118,
+    "w": 180.37,
+    "h": 64.91,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 0.58,
+    "visible": true,
+    "img": "bar_dark",
+    "children": [
+     {
+      "id": "cashIcon",
+      "type": "image",
+      "name": "Coin icon (bumps 1.8x when coins land)",
+      "anchor": "mc",
+      "x": -62.5,
+      "y": 6,
+      "w": 150,
+      "h": 150,
+      "rot": -20.38,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "icon_cash",
+      "bump": {
+       "scale": 1.8,
+       "dur": 0.05,
+       "loops": 8
+      }
+     },
+     {
+      "id": "cashText",
+      "type": "text",
+      "name": "Cash",
+      "anchor": "mc",
+      "x": 20.7,
+      "y": -0.16,
+      "w": 107.1,
+      "h": 75.66,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "{cashShown|int}",
+      "font": "main",
+      "size": 50,
+      "color": "#ffffff",
+      "stroke": 3,
+      "strokeColor": "#000000",
+      "wrap": true
+     }
+    ],
+    "when": "hudVisible"
+   },
+   {
+    "id": "gemBar",
+    "type": "image",
+    "name": "DiamondBar",
+    "anchor": "tl",
+    "x": 216,
+    "y": 118,
+    "w": 180.37,
+    "h": 64.91,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 0.58,
+    "visible": false,
+    "img": "bar_dark",
+    "children": [
+     {
+      "id": "gemText",
+      "type": "text",
+      "name": "Text (Legacy)",
+      "anchor": "mc",
+      "x": 26.2,
+      "y": -0.16,
+      "w": 107.1,
+      "h": 75.66,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "{gems|int}",
+      "font": "main",
+      "size": 50,
+      "color": "#ffffff",
+      "stroke": 3,
+      "strokeColor": "#000000",
+      "wrap": true
+     },
+     {
+      "id": "gemBar_Image",
+      "type": "image",
+      "name": "Image",
+      "anchor": "mc",
+      "x": -66,
+      "y": 0.26,
+      "w": 100,
+      "h": 100,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "icon_gem"
+     }
+    ],
+    "note": "shown in Unity with a static 0; hidden by default (toggle in the editor)"
+   },
+   {
+    "id": "coinTarget",
+    "type": "group",
+    "name": "Coin fly target (PAMoneyWalletUI.coinEnd)",
+    "anchor": "tr",
+    "x": -274,
+    "y": 117,
+    "w": 100,
+    "h": 100,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 1,
+    "visible": true
+   },
+   {
+    "id": "tutHand",
+    "type": "group",
+    "name": "Tutorial hand (positioned by the game on its target)",
+    "anchor": "mc",
+    "x": -91,
+    "y": -55,
+    "w": 100,
+    "h": 100,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 1,
+    "visible": true,
+    "unityScripts": [
+     "TutorialStep"
+    ],
+    "children": [
+     {
+      "id": "tutHandImg",
+      "type": "image",
+      "name": "Image",
+      "anchor": "mc",
+      "x": 64,
+      "y": 71,
+      "w": 200,
+      "h": 200,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "hand_normal",
+      "frames": [
+       "hand_normal",
+       "hand_clicked"
+      ],
+      "frameInterval": 0.3,
+      "anim": {
+       "idle": "tap"
+      },
+      "unityScripts": [
+       "ImageTut1"
+      ]
+     }
+    ],
+    "when": "tutorial.show",
+    "follow": "tutorial.target"
+   },
+   {
+    "id": "tutText",
+    "type": "text",
+    "name": "Tutorial text (studio addition, Unity has none)",
+    "anchor": "mc",
+    "x": 0,
+    "y": 420,
+    "w": 900,
+    "h": 120,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 1,
+    "visible": true,
+    "when": "tutorial.text",
+    "text": "{tutorial.text}",
+    "font": "main",
+    "size": 72,
+    "color": "#ffffff",
+    "stroke": 4,
+    "strokeColor": "#000000",
+    "anim": {
+     "idle": "pulse",
+     "in": "pop"
+    }
+   }
+  ],
+  "intro": [
+   {
+    "id": "cloud_Image_1",
+    "type": "image",
+    "name": "Image (1)",
+    "anchor": "mc",
+    "x": -509,
+    "y": -640,
+    "w": 1000,
+    "h": 800,
+    "rot": 0,
+    "scale": 2,
+    "opacity": 1,
+    "visible": true,
+    "img": "cloud",
+    "unityScripts": [
+     "CloudIntro"
+    ],
+    "introMove": {
+     "to": [
+      -1781,
+      -1960
+     ],
+     "delay": 0.5,
+     "dur": 4,
+     "ease": "outCubic",
+     "fade": true,
+     "unity": "CloudIntro DOMove + DOFade"
+    }
+   },
+   {
+    "id": "cloud_Image",
+    "type": "image",
+    "name": "Image",
+    "anchor": "mc",
+    "x": 573,
+    "y": -637,
+    "w": 1000,
+    "h": 800,
+    "rot": 0,
+    "scale": 2,
+    "opacity": 1,
+    "visible": true,
+    "img": "cloud",
+    "unityScripts": [
+     "CloudIntro"
+    ],
+    "introMove": {
+     "to": [
+      2131,
+      -1960
+     ],
+     "delay": 0.5,
+     "dur": 4,
+     "ease": "outCubic",
+     "fade": true,
+     "unity": "CloudIntro DOMove + DOFade"
+    }
+   },
+   {
+    "id": "cloud_Image_3",
+    "type": "image",
+    "name": "Image (3)",
+    "anchor": "mc",
+    "x": -478,
+    "y": 286,
+    "w": 1000,
+    "h": 800,
+    "rot": 0,
+    "scale": 2,
+    "opacity": 1,
+    "visible": true,
+    "img": "cloud",
+    "unityScripts": [
+     "CloudIntro"
+    ],
+    "introMove": {
+     "to": [
+      -1781,
+      1773
+     ],
+     "delay": 0.5,
+     "dur": 4,
+     "ease": "outCubic",
+     "fade": true,
+     "unity": "CloudIntro DOMove + DOFade"
+    }
+   },
+   {
+    "id": "cloud_Image_2",
+    "type": "image",
+    "name": "Image (2)",
+    "anchor": "mc",
+    "x": 535,
+    "y": 526,
+    "w": 1000,
+    "h": 800,
+    "rot": 0,
+    "scale": 2,
+    "opacity": 1,
+    "visible": true,
+    "img": "cloud",
+    "unityScripts": [
+     "CloudIntro"
+    ],
+    "introMove": {
+     "to": [
+      2131,
+      1773
+     ],
+     "delay": 0.5,
+     "dur": 4,
+     "ease": "outCubic",
+     "fade": true,
+     "unity": "CloudIntro DOMove + DOFade"
+    }
+   }
+  ],
+  "start": [],
+  "win": [
+   {
+    "id": "endCard",
+    "type": "button",
+    "name": "End card (tap anywhere = install)",
+    "anchor": "mc",
+    "x": 0,
+    "y": 0,
+    "w": 4000,
+    "h": 6000,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 1,
+    "visible": true,
+    "stretch": true,
+    "fill": "rgba(0,0,0,0.99)",
+    "action": "cta",
+    "children": [
+     {
+      "id": "ecLogo",
+      "type": "image",
+      "name": "Image",
+      "anchor": "mc",
+      "x": 0,
+      "y": -609,
+      "w": 859.5,
+      "h": 432,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "logo_airport",
+      "anim": {
+       "idle": "pulse",
+       "unity": "ButtonTween DOScale 1.15 0.4 s yoyo",
+       "in": "zoom"
+      },
+      "unityScripts": [
+       "ButtonTween"
+      ]
+     },
+     {
+      "id": "ecBand",
+      "type": "image",
+      "name": "Image (4)",
+      "anchor": "mc",
+      "x": 185.14,
+      "y": 440,
+      "w": 447,
+      "h": 5839.89,
+      "rot": 90,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "endcard_panel",
+      "children": [
+       {
+        "id": "endCard_Image_4_Image_6",
+        "type": "image",
+        "name": "Image (6)",
+        "anchor": "mc",
+        "x": -199,
+        "y": 0,
+        "w": 5839.89,
+        "h": 50.58,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_stripe"
+       },
+       {
+        "id": "endCard_Image_4_Image_3",
+        "type": "image",
+        "name": "Image (3)",
+        "anchor": "mc",
+        "x": -81,
+        "y": 557.58,
+        "w": 418.8,
+        "h": 598.8,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": false,
+        "scaleX": -1,
+        "scaleY": 1,
+        "fill": "#ffffff",
+        "note": "Unity Image without sprite (white quad), hidden"
+       },
+       {
+        "id": "endCard_Image_4_Image_5",
+        "type": "image",
+        "name": "Image (5)",
+        "anchor": "mc",
+        "x": 203,
+        "y": 0,
+        "w": 5839.89,
+        "h": 50.58,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_stripe"
+       },
+       {
+        "id": "ecPlane",
+        "type": "image",
+        "name": "Image (7)",
+        "anchor": "mc",
+        "x": -272,
+        "y": -141.92,
+        "w": 1000,
+        "h": 538.98,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_plane",
+        "anim": {
+         "in": "slideUp",
+         "delay": 0.15
+        }
+       }
+      ]
+     },
+     {
+      "id": "ecIcon",
+      "type": "image",
+      "name": "Game icon",
+      "anchor": "mc",
+      "x": 0,
+      "y": -60,
+      "w": 360,
+      "h": 360,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "icon_runner",
+      "anim": {
+       "in": "pop",
+       "delay": 0.1
+      }
+     },
+     {
+      "id": "ecName",
+      "type": "text",
+      "name": "Game name",
+      "anchor": "mc",
+      "x": 0,
+      "y": 190,
+      "w": 1000,
+      "h": 110,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "Airport Tycoon",
+      "font": "main",
+      "size": 70,
+      "color": "#ffffff",
+      "stroke": 5,
+      "strokeColor": "#000000",
+      "wrap": true,
+      "anim": {
+       "in": "pop",
+       "delay": 0.15
+      }
+     },
+     {
+      "id": "ecTitle",
+      "type": "text",
+      "name": "Text (TMP)",
+      "anchor": "mc",
+      "x": 0,
+      "y": 376,
+      "w": 1000,
+      "h": 110,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "Build your own airport now!",
+      "font": "main",
+      "size": 80,
+      "color": "#ffffff",
+      "stroke": 5,
+      "strokeColor": "#000000",
+      "wrap": true,
+      "unityRect": {
+       "x": 148.18,
+       "w": 200,
+       "h": 50,
+       "size": 100
+      },
+      "anim": {
+       "in": "pop",
+       "delay": 0.2
+      }
+     },
+     {
+      "id": "endCard_Image_2",
+      "type": "image",
+      "name": "Image (2)",
+      "anchor": "mc",
+      "x": 14.87,
+      "y": -39,
+      "w": 400,
+      "h": 400,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": false,
+      "img": null,
+      "unitySprite": "Linh tinh/thumb-Iconn.png",
+      "note": "sprite not exported"
+     },
+     {
+      "id": "ctaButton",
+      "type": "image",
+      "name": "Image (1)",
+      "anchor": "mc",
+      "x": 0,
+      "y": 647,
+      "w": 499.21,
+      "h": 211.53,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "button_green",
+      "anim": {
+       "idle": "pulse",
+       "unity": "ButtonTween DOScale 1.15 0.4 s yoyo",
+       "in": "pop",
+       "delay": 0.3
+      },
+      "unityScripts": [
+       "ButtonTween"
+      ],
+      "children": [
+       {
+        "id": "ctaText",
+        "type": "text",
+        "name": "Text (TMP)",
+        "anchor": "mc",
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 50,
+        "rot": 0,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "text": "PLAY NOW",
+        "font": "main",
+        "size": 80,
+        "color": "#ffffff",
+        "stroke": 4.8,
+        "strokeColor": "#000000",
+        "wrap": true
+       }
+      ],
+      "action": "cta"
+     },
+     {
+      "id": "ecHand",
+      "type": "image",
+      "name": "Image (1)",
+      "anchor": "mc",
+      "x": 300,
+      "y": 795,
+      "w": 300,
+      "h": 300,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "hand_normal",
+      "frames": [
+       "hand_normal",
+       "hand_clicked"
+      ],
+      "frameInterval": 0.3,
+      "anim": {
+       "idle": "tap"
+      },
+      "unityScripts": [
+       "ImageTut1"
+      ]
+     }
+    ],
+    "anim": {
+     "in": "fade"
+    }
+   }
+  ],
+  "lose": [
+   {
+    "id": "endCard_lose",
+    "type": "button",
+    "name": "End card (tap anywhere = install)",
+    "anchor": "mc",
+    "x": 0,
+    "y": 0,
+    "w": 4000,
+    "h": 6000,
+    "rot": 0,
+    "scale": 1,
+    "opacity": 1,
+    "visible": true,
+    "stretch": true,
+    "fill": "rgba(0,0,0,0.99)",
+    "action": "cta",
+    "children": [
+     {
+      "id": "ecLogo_lose",
+      "type": "image",
+      "name": "Image",
+      "anchor": "mc",
+      "x": 0,
+      "y": -609,
+      "w": 859.5,
+      "h": 432,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "logo_airport",
+      "anim": {
+       "idle": "pulse",
+       "unity": "ButtonTween DOScale 1.15 0.4 s yoyo",
+       "in": "zoom"
+      },
+      "unityScripts": [
+       "ButtonTween"
+      ]
+     },
+     {
+      "id": "ecBand_lose",
+      "type": "image",
+      "name": "Image (4)",
+      "anchor": "mc",
+      "x": 185.14,
+      "y": 440,
+      "w": 447,
+      "h": 5839.89,
+      "rot": 90,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "endcard_panel",
+      "children": [
+       {
+        "id": "endCard_Image_4_Image_6_lose",
+        "type": "image",
+        "name": "Image (6)",
+        "anchor": "mc",
+        "x": -199,
+        "y": 0,
+        "w": 5839.89,
+        "h": 50.58,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_stripe"
+       },
+       {
+        "id": "endCard_Image_4_Image_3_lose",
+        "type": "image",
+        "name": "Image (3)",
+        "anchor": "mc",
+        "x": -81,
+        "y": 557.58,
+        "w": 418.8,
+        "h": 598.8,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": false,
+        "scaleX": -1,
+        "scaleY": 1,
+        "fill": "#ffffff",
+        "note": "Unity Image without sprite (white quad), hidden"
+       },
+       {
+        "id": "endCard_Image_4_Image_5_lose",
+        "type": "image",
+        "name": "Image (5)",
+        "anchor": "mc",
+        "x": 203,
+        "y": 0,
+        "w": 5839.89,
+        "h": 50.58,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_stripe"
+       },
+       {
+        "id": "ecPlane_lose",
+        "type": "image",
+        "name": "Image (7)",
+        "anchor": "mc",
+        "x": -272,
+        "y": -141.92,
+        "w": 1000,
+        "h": 538.98,
+        "rot": -90,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "img": "endcard_plane",
+        "anim": {
+         "in": "slideUp",
+         "delay": 0.15
+        }
+       }
+      ]
+     },
+     {
+      "id": "ecIcon_lose",
+      "type": "image",
+      "name": "Game icon",
+      "anchor": "mc",
+      "x": 0,
+      "y": -60,
+      "w": 360,
+      "h": 360,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "icon_runner",
+      "anim": {
+       "in": "pop",
+       "delay": 0.1
+      }
+     },
+     {
+      "id": "ecName_lose",
+      "type": "text",
+      "name": "Game name",
+      "anchor": "mc",
+      "x": 0,
+      "y": 190,
+      "w": 1000,
+      "h": 110,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "Airport Tycoon",
+      "font": "main",
+      "size": 70,
+      "color": "#ffffff",
+      "stroke": 5,
+      "strokeColor": "#000000",
+      "wrap": true,
+      "anim": {
+       "in": "pop",
+       "delay": 0.15
+      }
+     },
+     {
+      "id": "ecTitle_lose",
+      "type": "text",
+      "name": "Text (TMP)",
+      "anchor": "mc",
+      "x": 0,
+      "y": 376,
+      "w": 1000,
+      "h": 110,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "text": "Build your own airport now!",
+      "font": "main",
+      "size": 80,
+      "color": "#ffffff",
+      "stroke": 5,
+      "strokeColor": "#000000",
+      "wrap": true,
+      "unityRect": {
+       "x": 148.18,
+       "w": 200,
+       "h": 50,
+       "size": 100
+      },
+      "anim": {
+       "in": "pop",
+       "delay": 0.2
+      }
+     },
+     {
+      "id": "endCard_Image_2_lose",
+      "type": "image",
+      "name": "Image (2)",
+      "anchor": "mc",
+      "x": 14.87,
+      "y": -39,
+      "w": 400,
+      "h": 400,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": false,
+      "img": null,
+      "unitySprite": "Linh tinh/thumb-Iconn.png",
+      "note": "sprite not exported"
+     },
+     {
+      "id": "ctaButton_lose",
+      "type": "image",
+      "name": "Image (1)",
+      "anchor": "mc",
+      "x": 0,
+      "y": 647,
+      "w": 499.21,
+      "h": 211.53,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "button_green",
+      "anim": {
+       "idle": "pulse",
+       "unity": "ButtonTween DOScale 1.15 0.4 s yoyo",
+       "in": "pop",
+       "delay": 0.3
+      },
+      "unityScripts": [
+       "ButtonTween"
+      ],
+      "children": [
+       {
+        "id": "ctaText_lose",
+        "type": "text",
+        "name": "Text (TMP)",
+        "anchor": "mc",
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 50,
+        "rot": 0,
+        "scale": 1,
+        "opacity": 1,
+        "visible": true,
+        "text": "PLAY NOW",
+        "font": "main",
+        "size": 80,
+        "color": "#ffffff",
+        "stroke": 4.8,
+        "strokeColor": "#000000",
+        "wrap": true
+       }
+      ],
+      "action": "cta"
+     },
+     {
+      "id": "ecHand_lose",
+      "type": "image",
+      "name": "Image (1)",
+      "anchor": "mc",
+      "x": 300,
+      "y": 795,
+      "w": 300,
+      "h": 300,
+      "rot": 0,
+      "scale": 1,
+      "opacity": 1,
+      "visible": true,
+      "img": "hand_normal",
+      "frames": [
+       "hand_normal",
+       "hand_clicked"
+      ],
+      "frameInterval": 0.3,
+      "anim": {
+       "idle": "tap"
+      },
+      "unityScripts": [
+       "ImageTut1"
+      ]
+     }
+    ],
+    "anim": {
+     "in": "fade"
+    }
+   }
+  ]
+ },
+ "world": {
+  "plane": {
+   "label": "plane",
+   "unity": "Assets/Prefab/Bot_1.prefab",
+   "pxPerUnit": 10,
+   "canvasOffset": [
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "id": "plane_InWork",
+     "type": "image",
+     "name": "InWork",
+     "anchor": "mc",
+     "x": 0,
+     "y": -115.3,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "pin_dark",
+     "children": [
+      {
+       "id": "plane_InWork_Fill",
+       "type": "image",
+       "name": "Fill",
+       "anchor": "mc",
+       "x": 0,
+       "y": 0,
+       "w": 85,
+       "h": 90,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "img": "pin_progress",
+       "fillMethod": "radial360"
+      }
+     ],
+     "state": "servicing (fill = gate.Progress)"
+    },
+    {
+     "id": "plane_Button_1",
+     "type": "button",
+     "name": "Button (1)",
+     "anchor": "mc",
+     "x": 0,
+     "y": -117.5,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 0,
+     "visible": true,
+     "img": "pin_green",
+     "action": "none",
+     "state": "tap area (alpha 0)"
+    },
+    {
+     "id": "plane_SlotP_mes",
+     "type": "image",
+     "name": "SlotP_mes",
+     "anchor": "mc",
+     "x": 0,
+     "y": -117.5,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "pin_green",
+     "children": [
+      {
+       "id": "plane_SlotP_mes_Icon",
+       "type": "image",
+       "name": "Icon",
+       "anchor": "mc",
+       "x": 5.8,
+       "y": -4.1,
+       "w": 60,
+       "h": 60,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "img": "icon_runner"
+      }
+     ],
+     "state": "waiting, a gate is free (mode 2)"
+    },
+    {
+     "id": "plane_Done_1",
+     "type": "image",
+     "name": "Done (1)",
+     "anchor": "mc",
+     "x": 0,
+     "y": -116.6,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "pin_green",
+     "anim": {
+      "idle": "pulse",
+      "unity": "UIPulse scale 1.15, PingPong 0.6 s"
+     },
+     "unityScripts": [
+      "UIPulse"
+     ],
+     "children": [
+      {
+       "id": "plane_Done_1_Icon",
+       "type": "image",
+       "name": "Icon",
+       "anchor": "mc",
+       "x": -4,
+       "y": -7.7,
+       "w": 80,
+       "h": 90,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "img": "icon_cash"
+      },
+      {
+       "id": "plane_Done_1_Text_TMP",
+       "type": "text",
+       "name": "Text (TMP)",
+       "anchor": "mc",
+       "x": -5,
+       "y": 14,
+       "w": 86.7,
+       "h": 50,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "text": "{reward|int}",
+       "font": "main",
+       "size": 30,
+       "color": "#ffffff",
+       "stroke": 2,
+       "strokeColor": "#000000",
+       "wrap": true
+      }
+     ],
+     "state": "ready to leave: collect (mode 3)"
+    },
+    {
+     "id": "plane_SlotP_mes_Busy",
+     "type": "image",
+     "name": "SlotP_mes_Busy",
+     "anchor": "mc",
+     "x": 0,
+     "y": -117.5,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "pin_orange",
+     "children": [
+      {
+       "id": "plane_SlotP_mes_Busy_Icon",
+       "type": "image",
+       "name": "Icon",
+       "anchor": "mc",
+       "x": 5.8,
+       "y": -4.1,
+       "w": 60,
+       "h": 60,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "img": "icon_runner"
+      }
+     ],
+     "state": "waiting, all gates busy (mode 1)"
+    },
+    {
+     "id": "plane_Image",
+     "type": "image",
+     "name": "Image",
+     "anchor": "tc",
+     "x": 0,
+     "y": -65.8,
+     "w": 100,
+     "h": 100,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "bubble_speech",
+     "billboard": true,
+     "unityScripts": [
+      "BillboardUI"
+     ],
+     "children": [
+      {
+       "id": "plane_Image_Image_1",
+       "type": "image",
+       "name": "Image (1)",
+       "anchor": "tc",
+       "x": 0,
+       "y": 43.2,
+       "w": 88.52,
+       "h": 80,
+       "rot": 0,
+       "scale": 1,
+       "opacity": 1,
+       "visible": false,
+       "img": null,
+       "unitySprite": "Art/UI/Reaction 1.png",
+       "note": "sprite not exported"
+      }
+     ],
+     "state": "no free slot: angry emoji (ShowingEmoji)"
+    }
+   ]
+  },
+  "slot": {
+   "label": "slot",
+   "unity": "Assets/_Game/Prefabs/ParkingSlot.prefab",
+   "pxPerUnit": 10,
+   "canvasOffset": [
+    0,
+    0
+   ],
+   "elements": [
+    {
+     "id": "slot_SlotP_UP2",
+     "type": "button",
+     "name": "SlotP_UP2",
+     "anchor": "mc",
+     "x": 0,
+     "y": -114.2,
+     "w": 85,
+     "h": 90,
+     "rot": 0,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "pin_unlock",
+     "action": "none",
+     "anim": {
+      "idle": "pulse",
+      "unity": "UIPulse scale 1.15, PingPong 0.6 s"
+     },
+     "unityScripts": [
+      "UIPulse",
+      "Button_price"
+     ],
+     "state": "unlock launcher pin (PAUnlockButtonPresenter show button)"
+    },
+    {
+     "id": "slot_BuyP",
+     "type": "button",
+     "name": "BuyP",
+     "anchor": "mc",
+     "x": 0,
+     "y": -109.8,
+     "w": 177.72,
+     "h": 100,
+     "rot": -180,
+     "scale": 1,
+     "opacity": 1,
+     "visible": true,
+     "img": "bubble_white",
+     "tint": "#fee4d5",
+     "action": "none",
+     "children": [
+      {
+       "id": "slot_BuyP_Image",
+       "type": "image",
+       "name": "Image",
+       "anchor": "mc",
+       "x": -40.8,
+       "y": 0,
+       "w": 101.97,
+       "h": 100,
+       "rot": 180,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "img": "icon_cash"
+      },
+      {
+       "id": "slot_BuyP_Text_Legacy",
+       "type": "text",
+       "name": "Text (Legacy)",
+       "anchor": "mc",
+       "x": 31.3,
+       "y": 10.8,
+       "w": 107.1,
+       "h": 100,
+       "rot": 180,
+       "scale": 1,
+       "opacity": 1,
+       "visible": true,
+       "text": "{price|int}",
+       "font": "main",
+       "size": 50,
+       "color": "#ffffff",
+       "stroke": 3,
+       "strokeColor": "#000000",
+       "wrap": true
+      }
+     ],
+     "state": "price tag / buy button (unlock button)"
+    }
+   ]
+  },
+  "gate": {
+   "label": "gate",
+   "unity": "Map4.unity Canvas (1..3) under each PABoardingGate (facingCanvas)",
+   "note": "same SlotP_UP pin + BuyGas price tag as the parking slot (price 15$ in the scene, cost from Map4AirportConfig.gateUnlockCosts)",
+   "same": "slot"
+  }
+ },
+ "sample": {
+  "cashShown": 1250,
+  "gems": 0,
+  "hudVisible": true,
+  "tutorial": {
+   "show": true,
+   "text": ""
+  },
+  "reward": 600,
+  "price": 150,
+  "texts": {
+   "cta": "PLAY NOW"
+  }
+ },
+ "unity": {
+  "scene": "Assets/Scenes/Map4.unity",
+  "canvas": {
+   "referenceResolution": [
+    1080,
+    1920
+   ],
+   "match": 1,
+   "mode": "ScaleWithScreenSize"
+  },
+  "note": "portrait only: a fixed 1080x1920 UI canvas (anchor + offset, uniform CanvasScaler scale, match height), no landscape layout. World UI (plane bubbles, unlock buttons) is anchored in world space and never auto-repositioned. Text uses TMP word wrap inside small Unity rects (wrap:true).",
+  "economy": "Map4AirportConfig: startingCash 0, rewardPerPlane 600, parkingSlotUnlockCosts [0,15,150,300], gateUnlockCosts [0,15,200,250]"
+ }
+}

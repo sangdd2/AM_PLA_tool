@@ -264,7 +264,7 @@ export function createAirportView(level, ctx) {
     renderCamera.copy(camera, false);
     if (fx?.cameraOffset) renderCamera.position.add(fx.cameraOffset);
     renderCamera.updateMatrixWorld();
-    ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '' } : null });
+    ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '', fun: snap.endStyle === 'fun' } : null });
     updateBubbles(snap);
     render();
   }
