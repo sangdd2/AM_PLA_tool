@@ -69,7 +69,7 @@ export function applyCamera(camera, cam) {
 }
 
 // sim snapshot -> the snapshot shape src/ui reads (money, trucks with button modes, unlock buttons, tutorial target)
-export function uiSnapshot(s) {
+export function uiSnapshot(s, reward = 0) {
   const tt = s.tutorial && s.tutorial.target;
   const ttTarget = tt && /_unlock$/.test(tt.kind) ? `${tt.kind.replace('_unlock', '')}${tt.index}` : null;
   let unlockTarget = null;
@@ -89,7 +89,7 @@ export function uiSnapshot(s) {
   return {
     t: s.t, phase: s.intro ? 'intro' : s.phase, cash: s.cash,
     trucks: (s.planes || []).map((p) => ({ id: String(p.id), slot: p.slot, gate: p.gate, state: p.emoji ? 'emoji' : p.state === 'Servicing' ? 'servicing' : 'moving', pos: p.pos,
-      button: { mode: p.state === 'Servicing' && p.progress != null ? 'processFill' : p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress,
+      button: { mode: p.state === 'Servicing' && p.progress != null ? 'processFill' : p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress, reward,
         anchor: [p.pos[0], p.pos[1] + 6, p.pos[2]] } })), // pin tip 6 m above the plane (Unity world)
     buttons,
     tutorial: { target: tt ? (tt.kind === 'plane' ? `truck.${tt.id}` : unlockTarget) : null, done: !!(s.tutorial && s.tutorial.done) },
@@ -278,7 +278,7 @@ export function createAirportView(level, ctx) {
     renderCamera.copy(camera, false);
     if (fx?.cameraOffset) renderCamera.position.add(fx.cameraOffset);
     renderCamera.updateMatrixWorld();
-    ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '', fun: snap.endStyle === 'fun' } : null });
+    ui.update({ ...uiSnapshot(snap, level.params?.rewardPerPlane ?? 0), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '', fun: snap.endStyle === 'fun' } : null });
     updateBubbles(snap);
     render();
   }
@@ -314,7 +314,7 @@ export function createAirportView(level, ctx) {
         const x = m && (m[1] === 'slot' ? snap.slots : snap.gates)[+m[2]];
         if (!x) continue;
         const s = screenOf(x.pos, UNLOCK_CANVAS_LIFT[m[1]]);
-        items.push({ key: 'unlock:' + b.targetId, template: m[1], ...s, state: b.enabled ? 'pin' : 'tag', btn: b.id, btnState: b.hint ? 'guided' : b.state,
+        items.push({ key: 'unlock:' + b.targetId, template: m[1], ...s, z: 200, state: b.enabled ? 'pin' : 'tag', btn: b.id, btnState: b.hint ? 'guided' : b.state,
           guided: !!b.hint, scope: { price: b.cost } });
       }
     }

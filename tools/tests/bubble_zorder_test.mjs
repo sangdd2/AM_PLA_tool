@@ -48,8 +48,15 @@ try {
   console.log(JSON.stringify(rows));
   const inc = rows.every((r, i) => i === 0 || r.z > rows[i - 1].z);
   const arrivalDiffers = rows.some((r, i) => i && r.seq < rows[i - 1].seq);
+  const unl = await page.evaluate(() => [...document.querySelectorAll('[data-btn^="unlock"]')].map((e) => { let n = e; while (n && !(n.style && n.style.zIndex)) n = n.parentElement; return n ? +getComputedStyle(n).zIndex : 0; }));
+  const unlockOnTop = unl.length === 0 || Math.max(...unl) > Math.max(...rows.map((r) => r.z));
+  console.log('unlock z', JSON.stringify(unl), 'unlockOnTop', unlockOnTop);
+  // collect state shows the reward: dispatch every waiting plane, run until a pin shows '+<amount>'
+  // collect state: force the first parked plane's indicator to 'collect' in a snapshot copy and read the pin text
+  const amt = await page.evaluate(() => { const g = window.__PLAYABLE__.game; const s = JSON.parse(JSON.stringify(g.sim.snapshot())); const p = s.planes.find((x) => x.slot != null); if (!p) return null; p.indicator = 'collect'; p.tappable = true; p.state = 'ReadyToLeave'; g.view.update(s, g.sim.t, 0.02, []); const e = document.querySelector(`[data-ui="truck.${p.id}"]`); return e ? e.textContent : null; });
+  console.log('collect amount text:', JSON.stringify(amt));
   await page.screenshot({ path: path.join(ROOT, 'data', '_shots', 'bubble_zorder.png') });
-  ok = rows.length >= 2 && inc; msg = `parked ${rows.length}, z strictly increasing by slot: ${inc}, arrival order differs from slot order: ${arrivalDiffers}`;
+  ok = rows.length >= 2 && inc && unlockOnTop && /\+\s*\$?\d/.test(amt || ''); msg = `parked ${rows.length}, z strictly increasing by slot: ${inc}, arrival order differs from slot order: ${arrivalDiffers}`;
 } finally { await browser.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 console.log(ok ? 'PASS ' + msg : 'FAIL ' + msg);
 process.exit(ok ? 0 : 1);

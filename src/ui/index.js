@@ -1196,7 +1196,7 @@ export function createUI(opts = {}) {
       else { e.w.dataset.btn = id; e.w.removeAttribute('aria-disabled'); }
       const spec = styleEl(e, look);
       // styleEl is cached per state: restore its own z (spec.z / CSS 20) whenever the rule no longer applies
-      e.w.style.zIndex = look !== 'guided' && unlockBelowTruck && unlockBelowTruck() ? '-1' : Number.isInteger(spec.z) ? String(spec.z) : '';
+      e.w.style.zIndex = '200'; // unlock buttons always above the plane pins (slotStackZ tops out near 140)
       const cost = b ? b.cost : 0;
       const coin = (spec.parts && spec.parts.coin) || spec.subIcon;
       const coinOk = coin && coin.image && coin.visible !== false && imageUrl(coin.image);
