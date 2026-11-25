@@ -54,8 +54,9 @@ export function resolvePreset(level, registry = REG, id = null) {
   const pid = id || (io && io.active) || DEFAULT_PRESET;
   const own = io && io.presets && io.presets[pid];
   // OUTROFX: a parametric preset (fx) is expanded here, so every reader (runtime, preflight, editor, export) sees the same scenes
-  if (isObj(own) && (own.intro || own.outro)) return expandOutroFx({ id: pid, ...own }, level);
   const b = registry && registry[pid];
+  // a saved copy made before the built-in listed fx.removed inherits it (once; an explicit own list wins)
+  if (isObj(own) && (own.intro || own.outro)) return expandOutroFx({ id: pid, ...own, ...(isObj(own.fx) && own.fx.removed === undefined && b && b.fx && b.fx.removed ? { fx: { ...own.fx, removed: b.fx.removed } } : {}) }, level);
   const r = b ? expandOutroFx({ ...b, id: pid }, level) : null;
   // EDITOR: an airport level never plays a sawmill preset (ortho shots): the active id falls back to the airport preset
   if (level && level.gameplay === 'airport' && !id && (!r || !r.airport) && pid !== 'airport') return resolvePreset(level, registry, 'airport');

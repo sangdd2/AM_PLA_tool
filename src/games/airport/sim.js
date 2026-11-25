@@ -88,7 +88,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
   let n = 0;
   const S = { t: 0, phase: 'play', endReason: null, endAt: 0, revealed: false, cash: Math.max(0, P.startingCash | 0), done: false, result: null };
   S.earned = S.cash; // PAEconomyController.ResetWallet: totalEarned starts at the start cash
-  const ledger = { rewards: 0, spent: 0, collected: 0, spawned: 0, bypassed: 0 };
+  const ledger = { rewards: 0, spent: 0, collected: 0, spawned: 0, bypassed: 0, taskRewards: 0 };
   const emit = (type, data = {}) => events.push({ t: r4(S.t), type, ...data });
 
   const WORKER_TURN = 540; // PAWaypointMover.turnSpeed default (added at runtime on MC_Worker)
@@ -335,7 +335,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
     if (S.phase !== 'play' || !canUnlock(kind, i)) return false;
     const it = listOf(kind)[i], cost = costOf(kind, i);
     S.cash -= cost; ledger.spent += cost;
-    it.unlocked = true;
+    it.unlocked = true; tb.unlocks++;
     emit('unlock', { kind, index: i, id: it.d.id, cost, cash: S.cash });
     if (kind === 'gate') spawnWorker(it);
     tutorialOn(kind);
@@ -349,6 +349,64 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
     S.endAt = S.t + Math.max(0, P.outroMove) + Math.max(0, P.outroHold);
     emit('goal', { reason, cash: S.cash, earned: S.earned, planes: ledger.collected });
   };
+
+  // ---- TASKBAR (port of the LumberCity studio's level.taskBar): level.taskBar (enabled only). ONE task is active at a time (`slots`;
+  // the 2nd card is static text, `secondText`). Progress = counter now - counter when it became active. Airport counters: earn = money from plane
+  // payouts (ledger.rewards: start cash and task / milestone rewards excluded), trucks = planes serviced (collected), unlock = slots + gates bought.
+  // A finished task is READY (frozen, no reward) until claimTask(index); the claim pays the reward and the next queue entry takes the slot.
+  // `done` counts claimed tasks. repeat.enabled: endless queue (task i = base i % n, cycle floor(i / n), scaled by the multipliers). Milestones pay once at N claimed tasks.
+  const TB = L.taskBar && L.taskBar.enabled && L.taskBar.tasks.length ? L.taskBar : null;
+  const tb = { unlocks: 0, done: 0, next: 0, slots: [null], claimed: new Set(), handDone: false };
+  const tbCount = (kind) => (kind === 'earn' ? ledger.rewards : kind === 'trucks' ? ledger.collected : tb.unlocks);
+  function tbDef(i) { // task number i of the queue, or null when the queue has ended
+    const n = TB.tasks.length, k = i % n, cy = Math.floor(i / n), t = TB.tasks[k], R = TB.repeat;
+    if (cy > 0 && !(R && R.enabled)) return null;
+    if (cy === 0) return { ...t, index: i, cycle: 0 };
+    return { ...t, id: `${t.id}_c${cy}`, index: i, cycle: cy, target: Math.max(t.target + cy, Math.ceil(t.target * R.targetMult ** cy - 1e-9)), reward: Math.max(t.reward, Math.round(t.reward * R.rewardMult ** cy)) };
+  }
+  function tbFill() {
+    for (let k = 0; k < tb.slots.length; k++) {
+      if (tb.slots[k]) continue;
+      const d = tbDef(tb.next);
+      if (!d) return;
+      tb.next += 1; tb.slots[k] = { d, base: tbCount(d.kind), ready: false };
+    }
+  }
+  const tbProg = (sl) => Math.min(sl.d.target, Math.max(0, tbCount(sl.d.kind) - sl.base));
+  const tbVis = (sl) => ({ id: sl.d.id, index: sl.d.index, cycle: sl.d.cycle, kind: sl.d.kind, target: sl.d.target, reward: sl.d.reward, progress: r4(tbProg(sl)), completed: sl.ready, claimed: false, cta: sl.d.cta, text: sl.d.text });
+  const tbPay = (amount, source) => { if (amount > 0) { S.cash += amount; ledger.taskRewards += amount; emit('task.pay', { amount, source, cash: S.cash }); } };
+  function tickTaskBar() {
+    if (!TB) return;
+    tbFill();
+    for (const sl of tb.slots) {
+      if (!sl || sl.ready || tbCount(sl.d.kind) - sl.base < sl.d.target - EPS) continue;
+      sl.ready = true;
+      emit('task.ready', { taskId: sl.d.id, index: sl.d.index });
+    }
+  }
+  function claimTask(index) {
+    if (!TB) return { ok: false, action: 'task.claim', reason: 'no_taskbar' };
+    const k = tb.slots.findIndex((sl) => sl && sl.ready && sl.d.index === Number(index));
+    if (k < 0) return { ok: false, action: 'task.claim', reason: 'not_ready', index: Number(index) };
+    const d = tb.slots[k].d, reward = Math.round(d.reward);
+    tb.slots[k] = null; tb.done += 1; tb.handDone = true;
+    emit('task.complete', { taskId: d.id, index: d.index, cycle: d.cycle, kind: d.kind, reward, cta: d.cta });
+    tbPay(reward, 'task');
+    for (const [mi, m] of TB.milestones.entries()) {
+      if (tb.done >= m.at && !tb.claimed.has(mi)) { tb.claimed.add(mi); emit('task.milestone', { at: m.at, reward: Math.round(m.reward) }); tbPay(Math.round(m.reward), 'milestone'); }
+    }
+    if (d.cta) emit('task.cta', { taskId: d.id, index: d.index });
+    tickTaskBar(); // the refilled slot may already be done
+    return { ok: true, action: 'task.claim', index: d.index, reward };
+  }
+  const tbSnap = () => ({
+    totalSlots: Math.max(TB.totalSlots, TB.tasks.length + 1), done: tb.done, active: (tb.slots.find(Boolean) || { d: { index: tb.next } }).d.index,
+    // base tasks (first cycle): claimed once taken from the queue and not in a slot any more; a ready one is completed, not claimed
+    tasks: TB.tasks.map((t, k) => { const sl = tb.slots.find((x) => x && x.d.index === k), cl = k < tb.next && !sl; return { ...t, progress: r4(cl ? t.target : sl ? tbProg(sl) : 0), completed: cl || !!(sl && sl.ready), claimed: cl }; }),
+    visible: tb.slots.filter(Boolean).map(tbVis), secondText: TB.secondText || '', secondDone: slots.filter((x) => x.unlocked).length + gates.filter((x) => x.unlocked).length, secondTotal: slots.length + gates.length, // 2nd card: slots + gates opened so far
+    milestones: TB.milestones.map((m, i) => ({ at: m.at, reward: m.reward, claimed: tb.claimed.has(i) })),
+    hand: tb.handDone ? null : (tb.slots.filter(Boolean).findIndex((sl) => sl.ready) >= 0 ? tb.slots.filter(Boolean).findIndex((sl) => sl.ready) : null), // first-time hand: index in `visible` of a ready card until the first claim
+  });
 
   // ---- tutorial (PATutorialStep): dispatch -> collect -> unlock (one gate and one slot) -> done
   const TUT = ['dispatch', 'collect', 'unlock', 'done'];
@@ -383,7 +441,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
 
   // ---- start (PAPlayableController.Initialize + StartPlayable)
   for (const g of gates) spawnWorker(g);
-  spawning = true; spawnTimer = 0; trySpawn();
+  spawning = true; spawnTimer = 0; trySpawn(); tickTaskBar();
   let tgt = tutorialTarget();
 
   const planeView = (p) => {
@@ -407,6 +465,8 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
         for (const g of gates) tickGate(g, DT);
         for (const p of [...active].reverse()) if (p.state !== 'Inactive') tickPlane(p, DT);
         if (spawning) { spawnTimer -= DT; if (spawnTimer <= 0) spawnTimer = trySpawn() ? P.planeSpawnInterval : P.spawnRetry; }
+        tickTaskBar();
+        if (TB && L.goal && L.goal.kind === 'taskBar' && tb.done >= TB.tasks.length) beginEnding('Completed'); // outro goal: every base task claimed
         if (P.timeLimit > 0 && S.t >= P.timeLimit - EPS) beginEnding('Timeout');
         tgt = tutorialTarget();
       } else if (S.phase === 'ending') { // the world freezes (Tick runs only while Playing); the outro camera runs
@@ -430,6 +490,8 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
       // tap a gate = tap its servicing plane
       tapGate(i) { const g = gates[i]; return !!(g && g.plane) && sim.cmd.tapPlane(g.plane.id); },
       unlock(kind, i) { return unlock(kind, i); },
+      // claim a READY task card (HUD data-btn taskclaim.<index>)
+      claimTask(index) { return S.phase === 'play' ? claimTask(index) : { ok: false, action: 'task.claim', reason: 'ended' }; },
     },
     drainEvents() { return events.splice(0); },
     snapshot() {
@@ -445,6 +507,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
           worker: g.worker && g.unlocked ? { pos: v3(g.worker.pos), yaw: r4(g.worker.yaw), speed: r4(g.worker.moving ? g.worker.curSpeed || 0 : 0), moving: g.worker.moving,
             state: g.refueling ? 'refueling' : g.worker.moving ? 'walking' : 'idle', anim: g.refueling ? 'Refueling' : g.worker.moving ? 'Walking' : 'Idle', at: g.worker.at, hose: g.refueling } : null,
         })),
+        ...(TB ? { taskBar: tbSnap() } : {}),
         tutorial: { step: TUT[tut.step], target: S.phase === 'play' && !(S.t < introEnd - EPS) ? tgt : null, done: tut.step >= 3 },
         hud: { cash: S.cash, goal: { unlocked: slots.filter((s) => s.unlocked).length + gates.filter((g) => g.unlocked).length, total: slots.length + gates.length } },
       };
@@ -453,7 +516,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
     // invariants for tests: cash identity and counts
     audit() {
       return { cash: S.cash, startCash: Math.max(0, P.startingCash | 0), rewards: ledger.rewards, spent: ledger.spent, earned: S.earned,
-        cashBalance: S.cash - (Math.max(0, P.startingCash | 0) + ledger.rewards - ledger.spent), collected: ledger.collected, spawned: ledger.spawned, bypassed: ledger.bypassed,
+        taskRewards: ledger.taskRewards, cashBalance: S.cash - (Math.max(0, P.startingCash | 0) + ledger.rewards + ledger.taskRewards - ledger.spent), collected: ledger.collected, spawned: ledger.spawned, bypassed: ledger.bypassed,
         active: active.length, pool: pool.length };
     },
   };

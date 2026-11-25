@@ -1,4 +1,5 @@
 import { englishHudStrings } from '../../ui/strings.js';
+import { normalizeTaskBar } from '../../shared/level.js';
 // 'Airport' gameplay (Map4.unity port): level defaults, fallback layout, normalise, editor field table. Pure: no DOM, no THREE.
 // Level = { gameplay:'airport', schema, name, params, layout, tutorial }. params = every tunable (docs/ECONOMY.md lists the source
 // of each default); layout = positions/routes (docs/SIM.md §Layout schema; the SCENE agent writes data/airport_layout.json).
@@ -97,6 +98,7 @@ export function normalizeAirportLevel(input) {
   const gameplay = { pos: [-250, 323, -110], rot: [50, 45, 0], fov: 40, orthographicSize: 150, ...camera.gameplay, orthographic: true };
   const [x, , z] = gameplay.pos;
   const drag = { minX: x - 60, maxX: x + 60, minY: z - 60, maxY: z + 60, ...camera.drag };
+  if ('taskBar' in src) src.taskBar = normalizeTaskBar(src.taskBar); // old projects: no key = no task bar; a present key is filled with defaults
   return { ...src, ui, view: { ...view, camera: { ...camera, gameplay, drag } }, gameplay: 'airport', schema: AIRPORT_SCHEMA, name: src.name || 'Map_1', params, layout, tutorial: { enabled: true, ...(isObj(src.tutorial) ? src.tutorial : {}) } };
 }
 export const serializeAirportLevel = (level) => JSON.stringify(normalizeAirportLevel(level), null, 2);

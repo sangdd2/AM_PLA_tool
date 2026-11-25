@@ -33,8 +33,8 @@ export const vi2 = {
   'variant.color': 'Đổi màu biến thể', 'variant.apply': 'Đưa biến thể vào bản gốc', 'var.dropOverride.h': 'Bỏ thay đổi của biến thể', 'project.rename': 'Đổi tên dự án',
   'fx2.set': 'Đổi hiệu ứng', 'fx2.reset': 'Đặt lại hiệu ứng', // FX2 (docs/FX2.md) history labels
   'tb.milestones': 'Thưởng mốc', 'tb.milestone': 'Mốc {n} nhiệm vụ', 'tb.repeat': 'Lặp lại', 'tb.repeat.on': 'Lặp lại nhiệm vụ sau 3 nhiệm vụ đầu', 'tb.repeat.tm': 'Nhân mục tiêu mỗi vòng', 'tb.repeat.rm': 'Nhân thưởng mỗi vòng', 'tb.repeat.hint': 'Sau 3 nhiệm vụ đầu, các nhiệm vụ lặp lại với mục tiêu = gốc × hệ số^vòng (thưởng tương tự).',
-  'tb.second': 'Chữ thẻ thứ 2', 'tb.second.ph': 'Mở hết xưởng cưa!', 'tb.second.hint': 'Thanh chỉ chạy 1 nhiệm vụ một lúc; thẻ bên phải chỉ hiện một dòng chữ này (để trống = chữ mặc định).',
-  'tb.title': 'Thanh nhiệm vụ', 'tb.enabled': 'Bật thanh nhiệm vụ', 'tb.slots': 'Số mốc trên thanh', 'tb.target': 'Mục tiêu', 'tb.reward': 'Thưởng', 'tb.cta': 'Mở store sau khi nhận thưởng', 'tb.text': 'Chữ tuỳ chỉnh (trống = mặc định)', 'tb.kind.earn': 'Kiếm tiền', 'tb.kind.trucks': 'Xe tải chất xong', 'tb.kind.unlock': 'Mở khoá', 'tb.set': 'Sửa thanh nhiệm vụ',
+  'tb.second': 'Chữ thẻ thứ 2', 'tb.second.ph': 'Mở hết sân bay!', 'tb.second.hint': 'Thanh chỉ chạy 1 nhiệm vụ một lúc; thẻ bên phải chỉ hiện một dòng chữ này (để trống = chữ mặc định).',
+  'tb.title': 'Thanh nhiệm vụ', 'tb.enabled': 'Bật thanh nhiệm vụ', 'tb.slots': 'Số mốc trên thanh', 'tb.target': 'Mục tiêu', 'tb.reward': 'Thưởng', 'tb.cta': 'Mở store sau khi nhận thưởng', 'tb.text': 'Chữ tuỳ chỉnh (trống = mặc định)', 'tb.kind.earn': 'Kiếm tiền từ máy bay', 'tb.kind.trucks': 'Máy bay phục vụ xong', 'tb.kind.unlock': 'Mở khoá', 'tb.set': 'Sửa thanh nhiệm vụ',
   'gp.set': 'Đổi giá trị', 'gp.preset': 'Áp dụng mẫu thông số', 'gp.revert': 'Về giá trị bản gốc', 'gp.unityReset': 'Về giá trị Unity',
   'gp.title': 'Lối chơi', 'gp.all': 'Tất cả', 'gp.search': 'Tìm thông số…', 'gp.noMatch': 'Không có thông số nào khớp', 'gp.empty': 'trống',
   'gp.baseHint': 'Đang sửa bản gốc: mọi biến thể chưa ghi đè thông số sẽ nhận giá trị mới.',
@@ -151,8 +151,8 @@ export const en2 = {
   'variant.color': 'Variant colour', 'variant.apply': 'Move variant into base', 'var.dropOverride.h': 'Drop variant change', 'project.rename': 'Rename project',
   'fx2.set': 'Change effect', 'fx2.reset': 'Reset effect', // FX2
   'tb.milestones': 'Milestone rewards', 'tb.milestone': 'Milestone {n} tasks', 'tb.repeat': 'Repeat', 'tb.repeat.on': 'Repeat tasks after the first 3', 'tb.repeat.tm': 'Target multiplier per cycle', 'tb.repeat.rm': 'Reward multiplier per cycle', 'tb.repeat.hint': 'After the first 3 tasks the same tasks repeat with target = base x mult^cycle (reward likewise).',
-  'tb.second': 'Second card text', 'tb.second.ph': 'Max out sawmills!', 'tb.second.hint': 'Only one task runs at a time; the right card just shows this one line of text (empty = default text).',
-  'tb.title': 'Task bar', 'tb.enabled': 'Enable task bar', 'tb.slots': 'Milestone slots on bar', 'tb.target': 'Target', 'tb.reward': 'Reward', 'tb.cta': 'Open store after claiming', 'tb.text': 'Custom text (empty = default)', 'tb.kind.earn': 'Earn money', 'tb.kind.trucks': 'Trucks loaded', 'tb.kind.unlock': 'Unlock', 'tb.set': 'Edit task bar',
+  'tb.second': 'Second card text', 'tb.second.ph': 'Unlock the whole airport!', 'tb.second.hint': 'Only one task runs at a time; the right card just shows this one line of text (empty = default text).',
+  'tb.title': 'Task bar', 'tb.enabled': 'Enable task bar', 'tb.slots': 'Milestone slots on bar', 'tb.target': 'Target', 'tb.reward': 'Reward', 'tb.cta': 'Open store after claiming', 'tb.text': 'Custom text (empty = default)', 'tb.kind.earn': 'Earn from planes', 'tb.kind.trucks': 'Planes serviced', 'tb.kind.unlock': 'Unlock', 'tb.set': 'Edit task bar',
   'gp.set': 'Change value', 'gp.preset': 'Apply preset', 'gp.revert': 'Back to base value', 'gp.unityReset': 'Back to Unity value',
   'gp.title': 'Gameplay', 'gp.all': 'All', 'gp.search': 'Search settings…', 'gp.noMatch': 'No matching setting', 'gp.empty': 'empty',
   'gp.baseHint': 'Editing base: every variant that does not override a setting gets the new value.',

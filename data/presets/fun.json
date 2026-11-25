@@ -8,7 +8,7 @@
     "en": "~3 s intro: camera swoops down from high with a bouncy overshoot and roll, clouds and sun rays sweep by, a game-name banner with bouncing letters, sparkles and a Tap-to-play hint (tap skips). Outro: pull-back orbit, confetti, fireworks, star bursts, coin rain, squashing text; the end card drops in, icon wobbles, CTA pulses with a shine."
   },
   "look": { "bg": "linear-gradient(160deg,#ff9a5c 0%,#ffd23f 50%,#5ad1ff 100%)", "accent": "#ffffff", "icon": "smile" },
-  "fx": { "kind": "fun", "params": {} },
+  "fx": { "kind": "fun", "params": {}, "removed": ["f_t"] },
   "intro": { "handover": 3, "skippable": true, "scenes": [] },
   "outro": { "scenes": [] },
   "strings": {}

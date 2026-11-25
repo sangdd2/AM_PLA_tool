@@ -81,6 +81,14 @@ export function ctaTimeOf(P, level, ending, arrival) {
 
 // expandOutroFx(preset, level) -> preset with outro.scenes generated from fx (identity for presets without fx).
 export function expandOutroFx(preset, level) {
+  const r = expandFx(preset, level);
+  // fx.removed = ids of generated blocks the author deleted (generated scenes would otherwise come back on every read)
+  const rm = r && r.fx && Array.isArray(r.fx.removed) ? r.fx.removed : null;
+  if (!rm || !rm.length) return r;
+  const drop = (o) => (o && Array.isArray(o.scenes) ? { ...o, scenes: o.scenes.filter((b) => !rm.includes(b.id)) } : o);
+  return { ...r, intro: drop(r.intro), outro: drop(r.outro) };
+}
+function expandFx(preset, level) {
   if (!preset || !preset.fx || typeof preset.fx !== 'object') return preset;
   const kind = OUTROFX_KINDS.includes(preset.fx.kind) ? preset.fx.kind : 'celebration';
   const P = paramsOf(kind, preset.fx.params);

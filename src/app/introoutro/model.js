@@ -107,3 +107,10 @@ export function newBlock(kind, at, phase) {
   if (phase !== 'intro') b.when = phase;
   return b;
 }
+
+// delete blocks from an (own) preset; a parametric preset regenerates its scenes, so the ids are also recorded in fx.removed
+export function removeBlocks(p, phase, ids) {
+  const l = listOf(p, phase);
+  for (let i = l.length - 1; i >= 0; i--) if (ids.includes(l[i].id)) l.splice(i, 1);
+  if (p.fx && typeof p.fx === 'object') p.fx.removed = [...new Set([...(p.fx.removed || []), ...ids])];
+}

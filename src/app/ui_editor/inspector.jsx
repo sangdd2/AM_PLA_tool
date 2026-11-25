@@ -54,7 +54,7 @@ export const TRUCK_STATE_INFO = {
 
 // in-ad texts (level.ui.strings keys) -> friendly names
 const STRING_LABEL = {
-  'taskbar.earn': ['Nhiệm vụ: kiếm tiền ({target})', 'Task: earn ({target})'], 'taskbar.trucks': ['Nhiệm vụ: xe tải ({target})', 'Task: trucks ({target})'], 'taskbar.unlock': ['Nhiệm vụ: mở khóa ({target})', 'Task: unlock ({target})'], 'taskbar.reward': ['Thưởng ({reward})', 'Reward ({reward})'], 'taskbar.phase': ['Chữ giai đoạn ({n})', 'Phase label ({n})'], 'taskbar.claim': ['Chữ nút nhận thưởng', 'Claim button text'], 'taskbar.second': ['Chữ thẻ thứ 2 (mặc định)', 'Second card text (default)'],
+  'taskbar.earn': ['Nhiệm vụ: kiếm tiền ({target})', 'Task: earn ({target})'], 'taskbar.trucks': ['Nhiệm vụ: máy bay ({target})', 'Task: planes ({target})'], 'taskbar.unlock': ['Nhiệm vụ: mở khóa ({target})', 'Task: unlock ({target})'], 'taskbar.reward': ['Thưởng ({reward})', 'Reward ({reward})'], 'taskbar.phase': ['Chữ giai đoạn ({n})', 'Phase label ({n})'], 'taskbar.claim': ['Chữ nút nhận thưởng', 'Claim button text'], 'taskbar.second': ['Chữ thẻ thứ 2 (mặc định)', 'Second card text (default)'],
   cta: ['Chữ nút', 'Button text'], 'endcard.title': ['Tiêu đề (mọi lúc)', 'Title (always)'], 'endcard.title.completed': ['Tiêu đề khi xong', 'Title: completed'],
   'endcard.title.timer': ['Tiêu đề hết giờ', 'Title: time up'], 'outro.upgrade': ['Chữ nút nâng cấp', 'Upgrade button text'], 'endcard.cash': ['Dòng tiền', 'Cash line'], 'endcard.retry': ['Chữ nút', 'Button text'],
   'unlock.free': ['Khi miễn phí', 'When free'], 'unlock.done': ['Khi đã mở', 'When unlocked'], 'unlock.confirm': ['Nút xác nhận', 'Confirm'], 'unlock.unlocking': ['Khi đang mở', 'Unlocking'],

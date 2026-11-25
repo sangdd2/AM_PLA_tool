@@ -12,7 +12,7 @@ import { defaultAirportLevel, normalizeAirportLevel, serializeAirportLevel, pars
 export { createSim, createBot, validateAirportLevel, estimateAirportEconomy, DT, rng, hashString };
 export { defaultAirportLevel, normalizeAirportLevel, serializeAirportLevel, parseAirportLevel, airportLevelSchema, AIRPORT_SCHEMA, LAYOUT_SCHEMA, AIRPORT_FIELDS, AIRPORT_GROUPS, DEFAULT_PARAMS, FALLBACK_LAYOUT, AIRPORT_LAYOUT };
 
-export const AIRPORT_EVENTS = ['plane_spawn', 'plane_park', 'plane_emoji', 'plane_dispatch', 'plane_at_gate', 'plane_timeout', 'plane_gone', 'worker_walk', 'board_start', 'fuel_start', 'fuel_done', 'board_done', 'cash_spawn', 'cash_collect', 'takeoff', 'unlock', 'tutorial.step', 'goal', 'outro_reveal', 'end'];
+export const AIRPORT_EVENTS = ['plane_spawn', 'plane_park', 'plane_emoji', 'plane_dispatch', 'plane_at_gate', 'plane_timeout', 'plane_gone', 'worker_walk', 'board_start', 'fuel_start', 'fuel_done', 'board_done', 'cash_spawn', 'cash_collect', 'takeoff', 'unlock', 'task.ready', 'task.complete', 'task.pay', 'task.milestone', 'task.cta', 'tutorial.step', 'goal', 'outro_reveal', 'end'];
 
 export const airportGameplay = {
   id: 'airport',

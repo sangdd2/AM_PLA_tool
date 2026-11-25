@@ -92,6 +92,7 @@ export function uiSnapshot(s, reward = 0) {
       button: { mode: p.state === 'Servicing' && p.progress != null ? 'processFill' : p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress, reward,
         anchor: [p.pos[0], p.pos[1] + 6, p.pos[2]] } })), // pin tip 6 m above the plane (Unity world)
     buttons,
+    ...(s.taskBar ? { taskBar: s.taskBar } : {}),
     tutorial: { target: tt ? (tt.kind === 'plane' ? `truck.${tt.id}` : unlockTarget) : null, done: !!(s.tutorial && s.tutorial.done) },
   };
 }
@@ -201,6 +202,7 @@ export function createAirportView(level, ctx) {
     last = snap; lastT = t;
     clock += Math.max(0, dt);
     if (fx && events.length) fx.onSimEvents(events, snap);
+    for (const ev of events) if (ev.type === 'task.cta') options.onCta && options.onCta('task'); // TASKBAR: task with cta:true -> store hook
     const seen = new Set();
     for (const p of snap.planes || []) {
       const key = p.seq ?? p.id;
@@ -397,10 +399,10 @@ export function createAirportView(level, ctx) {
   const onUp = (e) => {
     if (!down || down.id !== e.pointerId) return;
     if (down.dragged || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; }
-    const btn = down.btn ? down.btn.dataset.btn : null;
+    const btn = down.btn ? down.btn.dataset.btn : null, down0 = down;
     down = null;
     if (last && last.phase === 'ended') { options.onCta && options.onCta(btn === 'cta' ? 'tap' : 'endcard'); return; }
-    if (btn) return press(btn);
+    if (btn) return press(btn === 'taskclaim' ? `taskclaim.${down0.btn.dataset.taskIndex}` : btn);
     const r = root.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / (r.width || W)) * 2 - 1, -((e.clientY - r.top) / (r.height || H)) * 2 + 1), renderCamera);
     const hit = ray.intersectObjects([...planes.values()].map((P) => P.o), true)[0];
@@ -419,6 +421,7 @@ export function createAirportView(level, ctx) {
   };
   function press(btn) {
     if (btn === 'cta') return options.onCta && options.onCta('tap');
+    if (/^taskclaim\.\d+$/.test(btn)) return ctx.command('claimTask', +btn.slice(10)); // TASKBAR: completed card
     if (btn.startsWith('truck.')) {
       const p = last && (last.planes || []).find((x) => String(x.id) === btn.slice(6));
       return p ? ctx.command('tapPlane', p.id) : false;

@@ -236,6 +236,61 @@ export function CashChart({ level, height = 140 }) {
 }
 
 // Task bar (level.taskBar, contract: enabled/totalSlots/tasks[3]). Missing key = disabled; first edit creates it with defaults.
+const defaultTaskBar = () => ({ enabled: false, totalSlots: 9, milestones: [{ at: 3, reward: 300 }, { at: 6, reward: 600 }, { at: 9, reward: 1000 }], repeat: { enabled: true, targetMult: 1.5, rewardMult: 1.25 }, tasks: [
+  { id: 'earn', kind: 'earn', target: 500, reward: 100, cta: false, text: '' },
+  { id: 'trucks', kind: 'trucks', target: 3, reward: 150, cta: false, text: '' },
+  { id: 'unlock', kind: 'unlock', target: 1, reward: 200, cta: true, text: '' },
+] });
+export function TaskBarSection({ level }) {
+  const tb = level.taskBar || defaultTaskBar();
+  const edit = (fn) => M.commit('tb.set', (l) => { if (!l.taskBar) l.taskBar = defaultTaskBar(); const b = l.taskBar; const d = defaultTaskBar(); if (!Array.isArray(b.milestones)) b.milestones = d.milestones; if (!b.repeat || typeof b.repeat !== 'object') b.repeat = d.repeat; fn(b); return l; });
+  const rp = tb.repeat || defaultTaskBar().repeat;
+  const ms = Array.isArray(tb.milestones) ? tb.milestones : defaultTaskBar().milestones;
+  const num = (v, set) => (e) => { const n = Number(e.currentTarget.value); if (e.currentTarget.value !== '' && Number.isFinite(n)) edit((b) => set(b, n)); };
+  return (
+    <section class="card" data-group="taskBar">
+      <h3><Icon name="flag" />{t('tb.title')}</h3>
+      <div class="fr" data-path="taskBar.enabled">
+        <label class="fr-l">{t('tb.enabled')}</label>
+        <label class="switch"><input type="checkbox" data-tb="enabled" checked={!!tb.enabled} onChange={(e) => edit((b) => { b.enabled = e.currentTarget.checked; })} /><i /></label>
+      </div>
+      <div class="fr" data-path="taskBar.totalSlots">
+        <label class="fr-l">{t('tb.slots')}</label>
+        <span class="fr-n"><input type="number" min="1" step="1" data-tb="totalSlots" value={tb.totalSlots ?? ''} onChange={num(0, (b, n) => { b.totalSlots = n; })} /></span>
+      </div>
+      <div class="fr" data-path="taskBar.secondText"><label class="fr-l">{t('tb.second')}</label>
+        <input type="text" data-tb="secondText" placeholder={t('tb.second.ph')} value={tb.secondText || ''} onChange={(e) => edit((b) => { b.secondText = e.currentTarget.value; })} /></div>
+      <p class="fr-tip">{t('tb.second.hint')}</p>
+      <h4 class="nav-h">{t('tb.milestones')}</h4>
+      {ms.map((m, i) => (
+        <div class="fr" key={i} data-tb-milestone={i}><label class="fr-l">{t('tb.milestone', { n: m.at })}</label>
+          <span class="fr-n"><input type="number" min="0" step="1" data-tb={`ms.${i}.reward`} value={m.reward ?? ''} onChange={num(0, (b, n) => { b.milestones[i].reward = Math.max(0, n); })} /></span></div>
+      ))}
+      <h4 class="nav-h">{t('tb.repeat')}</h4>
+      <div class="fr" data-path="taskBar.repeat.enabled"><label class="fr-l">{t('tb.repeat.on')}</label>
+        <label class="switch"><input type="checkbox" data-tb="repeat.enabled" checked={!!rp.enabled} onChange={(e) => edit((b) => { b.repeat.enabled = e.currentTarget.checked; })} /><i /></label></div>
+      <div class="fr"><label class="fr-l">{t('tb.repeat.tm')}</label>
+        <span class="fr-n"><input type="number" min="1" step="0.05" data-tb="repeat.targetMult" value={rp.targetMult ?? ''} onChange={num(0, (b, n) => { b.repeat.targetMult = Math.max(1, n); })} /></span></div>
+      <div class="fr"><label class="fr-l">{t('tb.repeat.rm')}</label>
+        <span class="fr-n"><input type="number" min="1" step="0.05" data-tb="repeat.rewardMult" value={rp.rewardMult ?? ''} onChange={num(0, (b, n) => { b.repeat.rewardMult = Math.max(1, n); })} /></span></div>
+      <p class="fr-tip">{t('tb.repeat.hint')}</p>
+      {(tb.tasks || []).map((k, i) => (
+        <div key={k.id || i} data-tb-task={i}>
+          <h4 class="nav-h">{i + 1}. {t('tb.kind.' + k.kind) === 'tb.kind.' + k.kind ? k.kind : t('tb.kind.' + k.kind)}</h4>
+          <div class="fr"><label class="fr-l">{t('tb.target')}</label>
+            <span class="fr-n"><input type="number" min="0" step="1" data-tb={`${i}.target`} value={k.target ?? ''} onChange={num(0, (b, n) => { b.tasks[i].target = n; })} /></span></div>
+          <div class="fr"><label class="fr-l">{t('tb.reward')}</label>
+            <span class="fr-n"><input type="number" min="0" step="1" data-tb={`${i}.reward`} value={k.reward ?? ''} onChange={num(0, (b, n) => { b.tasks[i].reward = n; })} /></span></div>
+          <div class="fr"><label class="fr-l">{t('tb.cta')}</label>
+            <label class="switch"><input type="checkbox" data-tb={`${i}.cta`} checked={!!k.cta} onChange={(e) => edit((b) => { b.tasks[i].cta = e.currentTarget.checked; })} /><i /></label></div>
+          <div class="fr"><label class="fr-l">{t('tb.text')}</label>
+            <input type="text" data-tb={`${i}.text`} value={k.text || ''} onChange={(e) => edit((b) => { b.tasks[i].text = e.currentTarget.value; })} /></div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function GameplayWorkspace() {
   useStore();
   const level = M.level;
@@ -255,20 +310,23 @@ export function GameplayWorkspace() {
     <div class="ws-3">
       <nav class="side-nav" aria-label={t('ws.gameplay')}>
         <div class="search"><Icon name="search" size={14} /><input value={q} placeholder={t('gp.search')} onInput={(e) => setQ(e.currentTarget.value)} /></div>
-        <button class={'nav-i' + (!cur ? ' on' : '')} onClick={() => setGid(null)}><Icon name="sliders" /><span>{t('gp.all')}</span></button>
+        <button class={'nav-i' + (!cur && gid !== 'taskbar' ? ' on' : '')} onClick={() => setGid(null)}><Icon name="sliders" /><span>{t('gp.all')}</span></button>
         {schema.map((g) => (
           <button key={g.id} class={'nav-i' + (cur && cur.id === g.id ? ' on' : '')} data-group={g.id} onClick={() => { setGid(g.id); setQ(''); }}>
             <Icon name={GROUP_ICON[g.id] || 'sliders'} /><span>{g.label}</span>
             {ovCount(g) > 0 ? <em class="ovn" style={{ '--vc': M.variant.color }}>{ovCount(g)}</em> : <em>{g.fields.length}</em>}
           </button>
         ))}
+        <button class={'nav-i' + (gid === 'taskbar' ? ' on' : '')} data-group="taskbar" onClick={() => { setGid('taskbar'); setQ(''); }}>
+          <Icon name="flag" /><span>{t('tb.title')}</span>
+        </button>
         <div class="nav-sep" />
         <h4 class="nav-h">{t('gp.presets')}</h4>
         {pre.map((p) => (
           <button key={p.id} class="nav-i preset" title={p.tip} data-preset={p.id} onClick={() => applyPreset(p, schema)}><Icon name="check" /><span>{p.label}</span></button>
         ))}
       </nav>
-      <>
+      {gid === 'taskbar' && !words ? <div class="ws-center scroll" style={{ gridColumn: '2 / 4', minHeight: 0 }}><TaskBarSection level={level} /></div> : <>
       <div class="ws-center scroll">
         <div class="ws-head">
           <div>

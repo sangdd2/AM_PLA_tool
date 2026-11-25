@@ -17,7 +17,7 @@ import { CAPTION_BGS, CAPTION_ANIMS } from '../../runtime/sequence_text.js';
 import { checkIntroOutro } from '../../runtime/sequence_check.js';
 import { AUDIO_EVENTS } from '../../shared/audio.js';
 import catalog from '../../../data/audio/catalog.json';
-import { presetList, presetOf, editPreset, dragPreset, setActive, duplicatePreset, renamePreset, deletePreset, blocksOf, listOf, newBlock,
+import { presetList, presetOf, editPreset, dragPreset, setActive, duplicatePreset, renamePreset, deletePreset, blocksOf, listOf, removeBlocks, newBlock,
   TRACKS, KIND_TRACK, textOf, clone } from './model.js';
 import { toggleId, groupDelta, rectsHit } from './select.js';
 import { toUnityTRS } from '../../runtime/world.js'; // EDITOR: airport camera poses are Unity {pos, rot quat, fov}
@@ -442,7 +442,7 @@ function Timeline({ pid, phase, setPhase, selB, setSelB, multi = selB ? [selB] :
   );
 }
 // delete / duplicate several clips at once (one store commit = one undo step)
-function delBlocks(pid, phase, ids) { editPreset(pid, 'Xóa khối', (p) => { const l = listOf(p, phase); for (let i = l.length - 1; i >= 0; i--) if (ids.includes(l[i].id)) l.splice(i, 1); }); }
+function delBlocks(pid, phase, ids) { editPreset(pid, 'Xóa khối', (p) => removeBlocks(p, phase, ids)); }
 function dupBlocks(pid, phase, ids) {
   const nids = [];
   editPreset(pid, 'Nhân bản khối', (p) => {
@@ -622,7 +622,7 @@ function Inspector({ pid, phase, selB, setSelB, orient, multi = [], pick = () =>
       </>}
       <div class="io-row2 io-del">
         <button class="btn sm" data-act="dupblock" onClick={() => { const nb = { ...clone(b), id: b.id + '_' + Math.random().toString(36).slice(2, 5), at: +((+b.at || 0) + 0.2).toFixed(2) }; editPreset(pid, 'Nhân bản khối', (p) => { listOf(p, phase).push(nb); }); setSelB(nb.id); }}><Icon name="copy" size={13} /> {tx('Nhân bản', 'Duplicate')}</button>
-        <button class="btn sm danger" data-act="delblock" onClick={() => { editPreset(pid, 'Xóa khối', (p) => { const l = listOf(p, phase); const i = l.findIndex((x) => x.id === b.id); if (i >= 0) l.splice(i, 1); }); setSelB(null); }}><Icon name="trash" size={13} /> {tx('Xóa khối', 'Delete block')}</button>
+        <button class="btn sm danger" data-act="delblock" onClick={() => { delBlocks(pid, phase, [b.id]); setSelB(null); }}><Icon name="trash" size={13} /> {tx('Xóa khối', 'Delete block')}</button>
       </div>
       <Checks pid={pid} phase={phase} pick={pick} />
     </aside>
