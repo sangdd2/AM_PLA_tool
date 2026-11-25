@@ -10,6 +10,8 @@ import { specCss, textCss, tokenValue } from './theme.js';
 
 // PINFIX: layer order at which the truck-pin layer goes above the HUD (the HUD is one stacking level above the world layer)
 export const PIN_ABOVE_HUD_Z = 10;
+// z offset of a plane bubble from its parking slot index (target slot while moving); gate planes (no slot) by gate index, below all slots
+export const slotStackZ = (t) => (t.slot != null ? 100 + t.slot * 10 : t.gate != null ? 50 + t.gate : 50);
 
 export const BADGE_SVG = {
   go: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#1d4d08" stroke-width="2"/><path d="M6.8 12h8.4M11.6 7.6 16 12l-4.4 4.4" fill="none" stroke="#2b9a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -111,9 +113,11 @@ export function updateTruckPinElement(e, b, ctx) {
   let z;
   if (pin && pin.zIndex != null) z = guided ? (byS.guided ?? pin.zIndex + 2) : b.mode === 'collect' ? (byS.collect ?? pin.zIndex + 1) : pin.zIndex;
   else z = guided ? (byS.guided ?? 3) : b.mode === 'collect' ? (byS.collect ?? 2) : Number.isInteger(spec.z) ? spec.z : '';
+  // plane stacking follows the parking slot (slot 0 lowest .. last slot on top), never arrival order; parked/moving planes sit above gate planes
+  e.aboveHud = z !== '' && +z >= PIN_ABOVE_HUD_Z;
+  if (ctx.truck) z = (+z || 0) + slotStackZ(ctx.truck);
   e.w.style.zIndex = String(z);
   // PINFIX: a pin layer of PIN_ABOVE_HUD_Z or more lifts the whole truck-pin layer above the HUD (world layer, ws_layer.js)
-  e.aboveHud = z !== '' && +z >= PIN_ABOVE_HUD_Z;
   const label = b.mode === 'ready' ? S['truck.ready'] : b.mode === 'busy' ? S['truck.busy'] : b.mode === 'collect' ? S['truck.collect'] : fmt(S['truck.loading'], { n: b.cargo ?? 0, m: b.required ?? 0 });
   if (e.tx.textContent !== label) { e.tx.textContent = label; textFont(e.tx, label, e.tf); }
   e.sig = e.styleKey + '|' + label;

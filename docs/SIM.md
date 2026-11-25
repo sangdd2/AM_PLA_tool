@@ -2,7 +2,7 @@
 
 Owner: SIM agent. Files: `index.js` (registry entry `airport`), `level.js` (defaults, fallback layout, normalise,
 routes, editor fields), `sim.js`, `bot.js`, `economy.js`, `validate.js`. Test: `node tools/tests/airport_sim_test.mjs`
-(17 checks, ~0.3 s). Rules: `RULES.md`; numbers + sources: `ECONOMY.md`. Pure ESM, no DOM, no THREE.
+(~20 checks). Rules: `RULES.md`; numbers + sources: `ECONOMY.md`. Pure ESM, no DOM, no THREE.
 
 ## API
 ```js
@@ -116,8 +116,28 @@ warns `airport.layout.fallback`.
 
 ## Validator codes (`validateAirportLevel`, Issue shape = reference validateRiverLevel)
 errors: airport.param.positive, airport.param.negative, airport.param.max_planes, airport.param.reward,
-airport.param.costs, airport.route.bad_point. warnings: airport.layout.fallback, airport.param.time_short,
+airport.param.costs, airport.route.bad_point (spawnClearDistance / planeSpacing < 0 -> airport.param.negative). warnings: airport.layout.fallback, airport.param.time_short,
 airport.route.no_exit, airport.route.slot_entry, airport.route.slot_gate, airport.route.gate_exit, airport.gate.no_idle.
+
+## Spawn cadence and plane spacing (studio params)
+**Spawn gaps (planeSpawnInterval 1.5, maxActivePlanes 8).** Measured over 60 s, tap-everything player: Unity semantics give a plane every ~3.9 s
+(16 planes), not every 1.5 s. Causes, all faithful to `PAPlaneManager`: (1) `HasPlaneOnSpawnRoad` blocks a spawn while ANY plane is
+Entering / BypassingToEmoji / ShowingEmoji, wherever it is, so the cadence is the whole spawn->slot trip (~3.9 s) plus the 0.25 s retry; (2) with no free
+slot the next planes bypass and stop at the emoji point (~7 s + 1 s) and block the same way; (3) `maxActivePlanes` counts every plane until it returns to
+the pool, Leaving planes included (gate->exit ~12 s), and the pool is capped at 8, so a burst of taps can leave 8 planes in flight and spawning waits
+(gaps up to ~16 s). `maxActivePlanes` 1..8 is accepted by the panel, `validate` and the sim (a level with 8 reaches 8 planes in flight).
+`params.spawnClearDistance` (m, default 0 = Unity): > 0 lets the next plane spawn once the blocking planes are that far from the SpawnPoint
+(60 -> mean gap 3.88 -> 2.78 s, 16 -> 22 planes in 60 s; 12 s with free slots: a plane every ~1.5-2.3 s). Gap (3) stays (Unity rule).
+
+**Plane spacing.** `params.planeSpacing` (m, default 14, 0 = off; plane_01 is 14.4 m long, panel: Planes). Unity has no plane-to-plane avoidance;
+the studio adds a deterministic following distance on the slot->gate and gate->exit legs (`holdForSpacing` in sim.js, no RNG): a moving plane holds the
+tick when another moving plane on those legs is within spacing (+ both steps) and inside the corridor (spacing either side) of the next spacing metres of ITS path.
+The plane behind never passes. If each is in the other's corridor (merge, junction, head-on) the plane tapped later yields (dispatch/collect order, then plane id).
+A plane that waited > 3 s on its leg is released (no deadlock). The speed profile (launch boost, boosts) is untouched; a held plane just does not advance.
+Entry/bypass legs are not covered (spawn spacing = `spawnClearDistance`). Measured (4 planes parked, tapped in one step, then collected in one step): in-line
+gaps slot->gate 11.8 -> 30 m, gate->exit 2.6 -> 15.8 m; closest any pair 2.6 -> 8.8 m; the run takes 21.1 -> 24.4 s. Stress (spawn 0.5 s, max 8, tap-everything,
+90 s): in-line min 0.9 -> 14.6 m, planes collected 27 -> 26, no timeouts. Known limit: a lower-priority plane that stopped on a junction can still be touched
+by a higher-priority plane merging through it (closest pair 0.1-0.5 m in that stress; different legs, not in line).
 
 ## Measured (tools/tests/airport_sim_test.mjs, default level, seed 1)
 | layout / player | goal | end card | first park | dispatch -> at gate |

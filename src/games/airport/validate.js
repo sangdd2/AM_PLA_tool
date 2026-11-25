@@ -8,7 +8,7 @@ export function validateAirportLevel(levelIn) {
   const add = (severity, code, en, vi, ref = null) => out.push({ id: `${code}:${ref ? `${ref.kind}:${ref.id}` : en}`, severity, code, message: en, message_vi: vi, ref });
   if (levelIn && levelIn.layout && !layoutUsable(levelIn.layout)) add('warn', 'airport.layout.fallback', 'layout unusable: the built-in Map4 fallback is used', 'layout hỏng: dùng layout Map4 dự phòng');
   for (const k of ['planeSpawnInterval', 'planeMoveSpeed', 'fuelWorkerMoveSpeed', 'moveTimeout', 'serviceAlignSpeed']) if (!(P[k] > 0)) add('error', 'airport.param.positive', `${k} must be > 0`, `${k} phải > 0`, { kind: 'param', id: k });
-  for (const k of ['refuelDuration', 'startingCash', 'timeLimit', 'outroMove', 'outroHold']) if (!(P[k] >= 0)) add('error', 'airport.param.negative', `${k} must be >= 0`, `${k} phải >= 0`, { kind: 'param', id: k });
+  for (const k of ['refuelDuration', 'startingCash', 'spawnClearDistance', 'planeSpacing', 'timeLimit', 'outroMove', 'outroHold']) if (!(P[k] >= 0)) add('error', 'airport.param.negative', `${k} must be >= 0`, `${k} phải >= 0`, { kind: 'param', id: k });
   if (!(P.entryBoostMul >= 1)) add('error', 'airport.param.boost', 'entryBoostMul must be >= 1', 'entryBoostMul phải >= 1', { kind: 'param', id: 'entryBoostMul' });
   if (!(P.entryBoostDecay > 0)) add('error', 'airport.param.positive', 'entryBoostDecay must be > 0', 'entryBoostDecay phải > 0', { kind: 'param', id: 'entryBoostDecay' });
   if (!(P.maxActivePlanes >= 1 && P.maxActivePlanes <= 8)) add('error', 'airport.param.max_planes', 'maxActivePlanes must be 1..8', 'số máy bay tối đa phải 1..8', { kind: 'param', id: 'maxActivePlanes' });

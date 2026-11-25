@@ -28,6 +28,8 @@ guid aaa60c0767eb2ee4692b892a95d093fc). Cost arrays are hex int32 little-endian.
 | moveTimeout | 15 s | asset:24 | 15 |
 | emojiPauseDuration | 1 s | Map4.unity:6183 | 1 |
 | poolSize | 4 | Map4.unity:6174 | 4 (max 8) |
+| spawnClearDistance | 0 | studio (0 = Unity HasPlaneOnSpawnRoad) | 0 |
+| planeSpacing | 14 | studio following distance, plane_01 14.4 m long (0 = off) | 14 |
 | introTime / introMoveBack | 3 s / 1 s | Map4.unity:8957 (PAIntroCamera &1140781354) | 3 / 1 |
 | outroMove / outroHold | 1 s / 1 s | Map4.unity:8930-8931 (PAOutroCamera &1140781353) | 1 / 1 |
 | timeLimit | 0 (off) | studio only; Unity never raises Timeout | - |

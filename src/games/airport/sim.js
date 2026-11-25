@@ -52,11 +52,15 @@ function moveAlong(a, pts, speed, { boostFrom = -1, mult = 1, launchTo = -1, lau
   Object.assign(a, { path, wp: 0, seg0: [...a.pos], speed, mult, boostAt, reverseUntil: revAt, turnSpeed, onArrive, moving: true, launchAt: launchMul > 1 ? launchAt : 0, lTot, lDone: 0, launchMul, launchDecay });
   return true;
 }
-function tickMover(a, dt) {
-  if (!a.moving) { a.curSpeed = 0; return; }
+function speedOf(a) {
   let sp = a.boostAt >= 0 && a.wp >= a.boostAt ? a.speed * a.mult : a.speed;
   // launch boost: ease-out from launchMul down to 1 over the launch distance (u = share travelled; pure function of position -> deterministic)
   if (a.wp < a.launchAt && a.lTot > 0) sp *= 1 + (a.launchMul - 1) * Math.pow(Math.max(0, 1 - a.lDone / a.lTot), a.launchDecay);
+  return sp;
+}
+function tickMover(a, dt) {
+  if (!a.moving) { a.curSpeed = 0; return; }
+  const sp = speedOf(a);
   let rem = sp * dt;
   const rem0 = rem;
   let dir = null, rev = false;
@@ -180,8 +184,10 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     Object.assign(p, { state: 'Inactive', slot: null, gate: null, moving: false });
     const k = active.indexOf(p); if (k >= 0) active.splice(k, 1);
   };
-  const activate = (p) => Object.assign(p, { seq: ++seq, pos: [...LO.entryTrunk[0] || LO.finalExit], yaw: LO.spawnYaw ?? 0, slot: null, gate: null, gateReleased: false, aligning: null, emojiT: 0, timeout: P.moveTimeout, moving: false });
-  const onRoadAtSpawn = () => active.some((p) => p.state === 'Entering' || p.state === 'BypassingToEmoji' || p.state === 'ShowingEmoji');
+  const activate = (p) => Object.assign(p, { seq: ++seq, pos: [...LO.entryTrunk[0] || LO.finalExit], yaw: LO.spawnYaw ?? 0, slot: null, gate: null, leg: null, gateReleased: false, aligning: null, emojiT: 0, timeout: P.moveTimeout, moving: false });
+  // PAPlaneManager.HasPlaneOnSpawnRoad: ANY Entering / bypass / emoji plane blocks a spawn, wherever it is (so the real spawn rate is
+// the entry trip time, not planeSpawnInterval). Studio param spawnClearDistance (m, 0 = Unity): only such planes within that distance of the SpawnPoint block.
+const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.state === 'BypassingToEmoji' || p.state === 'ShowingEmoji') && !(P.spawnClearDistance > 0 && d3(p.pos, LO.entryTrunk[0] || LO.finalExit) >= P.spawnClearDistance));
 
   const enterWaiting = (p) => { p.state = 'Waiting'; p.alignTo = p.slot ? p.slot.d.yaw ?? null : null; emit('plane_park', { plane: p.id, slot: p.slot ? p.slot.i : null }); markFirstPark(); };
   const arriveGate = (p) => { // PAPlaneController.OnArrivedAtGate: turn to the service yaw, then start service
@@ -229,6 +235,35 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     if (!moveAlong(p, rest, spd('bypass'), { boostFrom: bf, mult: P.entryBoost, turnSpeed: P.planeTurnSpeed, onArrive: () => { if (p.state === 'Leaving') returnToPool(p); } })) returnToPool(p);
   };
 
+  // ---- following distance (studio-only, params.planeSpacing; Unity has no plane-to-plane avoidance). A moving slot->gate / gate->exit plane
+  // holds this tick when another moving plane on those legs is within spacing (+ both steps this tick) and sits in the corridor
+  // (spacing either side) of the next spacing metres of ITS OWN remaining path: the plane behind never passes. When each is in the other's
+  // corridor (merge / head-on / junction) the plane tapped later yields (prio, then id). A plane that waited more than SPACING_MAX_WAIT s on its
+  // leg is released (no deadlock). Pure positions, no RNG.
+  const SPACING_MAX_WAIT = 3;
+  let prioSeq = 0;
+  const onPathAhead = (a, pt, len, gap = P.planeSpacing) => { // is pt within gap of the next len metres of a's path?
+    let x = a.pos[0], z = a.pos[2], s = 0;
+    for (let i = a.wp; i < a.path.length && s <= len; i++) {
+      const t = a.path[i], dx = t[0] - x, dz = t[2] - z, l2 = dx * dx + dz * dz, l = Math.sqrt(l2);
+      const k = l2 > 1e-12 ? Math.max(0, Math.min(1, ((pt[0] - x) * dx + (pt[2] - z) * dz) / l2)) : 0;
+      if (Math.hypot(pt[0] - x - dx * k, pt[2] - z - dz * k) <= gap && s + l * k <= len) return true;
+      s += l; x = t[0]; z = t[2];
+    }
+    return false;
+  };
+  const holdForSpacing = (p, dt) => {
+    const gap = P.planeSpacing;
+    if (!(gap > 0) || !p.leg || p.waited > SPACING_MAX_WAIT) return false;
+    for (const q of active) {
+      if (q === p || !q.moving || !q.leg) continue;
+      const len = gap + (speedOf(p) + (q.curSpeed || 0)) * dt;
+      if (d3(p.pos, q.pos) >= len || !onPathAhead(p, q.pos, len)) continue;
+      if (!onPathAhead(q, p.pos, len) || q.prio < p.prio || (q.prio === p.prio && q.id < p.id)) return true;
+    }
+    return false;
+  };
+
   const dispatch = (p) => { // PAPlaneManager.TryDispatchWaitingPlane
     if (p.state !== 'Waiting') return false;
     const g = gates.find(gateAvailable);
@@ -236,7 +271,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     g.reserved = p.id;
     const slot = p.slot, r = routeSlotToGate(LO, slot.d, g.d);
     p.gate = g; slot.plane = null; p.slot = null;
-    p.state = 'MovingToGate'; p.timeout = P.moveTimeout; p.aligning = null;
+    p.state = 'MovingToGate'; p.timeout = P.moveTimeout; p.aligning = null; p.leg = 'slotToGate'; p.prio = ++prioSeq; p.waited = 0;
     if (!moveAlong(p, r ? r.pts : [g.d.pos], spd('slotToGate'), { boostFrom: r ? r.boostFrom : -1, mult: P.serviceBoost, reverseUntil: r ? r.firstLeg : -1, turnSpeed: P.planeTurnSpeed, onArrive: () => arriveGate(p) })) {
       g.reserved = 0; returnToPool(p); return false;
     }
@@ -250,7 +285,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     if (amount > 0) { S.cash += amount; S.earned += amount; ledger.rewards += amount; }
     ledger.collected++;
     emit('cash_collect', { gate: g.i, plane: p.id, amount, cash: S.cash, pos: v3(g.d.pos) });
-    p.state = 'Leaving'; p.timeout = P.moveTimeout;
+    p.state = 'Leaving'; p.timeout = P.moveTimeout; p.leg = 'gateToExit'; p.prio = ++prioSeq; p.waited = 0;
     p.gateReleased = true; releasePlane(g, p.id);
     emit('takeoff', { plane: p.id, gate: g.i });
     const r = routeGateToExit(LO, g.d);
@@ -277,7 +312,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
       return;
     }
     const before = p.state;
-    if (p.moving) tickMover(p, dt);
+    if (p.moving) { if (holdForSpacing(p, dt)) { p.curSpeed = 0; p.waited += dt; return; } tickMover(p, dt); }
     if (p.state !== before || p.aligning != null) return;
     p.timeout -= dt; // safety timeout (PAPlaneController.Tick): the leg ends where the plane is
     if (p.timeout > 0) return;

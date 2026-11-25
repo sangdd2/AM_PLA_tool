@@ -184,4 +184,81 @@ test('launch boost: deterministic and validated', () => {
   assert.ok(bad.includes('airport.param.boost') && bad.includes('airport.param.positive'));
 });
 
+// ---- spawn cadence (PAPlaneManager.HasPlaneOnSpawnRoad) and following distance (params.planeSpacing)
+const OPEN = { gateUnlockedByDefault: [true, true, true, true], slotUnlockedByDefault: [true, true, true, true] };
+const openLevel = (params) => { const L = defaultAirportLevel(); Object.assign(L.params, OPEN, params); return L; };
+function spawnGaps(params, { secs = 60, seed = 1, taps = true } = {}) { // tap-everything player, spawn times
+  const sim = createSim(openLevel(params), { seed }), at = [];
+  for (let i = 0; i < T(secs); i++) {
+    if (taps && i % 25 === 0) for (const p of sim.snapshot().planes) if (p.state === 'Waiting' || p.state === 'ReadyToLeave') sim.cmd.tapPlane(p.id);
+    sim.step();
+    for (const e of sim.drainEvents()) if (e.type === 'plane_spawn') at.push(e.t);
+  }
+  const g = at.slice(1).map((t, i) => t - at[i]);
+  return { n: at.length, max: Math.max(...g), mean: g.reduce((a, b) => a + b, 0) / g.length };
+}
+test('spawn cadence: Unity blocks a spawn while any plane is Entering; spawnClearDistance lifts it; maxActivePlanes 8 reaches the sim', () => {
+  const unity = spawnGaps({ planeSpawnInterval: 1.5, maxActivePlanes: 8 }), fast = spawnGaps({ planeSpawnInterval: 1.5, maxActivePlanes: 8, spawnClearDistance: 60 });
+  assert.ok(unity.mean > 3.5, `Unity cadence is the entry trip time, not 1.5 s (mean ${unity.mean})`);
+  // remaining long gaps = all 8 pool planes busy (Leaving planes still count as active, as in Unity), not a timer problem
+  assert.ok(fast.mean < unity.mean * 0.8 && fast.n > unity.n * 1.3, `spawnClearDistance 60: mean ${fast.mean.toFixed(2)} max ${fast.max.toFixed(2)}`);
+  const lone = spawnGaps({ planeSpawnInterval: 1.5, maxActivePlanes: 8, spawnClearDistance: 60 }, { taps: false, secs: 12 });
+  assert.ok(lone.max < 2.6, `free slots + no taps: planes every ~1.5 s (max ${lone.max})`);
+  console.log(`   spawn gaps over 60 s (interval 1.5, max 8): Unity mean ${unity.mean.toFixed(2)} max ${unity.max.toFixed(2)} (${unity.n} planes); spawnClearDistance 60 mean ${fast.mean.toFixed(2)} max ${fast.max.toFixed(2)} (${fast.n} planes)`);
+  const peak = (m) => { const sim = createSim(openLevel({ maxActivePlanes: m, spawnClearDistance: 60, planeSpawnInterval: 0.5 }), { seed: 1 }); let mx = 0; for (let i = 0; i < T(40); i++) { sim.step(); mx = Math.max(mx, sim.snapshot().planes.length); } return mx; };
+  assert.ok(peak(8) > 4 && peak(4) === 4, `max 8 -> ${peak(8)} planes, max 4 -> ${peak(4)}`);
+  const bad = validateAirportLevel({ ...L0, params: { ...L0.params, maxActivePlanes: 8, planeSpacing: -1, spawnClearDistance: -1 } }).map((x) => x.id);
+  assert.deepEqual(validateAirportLevel({ ...L0, params: { ...L0.params, maxActivePlanes: 8 } }), []);
+  assert.equal(bad.length, 2);
+});
+// wave: park n planes, tap them all in the same step, collect them all in the same step. Pair metric on slot->gate (MovingToGate) and
+// gate->exit (Leaving), 3D centre distance: `all` = every pair, `inline` = both moving the same way with one behind the other (what clips on the trunks).
+function wave(params, n, seed = 1) {
+  const sim = createSim(openLevel({ planeSpawnInterval: 0.3, spawnClearDistance: 60, ...params }), { seed });
+  const prev = {}, m = { MovingToGate: { all: 1e9, inline: 1e9 }, Leaving: { all: 1e9, inline: 1e9 } };
+  let ids = [], done = null, collected = null, timeouts = 0;
+  const watch = () => {
+    const ps = sim.snapshot().planes.filter((p) => ids.includes(p.id) && m[p.state]);
+    const v = {}; for (const p of ps) v[p.id] = prev[p.id] ? [p.pos[0] - prev[p.id][0], p.pos[2] - prev[p.id][1]] : null;
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      const a = ps[i], b = ps[j]; if (a.state !== b.state) continue;
+      const o = [b.pos[0] - a.pos[0], b.pos[2] - a.pos[2]], d = Math.hypot(...o, b.pos[1] - a.pos[1]), r = m[a.state];
+      r.all = Math.min(r.all, d);
+      const va = v[a.id], vb = v[b.id], la = va && Math.hypot(...va), lb = vb && Math.hypot(...vb);
+      if (la > 1e-6 && lb > 1e-6 && (va[0] * vb[0] + va[1] * vb[1]) / (la * lb) > 0.5 && Math.abs(o[0] * va[0] + o[1] * va[1]) / (Math.hypot(...o) * la) > 0.7) r.inline = Math.min(r.inline, d);
+    }
+    for (const p of sim.snapshot().planes) prev[p.id] = [p.pos[0], p.pos[2]];
+  };
+  for (let g = 0; g < 3000 && sim.snapshot().planes.filter((p) => p.state === 'Waiting').length < n; g++) sim.step();
+  ids = sim.snapshot().planes.filter((p) => p.state === 'Waiting').slice(0, n).map((p) => p.id);
+  sim.drainEvents();
+  const t0 = sim.t; for (const id of ids) assert.ok(sim.cmd.tapPlane(id));
+  for (let g = 0; g < 6000 && done == null; g++) {
+    sim.step(); watch(); timeouts += sim.drainEvents().filter((e) => e.type === 'plane_timeout').length;
+    const mine = sim.snapshot().planes.filter((p) => ids.includes(p.id));
+    if (collected == null && mine.length === n && mine.every((p) => p.state === 'ReadyToLeave')) { for (const p of mine) sim.cmd.tapPlane(p.id); collected = sim.t; }
+    else if (collected != null && sim.t > collected + 0.1 && !mine.some((p) => p.state === 'Leaving')) done = sim.t - t0;
+  }
+  return { done, timeouts, toGate: m.MovingToGate, leaving: m.Leaving };
+}
+test('plane spacing: simultaneous taps clip without it, keep the following distance with it, nobody deadlocks', () => {
+  const sp = L0.params.planeSpacing;
+  assert.ok(sp >= 12 && sp <= 20, 'default spacing ~ plane length (14.4 m)');
+  for (const n of [3, 4]) {
+    const off = wave({ planeSpacing: 0 }, n), on = wave({}, n);
+    assert.ok(off.done && on.done && !on.timeouts, `all ${n} planes finish (no timeout)`);
+    assert.ok(off.leaving.all < 14.4 && off.toGate.inline < sp, `before: planes clip (leaving ${off.leaving.all.toFixed(1)} m, slot->gate in line ${off.toGate.inline.toFixed(1)} m)`);
+    assert.ok(on.toGate.inline >= sp - 0.5 && on.leaving.inline >= sp - 0.5, `after: in-line gaps ${on.toGate.inline.toFixed(1)} / ${on.leaving.inline.toFixed(1)} >= ${sp}`);
+    assert.ok(on.leaving.all > off.leaving.all + 5 && on.done < off.done + 6, 'closest approach grows, run time grows < 6 s');
+    console.log(`   ${n} planes, same-instant taps: min dist all-pairs leaving ${off.leaving.all.toFixed(1)} -> ${on.leaving.all.toFixed(1)} m; in-line slot->gate ${off.toGate.inline.toFixed(1)} -> ${on.toGate.inline.toFixed(1)}, gate->exit ${off.leaving.inline.toFixed(1)} -> ${on.leaving.inline.toFixed(1)}; run ${off.done.toFixed(2)} -> ${on.done.toFixed(2)} s`);
+  }
+});
+test('plane spacing: deterministic, bot run stays valid and finishes', () => {
+  const a = runBot(L0).digests, b = runBot(L0).digests;
+  assert.deepEqual(a, b);
+  const r = runBot(openLevel({ planeSpacing: 14, startingCash: 0 }), { secs: 120 });
+  assert.ok(r.sim.audit().collected >= 5 && !r.events.some((e) => e.type === 'plane_timeout'));
+  assert.equal(runBot(L0).sim.result.reason, 'Completed');
+});
+
 console.log(`airport_sim_test: ${pass} passed`);

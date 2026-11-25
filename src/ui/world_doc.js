@@ -143,7 +143,7 @@ export function createWorldDoc({ root: host, doc: d, assets, boost = 1.5, minHit
       for (const r of rec.roots) place(r, 0, 0, k, t, it.scope || {}, states.includes(r.st), vis);
       rec.box.style.transform = `translate(${it.x.toFixed(1)}px,${it.y.toFixed(1)}px)`;
       rec.box.classList.toggle('wd-guided', !!it.guided);
-      rec.box.style.zIndex = it.guided ? '3' : it.btn ? '2' : '1';
+      rec.box.style.zIndex = String((it.z || 0) + (it.guided ? 3 : it.btn ? 2 : 1)); // it.z = slot stack base (planes), unlock pins 0
       // union of the visible roots = the bubble; tap area: that box grown to >= minHit px, centred on it
       if (vis.length) {
         const x0 = Math.min(...vis.map((v) => v.x - v.w / 2)), x1 = Math.max(...vis.map((v) => v.x + v.w / 2));

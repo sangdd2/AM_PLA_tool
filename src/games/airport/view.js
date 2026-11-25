@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
 import { createWorldDoc } from '../../ui/world_doc.js';
+import { slotStackZ } from '../../ui/truck_pin.js';
 import { dragPanDelta, dragYaw, clampRotatedPan } from '../../shared/camera_drag.js';
 import { uiScale } from '../../ui/scaler.js';
 import { getGameplay } from '../../shared/gameplay.js';
@@ -87,7 +88,7 @@ export function uiSnapshot(s) {
   }
   return {
     t: s.t, phase: s.intro ? 'intro' : s.phase, cash: s.cash,
-    trucks: (s.planes || []).map((p) => ({ id: String(p.id), state: p.emoji ? 'emoji' : p.state === 'Servicing' ? 'servicing' : 'moving', pos: p.pos,
+    trucks: (s.planes || []).map((p) => ({ id: String(p.id), slot: p.slot, gate: p.gate, state: p.emoji ? 'emoji' : p.state === 'Servicing' ? 'servicing' : 'moving', pos: p.pos,
       button: { mode: p.state === 'Servicing' && p.progress != null ? 'processFill' : p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress,
         anchor: [p.pos[0], p.pos[1] + 6, p.pos[2]] } })), // pin tip 6 m above the plane (Unity world)
     buttons,
@@ -291,7 +292,7 @@ export function createAirportView(level, ctx) {
         const st = planeBubble(p);
         if (st === 'hidden') continue;
         const s = screenOf(p.pos, 0);
-        items.push({ key: 'plane:' + (p.seq ?? p.id), template: 'plane', ...s, state: st, btn: p.tappable ? `truck.${p.id}` : null,
+        items.push({ key: 'plane:' + (p.seq ?? p.id), template: 'plane', ...s, z: slotStackZ(p), state: st, btn: p.tappable ? `truck.${p.id}` : null,
           guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), scope: { reward: level.params?.rewardPerPlane ?? 600, progress: p.progress ?? 0 } });
       }
       const ub = uiSnapshot(snap).buttons;

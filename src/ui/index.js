@@ -1134,7 +1134,7 @@ export function createUI(opts = {}) {
       const truck = (snap.trucks || []).find((t) => t.id === b.id);
       // PINFIX: designer settings of this truck's pin (level trucks.pin, per model): offset (m), size, layer
       const pin = pinSettings ? pinSettings(b, truck) : null;
-      updateTruckPinElement(e, b, { S, fmt, money$, textFont, guided, tapId, spec, pin });
+      updateTruckPinElement(e, b, { S, fmt, money$, textFont, guided, tapId, spec, pin, truck });
       const sc = buttonK(e) * (pin ? pin.scale : 1);
       let pt = truckPoint ? toStage(truckPoint(b, truck)) : null;
       if (!pt && project && worldAnchor) { const wp = worldAnchor(tapId); pt = wp ? toStage(project(wp)) : null; }
@@ -1196,7 +1196,7 @@ export function createUI(opts = {}) {
       else { e.w.dataset.btn = id; e.w.removeAttribute('aria-disabled'); }
       const spec = styleEl(e, look);
       // styleEl is cached per state: restore its own z (spec.z / CSS 20) whenever the rule no longer applies
-      e.w.style.zIndex = look === 'poor' && unlockBelowTruck && unlockBelowTruck() ? '-1' : Number.isInteger(spec.z) ? String(spec.z) : '';
+      e.w.style.zIndex = look !== 'guided' && unlockBelowTruck && unlockBelowTruck() ? '-1' : Number.isInteger(spec.z) ? String(spec.z) : '';
       const cost = b ? b.cost : 0;
       const coin = (spec.parts && spec.parts.coin) || spec.subIcon;
       const coinOk = coin && coin.image && coin.visible !== false && imageUrl(coin.image);

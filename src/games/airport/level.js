@@ -36,6 +36,8 @@ export const DEFAULT_PARAMS = {
   outroMove: 1,                     // Map4.unity PAOutroCamera moveDuration
   outroHold: 1,                     // PAOutroCamera holdDuration
   timeLimit: 0,                     // s; 0 = off. Unity has PAEndReason.Timeout but nothing raises it (studio-only knob)
+  spawnClearDistance: 0,            // studio: 0 = Unity (HasPlaneOnSpawnRoad: any Entering/bypass/emoji plane blocks the next spawn); > 0 = only those within this many m of the SpawnPoint block
+  planeSpacing: 14,                 // studio: min following distance (m) between moving planes on slot->gate / gate->exit legs (0 = off, Unity has none); plane_01 is 14.4 m long
   poolSize: 4,                      // Map4.unity PAPlaneManager initialPoolSize (pool max 8, PAPlaneManager.cs:10)
 };
 
@@ -160,6 +162,8 @@ export const AIRPORT_GROUPS = [
 ];
 export const AIRPORT_FIELDS = [
   F('params.planeSpawnInterval', 'planes', 's', 0.1, 30, 0.1, 'Máy bay mới mỗi', 'New plane every'),
+  F('params.spawnClearDistance', 'planes', 'm', 0, 300, 5, 'Khoảng trống quanh Spawn mới cho phép spawn (0 = như Unity)', 'Spawn clear distance (0 = Unity: wait until the previous plane parked)'),
+  F('params.planeSpacing', 'planes', 'm', 0, 60, 1, 'Khoảng cách giữ giữa các máy bay (0 = tắt)', 'Plane following distance (0 = off)'),
   F('params.maxActivePlanes', 'planes', 'máy bay', 1, 8, 1, 'Số máy bay tối đa', 'Max active planes'),
   F('params.planeMoveSpeed', 'planes', 'm/s', 1, 120, 1, 'Tốc độ máy bay', 'Plane speed'),
   F('params.entryBoostMul', 'planes', 'x', 1, 8, 0.1, 'Tăng tốc lúc vào bãi đỗ (từ Spawn)', 'Spawn-to-parking launch boost'),
