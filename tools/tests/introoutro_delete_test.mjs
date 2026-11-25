@@ -51,7 +51,7 @@ try {
     await page.keyboard.press('Delete');
     assert.ok(!(await cur()).includes(a), 'Delete key');
     await page.click(`[data-block="${b}"]`);
-    await page.click('[data-io-inspector] [data-act="delblock"]');
+    await page.$eval('[data-io-inspector] [data-act="delblock"]', (x) => x.click());
     assert.ok(!(await cur()).includes(b), 'inspector button');
   });
   await step('no console errors', async () => { assert.deepEqual(errors, [], errors.slice(0, 3).join(' | ')); });

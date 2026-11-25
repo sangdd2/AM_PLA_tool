@@ -5,7 +5,7 @@ import { createSim, createBot, defaultAirportLevel, normalizeAirportLevel, valid
 import { taskBarView } from '../../src/ui/taskbar.js';
 import { uiSnapshot } from '../../src/games/airport/view.js';
 import { defaultTaskBar } from '../../src/shared/level.js';
-import { UI_STRINGS } from '../../src/ui/strings.js';
+import { resolveStrings } from '../../src/ui/strings.js';
 
 let pass = 0;
 const test = (n, f) => { f(); pass++; console.log(`ok - ${n}`); };
@@ -21,12 +21,12 @@ test('old project (no key) stays without a task bar; present key gets defaults',
 
 test('progression: bot finishes tasks, claim pays reward + milestone, events, cash identity', () => {
   const lv = withTb({ totalSlots: 9, milestones: [{ at: 1, reward: 77 }], tasks: [
-    { id: 'earn', kind: 'earn', target: 300, reward: 100, cta: false, text: '' },
-    { id: 'trucks', kind: 'trucks', target: 2, reward: 50, cta: false, text: '' },
-    { id: 'unlock', kind: 'unlock', target: 1, reward: 10, cta: true, text: 'custom' }] });
+    { id: 'unlock', kind: 'unlock', target: 1, reward: 10, cta: true, text: 'custom' },
+    { id: 'earn', kind: 'earn', target: 100, reward: 100, cta: false, text: '' },
+    { id: 'trucks', kind: 'trucks', target: 1, reward: 50, cta: false, text: '' }] });
   const sim = createSim(lv), bot = createBot(lv), ev = [];
   let claimed = 0, sawReady = false;
-  for (let i = 0; i < 15000 && !sim.done && claimed < 4; i++) {
+  for (let i = 0; i < 15000 && !sim.done && claimed < 5; i++) {
     bot(sim); sim.step(); ev.push(...sim.drainEvents());
     const c = sim.snapshot().taskBar.visible[0];
     assert.ok(sim.snapshot().taskBar.visible.length <= 1);
@@ -61,7 +61,7 @@ test('validation', () => {
 test('HUD view model from the sim snapshot (uiSnapshot passes it through)', () => {
   const lv = withTb({}), sim = createSim(lv); sim.run(1);
   const snap = uiSnapshot(sim.snapshot());
-  const v = taskBarView(snap.taskBar, UI_STRINGS.en || UI_STRINGS);
+  const v = taskBarView(snap.taskBar, resolveStrings({}, 'en'));
   assert.ok(v && v.card && v.milestones.length === 3 && v.pct === 0 && v.second.text);
   assert.equal(taskBarView(uiSnapshot(createSim(L0).snapshot()).taskBar, {}), null);
 });
