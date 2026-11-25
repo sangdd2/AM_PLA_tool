@@ -31,7 +31,7 @@ import { UI_FONT } from '../ui/fonts.js';
 import { builtinUIAssets } from '../ui/assets.js';
 import { createUI, checksFromMeasure } from '../ui/index.js';
 import * as THREE from 'three';
-import { gameplayCamera, applyCamera, uiSnapshot } from '../games/airport/view.js'; // SHELL: the airport view's camera + HUD snapshot
+import { airportCamera, uiSnapshot } from '../games/airport/view.js'; // SHELL: the airport view's camera + HUD snapshot
 import { isPinId, pinOverlapText } from '../ui/checks.js'; // PINFIX: ui.pin_overlap text
 import { checkIntroOutro } from '../runtime/sequence_check.js'; // INTROOUTRO (docs/INTROOUTRO.md §6): io.* codes
 import { editorChecks } from './preflight_editor.js'; // EDITOR: store links, tutorial steps, end card, airport intro/outro
@@ -63,14 +63,13 @@ function issue(severity, code, message_vi, message_en, ref = null, fix) {
   return { severity, code, message_vi, message_en, message: message_en, ref, ...(fix ? { fix } : {}) };
 }
 
-// ---- camera framing (SHELL, ThoMoc): the airport view's perspective camera (src/games/airport/view.js gameplayCamera) ----
+// ---- camera framing (SHELL, ThoMoc): the airport view's orthographic camera (src/games/airport/view.js gameplayCamera) ----
 const DIM = { portrait: [390, 844], landscape: [844, 390] };
 
 /** Projector for one orientation: Unity world pos -> {nx, ny} in [-1, 1] (inside), px(p) -> {x, y, behind}. */
 export function layoutProjector(level, orientation, { width, height } = {}, env = null) {
   const [W, H] = [width || DIM[orientation][0], height || DIM[orientation][1]];
-  const camera = new THREE.PerspectiveCamera(15, W / H, 0.3, 4000);
-  applyCamera(camera, gameplayCamera(level, env));
+  const camera = airportCamera(level, W / H, orientation);
   camera.updateMatrixWorld(true);
   const at = (p) => { const v = new THREE.Vector3(p[0], p[1] || 0, -p[2]).project(camera); return { nx: v.x, ny: v.y, behind: v.z > 1 }; };
   const px = (p) => { const q = at(p); return { x: (q.nx + 1) / 2 * W, y: (1 - q.ny) / 2 * H, behind: q.behind }; };

@@ -39,6 +39,8 @@ const JOBS = [
   { id: 'm4_pack', src: '_Game/Art/Mesh/Assets_pack.fbx', cat: 'props', note: 'Slot lock rubble, building props, worker hand equipment' },
   { id: 'm4_slot', src: '_Game/Art/Mesh/Asset_Slot.fbx', cat: 'gameplay', note: 'Parking slot / gas slot pad (Asset_Slot)' },
   { id: 'plane_01', src: 'Art/3d/Plane_01.fbx', cat: 'gameplay', note: 'Plane (Bot_1.prefab = PAPlaneManager.planePrefabs[0]); nodes plane_01 + fan' },
+  { id: 'plane_02', src: 'Art/3d/Plane_02.fbx', cat: 'gameplay', note: 'Bot_2 plane model; body and propeller' },
+  { id: 'plane_05', src: 'Art/3d/Plane_05.fbx', cat: 'gameplay', note: 'Bot_3 plane model' },
   { id: 'worker', src: '_Game/Animations/MC_Worker/MC_Worker.fbx', cat: 'character', note: 'Fuel attendant (Worker.prefab, skinned); clips baked by worker_clips.mjs' },
   { id: 'scissor_up', src: '_Game/Animations/MC_Worker/Scissor_Up.fbx', cat: 'gameplay', note: 'Scissor lift / fuel truck at the gas slots' },
   { id: 'flag_fish', src: '_Game/Animations/FlagFish/FlagFishWind.fbx', cat: 'decor', note: 'Fish wind-sock flag' },

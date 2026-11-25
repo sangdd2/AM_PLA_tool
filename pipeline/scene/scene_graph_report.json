@@ -210,10 +210,10 @@
   ]
  },
  "stats": {
-  "nodes": 1412,
+  "nodes": 1385,
   "renderers": 1041,
   "visibleRenderers": 817,
-  "rendererNodes": 1088,
+  "rendererNodes": 1065,
   "rendererExceptions": 26,
   "meshMatrices": 145,
   "meshMatrixMaxRotDeg": 12.53199,
@@ -253,11 +253,11 @@
    "Assets/Map3/Building_M3.fbx: artifact",
    "Assets/_Game/Animations/FlagFish/FlagFishWind.fbx: artifact"
   ],
-  "sprites": 73,
-  "visibleSprites": 67,
+  "sprites": 50,
+  "visibleSprites": 43,
   "layers": {
-   "gameplay": 336,
-   "props": 912,
+   "gameplay": 328,
+   "props": 893,
    "ground": 70,
    "trees": 56,
    "road": 3,

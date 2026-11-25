@@ -336,5 +336,31 @@
   "height": 29,
   "bytes": 390,
   "alpha": true
+ },
+ {
+  "unity": "Assets/Art/Texture/T_Plane_02.tga",
+  "file": "data/textures/t_plane_02.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 34752,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/Art/Texture/T_Plane_05.tga",
+  "file": "data/textures/t_plane_05.webp",
+  "srcBytes": 12582930,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 41124,
+  "alpha": true
  }
 ]

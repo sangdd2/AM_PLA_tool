@@ -30,7 +30,9 @@ function gameplayFocus(cam) {
   const [px, py, pz] = cam.pos;
   const a = (cam.rot?.[0] || 0) * Math.PI / 180;
   if (Math.sin(a) <= 1e-6) return [px, pz];
-  return [px, +(pz + Math.cos(a) * (py / Math.sin(a))).toFixed(3)];
+  const distance = py / Math.tan(a);
+  const yaw = (cam.rot?.[1] || 0) * Math.PI / 180;
+  return [+(px + Math.sin(yaw) * distance).toFixed(3), +(pz + Math.cos(yaw) * distance).toFixed(3)];
 }
 
 // defaultLayouts(level) -> {portrait, landscape}, each {orthoSize, focus:[x,z], hud:{id:{anchor,offset,scale,visible}}}

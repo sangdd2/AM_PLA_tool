@@ -338,12 +338,12 @@ export function CameraPanel() {
   const pose = M.sel && M.sel.kind === 'camera' ? M.sel.id : (M.ui.scCamPose || 'gameplay');
   // OUTROLOGIC: the outro anchor is the resolved one (parking lot by default; an edit makes it 'custom')
   const outro = pose === 'outro' ? outroAnchor(lv) : null;
-  const p = pose === 'intro' ? cam.intro?.startPoint : pose === 'outro' ? outro.point : cam.gameplay?.pos;
+  const p = pose === 'intro' ? (cam.intro?.startPoint || lv.layout?.camera?.start?.pos) : pose === 'outro' ? outro.point : cam.gameplay?.pos;
   const rot = cam.gameplay?.rot || [40, 0, 0];
   const v = vp();
   const looking = v && v.view === 'cam';
   const orthoPath = pose === 'gameplay' ? `view.layouts.${o}.orthoSize` : `view.camera.${pose}.orthographicSize`;
-  const ortho = pose === 'gameplay' ? lay.orthoSize : pose === 'outro' ? outro.orthographicSize : cam[pose]?.orthographicSize;
+  const ortho = pose === 'gameplay' ? lay.orthoSize : pose === 'outro' ? outro.orthographicSize : cam.intro?.orthographicSize ?? (lay.orthoSize * Math.tan((lv.layout?.camera?.intro?.introFOV || 11) * Math.PI / 360) / Math.tan((cam.gameplay?.fov || 40) * Math.PI / 360));
   const setOutro = (label, patch) => M.commit(ts('scene.camera'), (l) => {
     const a = outroAnchor(l), o2 = l.view.camera.outro || {};
     l.view.camera.outro = { ...o2, anchorKind: 'custom', point: a.point.slice(), rot: a.rot.slice(), orthographicSize: a.orthographicSize, moveDuration: a.moveDuration, holdDuration: a.holdDuration, ease: a.ease, ...patch };
@@ -375,8 +375,8 @@ export function CameraPanel() {
       {Number.isFinite(ortho) && (
         <label class="fx" data-field="ortho">
           <span class="fx-l">{ts('c.ortho')}{pose === 'gameplay' ? ` (${o === 'landscape' ? ts('view.landscape') : ts('view.portrait')})` : ''}</span>
-          <input type="range" min="5" max="150" step="0.5" value={ortho} onInput={(e) => setOrtho(Number(e.currentTarget.value))} data-scene="ortho" />
-          <output>{ortho}</output>
+          <input type="range" min="5" max="250" step="0.5" value={ortho} onInput={(e) => setOrtho(Number(e.currentTarget.value))} data-scene="ortho" />
+          <output>{+ortho.toFixed(2)}</output>
         </label>
       )}
       <div class="row">

@@ -39,6 +39,9 @@ export function createTruckPinElement({ doc, id, truckId }) {
   e.pin = mk(doc, 'div', 'lcui-tpin', anim);
   e.ic = mk(doc, 'img', 'lcui-ic', e.pin);
   e.ic.alt = ''; e.ic.draggable = false;
+  e.fillClip = mk(doc, 'span', 'lcui-fillclip', e.pin);
+  e.fillImg = mk(doc, 'img', '', e.fillClip);
+  e.fillImg.alt = ''; e.fillImg.draggable = false;
   e.badge = mk(doc, 'span', 'lcui-tbadge', e.pin);
   e.amt = mk(doc, 'span', 'lcui-tamt lcui-tx', e.pin);
   e.ring = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -50,7 +53,7 @@ export function createTruckPinElement({ doc, id, truckId }) {
   e.emo = mk(doc, 'img', 'lcui-temo', e.pin); // EmojiAngry: shown only in the 'emoji' mode (Unity noSlotEmojiSprite)
   e.emo.alt = ''; e.emo.draggable = false; e.emo.style.display = 'none';
   e.body = e.pin; // the pin is the element's box (bg image, size)
-  e.parts = { icon: e.ic, badge: e.badge, label: e.lbl, amount: e.amt, ring: e.ring, emojiAngry: e.emo };
+  e.parts = { icon: e.ic, badge: e.badge, label: e.lbl, amount: e.amt, ring: e.ring, processFill: e.fillImg, emojiAngry: e.emo };
   for (const [k, n] of Object.entries(e.parts)) if (n) n.dataset.part = k;
   return e;
 }
@@ -119,6 +122,10 @@ export function updateTruckPinElement(e, b, ctx) {
   if (e.amt.textContent !== amt) { e.amt.textContent = amt; textFont(e.amt, amt, ap.font); }
   e.amt.style.display = amt && ap.visible !== false ? '' : 'none';
   e.sig += '|' + amt;
+  if (b.mode === 'processFill') {
+    const pct = 100 * Math.min(1, Math.max(0, b.progress ?? 0));
+    e.fillClip.style.setProperty('--progress', pct.toFixed(2) + '%');
+  }
   if (e.ringOn) {
     const pct = b.required > 0 ? 100 * Math.min(1, Math.max(0, (b.cargo ?? 0) / b.required)) : b.mode === 'collect' ? 100 : 0;
     e.ring.lastChild.setAttribute('stroke-dasharray', `${pct.toFixed(1)} 100`);

@@ -12,7 +12,7 @@ import { findRoute, routeIndex } from '../ops.js';
 import { sceneModel, selNodes, nodeName } from './graph.js';
 import { ctx, addAsset, fixRoute, fixAll, clearWarnings } from './edit.js';
 import { ts } from './i18n.js';
-import { gameplayCamera, applyCamera } from '../../games/airport/view.js'; // SHELL: game camera preview = Preview
+import { airportCamera } from '../../games/airport/view.js'; // SHELL: game camera preview = Preview
 import './scene.css';
 
 export function ViewportPane({ active }) {
@@ -67,9 +67,7 @@ function drawGamePreview(cv) {
   const r = v.renderer, W = v.w || 1, H = v.h || 1;
   const pr = r.getPixelRatio();
   const w = Math.max(1, Math.min(cv.clientWidth, W)), h = Math.max(1, Math.min(cv.clientHeight, H));
-  const cam = new THREE.PerspectiveCamera(15, w / h, 0.3, 4000); // SHELL: the airport Preview's camera (src/games/airport/view.js)
-  applyCamera(cam, gameplayCamera(M.level, v.env));
-  cam.aspect = w / h; cam.updateProjectionMatrix();
+  const cam = airportCamera(M.level, w / h, M.orientation);
   cam.layers.mask = v.persp.layers.mask; cam.updateMatrixWorld();
   r.setScissorTest(true); r.setViewport(0, 0, w, h); r.setScissor(0, 0, w, h);
   r.render(v.scene, cam);

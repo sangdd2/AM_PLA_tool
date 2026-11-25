@@ -187,7 +187,7 @@ export function setCameraPose(pose, { pos, rot }, label = 'scene.camera') {
         l.view.layouts[o].focus = [r4(f[0] + after[0] - before[0]), r4(f[1] + after[2] - before[2])];
       }
       if (c.intro && Array.isArray(c.intro.gameplayPoint) && pos) c.intro.gameplayPoint = g.pos.slice();
-    } else if (pose === 'intro' && pos) c.intro.startPoint = pos.map(r4);
+    } else if (pose === 'intro' && pos) c.intro = { ...c.intro, startPoint: pos.map(r4) };
     else if (pose === 'outro' && pos) { // OUTROLOGIC: an edited outro anchor is 'custom' (stored fields win over the parking default)
       const a = outroAnchor(l), o = c.outro || {};
       c.outro = { ...o, anchorKind: 'custom', point: pos.map(r4), rot: Array.isArray(o.rot) ? o.rot : a.rot.slice(), orthographicSize: o.orthographicSize > 0 ? o.orthographicSize : a.orthographicSize, moveDuration: o.moveDuration ?? a.moveDuration, ease: o.ease ?? a.ease };

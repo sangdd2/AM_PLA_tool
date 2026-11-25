@@ -30,6 +30,12 @@ export function parkingBounds(level) {
 export function derivedOutroAnchor(level) {
   const cam = (level && level.view && level.view.camera) || {};
   const gp = cam.gameplay || { pos: [0, 150, -180], rot: [40, 0, 0], orthographicSize: 60 };
+  const shot = level?.layout?.camera?.outro;
+  if (level?.gameplay === 'airport' && isVec3(shot?.point?.pos)) {
+    const half = gp.orthographicSize || 150;
+    return { point: shot.point.pos.slice(), rot: gp.rot.slice(), source: 'gameplay',
+      orthographicSize: round2(half * Math.tan((shot.fov || 15) * Math.PI / 360) / Math.tan((gp.fov || 40) * Math.PI / 360)) };
+  }
   const pitch = (num(gp.rot && gp.rot[0], 40) * Math.PI) / 180;
   const b = parkingBounds(level);
   const focus = b ? [b.cx, b.cz] : [gp.pos[0], -gp.pos[2]];

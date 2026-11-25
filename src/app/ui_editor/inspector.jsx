@@ -44,10 +44,11 @@ export const STATE_INFO = {
 };
 // UIBTN: truck button modes (Unity PATruckController buttonMode)
 export const TRUCK_STATE_INFO = {
-  ready: { vi: 'Đi lấy hàng', en: 'Ready', dvi: 'Xe đang đỗ và có xưởng cưa rảnh: chạm để gửi CHÍNH xe này đi lấy hàng (Unity buttonMode 2).', den: 'Parked and a sawmill is free: tap sends THIS truck (Unity buttonMode 2).' },
-  busy: { vi: 'Bận', en: 'Busy', dvi: 'Xe đang đỗ nhưng mọi xưởng cưa đều bận: nút xám, không bấm được (Unity buttonMode 1).', den: 'Parked but every sawmill is busy: grey, not tappable (Unity buttonMode 1).' },
-  collect: { vi: 'Thu tiền', en: 'Collect', dvi: 'Xe đã chất đủ hàng ở xưởng: chạm để thu tiền thưởng của xe này (Unity buttonMode 3).', den: "Loaded at the sawmill: tap collects this truck's reward (Unity buttonMode 3)." },
-  emoji: { vi: 'Emoji giận', en: 'Angry emoji', dvi: 'Hết chỗ đỗ: xe chạy vòng qua và hiện emoji giận ở điểm rẽ (Unity ShowingEmoji). Không bấm được.', den: 'No free slot: the truck drives past and shows the angry emoji at the branch (Unity ShowingEmoji). Not tappable.' },
+  ready: { vi: 'Sẵn sàng', en: 'Ready', dvi: 'Chạm máy bay đang đỗ để đưa vào cổng trống.', den: 'Tap the parked plane to send it to an available gate.' },
+  busy: { vi: 'Bận', en: 'Busy', dvi: 'Máy bay đang chờ cổng trống.', den: 'The plane is waiting for a gate to become available.' },
+  collect: { vi: 'Thu tiền', en: 'Collect', dvi: 'Chạm để thu tiền khi máy bay sẵn sàng rời cổng.', den: 'Tap to collect the reward when the plane is ready to leave.' },
+  emoji: { vi: 'Emoji giận', en: 'Angry emoji', dvi: 'Hết chỗ đỗ: xe chạy vòng qua và hiện emoji giận ở điểm rẽ (Unity ShowingEmoji). Không bấm được.', den: 'The plane shows an angry emoji when all parking slots are occupied.' },
+  processFill: { vi: 'ProcessFill', en: 'ProcessFill', dvi: 'Hiển thị tiến độ khi đang đổ xăng.', den: 'Shows refuelling progress at the gate.' },
   loading: { vi: 'Đang nạp', en: 'Loading', dvi: 'Xe đang được chất hàng: Unity không có nút; vòng tiến độ tùy chọn (mặc định ẩn).', den: 'Being loaded: Unity shows no button; optional progress ring (hidden by default).' },
 };
 
@@ -134,21 +135,13 @@ const endOffsetFields = textPartFields.filter((f) => f.k.startsWith('offset.')).
 const NO_TEXT = new Set(['hand', 'endcard.logo', 'endcard.icon', 'endcard.background', 'endcard.panel', 'endcard.cash', 'hud.money', 'hud.wait', 'button.unlock', 'button.dispatch', 'button.truck', 'popup.reward', 'hud.taskbar']);
 // UIBTN: truck button extras (the label pill box, world size, guided ring)
 const orientScale = [
-  { k: 'scalePortrait', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (màn dọc)', en: 'Scale (portrait)' },
-  { k: 'scaleLandscape', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (màn ngang)', en: 'Scale (landscape)' },
+  { k: 'scalePortrait', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (Màn hình dọc)', en: 'Scale (portrait)' },
+  { k: 'scaleLandscape', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (Màn hình ngang)', en: 'Scale (landscape)' },
 ];
 const truckFields = {
   label: boxFields.filter((f) => f.k !== 'opacity').map((f) => ({ ...f, k: 'labelBox.' + f.k, when: f.when ? (s) => f.when(s.labelBox || {}) : undefined })),
-  world: [
-    { k: 'worldSize', t: 'num', min: 0, max: 20, step: 0.1, u: 'm', vi: 'Cỡ theo thế giới', en: 'World size' },
-    { k: 'minScale', t: 'num', min: 0.5, max: 3, step: 0.05, u: '×', vi: 'Tỉ lệ nhỏ nhất', en: 'Min scale' },
-    { k: 'maxScale', t: 'num', min: 0.5, max: 3, step: 0.05, u: '×', vi: 'Tỉ lệ lớn nhất', en: 'Max scale' },
-    { k: 'scalePortrait', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (màn dọc)', en: 'Scale (portrait)' },
-    { k: 'scaleLandscape', t: 'num', def: 1, min: 0.3, max: 5, step: 0.05, u: '×', vi: 'Scale (màn ngang)', en: 'Scale (landscape)' },
-  ],
   guide: [
     { k: 'guide.ring', t: 'color', vi: 'Màu vòng hướng dẫn', en: 'Guide ring colour' },
-    { k: 'guide.scale', t: 'num', min: 1, max: 1.6, step: 0.01, u: '×', vi: 'Phóng to khi hướng dẫn', en: 'Guided scale' },
   ],
 };
 // Task bar (Unity TaskLayer): the two card forms, the two milestone box forms, each with its own fields
@@ -203,7 +196,7 @@ export function sectionsFor(meta) {
   else if (!['hand', 'endcard.logo', 'endcard.icon', 'endcard.title', 'endcard.cash', 'popup.reward'].includes(c)) out.push({ id: 'box', vi: 'Khung & nền', en: 'Box', fields: boxFields });
   if (c === 'button.truck') out.push({ id: 'tlabel', vi: 'Khung chữ trạng thái', en: 'Label pill', fields: truckFields.label }, { id: 'tguide', vi: 'Khi hướng dẫn', en: 'When guided', fields: truckFields.guide });
   if (c === 'endcard.panel') out.push({ id: 'gap', vi: 'Khoảng cách', en: 'Spacing', fields: [{ k: 'gap', t: 'num', min: 0, max: 60, step: 1, u: 'px', vi: 'Giãn cách', en: 'Gap' }] });
-  out.push({ id: 'layout', vi: 'Bố cục', en: 'Layout', fields: c === 'hand' || c === 'endcard.logo' || c === 'endcard.icon' ? sizeFields.filter((f) => /^size\.\d|sizeUnit/.test(f.k)) : c.startsWith('endcard.') && !['endcard.panel', 'endcard.background'].includes(c) ? endOffsetFields : c.startsWith('endcard.') || c === 'popup.reward' ? [] : c === 'button.truck' ? [...sizeFields.filter((f) => f.k !== 'sizeUnit'), ...truckFields.world] : c === 'button.unlock' || c === 'hud.taskbar' || c === 'hud.money' ? [...sizeFields, ...orientScale] : sizeFields });
+  out.push({ id: 'layout', vi: 'Bố cục', en: 'Layout', fields: c === 'hand' || c === 'endcard.logo' || c === 'endcard.icon' ? sizeFields.filter((f) => /^size\.\d|sizeUnit/.test(f.k)) : c.startsWith('endcard.') && !['endcard.panel', 'endcard.background'].includes(c) ? endOffsetFields : c.startsWith('endcard.') || c === 'popup.reward' ? [] : c === 'button.truck' ? [...sizeFields.filter((f) => f.k !== 'sizeUnit'), ...orientScale] : c === 'button.unlock' || c === 'hud.taskbar' || c === 'hud.money' ? [...sizeFields, ...orientScale] : sizeFields });
   if (c === 'endcard.logo' || c === 'endcard.icon') out.push({ id: 'anim', vi: 'Hiệu ứng', en: 'Animation', fields: animFields(['idle']) });
   else if (!c.startsWith('endcard.') || c === 'endcard.cta' || c === 'endcard.retry') out.push({ id: 'anim', vi: 'Hiệu ứng', en: 'Animation', fields: c === 'popup.reward' || c === 'hand' ? animFields(['enter']) : animFields() });
   return out;
@@ -322,17 +315,18 @@ export function Inspector(p) {
   const isUnlock = meta.comp === 'button.unlock';
   const isTruck = meta.comp === 'button.truck';
   const SINFO = isTruck ? TRUCK_STATE_INFO : STATE_INFO;
-  const SLIST = isTruck ? ['ready', 'busy', 'collect', 'emoji'] : UNLOCK_STATES;
+  const SLIST = isTruck ? ['ready', 'busy', 'processFill', 'collect', 'emoji'] : UNLOCK_STATES;
 
   function field(f) {
     if (f.when && !f.when(target)) return null;
     let rel = f.k.split('.');
-    let v = getIn(target, rel);
+    const sharedScale = (isTruck || isUnlock) && orientScale.includes(f);
+    let v = getIn(sharedScale ? theme.components[meta.comp] : target, rel);
     if (v === undefined && f.def !== undefined) v = f.def;
     // array members (size.0, offset.1): merge patches replace arrays, so the whole array is written / reset
     const idx = /^d+$/.test(rel[rel.length - 1]) ? +rel[rel.length - 1] : -1;
     if (idx >= 0) rel = rel.slice(0, -1);
-    const path = [...base, ...rel];
+    const path = sharedScale ? ['components', meta.comp, ...rel] : [...base, ...rel];
     const over = getIn(overrides, path) !== undefined;
     const set = idx < 0 ? (x) => ops.set(path, x) : (x) => { const a = (getIn(target, rel) || [0, 0]).slice(); while (a.length < 2) a.push(0); a[idx] = x; ops.set(path, a); };
     const reset = () => ops.reset(path);
@@ -389,7 +383,7 @@ export function Inspector(p) {
           <Draft type="number" step="1" value={hud.offset?.[0] ?? 0} onCommit={(e) => p.ops.setHud({ offset: [+e.currentTarget.value, hud.offset?.[1] ?? 0] })} /><i class="ue-unit">px X</i>
           <Draft type="number" step="1" value={hud.offset?.[1] ?? 0} onCommit={(e) => p.ops.setHud({ offset: [hud.offset?.[0] ?? 0, +e.currentTarget.value] })} /><i class="ue-unit">px Y</i>
         </Row>,
-        <Row key="sc" label={L(lang, 'Tỉ lệ', 'Scale')} over={hOver('scale')} onReset={() => p.ops.resetHud(['scale'])} lang={lang}>
+        isUnlock ? null : <Row key="sc" label={L(lang, 'Tỉ lệ', 'Scale')} over={hOver('scale')} onReset={() => p.ops.resetHud(['scale'])} lang={lang}>
           <input type="range" min="0.4" max="2.5" step="0.05" value={hud.scale ?? 1} onInput={(e) => p.ops.setHud({ scale: +e.currentTarget.value })} />
           <Draft type="number" min="0.4" max="2.5" step="0.05" value={hud.scale ?? 1} onCommit={(e) => p.ops.setHud({ scale: +e.currentTarget.value })} /><i class="ue-unit">×</i>
         </Row>,
@@ -400,7 +394,7 @@ export function Inspector(p) {
     }
     rows.push(...fields.map(field));
     if (!meta.part && (isUnlock || isTruck || meta.comp === 'button.dispatch' || !hud)) rows.push(field({ k: 'visible', t: 'toggle', def: true, vi: p.stateEdit ? `Hiện ở trạng thái "${L(lang, SINFO[p.stateEdit]?.vi || p.stateEdit, SINFO[p.stateEdit]?.en || p.stateEdit)}"` : 'Hiện (mọi trạng thái)', en: p.stateEdit ? `Visible in "${p.stateEdit}"` : 'Visible (all states)' }));
-    if (isTruck && !meta.part) rows.unshift(<p key="nt" class="ue-note">{L(lang, 'Mỗi xe tải có nút riêng ngay trên xe (đi theo xe). Cỡ theo thế giới (m) nhân tỉ lệ camera, giữ trong khoảng tỉ lệ nhỏ nhất / lớn nhất; vùng chạm luôn ≥ 44 px.', 'Each truck has its own button right above it (it follows the truck). World size (m) times the camera scale, kept between min / max scale; the touch target stays ≥ 44 px.')}</p>);
+    if (isTruck && !meta.part) rows.unshift(<p key="nt" class="ue-note">{L(lang, 'PlaneButton bám theo từng máy bay. Các thiết bị cùng hướng màn hình dùng chung một tỉ lệ.', 'Each PlaneButton follows its plane. Devices in the same orientation share one scale.')}</p>);
     if (isUnlock && !meta.part) rows.unshift(<p key="n" class="ue-note">{L(lang, 'Trong game nút bám theo công trình; vị trí neo dùng khi không có công trình.', 'In game the button follows its building; the anchor is the fallback.')}</p>);
     return rows;
   };

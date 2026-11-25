@@ -54,16 +54,22 @@ export function airportPreset(level) {
 
 export function createSequence(level, view, opts = {}) {
   const doc = opts.container.ownerDocument;
-  const lang = (level.ui && level.ui.lang) || 'vi';
+  const lang = 'en';
   const preset = airportPreset(level);
   const intro = preset ? prepare(preset, 'intro') : null;
   const handover = intro ? Math.max(0, intro.handover ?? intro.camEnd) : 0;
   const rules = createAdRules(level, { handover });
   const lay = (level.layout && level.layout.camera) || {};
   const G = poseOf(gameplayCamera(level));
+  const introCamera = level.view?.camera?.intro;
+  const outroCamera = level.view?.camera?.outro;
+  const fovForSize = (size, fallback) => size > 0
+    ? 2 * Math.atan(size / view.camera.top * Math.tan(G.fov * Math.PI / 360)) * 180 / Math.PI
+    : fallback;
   const start = lay.start ? poseOf({ ...lay.start, fov: lay.intro?.introFOV ?? lay.start.fov ?? 11 }) : copyPose(G);
+  if (introCamera?.startPoint) start.p.copy(V(introCamera.startPoint));
   const ref = lay.intro && lay.intro.followReference && lay.intro.followReference.pos;
-  const followOff = lay.start && ref ? [lay.start.pos[0] - ref[0], lay.start.pos[2] - ref[2]] : null;
+  const followOff = lay.start && ref ? [start.p.x - ref[0], -start.p.z - ref[2]] : null;
   let outro = null, goalAt = null;
   let shift = 0; // intro time skipped by a 'follow' block cut short (Unity: the followed plane parked)
   let cur = copyPose(G), from = null, blockId = null, followSeq = null, followCut = new Set();
@@ -109,8 +115,12 @@ export function createSequence(level, view, opts = {}) {
       let p = (snap.planes || []).find((q) => q.seq === followSeq);
       if (!p) { p = (snap.planes || []).find((q) => q.state === 'Entering'); if (p) followSeq = p.seq; }
       const base = b.pos ? poseOf({ pos: b.pos, rot: b.rot || lay.start?.rot, fov: b.fov ?? start.fov }) : { ...copyPose(start), fov: +b.fov || start.fov };
+      base.fov = fovForSize(introCamera?.orthographicSize, base.fov);
       if (p && followOff) base.p.set(p.pos[0] + followOff[0], base.p.y, -(p.pos[2] + followOff[1]));
       return base;
+    }
+    if (b.id === 'a_out' && outroCamera?.anchorKind === 'custom') {
+      return poseOf({ pos: outroCamera.point || b.pos, rot: outroCamera.rot || b.rot, fov: fovForSize(outroCamera.orthographicSize, b.fov) });
     }
     if (Array.isArray(b.pos)) return poseOf({ pos: b.pos, rot: b.rot || [0, 0, 0], fov: b.fov ?? G.fov });
     return null; // sawmill-only kinds (ortho shot/point): ignored here
@@ -134,7 +144,9 @@ export function createSequence(level, view, opts = {}) {
   function applyPose(cam, P) {
     if (!cam) return;
     cam.position.copy(P.p); cam.quaternion.copy(P.q);
-    if (Math.abs(cam.fov - P.fov) > 1e-6) { cam.fov = P.fov; cam.updateProjectionMatrix(); }
+    if (Math.abs(cam.fov - P.fov) > 1e-6) { cam.fov = P.fov;
+      cam.zoom = Math.tan(G.fov * Math.PI / 360) / Math.tan(P.fov * Math.PI / 360);
+      cam.updateProjectionMatrix(); }
     cam.updateMatrixWorld();
   }
 
@@ -255,7 +267,7 @@ export function createSequence(level, view, opts = {}) {
     let pose = null;
     if (goalAt !== null && outro) pose = cameraAt(outro, t - goalAt, snap);
     else if (intro && ti < Math.max(handover, intro.camEnd)) pose = cameraAt(intro, ti, snap);
-    else if (blockId !== null || shift) { blockId = null; pose = G; }
+    else if (blockId !== null || instant) { blockId = null; pose = G; }
     if (pose) { cur = pose; applyPose(view.camera, pose); }
     // the end card of a goal waits for the outro's endcard block (sim end = Unity outroMove + outroHold otherwise)
     const ecAt = outro && outro.endcard ? outro.endcard.at : 0;

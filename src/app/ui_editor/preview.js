@@ -27,7 +27,7 @@ export const ELEMENTS = [
   { id: 'unlock.3', comp: 'button.unlock', layout: 'unlock.3', group: 'buttons', vi: 'Nút mở khóa 4', en: 'Unlock 4', strings: ['unlock.free', 'unlock.done'] },
   { id: 'unlock.4', comp: 'button.unlock', layout: 'unlock.4', group: 'buttons', vi: 'Nút mở khóa 5', en: 'Unlock 5', strings: ['unlock.free', 'unlock.done'] },
   // UIBTN: one button above EACH truck (follows it, no layout anchor); the frame shows every truck of the snapshot
-  { id: 'truck', comp: 'button.truck', layout: null, group: 'buttons', vi: 'Nút xe tải', en: 'Truck button', strings: ['truck.ready', 'truck.busy', 'truck.collect', 'truck.amount'] },
+  { id: 'truck', comp: 'button.truck', layout: null, group: 'buttons', vi: 'PlaneButton', en: 'PlaneButton', strings: ['truck.ready', 'truck.busy', 'truck.collect', 'truck.amount'] },
   { id: 'tutorialText', comp: 'tooltip', layout: 'tutorialText', group: 'tutorial', vi: 'Chữ hướng dẫn', en: 'Tutorial text', strings: ['tutorial.unlock', 'tutorial.dispatch', 'tutorial.collect', 'tutorial.wait'] },
   { id: 'hand', comp: 'hand', layout: 'hand', group: 'tutorial', vi: 'Bàn tay', en: 'Hand', strings: [] },
   { id: 'cta', comp: 'cta', layout: 'cta', group: 'cta', vi: 'Nút CTA', en: 'CTA', strings: ['cta'] },
@@ -113,7 +113,7 @@ function runUntil(level, pred, max = 240) {
 const collectPred = (s) => truckButtonsOf(s.snapshot()).some((b) => b.mode === 'collect');
 // UIBTN: truck button modes of the state switcher, each from a REAL sim run (bot) stopped at the first frame where a
 // truck shows that mode; 'loading' = a truck being loaded. -> snapshot (cached per level)
-export const TRUCK_PREVIEW_STATES = ['ready', 'busy', 'collect', 'emoji'];
+export const TRUCK_PREVIEW_STATES = ['ready', 'busy', 'processFill', 'collect', 'emoji'];
 function truckFrame(level, cache, mode) {
   const key = 'truck:' + mode;
   if (mode === 'emoji' && !cache[key]) { // a no-slot pass may never happen in the level: show a parked truck as if it were at the emoji stop
@@ -122,7 +122,7 @@ function truckFrame(level, cache, mode) {
     cache[key] = { snap, t: f.t, found: !!tr };
   }
   if (!cache[key]) {
-    const sim = runUntil(level, (s) => s.t > 4.2 && truckButtonsOf(s.snapshot()).some((b) => b.mode === mode), 300);
+    const sim = runUntil(level, (s) => s.t > 4.2 && truckButtonsOf(s.snapshot()).some((b) => b.mode === mode && (mode !== 'processFill' || b.progress >= 0.45)), 300);
     const snap = sim.snapshot();
     snap.timeLeft = 95;
     cache[key] = { snap, t: sim.t, found: truckButtonsOf(snap).some((b) => b.mode === mode) };
@@ -183,7 +183,7 @@ function previewFramesBase(level, scenario = 'play', unlockState = null, truckSt
       const s = sim.snapshot();
       s.timeLeft = 95;
       const tb = autoTruckButton(s);
-      s.tutorial = { step: 1, total: 3, target: tb ? 'truck.' + tb.id : 'truck.auto', text: 'Tap to send the truck', done: false, kind: 'dispatch' };
+      s.tutorial = { step: 1, total: 3, target: tb ? 'truck.' + tb.id : 'truck.auto', text: 'Tap the plane to send it to the gate', done: false, kind: 'dispatch' };
       cache.play = [[s, [], { t: sim.t, ctaVisible: true }]]; // ThoMoc: no outro Upgrade button in the airport
     }
     frames = cache.play;

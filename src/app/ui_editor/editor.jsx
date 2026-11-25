@@ -1,3 +1,4 @@
+import { englishHudStrings } from '../../ui/strings.js';
 // UI Editor (owner UI, CONTRACTS_V2 §4 / V3): phone frame with device presets, safe-area overlay, element tree with
 // children (theme parts), click to select (click again inside a selected element picks its child), drag to move, corner
 // handle to scale, property inspector (inspector.jsx: text, image, box, layout, animation, per-state unlock styles, reset
@@ -160,9 +161,10 @@ export function overridePath(meta, state) {
   return p;
 }
 
-export function UIEditorPanel({ active = true, level, themes = {}, commit, saveTheme, applyTheme, lang = 'vi', undo, redo, canUndo = false, canRedo = false, setStudioLang = null }) {
+export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, commit, saveTheme, applyTheme, undo, redo, canUndo = false, canRedo = false }) {
   injectCss();
   const [devId, setDevId] = useState('ip14');
+  const [landscape, setLandscape] = useState(false);
   const [showSafe, setShowSafe] = useState(true);
   const [anim, setAnim] = useState(false);
   const [scen, setScen] = useState('play');
@@ -180,7 +182,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
   const stageRef = useRef(null), screenRef = useRef(null), uiRef = useRef(null);
 
   const base = DEVICES.find((d) => d.id === devId) || DEVICES[1];
-  const dev = base;
+  const dev = landscape ? { ...base, w: base.h, h: base.w, safe: { top: base.safe.right, right: base.safe.top, bottom: base.safe.left, left: base.safe.bottom } } : base;
   const orient = 'portrait'; // Map4 UI is portrait only (CLAUDE.md)
   const themeId = level?.ui?.theme || 'lumber_classic';
   const allThemes = { ...BUILTIN_THEMES, ...themes };
@@ -188,8 +190,8 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
   const overrides = drag && drag.ov ? drag.ov : overridesFor(level?.ui, orient); // per orientation: edits in one never touch the other
   const theme = useMemo(() => (overrides ? mergeTheme(baseTheme, overrides) : baseTheme), [themeId, JSON.stringify(overrides), JSON.stringify(allThemes[themeId] || null)]);
   const layouts = drag ? drag.layouts : (level?.view?.layouts || defaultLayouts(level));
-  const uiLang = level?.ui?.lang || 'en';
-  const strings = level?.ui?.strings || {};
+  const uiLang = 'en';
+  const strings = englishHudStrings(level?.ui?.strings);
 
   // createUI instance (same code as the ad)
   useEffect(() => {
@@ -207,7 +209,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
     ui.setStrings(strings, uiLang);
     ui.setLayout(layouts);
     // UIBTN: truck buttons sit above their trucks: the gameplay camera of this orientation projected into the frame
-    const P = screenProjector(level, orient, { width: dev.w, height: dev.h });
+    const P = screenProjector(level, landscape ? 'landscape' : orient, { width: dev.w, height: dev.h });
     ui.setTruckProjector((b, t) => { const a = truckAnchorUnity(b, t); return a ? P.px(a) : null; }, () => P.pxPerMetre);
     const frames = previewFrames(level, scen, scen === 'end' ? null : ustate, scen === 'end' ? null : tstate, { card: tbCard, ms: tbMs });
     for (const [s, ev, ctx] of frames) ui.update(s, scen === 'reward' ? ev : [], { ...ctx, instant: scen !== 'reward' });
@@ -216,7 +218,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
     for (const it of m) r[it.elementId] = it;
     setRects(r);
     setChecks(checksFromMeasure(m));
-  }, [active, level, theme, layouts, devId, scen, ustate, tstate, tbCard, tbMs, JSON.stringify(strings), uiLang]);
+  }, [active, level, theme, layouts, devId, landscape, scen, ustate, tstate, tbCard, tbMs, JSON.stringify(strings), uiLang]);
 
   // fit the device into the stage
   useEffect(() => {
@@ -452,6 +454,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
           <select value={devId} onChange={(e) => setDevId(e.currentTarget.value)} title={L(lang, 'Thiết bị', 'Device')} data-ue-device="1">
             {DEVICES.map((d) => <option key={d.id} value={d.id}>{d.name} ({d.w}×{d.h})</option>)}
           </select>
+          <button class="ue-btn" data-ue-rotate="1" title={L(lang, 'Xoay màn hình xem trước', 'Rotate preview')} onClick={() => setLandscape(!landscape)}>{landscape ? L(lang, 'Màn hình ngang', 'Landscape') : L(lang, 'Màn hình dọc', 'Portrait')}</button>
           <button class={'ue-btn' + (showSafe ? ' on' : '')} onClick={() => setShowSafe(!showSafe)}>{L(lang, 'Vùng an toàn', 'Safe area')}</button>
           <button class={'ue-btn' + (anim ? ' on' : '')} onClick={() => setAnim(!anim)}>{L(lang, 'Hiệu ứng', 'Animate')}</button>
           <span class="ue-grow" />
@@ -474,7 +477,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
           </div>
         ) : null}
         <div class="ue-bar">
-          <span class="ue-muted">{L(lang, 'Nút xe tải', 'Truck button')}:</span>
+          <span class="ue-muted">{L(lang, 'PlaneButton', 'PlaneButton')}:</span>
           <div class="ue-seg" data-ue-tstates="1">
             <button class={!tstate ? 'on' : ''} onClick={() => pickTState(null)} data-ue-tstate="live">{L(lang, 'Thật', 'Live')}</button>
             {TRUCK_PREVIEW_STATES.map((s) => <button key={s} class={tstate === s ? 'on' : ''} onClick={() => pickTState(s)} data-ue-tstate={s} title={L(lang, TRUCK_STATE_INFO[s].dvi, TRUCK_STATE_INFO[s].den)}>{L(lang, TRUCK_STATE_INFO[s].vi, TRUCK_STATE_INFO[s].en)}</button>)}
@@ -486,14 +489,11 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
             <button class={!ustate ? 'on' : ''} onClick={() => pickState(null)} data-ue-state="live">{L(lang, 'Thật', 'Live')}</button>
             {UNLOCK_STATES.map((s) => <button key={s} class={ustate === s ? 'on' : ''} onClick={() => pickState(s)} data-ue-state={s} title={L(lang, STATE_INFO[s].dvi, STATE_INFO[s].den)}>{L(lang, STATE_INFO[s].vi, STATE_INFO[s].en)}</button>)}
           </div>
-          <label class="ue-muted" data-ue-unlock-below title={L(lang, 'Nút Mở khóa chưa đủ tiền nằm dưới nút xe tải; đủ tiền thì nổi lên trên', 'A poor Unlock button is drawn under the truck button; it moves above once affordable')}>
-            <input type="checkbox" checked={level?.ui?.unlockBelowTruck !== false} onChange={(e) => { const v = e.currentTarget.checked; doCommit('ui.unlockBelowTruck', (l) => { l.ui = { ...(l.ui || {}), unlockBelowTruck: v }; }); }} /> {L(lang, 'Mở khóa nằm dưới nút xe tải khi chưa đủ tiền', 'Unlock under the truck button until affordable')}
+          <label class="ue-muted" data-ue-unlock-below title={L(lang, 'Nút Mở khóa chưa đủ tiền nằm dưới nút máy bay; đủ tiền thì nổi lên trên', 'A poor Unlock button is drawn under the PlaneButton; it moves above once affordable')}>
+            <input type="checkbox" checked={level?.ui?.unlockBelowTruck !== false} onChange={(e) => { const v = e.currentTarget.checked; doCommit('ui.unlockBelowTruck', (l) => { l.ui = { ...(l.ui || {}), unlockBelowTruck: v }; }); }} /> {L(lang, 'Mở khóa nằm dưới nút máy bay khi chưa đủ tiền', 'Unlock under the PlaneButton until affordable')}
           </label>
           <span class="ue-grow" />
-          <span class="ue-muted">{L(lang, 'Ngôn ngữ', 'Language')}</span>
-          <div class="ue-seg">
-            {['vi', 'en'].map((x) => <button key={x} class={uiLang === x ? 'on' : ''} data-ue-lang={x} onClick={() => { doCommit('ui.lang', (l) => { l.ui = { ...(l.ui || {}), lang: x }; }); if (setStudioLang && x !== lang) setStudioLang(x); }}>{x.toUpperCase()}</button>)}
-          </div>
+
         </div>
         <div class="ue-stage" ref={stageRef}>
           <div class="ue-dev" style={`width:${dev.w + 26}px;height:${dev.h + 26}px;transform:translate(-50%,-50%) scale(${zoom.toFixed(4)})`}>
@@ -508,7 +508,7 @@ export function UIEditorPanel({ active = true, level, themes = {}, commit, saveT
                 {sr ? (
                   <div class={'ue-selbox' + (meta && meta.part ? ' kid' : '') + (selIssues.length ? ' warn' : '')} style={`left:${sr.x - 3}px;top:${sr.y - 3}px;width:${sr.w + 6}px;height:${sr.h + 6}px`} data-ue-selbox={sel}>
                     <span class="ue-tag">{meta ? L(lang, meta.vi, meta.en) : sel}</span>
-                    {layoutId && !meta.part && !rootId.startsWith('endcard') ? <i class="ue-hdl" title={L(lang, 'Kéo để đổi cỡ', 'Drag to scale')} /> : null}
+                    {layoutId && meta.comp !== 'button.unlock' && !meta.part && !rootId.startsWith('endcard') ? <i class="ue-hdl" title={L(lang, 'Kéo để đổi cỡ', 'Drag to scale')} /> : null}
                   </div>
                 ) : null}
                 {sr && axesOn ? (

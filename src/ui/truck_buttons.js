@@ -11,7 +11,7 @@
 //     dispatch that one, so showing other trucks as ready would make a tap command the wrong truck); other parked trucks
 //     are 'busy'; a truck at the sawmill with state 'ready'/'readyToCollect' is 'collect'.
 // Unity reference: PATruckController.UpdateVisuals() buttonMode 0 hidden / 1 busy / 2 ready / 3 collect.
-export const TRUCK_MODES = ['ready', 'busy', 'collect', 'loading', 'emoji'];
+export const TRUCK_MODES = ['ready', 'busy', 'collect', 'processFill', 'loading', 'emoji'];
 export const TRUCK_TAP_PREFIX = 'truck.';
 export const truckButtonId = (truckId) => TRUCK_TAP_PREFIX + truckId;
 export const truckIdOf = (btnId) => (typeof btnId === 'string' && btnId.startsWith(TRUCK_TAP_PREFIX) ? btnId.slice(TRUCK_TAP_PREFIX.length) : null);
@@ -34,8 +34,8 @@ export function truckButtonsOf(snap) {
     const base = { id: t.id, state: t.state, cargo: t.cargo ?? 0, required: t.required ?? 0, machineId: t.machineId ?? null, reward: 0, anchor: null, guided: false, enabled: false };
     if (v4) {
       const b = t.button || {};
-      let mode = ['ready', 'busy', 'collect'].includes(b.mode) ? b.mode : 'hidden';
-      if (mode === 'hidden' && SERVICING.has(t.state)) mode = 'loading';
+      let mode = ['ready', 'busy', 'collect', 'processFill'].includes(b.mode) ? b.mode : 'hidden';
+      if (mode === 'hidden' && !('progress' in b) && SERVICING.has(t.state)) mode = 'loading';
       if (mode === 'hidden' && t.state === 'emoji') mode = 'emoji';
       out.push({ ...base, ...b, id: t.id, mode, enabled: mode === 'ready' || mode === 'collect' ? b.enabled !== false : false,
         guided: !!b.guided && (mode === 'ready' || mode === 'collect'), cargo: b.cargo ?? base.cargo, required: b.required ?? base.required,

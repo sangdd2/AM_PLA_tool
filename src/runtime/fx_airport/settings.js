@@ -9,7 +9,6 @@ import { DEFAULTS as coinBurst } from './coin_burst.js';
 import { DEFAULTS as fuelStream } from './fuel_stream.js';
 import { DEFAULTS as takeoff } from './takeoff.js';
 import { DEFAULTS as unlockReveal } from './unlock_reveal.js';
-import { DEFAULTS as boardHop } from './board_hop.js';
 import { DEFAULTS as celebration } from './celebration.js';
 import { DEFAULTS as uiJuice } from './ui_juice.js';
 
@@ -29,10 +28,9 @@ export const EXTRA_DEFAULTS = {
 };
 export const FX_MODULES = [
   { id: 'coinBurst', defaults: coinBurst, label: L('Xu bay về ví', 'Coins fly to the wallet') },
-  { id: 'fuelStream', defaults: fuelStream, label: L('Vòi xăng + đồng hồ', 'Fuel hose + gauge') },
+  { id: 'fuelStream', defaults: fuelStream, label: L('Vòi xăng', 'Fuel hose') },
   { id: 'takeoff', defaults: takeoff, label: L('Cất cánh', 'Take-off') },
   { id: 'unlockReveal', defaults: unlockReveal, label: L('Mở khóa chỗ đỗ / cổng', 'Unlock slot / gate') },
-  { id: 'boardHop', defaults: boardHop, label: L('Khách nhảy lên máy bay', 'Passengers hop aboard') },
   { id: 'celebration', defaults: celebration, label: L('Ăn mừng (đạt mục tiêu, kết)', 'Celebration (goal, end)') },
   { id: 'uiJuice', defaults: uiJuice, label: L('Chữ nổi + ví nảy', 'Floating text + wallet bump') },
   { id: 'extra', defaults: EXTRA_DEFAULTS, label: L('Thêm: rung, combo, tia sáng', 'Extras: shake, combo, starburst') },
@@ -47,7 +45,6 @@ export const FX_PRESETS = {
     coinBurst: { count: 14, jumpPower: 3, spin: 14, radius: 2.6 },
     takeoff: { dust: 40, speedLines: 22 },
     unlockReveal: { confetti: 110 },
-    boardHop: { count: 8, hopHeight: 2.2 },
     celebration: { confettiPerSec: 110, fireworks: 8 },
     uiJuice: { floatSize: 64, bumpScale: 1.5 },
     extra: { shake: 1.2, punch: 1.2 },
@@ -60,7 +57,6 @@ export const FX_PRESETS = {
     unlockReveal: { ringColor: '#ffe9a8', confetti: 25, pillarHeight: 24, duration: 1.8 },
     celebration: { confettiPerSec: 35, fireworks: 7, duration: 3.2 },
     uiJuice: { floatColor: '#ffe08a', floatTime: 1.6, bumpScale: 1.2 },
-    on: { boardHop: false },
     extra: { shake: 0.35, punch: 0.8, burstColor: '#ffe6a0' },
   },
   gon: {
@@ -70,7 +66,6 @@ export const FX_PRESETS = {
     unlockReveal: { confetti: 0, pillar: false },
     celebration: { cannons: false, fireworks: 3 },
     uiJuice: { bumpScale: 1.15 },
-    on: { boardHop: false },
     extra: { shake: 0, punch: 0, combo: false, screenBurst: false, glint: false },
   },
 };
@@ -78,7 +73,7 @@ export const FX_PRESET_IDS = Object.keys(FX_PRESETS);
 export const FX_DEFAULT_PRESET = 'vui';
 export const INTENSITY_KEYS = {
   coinBurst: ['count', 'jumpPower', 'radius'], takeoff: ['dust', 'speedLines'], unlockReveal: ['confetti', 'ringRadius', 'pillarHeight'],
-  boardHop: ['count', 'hopHeight'], celebration: ['confettiPerSec', 'fireworks'], uiJuice: ['bumpScale'], extra: ['shake', 'punch'],
+  celebration: ['confettiPerSec', 'fireworks'], uiJuice: ['bumpScale'], extra: ['shake', 'punch'],
 };
 export const FX_TOP = {
   intensity: { value: 1, min: 0, max: 2, step: 0.05, label: L('Cường độ', 'Intensity') },
@@ -120,6 +115,6 @@ export function resolveFx(fx) {
     }
     p[m.id] = out;
   }
-  if (intensity === 0) for (const k of Object.keys(on)) if (k !== 'uiJuice' && k !== 'fuelStream') on[k] = false;   // 0 % = effects off (gauge + wallet stay: they carry information)
+  if (intensity === 0) for (const k of Object.keys(on)) if (k !== 'uiJuice' && k !== 'fuelStream') on[k] = false;   // 0 % = effects off (fuel hose and wallet stay)
   return { preset, intensity, size, on, p };
 }

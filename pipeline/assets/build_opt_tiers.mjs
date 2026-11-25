@@ -18,7 +18,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { NodeIO } from '@gltf-transform/core';
-import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { EXTMeshoptCompression, KHRMeshQuantization, EXTTextureWebP } from '@gltf-transform/extensions';
 import { weld, simplify, meshopt, prune } from '@gltf-transform/functions';
 import { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 
@@ -28,11 +28,11 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 export const MODEL_LEVELS = [75, 50, 25];
 export const TEX_TIERS = { light: { max: 256, q: 60 }, balanced: { max: 512, q: 80 } };
 export const AUDIO_TIERS = { light: { sr: 16000, sfx: 24, bgm: 24 }, balanced: { sr: 22050, sfx: 32, bgm: 32 } };
-const LOCK_BORDER = new Set(['worker', 'plane_01']);
+const LOCK_BORDER = new Set(['worker', 'plane_01', 'plane_02', 'plane_05']);
 
 const quiet = { debug() {}, info() {}, warn() {}, error: console.error };
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
-const io = new NodeIO().setLogger(quiet).registerExtensions([KHRMeshQuantization, EXTMeshoptCompression])
+const io = new NodeIO().setLogger(quiet).registerExtensions([KHRMeshQuantization, EXTMeshoptCompression, EXTTextureWebP])
   .registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
 const triCount = (doc) => doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives())
   .reduce((a, p) => a + (p.getIndices() ? p.getIndices().getCount() : p.getAttribute('POSITION').getCount()) / 3, 0);

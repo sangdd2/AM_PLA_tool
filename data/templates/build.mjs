@@ -27,9 +27,9 @@ export function map1Level() {
   if (layout && Array.isArray(layout.slots) && Array.isArray(layout.gates)) L.layout = layout;
   // PAIntroCamera.gameplayPoint (Map4.unity:11574-11575, Transform 1494562820) + gameplayFOV 40 (Map4.unity:8960): the pose the
   // intro returns to. The Main Camera transform itself is only the intro start.
-  L.view = { camera: { gameplay: { pos: [-250, 323, -110], rot: eulerFromQuat([0.39044833, 0.34682897, -0.161729, 0.8373192]).map((v) => Math.round(v * 1000) / 1000), fov: 40, orthographic: false } } };
-  L.ui = { theme: 'lumber_classic', lang: 'vi', strings: { cta: 'Chơi ngay', 'endcard.title': 'Xây đế chế sân bay của bạn!', 'endcard.retry': 'Chơi lại' } };
-  L.config = { ad: { ctaText: 'Chơi ngay', storeUrlIos: '', storeUrlAndroid: '', endCard: { afterSeconds: 0, afterTaps: 0, tap: 'card' } } };
+  L.view = { camera: { gameplay: { pos: [-250, 323, -110], rot: eulerFromQuat([0.39044833, 0.34682897, -0.161729, 0.8373192]).map((v) => Math.round(v * 1000) / 1000), fov: 40, orthographic: true, orthographicSize: 150 } } };
+  L.ui = { theme: 'lumber_classic', lang: 'en', strings: { cta: 'Play now', 'endcard.title': 'Build your airport empire!', 'endcard.retry': 'Play again' } };
+  L.config = { ad: { ctaText: 'Play now', storeUrlIos: '', storeUrlAndroid: '', endCard: { afterSeconds: 0, afterTaps: 0, tap: 'card' } } };
   // EDITOR (docs/EDITOR.md): Map4's tutorial as editable steps, the airport intro/outro preset (Unity cameras)
   L.tutorial = { enabled: true, steps: JSON.parse(JSON.stringify(DEFAULT_STEPS)) };
   L.introOutro = { active: 'airport', presets: {} };

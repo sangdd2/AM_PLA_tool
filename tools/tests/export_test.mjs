@@ -70,9 +70,11 @@ for (const v of [null, 'nhanh', 'bold']) {
   ok(out.bold.report.uiImages.added.includes('emoji_angry'), 'emoji_angry not added');
   for (const id of out.bold.report.uiImages.added) ok(mediaOf(out.bold.html).ui.data[id], `UI image ${id} not embedded`);
   ok(out.bold.report.uiImages.missing.length === 0, `missing UI images ${out.bold.report.uiImages.missing}`);
-  // added node models ship; the airport view's actor models (plane_01, worker) ship in every variant
+  // Every airport variant needs all three pooled plane prefabs and the worker.
   ok(out.bold.report.models.includes('bld_cargo'), 'added node model bld_cargo not shipped');
-  ok(['plane_01', 'worker'].every((m) => out.base.report.models.includes(m)), 'airport actor models not shipped');
+  for (const variant of Object.values(out)) {
+    ok(['plane_01', 'plane_02', 'plane_05', 'worker'].every((m) => variant.report.models.includes(m)), 'airport actor models not shipped');
+  }
 }
 
 // 3. audio: included by default (used sounds only), excluded when not asked; OGG listed for the iOS warning

@@ -10,6 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectPack, collectModelIds, collectMaterialNames } from '../src/export/pack.js';
 
+import { PLANE_MODELS } from '../src/games/airport/plane_models.js';
+
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -51,7 +53,7 @@ export function readSourcePack(root = ROOT) {
 export function buildPack({ level = null, env = null, full = false, extraTextures = [], source = null } = {}) {
   const src = source || readSourcePack();
   if (full || (!level && !env)) return selectPack(src, { full: true, extraTextures });
-  const modelIds = new Set([...collectModelIds(level), ...collectModelIds(env), ...(level && level.gameplay === 'airport' ? ['plane_01', 'worker'] : [])]); // SHELL: the airport view's actor models
+  const modelIds = new Set([...collectModelIds(level), ...collectModelIds(env), ...(level && level.gameplay === 'airport' ? [...PLANE_MODELS, 'worker'] : [])]); // SHELL: the airport view's actor models
   const materialNames = collectMaterialNames(env);
   return selectPack(src, { modelIds, materialNames, extraTextures });
 }

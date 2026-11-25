@@ -452,6 +452,44 @@
      "tris": 678
     }
    }
+  },
+  "plane_02": {
+   "bytes": 90752,
+   "tris": 5092,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 55944,
+     "tris": 1294
+    },
+    "50": {
+     "bytes": 67428,
+     "tris": 2546
+    },
+    "75": {
+     "bytes": 77780,
+     "tris": 3818
+    }
+   }
+  },
+  "plane_05": {
+   "bytes": 103136,
+   "tris": 6322,
+   "skinned": false,
+   "levels": {
+    "25": {
+     "bytes": 61632,
+     "tris": 1580
+    },
+    "50": {
+     "bytes": 75372,
+     "tris": 3160
+    },
+    "75": {
+     "bytes": 87892,
+     "tris": 4740
+    }
+   }
   }
  },
  "textures": {
@@ -559,6 +597,22 @@
     "orig": 3028,
     "ow": 512,
     "oh": 512
+   },
+   "data/textures/t_plane_02.webp": {
+    "bytes": 4588,
+    "w": 256,
+    "h": 256,
+    "orig": 34752,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_plane_05.webp": {
+    "bytes": 5510,
+    "w": 256,
+    "h": 256,
+    "orig": 41124,
+    "ow": 1024,
+    "oh": 1024
    }
   },
   "balanced": {
@@ -665,6 +719,22 @@
     "orig": 3028,
     "ow": 512,
     "oh": 512
+   },
+   "data/textures/t_plane_02.webp": {
+    "bytes": 14372,
+    "w": 512,
+    "h": 512,
+    "orig": 34752,
+    "ow": 1024,
+    "oh": 1024
+   },
+   "data/textures/t_plane_05.webp": {
+    "bytes": 17092,
+    "w": 512,
+    "h": 512,
+    "orig": 41124,
+    "ow": 1024,
+    "oh": 1024
    }
   }
  },

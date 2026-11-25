@@ -97,6 +97,17 @@ export const DEFAULT_STRINGS = {
   },
 };
 
+// Older Map4 projects saved translated defaults as literal overrides.
+export function englishHudStrings(overrides = {}) {
+  const strings = { ...overrides };
+  for (const [key, value] of Object.entries(strings)) {
+    if (value === DEFAULT_STRINGS.vi[key]) strings[key] = DEFAULT_STRINGS.en[key];
+  }
+  if (overrides['endcard.title'] === 'Xây đế chế sân bay của bạn!') strings['endcard.title'] = 'Build your airport empire!';
+  if (overrides['endcard.retry'] === 'Chơi lại') strings['endcard.retry'] = 'Play again';
+  return strings;
+}
+
 // strings for a language merged with overrides; empty override values fall back to the defaults
 export function resolveStrings(overrides = {}, lang = 'en') {
   const base = DEFAULT_STRINGS[lang] || DEFAULT_STRINGS.en;

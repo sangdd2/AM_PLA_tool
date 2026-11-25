@@ -4094,5 +4094,118 @@
   "note": "Cargo terminal break",
   "mode": "glb",
   "outBytes": 89172
+ },
+ "plane_02": {
+  "url": "http://127.0.0.1:36131/src/Art/3d/Plane_02.fbx",
+  "unitScaleFactor": 1,
+  "appliedScale": 0.011000000000000001,
+  "bounds": {
+   "min": [
+    -5.4359,
+    0.0026,
+    -4.1186
+   ],
+   "max": [
+    5.4359,
+    3.5228,
+    6.2103
+   ],
+   "size": [
+    10.8719,
+    3.5202,
+    10.3289
+   ]
+  },
+  "meshes": [
+   {
+    "name": "plane_02",
+    "skinned": false,
+    "verts": 13512,
+    "tris": 4504,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "M_Plane_02"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "fan",
+    "skinned": false,
+    "verts": 1764,
+    "tris": 588,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "M_Plane_02"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 4,
+  "nodeNames": [
+   "plane_02",
+   "Plane_02",
+   "plane_02",
+   "fan"
+  ],
+  "animations": [],
+  "glbBytes": 491972,
+  "id": "plane_02",
+  "src": "Art/3d/Plane_02.fbx",
+  "cat": "gameplay",
+  "note": "Bot_2 plane model; body and propeller",
+  "mode": "glb",
+  "outBytes": 491972
+ },
+ "plane_05": {
+  "url": "http://127.0.0.1:36131/src/Art/3d/Plane_05.fbx",
+  "unitScaleFactor": 1,
+  "appliedScale": 0.013999999999999999,
+  "bounds": {
+   "min": [
+    -6.6935,
+    0.0165,
+    -5.4406
+   ],
+   "max": [
+    6.6935,
+    5.0571,
+    7.7679
+   ],
+   "size": [
+    13.3869,
+    5.0406,
+    13.2085
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Plane_05",
+    "skinned": false,
+    "verts": 18966,
+    "tris": 6322,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "lambert12"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "plane_05",
+   "(unnamed)",
+   "Plane_05"
+  ],
+  "animations": [],
+  "glbBytes": 608628,
+  "id": "plane_05",
+  "src": "Art/3d/Plane_05.fbx",
+  "cat": "gameplay",
+  "note": "Bot_3 plane model",
+  "mode": "glb",
+  "outBytes": 608628
  }
 }

@@ -166,7 +166,7 @@ export function ViewPanel() {
       </label>
       <label class="fx">
         <span class="fx-l">{t('view.orthoSize')}</span>
-        <input type="range" min="5" max="120" step="0.5" value={lay.orthoSize}
+        <input type="range" min="5" max="250" step="0.5" value={lay.orthoSize}
           onInput={(e) => M.setField(`view.layouts.${o}.orthoSize`, Number(e.currentTarget.value))} />
         <output>{lay.orthoSize}</output>
       </label>

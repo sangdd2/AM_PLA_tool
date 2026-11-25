@@ -169,6 +169,15 @@ export function normalizeProject(json) {
   }
   const p = src;
   p.schema = PROJECT_SCHEMA;
+  // Saved Map_1 projects embed the old Map4 layout. Let the gameplay supply its
+  // new default only for the untouched snapshot, including its sampled routes.
+  const savedLayout = p.base?.layout;
+  if (p.template === 'thomoc_map1' && p.base?.gameplay === 'airport'
+      && savedLayout?.entryTrunkNames?.[1] === 'LaneEntry_EmojiStop'
+      && !(Array.isArray(p.variants) && p.variants.some((v) => v?.patch?.layout !== undefined))
+      && hashString(JSON.stringify(savedLayout)) === 'd554f7a4') {
+    delete p.base.layout;
+  }
   p.base = normalizeLevel(p.base || {});
   p.id = p.id || `p_${hashString(JSON.stringify(p.base)).slice(0, 8)}`;
   p.name = p.name || p.base.name || 'LumberCity';

@@ -426,6 +426,62 @@
    }
   },
   {
+   "name": "M_Plane_02",
+   "unity": "Assets/Material/M_Plane_02.mat",
+   "shader": "Assets/Map3/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_Plane_02.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_02.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Plane_05",
+   "unity": "Assets/Material/M_Plane_05.mat",
+   "shader": "Assets/Map3/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_Plane_05.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
    "name": "sprite:lock",
    "unity": "Assets/_Game/Art/GameUnit/lock.png",
    "shader": "builtin:Sprites-Default",
@@ -444,33 +500,6 @@
      0
     ],
     "file": "data/textures/sprite_lock.webp"
-   },
-   "shading": {
-    "kind": "sprite",
-    "shader": "Sprites/Default",
-    "color": "#ffffff",
-    "map": true
-   }
-  },
-  {
-   "name": "sprite:Ord_Customize 1",
-   "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
-   "shader": "builtin:Sprites-Default",
-   "shaderClass": "transparent",
-   "renderMode": "transparent",
-   "color": "#ffffff",
-   "alpha": 1,
-   "texture": {
-    "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
-    "tiling": [
-     1,
-     1
-    ],
-    "offset": [
-     0,
-     0
-    ],
-    "file": "data/textures/sprite_ord_customize_1.webp"
    },
    "shading": {
     "kind": "sprite",
@@ -559,6 +588,33 @@
     "color": "#ffffff",
     "map": true
    }
+  },
+  {
+   "name": "sprite:Ord_Customize 1",
+   "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
+   "shader": "builtin:Sprites-Default",
+   "shaderClass": "transparent",
+   "renderMode": "transparent",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/UI/Ord_Customize 1.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/sprite_ord_customize_1.webp"
+   },
+   "shading": {
+    "kind": "sprite",
+    "shader": "Sprites/Default",
+    "color": "#ffffff",
+    "map": true
+   }
   }
  ],
  "glbMaterialMap": {
@@ -631,6 +687,12 @@
   },
   "bld_post_break": {
    "*": "Building_PostOffice_M3_Break.fbx"
+  },
+  "plane_02": {
+   "*": "M_Plane_02"
+  },
+  "plane_05": {
+   "*": "M_Plane_05"
   }
  },
  "glbFlatNodes": []

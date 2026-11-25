@@ -26,13 +26,12 @@ import { ts, KEYS as K } from './scene/i18n.js';
 import { rotatedBoxCorners, yawHalfExtents, dragYaw } from '../shared/camera_drag.js'; // oriented camera drag box (drag.rotated)
 import { outroAnchor } from '../shared/outro.js'; // OUTROLOGIC: the outro camera helper sits on the resolved anchor
 import { layoutOverlay } from '../games/airport/world.js'; // SHELL: airport layout overlay
-import { gameplayCamera, applyCamera } from '../games/airport/view.js'; // SHELL: 'Camera game' = the Preview's camera
+import { airportCamera, gameplayCamera, applyCamera, setAirportFrustum } from '../games/airport/view.js'; // SHELL: 'Camera game' = the Preview's camera
 
 const DEG = Math.PI / 180;
 const BG = 0x0d1320;
 export const FRAME_ASPECTS = { '9:16': 9 / 16, '9:19.5': 9 / 19.5, '16:9': 16 / 9 };
 export const CLICK_PX = 4;
-const CAM_DIST = 600;
 const ORTHO_VIEWS = new Set(['top', 'front', 'side', 'game', 'cam']);
 const toV = (p) => new THREE.Vector3(p[0], p[1] || 0, -p[2]);
 const fromV = (v) => [v.x, v.y, -v.z];
@@ -95,7 +94,7 @@ export class Viewport {
     this.scene.background = new THREE.Color(BG);
     this.persp = new THREE.PerspectiveCamera(40, 1, 0.5, 6000);
     this.ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 8000);
-    this.gameCam = new THREE.PerspectiveCamera(15, 1, 0.3, 4000); // SHELL: 'Camera game' = the airport Preview's perspective camera
+    this.gameCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.3, 4000);
 
     this.grid = new THREE.GridHelper(900, 180, 0x3a4868, 0x2a3550);
     this.grid.position.y = 0.06;
@@ -168,7 +167,14 @@ export class Viewport {
   loop() {
     const frame = () => {
       if (!this._alive) return;
-      if (this.dirty && this.active) this.render();
+      if (this.active && (this.dirty || performance.now() - (this.lastWaterFrame || 0) >= 100)) {
+        this.lastWaterFrame = performance.now();
+        if (this.waterlineDue && this.lastWaterFrame >= this.waterlineDue) {
+          this.world?.refreshWaterline();
+          this.waterlineDue = 0;
+        }
+        this.render();
+      }
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
@@ -214,7 +220,7 @@ export class Viewport {
     } else if (this.view === 'game') { // SHELL: same camera as the Preview (src/games/airport/view.js), framed in the device box
       const fr = this.frameBox();
       applyCamera(this.gameCam, gameplayCamera(M.level, this.env));
-      this.gameCam.aspect = fr.w / fr.h;
+      setAirportFrustum(this.gameCam, M.level, fr.w / fr.h, M.orientation);
       this.gameCam.setViewOffset(fr.w, fr.h, -fr.x, -fr.y, w, h);
       this.gameCam.updateProjectionMatrix();
       this.gameCam.updateMatrixWorld();
@@ -250,11 +256,13 @@ export class Viewport {
     const g = cam.gameplay || { pos: [0, 100, -100], rot: [40, 0, 0], orthographicSize: 60 };
     const q = camQuat(g.rot);
     const lay = lv.view.layouts?.[o] || { focus: [g.pos[0], 0], orthoSize: g.orthographicSize || 60 };
-    if (pose === 'intro' && cam.intro?.startPoint) return { q, pos: toV(cam.intro.startPoint), size: cam.intro.orthographicSize || lay.orthoSize, name: pose };
+    const start = cam.intro?.startPoint || lv.layout?.camera?.start?.pos;
+    if (pose === 'intro' && start) {
+      const size = lay.orthoSize * Math.tan((lv.layout?.camera?.intro?.introFOV || 11) * DEG / 2) / Math.tan((g.fov || 40) * DEG / 2);
+      return { q, pos: toV(start), size: cam.intro?.orthographicSize || size, name: pose };
+    }
     if (pose === 'outro') { const a = outroAnchor(M.level); return { q, pos: toV(a.point), size: a.orthographicSize || lay.orthoSize, name: pose }; } // OUTROLOGIC
-    const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
-    const focus = new THREE.Vector3(lay.focus[0], 0, -lay.focus[1]);
-    return { q, pos: focus.clone().addScaledVector(fwd, -CAM_DIST), size: lay.orthoSize, name: 'gameplay' };
+    return { q, pos: toV(g.pos), size: lay.orthoSize, name: 'gameplay' };
   }
 
   // pixel rect of the game frame inside the canvas (aspect of the current orientation)
@@ -417,6 +425,7 @@ export class Viewport {
       if (this.model.byId.has(id) && (o.pos || o.rot || o.scale)) this.world.setNodeTransform(id, { pos: o.pos, rot: o.rot, scale: o.scale });
     }
     for (const a of addedChanged) this.world.setNodeTransform(a.id, { pos: a.pos, rot: a.rot || [0, 0, 0, 1], scale: a.scale || [1, 1, 1], hidden: !!a.hidden }, { space: 'local' });
+    this.waterlineDue = performance.now() + 180;
     this.stats.incremental++;
   }
   _rebuild(level, t0 = performance.now()) {
@@ -544,11 +553,7 @@ export class Viewport {
     const lay = layoutOf(o);
     const aspectName = this.aspectName(o);
     const A = FRAME_ASPECTS[aspectName] || 9 / 16;
-    const cam = new THREE.PerspectiveCamera(15, A, 0.3, 4000); // SHELL: the airport Preview's camera (view.js)
-    applyCamera(cam, gameplayCamera(M.level, this.env));
-    cam.aspect = A;
-    cam.updateMatrixWorld();
-    cam.updateProjectionMatrix();
+    const cam = airportCamera(M.level, A, o);
     const rc = new THREE.Raycaster();
     const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => {
       rc.setFromCamera(new THREE.Vector2(x, y), cam);
@@ -558,7 +563,7 @@ export class Viewport {
     });
     const xs = corners.map((c) => c[0]), zs = corners.map((c) => c[1]);
     const width = Math.max(...xs) - Math.min(...xs), depth = Math.max(...zs) - Math.min(...zs);
-    return { corners, center: [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...zs) + Math.min(...zs)) / 2], depth, width, ortho: '–', aspectName, cam };
+    return { corners, center: [(Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...zs) + Math.min(...zs)) / 2], depth, width, ortho: cam.top, aspectName, cam };
   }
 
   _rebuildFrame() {
@@ -610,7 +615,7 @@ export class Viewport {
   // ---------- camera helpers ----------
   _camHelperPos(pose) {
     const c = M.level.view.camera || {};
-    const p = pose === 'intro' ? c.intro?.startPoint : pose === 'outro' ? outroAnchor(M.level).point : c.gameplay?.pos;
+    const p = pose === 'intro' ? (c.intro?.startPoint || M.level.layout?.camera?.start?.pos) : pose === 'outro' ? outroAnchor(M.level).point : c.gameplay?.pos;
     return p ? toV(p) : null;
   }
   _rebuildCameras() {
@@ -821,6 +826,7 @@ export class Viewport {
   // ---------- render ----------
   render() {
     this.dirty = false;
+    this.world?.update(performance.now() * .001);
     this._updateCam();
     const cam = this.camera;
     // world units per marker unit: ~11.5 px on screen in every view
@@ -961,14 +967,12 @@ export class Viewport {
       Object.assign(this.bandEl.style, { left: Math.min(d.x0, x) + 'px', top: Math.min(d.y0, y) + 'px', width: Math.abs(x - d.x0) + 'px', height: Math.abs(y - d.y0) + 'px' });
       this.bandEl.hidden = false;
     } else if (d.hitFocus) {
-      if (!d.session) {
-        const lay = layoutOf(M.orientation);
-        d.grab = d.startGround ? [lay.focus[0] - d.startGround[0], lay.focus[1] - d.startGround[2]] : [0, 0];
-        d.ori = M.orientation;
-        d.session = M.drag(ts(K.focus));
-      }
       const g = this.groundAt(x, y);
-      if (g) d.session.update((l) => { l.view.layouts[d.ori].focus = [r4(g[0] + d.grab[0]), r4(g[2] + d.grab[1])]; });
+      if (g && d.startGround) this._moveGameplay(d, g[0] - d.startGround[0], g[2] - d.startGround[2]);
+    } else if (this.view === 'game' || (this.view === 'cam' && this.camPose === 'gameplay')) {
+      // Both points use the current camera so live edits cannot feed back into the drag.
+      const start = this.groundAt(d.x0, d.y0), end = this.groundAt(x, y);
+      if (start && end) this._moveGameplay(d, start[0] - end[0], start[2] - end[2]);
     } else if (d.node && M.tool === 'move') {
       // move tool: drag the object(s) on the ground plane (live preview), ONE undo step on release
       if (!d.W) {
@@ -987,6 +991,22 @@ export class Viewport {
       this._pan(d, x, y, dx, dy);
     }
     this.dirty = true;
+  }
+
+  _moveGameplay(d, dx, dz) {
+    if (!d.session) d.session = M.drag(ts('scene.camera'));
+    d.session.update((l) => {
+      const cam = l.view.camera;
+      cam.gameplay.pos[0] += dx;
+      cam.gameplay.pos[2] += dz;
+      for (const layout of Object.values(l.view.layouts)) {
+        layout.focus[0] += dx;
+        layout.focus[1] += dz;
+      }
+      for (const [key, delta] of [['minX', dx], ['maxX', dx], ['minY', dz], ['maxY', dz]]) {
+        if (Number.isFinite(cam.drag?.[key])) cam.drag[key] += delta;
+      }
+    });
   }
 
   _panPx(dx, dy) {

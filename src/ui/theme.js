@@ -23,7 +23,7 @@ export const STATE_INHERIT = { poor: 'locked' };
 export const DISPATCH_STATES = ['ready', 'collect', 'disabled'];
 // Truck button modes (snapshot.trucks[i].button.mode = Unity PATruckController buttonMode 2/1/3) + 'loading' (servicing:
 // Unity shows NO button; optional non-tappable progress marker, hidden in the built-in themes).
-export const TRUCK_STATES = ['ready', 'busy', 'collect', 'loading', 'emoji'];
+export const TRUCK_STATES = ['ready', 'busy', 'collect', 'processFill', 'loading', 'emoji'];
 export const ANIM = {
   idle: ['none', 'pulse', 'bob', 'shine', 'tap', 'glow', 'wiggle', 'beat', 'wobble', 'build'],
   enter: ['none', 'pop', 'slide', 'fade'],
@@ -74,6 +74,7 @@ export const COMPONENT_PARTS = {
     { id: 'label', kind: 'text', legacy: 'font', vi: 'Chữ trạng thái', en: 'Mode label' },
     { id: 'amount', kind: 'text', legacy: null, vi: 'Số tiền thưởng', en: 'Reward amount' },
     { id: 'ring', kind: 'bar', legacy: null, vi: 'Vòng tiến độ', en: 'Progress ring' },
+    { id: 'processFill', kind: 'image', legacy: null, vi: 'Ảnh tiến độ đổ xăng', en: 'Refuelling fill image' },
     { id: 'emojiAngry', kind: 'image', legacy: null, vi: 'Emoji giận (hết chỗ đỗ)', en: 'Angry emoji (no free slot)' },
   ],
   'button.dispatch': [

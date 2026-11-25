@@ -35,7 +35,9 @@ for (const n of graph.nodes) for (const m of n.materials || []) {
   const u = usedBy.get(m) || { meshes: new Set(), instances: 0 }; u.meshes.add(`${n.model}|${n.node}`); u.instances++; usedBy.set(m, u);
   if (n.model && !n.model.startsWith('builtin:') && n.model !== 'sprite' && !m.startsWith('fbx:')) { const c = (perModel[n.model] ||= {}); c[m] = (c[m] || 0) + 1; }
 }
-const matPaths = graphReport.materialPaths.filter((p) => p.endsWith('.mat'));
+const prefabMaterials = { plane_02: 'M_Plane_02', plane_05: 'M_Plane_05' };
+const matPaths = new Set([...graphReport.materialPaths.filter((p) => p.endsWith('.mat')),
+  ...Object.values(prefabMaterials).map((m) => 'Assets/Material/' + m + '.mat')]);
 const materials = [];
 for (const rel of matPaths) {
   const abs = path.join(ROOT, rel);
@@ -67,6 +69,7 @@ for (const rel of matPaths) {
 // GLB material (FBX material name) -> Unity material, per model: '*' = the material the scene uses most on that model
 // (renderers carry their own m_Materials; this map only serves nodes added from the asset library).
 const glbMaterialMap = Object.fromEntries(Object.entries(perModel).map(([id, c]) => [id, { '*': Object.entries(c).sort((x, y) => y[1] - x[1])[0][0] }]));
+for (const [id, name] of Object.entries(prefabMaterials)) glbMaterialMap[id] = { '*': name };
 const glbFlatNodes = [];
 // Renderers that use a material embedded in an FBX (materialImportMode 2): the node names the FBX file. All such FBX in Map4
 // embed T_color_palettes_3 (checked: Building_PostOffice_M3_Break.fbx), so they alias the palette material.

@@ -786,6 +786,72 @@
    "unitScaleFactor": 100,
    "appliedScale": 1,
    "clips": []
+  },
+  {
+   "id": "plane_02",
+   "cat": "gameplay",
+   "unity": "Assets/Art/3d/Plane_02.fbx",
+   "guid": "5b6cb5c9aea7f7a4c8602694e86ef6ac",
+   "note": "Bot_2 plane model; body and propeller",
+   "file": "data/models/plane_02.glb",
+   "bytes": 90752,
+   "meshCount": 2,
+   "verts": 3507,
+   "tris": 5092,
+   "bounds": {
+    "min": [
+     -5.4359,
+     0.0026,
+     -4.1186
+    ],
+    "max": [
+     5.4359,
+     3.5228,
+     6.2103
+    ],
+    "size": [
+     10.8719,
+     3.5202,
+     10.3289
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.011000000000000001,
+   "clips": [],
+   "embeddedTexture": true
+  },
+  {
+   "id": "plane_05",
+   "cat": "gameplay",
+   "unity": "Assets/Art/3d/Plane_05.fbx",
+   "guid": "f246452876fc62142a990499acef0c27",
+   "note": "Bot_3 plane model",
+   "file": "data/models/plane_05.glb",
+   "bytes": 103136,
+   "meshCount": 1,
+   "verts": 4013,
+   "tris": 6322,
+   "bounds": {
+    "min": [
+     -6.6935,
+     0.0165,
+     -5.4406
+    ],
+    "max": [
+     6.6935,
+     5.0571,
+     7.7679
+    ],
+    "size": [
+     13.3869,
+     5.0406,
+     13.2085
+    ]
+   },
+   "unitScaleFactor": 1,
+   "appliedScale": 0.013999999999999999,
+   "clips": [],
+   "embeddedTexture": true
   }
  ],
  "clipOnly": []

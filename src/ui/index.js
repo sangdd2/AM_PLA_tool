@@ -121,6 +121,10 @@ button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:in
 .lcui-tb .lcui-anim{gap:var(--tbgap,2px);transform-origin:50% 100%}
 .lcui-tb .lcui-in{transform-origin:50% 100%}
 .lcui-tpin{position:relative;flex:none;display:block;box-sizing:border-box}
+.lcui-fillclip{display:none;position:absolute;inset:0;align-items:center;justify-content:center;pointer-events:none;-webkit-mask-image:conic-gradient(#000 var(--progress,0%),transparent 0);mask-image:conic-gradient(#000 var(--progress,0%),transparent 0)}
+.lcui-tb[data-state=processFill] .lcui-fillclip{display:flex}
+.lcui-fillclip img{width:100%;height:100%;object-fit:contain}
+.lcui-tb:not(.lcui-temoji) .lcui-temo{display:none}
 .lcui-tpin>.lcui-ic{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%)}
 .lcui-tlbl{display:block;flex:none;box-sizing:border-box;white-space:nowrap;line-height:1.05;position:relative;z-index:2}
 .lcui-tamt{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;line-height:1;z-index:2}
@@ -561,7 +565,9 @@ export function createUI(opts = {}) {
     e.spec = spec;
     e.hiddenBySpec = spec.visible === false;
     e.hideText = spec.hideText === true;
-    const css = specCss(spec, tokens(), imageUrl, imageMeta, { W, H });
+    const button = e.comp === 'button.unlock' || e.comp === 'button.truck';
+    const bounds = button ? (W >= H ? { W: 844, H: 390 } : { W: 390, H: 844 }) : { W, H };
+    const css = specCss(spec, tokens(), imageUrl, imageMeta, bounds);
     const P = spec.parts || {};
     const defs = e.parts ? partsOf(e.comp) : [];
     const textPart = defs.find((d) => d.kind === 'text');
@@ -749,7 +755,12 @@ export function createUI(opts = {}) {
   }
   // centre at (x,y), scaled, clamped inside the safe rect (+margin m)
   // pivot [px,py] (layout hud entry, default [.5,.5]): which point of the element sits at (x,y)
-  // own Scale of a button for the portrait screen and for the wide (landscape) window; lastCtx.wide is set by the playable
+  // Button sizes are authored in CSS pixels. Cancel the canvas transform for
+  // their dimensions while keeping projected anchors in stage coordinates.
+  const buttonK = (element) => {
+    const spec = theme.components[element.comp];
+    return (spec[W >= H ? 'scaleLandscape' : 'scalePortrait'] ?? 1) / ks;
+  };
   const orientK = (spec) => (((lastCtx && lastCtx.wide) ?? orientation === 'landscape') ? spec && spec.scaleLandscape : spec && spec.scalePortrait) ?? 1;
   function place(e, x, y, sc = 1, m = 6, pivot = null) {
     const [w0, h0] = sizeOfEl(e);
@@ -1106,13 +1117,7 @@ export function createUI(opts = {}) {
       // PINFIX: designer settings of this truck's pin (level trucks.pin, per model): offset (m), size, layer
       const pin = pinSettings ? pinSettings(b, truck) : null;
       updateTruckPinElement(e, b, { S, fmt, money$, textFont, guided, tapId, spec, pin });
-      const pinH = 64; // reference pin height (classic): the world-size scale must not undo a designer size edit
-      const s0 = spec.minScale ?? 1;
-      // scaler: a pin keeps one size relative to the canvas (not the camera zoom)
-      let sc = !scaler && ppm > 0 && spec.worldSize > 0 ? Math.min(spec.maxScale ?? 1.4, Math.max(s0, (ppm * spec.worldSize) / pinH)) : s0;
-      if (guided) sc *= (spec.guide && spec.guide.scale) || 1.1;
-      if (pin) sc *= pin.scale;
-      sc *= orientK(spec);
+      const sc = buttonK(e) * (pin ? pin.scale : 1);
       let pt = truckPoint ? toStage(truckPoint(b, truck)) : null;
       if (!pt && project && worldAnchor) { const wp = worldAnchor(tapId); pt = wp ? toStage(project(wp)) : null; }
       // PINFIX: no anchor (truck behind the camera / not projected) = the pin is hidden by the world layer; the DOM path
@@ -1181,11 +1186,11 @@ export function createUI(opts = {}) {
       setText(e, label);
       if (confirmOpen) confirms.push({ id, b, cost });
       else if (cf) show(cf, false);
-      if (state === 'unlocked' && ghosts.has(id)) { show(e, true); queue.push({ e, x: ghost.pos.x, y: ghost.pos.y, sc: 1, ghost: true }); continue; }
+      if (state === 'unlocked' && ghosts.has(id)) { show(e, true); queue.push({ e, x: ghost.pos.x, y: ghost.pos.y, sc: buttonK(e), ghost: true }); continue; }
       let s = b && b.kind === 'unlock' ? worldScreen(b.id) || worldScreen(b.targetId) : null; // b.id: own anchor (unlockButtons[i].anchor) when set
       if (s) {
         const [w0, h0] = sizeHidden(e);
-        const ok = orientK(e.spec), bx = s.x, by = s.y - (h0 * (e.scale || 1) * ok) / 2 - 8; // bottom edge 8px above the target, whatever the Scale
+        const ok = buttonK(e), bx = s.x, by = s.y - (h0 * (e.scale || 1) * ok) / 2 - 8; // bottom edge 8px above the target, whatever the Scale
         // like a truck pin: exactly on its target, never clamped to the screen nor pushed away from the HUD; it goes with the camera
         // and disappears only once the whole button is outside the screen
         const hw = (w0 * (e.scale || 1) * ok) / 2, hh = (h0 * (e.scale || 1) * ok) / 2;
@@ -1199,7 +1204,7 @@ export function createUI(opts = {}) {
       } else {
         show(e, true);
         const a = anchorPx(id) || { x: W / 2, y: H * 0.3, h: null };
-        queue.push({ e, x: a.x, y: a.y, sc: (a.h ? a.h.scale ?? 1 : 1) * orientK(e.spec), hint: look === 'guided', pv: a.pv });
+        queue.push({ e, x: a.x, y: a.y, sc: buttonK(e), hint: look === 'guided', pv: a.pv });
       }
     }
 
@@ -1243,12 +1248,12 @@ export function createUI(opts = {}) {
       if (c.b && c.b.hint) cf.w.dataset.guided = '1'; else delete cf.w.dataset.guided;
       show(cf, true);
       const [w0, h0] = sizeOfEl(cf);
-      const k = cf.scale || 1;
+      const sc = buttonK(cf), k = sc * (cf.scale || 1);
       const cands = [[lp.x, lp.y - lp.h / 2 - (h0 * k) / 2 - 12], [lp.x + lp.w / 2 + (w0 * k) / 2 + 8, lp.y], [lp.x - lp.w / 2 - (w0 * k) / 2 - 8, lp.y], [lp.x, lp.y + lp.h / 2 + (h0 * k) / 2 + 8]];
       let p = null;
       const tipR = tip.shown ? tip.placed : null; // the tutorial text moves out of the way afterwards
-      for (const [x, y] of cands) { const t = place(cf, x, y, 1, 6); if (!placed.some((o) => o !== tipR && overlapOf(o, t, 2))) { p = t; break; } }
-      if (!p) p = place(cf, cands[0][0], cands[0][1], 1, 6);
+      for (const [x, y] of cands) { const t = place(cf, x, y, sc, 6); if (!placed.some((o) => o !== tipR && overlapOf(o, t, 2))) { p = t; break; } }
+      if (!p) p = place(cf, cands[0][0], cands[0][1], sc, 6);
       if (cf.tail) cf.tail.style.visibility = Math.abs(p.x - lp.x) < 4 && p.y < lp.y ? 'visible' : 'hidden';
       placed.push(p);
       btnPos[cf.id] = p;

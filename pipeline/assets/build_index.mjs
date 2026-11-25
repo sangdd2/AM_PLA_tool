@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NodeIO } from '@gltf-transform/core';
-import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { EXTMeshoptCompression, KHRMeshQuantization, EXTTextureWebP } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { buildGuidIndex } from './guid_index.mjs';
 
@@ -14,7 +14,7 @@ const MODELS = path.resolve(HERE, '../../data/models');
 const info = JSON.parse(fs.readFileSync(path.join(HERE, 'convert_info.json'), 'utf8'));
 
 await MeshoptDecoder.ready;
-const io = new NodeIO().registerExtensions([KHRMeshQuantization, EXTMeshoptCompression]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const io = new NodeIO().registerExtensions([KHRMeshQuantization, EXTMeshoptCompression, EXTTextureWebP]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
 
 const guidOf = new Map();
 for (const [guid, abs] of buildGuidIndex(ROOT)) guidOf.set(abs.slice(ROOT.length + 1), guid);

@@ -17,7 +17,6 @@ export const FX_EVENTS = {
   plane_spawn: 'takeoff (reverse: dust only) + uiJuice.floatText optional',
   plane_park: 'unlockReveal-lite: popScale(plane bubble) + dust puff',
   fuel_start: 'fuelStream.start(nozzle, tank, plane)',
-  fuel_progress: 'fuelStream.setProgress(gate.Progress)',
   fuel_done: 'fuelStream.stop()',
   board_start: 'boardHop.board(gateQueue, door)',
   board_done: 'boardHop onDone -> plane bubble pop',

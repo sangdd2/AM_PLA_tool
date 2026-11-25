@@ -11,7 +11,6 @@ import * as coinBurst from './coin_burst.js';
 import * as fuelStream from './fuel_stream.js';
 import * as takeoffFx from './takeoff.js';
 import * as unlockReveal from './unlock_reveal.js';
-import * as boardHop from './board_hop.js';
 import * as celebration from './celebration.js';
 import * as uiJuice from './ui_juice.js';
 import { createSparks, EASE } from './core.js';
@@ -47,7 +46,7 @@ export function attachAirportFx(host, level = {}) {
       juice: on.uiJuice && hud ? uiJuice.create(hud, p.uiJuice) : null,
       misc: createSparks(group, { max: 96, gravity: -3, seed: 51 }),
       dust: createSparks(group, { max: 64, additive: false, gravity: 0.5, drag: 2.2, seed: 53 }),
-      fuel: [], board: [],
+      fuel: [],
     };
     // the view passes ctx.fxCoins = settings.on.coinBurst to src/ui, which then skips its own DOM coins (FX R1)
   }
@@ -55,7 +54,6 @@ export function attachAirportFx(host, level = {}) {
     if (!M) return;
     for (const k of ['coins', 'takeoff', 'unlock', 'cele', 'juice', 'misc', 'dust']) if (M[k]) M[k].dispose();
     for (const f of M.fuel) if (f) f.dispose();
-    for (const b of M.board) if (b) b.dispose();
     M = null;
   }
   build();
@@ -93,11 +91,6 @@ export function attachAirportFx(host, level = {}) {
     if (!R.on.fuelStream || gate < 0 || gate >= MAX_GATES) return null;
     return M.fuel[gate] || (M.fuel[gate] = fuelStream.create(group, R.p.fuelStream));
   };
-  const boardOf = (gate) => {
-    if (!R.on.boardHop || gate < 0 || gate >= MAX_GATES) return null;
-    return M.board[gate] || (M.board[gate] = boardHop.create(group, { ...R.p.boardHop, size: R.p.boardHop.size * 0.45 }));   // people stay smaller than the plane
-  };
-
   // ---- effects per event ------------------------------------------------------------------------------------------
   function collect(ev) {
     const w = planeWorld(ev.plane, new THREE.Vector3()) || (ev.pos ? new THREE.Vector3(ev.pos[0], ev.pos[1], -ev.pos[2]) : null);
@@ -165,22 +158,13 @@ export function attachAirportFx(host, level = {}) {
     tank.lerp(nozzle, 0.25);                            // wing root on the attendant's side, not the fuselage centre
     f.start(local(nozzle, new THREE.Vector3()), local(tank, new THREE.Vector3()), local(pw, new THREE.Vector3()));
   }
-  function boardStart(ev) {
-    const b = boardOf(ev.gate), pw = planeWorld(ev.plane, new THREE.Vector3());
-    if (!b || !pw) return;
-    const g = layoutGates[ev.gate], st = g && g.station ? new THREE.Vector3(g.station[0], 0, -g.station[2]) : pw.clone().add(v1.set(5, 0, 5));
-    const dir = st.sub(v1.set(pw.x, 0, pw.z)).normalize();
-    const queue = pw.clone().addScaledVector(dir, 14); queue.y = pw.y;
-    const door = pw.clone().addScaledVector(dir, 2); door.y += 1.6;
-    b.board(local(queue, new THREE.Vector3()), local(door, new THREE.Vector3()));
-  }
   function goal() {
     if (M.cele) { M.cele.play(host.camera); }
     if (M.juice) M.juice.flash('#fff6d0');
     kick(0.3);
   }
   function end() { if (M.cele) M.cele.play(host.camera); if (M.juice && R.on.celebration) M.juice.rain(Math.round(R.p.celebration.confettiPerSec * 0.8)); }
-  const ON = { cash_collect: collect, unlock, takeoff, plane_park: park, fuel_start: fuelStart, board_start: boardStart, goal, end,
+  const ON = { cash_collect: collect, unlock, takeoff, plane_park: park, fuel_start: fuelStart, goal, end,
     fuel_done: (ev) => { const f = M.fuel[ev.gate]; if (f) f.stop(); },
     cash_spawn: (ev) => { if (!X().glint) return; const w = planeWorld(ev.plane); if (w) M.misc.emit(16, local(w).setY(w.y / S + 1.2), { speed: [1.5, 3.5], size: [0.25, 0.45], life: [0.4, 0.8], colors: [0xfff3a0, 0xffd34d, 0xffffff] }); },
     plane_gone: (ev) => { if (proxyPlane === ev.plane) proxyPlane = null; } };
@@ -206,9 +190,7 @@ export function attachAirportFx(host, level = {}) {
     else local(v2.copy(cam.position).addScaledVector(fwd, camDist * 0.5), wallet);
     // take-off proxy rides with the plane
     if (proxyPlane != null) { const w = planeWorld(proxyPlane); if (w) local(w, proxy.position); }
-    // fuel gauges follow the gate progress
-    if (snap) for (const g of snap.gates || []) { const f = M.fuel[g.index]; if (f && g.progress != null) f.setProgress(g.progress); }
-    if (demoFuel) { demoFuel.t += dt; demoFuel.f.setProgress(demoFuel.t / 2); if (demoFuel.t > 2) { demoFuel.f.stop(); demoFuel = null; } }
+    if (demoFuel) { demoFuel.t += dt; if (demoFuel.t > 2) { demoFuel.f.stop(); demoFuel = null; } }
     // glint over planes waiting for a collect tap
     glintT += dt;
     if (X().glint && glintT > 0.7 && snap) {
@@ -230,7 +212,6 @@ export function attachAirportFx(host, level = {}) {
     for (const k of ['coins', 'unlock', 'misc', 'dust']) if (M[k]) M[k].update(dt);
     if (M.takeoff) M.takeoff.update(dt);
     for (const f of M.fuel) if (f) f.update(dt, cam);
-    for (const b of M.board) if (b) b.update(dt);
     if (M.cele) M.cele.update(dt);
     if (M.juice) M.juice.update(dt);
     // camera: trauma shake (take-off, unlock, goal) + punch-in toward the unlocked spot
@@ -269,7 +250,6 @@ export function attachAirportFx(host, level = {}) {
       const f = fuelOf(g.index); if (!f) return false;
       fuelStart({ gate: g.index, plane: pid }); demoFuel = { f, t: 0 }; return true;
     }
-    if (kind === 'board') { const g = (s.gates || [])[0]; if (!g || pid == null) return false; boardStart({ gate: g.index, plane: pid }); return true; }
     if (kind === 'goal') { goal(); return true; }
     if (kind === 'end') { end(); return true; }
     return false;

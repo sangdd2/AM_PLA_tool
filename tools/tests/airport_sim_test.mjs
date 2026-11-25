@@ -56,7 +56,8 @@ test('hand fallback layout (no data) still finishes', () => {
 test('snapshot poses: plane pos/yaw/speed, attendant pose/state each step', () => {
   const sim = createSim(L0); sim.cmd.unlock('gate', 0);
   let sawReverse = false, sawRefuel = false, sawBoost = false;
-  for (let i = 0; i < T(20); i++) {
+  // The airborne SpawnPoint extends the approach before the first boosted departure.
+  for (let i = 0; i < T(60) && !(sawReverse && sawRefuel && sawBoost); i++) {
     const s = sim.snapshot();
     for (const p of s.planes) {
       assert.ok(p.pos.length === 3 && Number.isFinite(p.yaw) && Number.isFinite(p.speed));

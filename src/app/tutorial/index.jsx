@@ -26,7 +26,7 @@ function edit(label, fn, key) {
   }, key ? { key } : undefined);
 }
 export const tutorialOps = {
-  add(at) { edit('tut.add', (s) => s.splice(at ?? s.length, 0, { id: 's' + Date.now().toString(36), text: t('tu.newText'), target: { kind: 'plane', which: 'waiting' }, done: { type: 'tapPlane' }, trigger: { type: 'after' } })); },
+  add(at) { edit('tut.add', (s) => s.splice(at ?? s.length, 0, { id: 's' + Date.now().toString(36), text: 'Tap here', target: { kind: 'plane', which: 'waiting' }, done: { type: 'tapPlane' }, trigger: { type: 'after' } })); },
   remove(i) { edit('tut.remove', (s) => s.splice(i, 1)); },
   dup(i) { edit('tut.dup', (s) => s.splice(i + 1, 0, { ...clone(s[i]), id: s[i].id + '_2' })); },
   move(i, j) { edit('tut.move', (s) => { if (j < 0 || j >= s.length) return; const [x] = s.splice(i, 1); s.splice(j, 0, x); }); },

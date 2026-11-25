@@ -614,6 +614,35 @@
       "idle": "none",
       "press": "none"
      }
+    },
+    "processFill": {
+     "bg": {
+      "type": "image",
+      "image": "pin_dark",
+      "fit": "contain"
+     },
+     "parts": {
+      "label": {
+       "visible": false
+      },
+      "icon": {
+       "visible": false
+      },
+      "badge": {
+       "visible": false
+      },
+      "ring": {
+       "visible": false
+      },
+      "processFill": {
+       "image": "pin_progress"
+      }
+     },
+     "anim": {
+      "idle": "none",
+      "enter": "none",
+      "press": "none"
+     }
     }
    }
   },

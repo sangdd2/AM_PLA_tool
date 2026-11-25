@@ -32,12 +32,20 @@ const num = (v, d) => (Number.isFinite(+v) ? +v : d);
 
 // Map4 (docs/RULES.md §8): unlock gate 0 -> dispatch -> collect -> buy the next gate and slot
 export const DEFAULT_STEPS = [
-  { id: 'gate0', text: 'Chạm để mở cổng đầu tiên', target: { kind: 'gate', index: 0 }, done: { type: 'unlock', kind: 'gate', index: 0 }, trigger: { type: 'start' }, skipIfDone: true },
-  { id: 'dispatch', text: 'Chạm máy bay để đưa vào cổng', target: { kind: 'plane', which: 'waiting' }, done: { type: 'tapPlane' }, trigger: { type: 'after' } },
-  { id: 'collect', text: 'Chạm để thu tiền', target: { kind: 'plane', which: 'ready' }, done: { type: 'collect' }, trigger: { type: 'after' } },
-  { id: 'gate1', text: 'Mở thêm cổng', target: { kind: 'gate', index: 'next' }, done: { type: 'unlock', kind: 'gate' }, trigger: { type: 'event', event: 'cash_collect' }, skipIfDone: true, waitAffordable: true },
-  { id: 'slot1', text: 'Mở thêm bãi đỗ', target: { kind: 'slot', index: 'next' }, done: { type: 'unlock', kind: 'slot' }, trigger: { type: 'after' }, skipIfDone: true, waitAffordable: true },
+  { id: 'gate0', text: 'Tap to unlock the first gate', target: { kind: 'gate', index: 0 }, done: { type: 'unlock', kind: 'gate', index: 0 }, trigger: { type: 'start' }, skipIfDone: true },
+  { id: 'dispatch', text: 'Tap the plane to send it to the gate', target: { kind: 'plane', which: 'waiting' }, done: { type: 'tapPlane' }, trigger: { type: 'after' } },
+  { id: 'collect', text: 'Tap to collect the cash', target: { kind: 'plane', which: 'ready' }, done: { type: 'collect' }, trigger: { type: 'after' } },
+  { id: 'gate1', text: 'Unlock another gate', target: { kind: 'gate', index: 'next' }, done: { type: 'unlock', kind: 'gate' }, trigger: { type: 'event', event: 'cash_collect' }, skipIfDone: true, waitAffordable: true },
+  { id: 'slot1', text: 'Unlock another parking slot', target: { kind: 'slot', index: 'next' }, done: { type: 'unlock', kind: 'slot' }, trigger: { type: 'after' }, skipIfDone: true, waitAffordable: true },
 ];
+const legacyStepText = new Map([
+  ['Chạm để mở cổng đầu tiên', DEFAULT_STEPS[0].text],
+  ['Chạm máy bay để đưa vào cổng', DEFAULT_STEPS[1].text],
+  ['Chạm để thu tiền', DEFAULT_STEPS[2].text],
+  ['Mở thêm cổng', DEFAULT_STEPS[3].text],
+  ['Mở thêm bãi đỗ', DEFAULT_STEPS[4].text],
+  ['Chạm vào đây', 'Tap here'],
+]);
 const HAND0 = { style: 'tap', anim: 'tap', offset: [0, 0], scale: 1, rot: 0 };
 
 export function normalizeStep(s, i = 0) {
@@ -47,7 +55,7 @@ export function normalizeStep(s, i = 0) {
   if (!Array.isArray(hand.offset) || hand.offset.length !== 2) hand.offset = [0, 0];
   const trigger = isObj(x.trigger) && TRIGGER_TYPES.includes(x.trigger.type) ? { ...x.trigger } : { type: i ? 'after' : 'start' };
   const done = isObj(x.done) && DONE_TYPES.includes(x.done.type) ? { ...x.done } : { type: 'anyTap' };
-  return { ...x, id: String(x.id || `s${i + 1}`), text: typeof x.text === 'string' ? x.text : '', target, hand,
+  return { ...x, id: String(x.id || `s${i + 1}`), text: typeof x.text === 'string' ? (legacyStepText.get(x.text) ?? x.text) : (x.text?.en || ''), target, hand,
     mask: MASKS.includes(x.mask) ? x.mask : 'none', textPos: ['auto', 'top', 'bottom'].includes(x.textPos) ? x.textPos : 'auto', trigger, done };
 }
 // steps the runtime plays: the level's own, else Map4's. tutorial.own + empty list (the editor deleted every step) = no tutorial

@@ -15,7 +15,8 @@ import { EXTMeshoptCompression, KHRMeshQuantization, EXTTextureWebP } from '@glt
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const MODELS = ['plane_01', 'worker'];
+const selected = process.argv.slice(2);
+const MODELS = ['plane_01', 'plane_02', 'plane_05', 'worker'].filter((id) => !selected.length || selected.includes(id));
 const mats = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/materials.json'), 'utf8'));
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
 const io = new NodeIO().registerExtensions([KHRMeshQuantization, EXTMeshoptCompression, EXTTextureWebP])

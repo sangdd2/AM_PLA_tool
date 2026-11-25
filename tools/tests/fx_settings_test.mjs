@@ -27,11 +27,11 @@ for (const id of FX_PRESET_IDS) for (const [mid, vals] of Object.entries(FX_PRES
 }
 // presets differ where they should
 const gon = resolveFx({ preset: 'gon' }), sang = resolveFx({ preset: 'sang' });
-ok(gon.p.extra.shake === 0 && gon.p.unlockReveal.confetti === 0 && gon.on.boardHop === false, 'Tối giản');
+ok(gon.p.extra.shake === 0 && gon.p.unlockReveal.confetti === 0 && !('boardHop' in gon.on), 'Tối giản');
 ok(sang.p.coinBurst.color === '#ffd76a' && sang.on.coinBurst, 'Sang trọng');
 // own override beats the preset; garbage is ignored (trust boundary); numbers are clamped
 const o = resolveFx({ preset: 'gon', coinBurst: { count: 99, color: 'red', sparkle: 'yes' }, on: { boardHop: true }, unknown: 1 });
-ok(o.p.coinBurst.count === 30 && o.p.coinBurst.color === '#ffc83a' && o.p.coinBurst.sparkle === false && o.on.boardHop === true, JSON.stringify(o.p.coinBurst));
+ok(o.p.coinBurst.count === 30 && o.p.coinBurst.color === '#ffc83a' && o.p.coinBurst.sparkle === false && !('boardHop' in o.on), JSON.stringify(o.p.coinBurst));
 ok(resolveFx({ preset: 'nope' }).preset === FX_DEFAULT_PRESET, 'unknown preset');
 // intensity scales counts (integers stay integers), 0 = effects off except the information carriers
 const hi = resolveFx({ intensity: 2 });

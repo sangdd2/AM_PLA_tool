@@ -8,12 +8,15 @@
 //   gate) -> command('unlock', kind, i); a tap on a locked slot / gate in 3D = its unlock; the CTA / end card -> ctx.options.onCta.
 // Camera: level.view.camera.gameplay; the sequence layer (src/runtime/sequence_play.js, EDITOR) poses view.camera for the
 // intro / outro before update(): update() and resize() never re-apply the gameplay pose.
+import { planeModel } from './plane_models.js';
 import * as THREE from 'three';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
 import { createWorldDoc } from '../../ui/world_doc.js';
+import { dragPanDelta, dragYaw, clampRotatedPan } from '../../shared/camera_drag.js';
 import { uiScale } from '../../ui/scaler.js';
 import { getGameplay } from '../../shared/gameplay.js';
+import { createWingTrails } from './wing_trails.js';
 import { worldPose, placeholder } from './world.js';
 import { createWorkerView } from './view_worker.js';
 import { createProps } from './world_props.js';
@@ -32,7 +35,7 @@ function themeFor(level, options) {
   const ov = overridesFor(level.ui, 'portrait');
   return ov ? mergeTheme(resolveTheme(base), ov) : base;
 }
-const stringsFor = (level) => ({ ...(level.ui?.lang !== 'vi' && level.config?.ad?.ctaText ? { cta: level.config.ad.ctaText } : {}), ...(level.ui?.strings || {}) });
+const stringsFor = (level) => ({ ...(level.config?.ad?.ctaText ? { cta: level.config.ad.ctaText } : {}), ...(level.ui?.strings || {}) });
 
 // gameplay camera (Unity): level.view.camera.gameplay, else the scene's Main Camera
 export function gameplayCamera(level, env) {
@@ -40,6 +43,23 @@ export function gameplayCamera(level, env) {
   if (c && Array.isArray(c.pos)) return { pos: c.pos, rot: c.rot || [0, 0, 0], fov: c.fov || 15, quat: Array.isArray(c.rot) && c.rot.length === 4 };
   return { pos: [-250, 323, -110], rot: [0.39044833, 0.34682897, -0.161729, 0.8373192], fov: 40, quat: true }; // Map4.unity PAIntroCamera.gameplayPoint + gameplayFOV
 }
+export function setAirportFrustum(camera, level, aspect, orientation = aspect >= 1 ? 'landscape' : 'portrait') {
+  const half = level.view?.layouts?.[orientation]?.orthoSize || level.view?.camera?.gameplay?.orthographicSize || 150;
+  camera.top = half;
+  camera.bottom = -half;
+  camera.right = half * aspect;
+  camera.left = -camera.right;
+  camera.updateProjectionMatrix();
+}
+
+export function airportCamera(level, aspect, orientation) {
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.3, 4000);
+  applyCamera(camera, gameplayCamera(level));
+  setAirportFrustum(camera, level, aspect, orientation);
+  camera.updateMatrixWorld();
+  return camera;
+}
+
 export function applyCamera(camera, cam) {
   const m = cam.quat ? unityTRS(cam.pos, cam.rot) : unityMatrix(cam.pos, cam.rot);
   m.decompose(camera.position, camera.quaternion, new THREE.Vector3());
@@ -68,7 +88,7 @@ export function uiSnapshot(s) {
   return {
     t: s.t, phase: s.intro ? 'intro' : s.phase, cash: s.cash,
     trucks: (s.planes || []).map((p) => ({ id: String(p.id), state: p.emoji ? 'emoji' : p.state === 'Servicing' ? 'servicing' : 'moving', pos: p.pos,
-      button: { mode: p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress,
+      button: { mode: p.state === 'Servicing' && p.progress != null ? 'processFill' : p.indicator || 'hidden', enabled: !!p.tappable, guided: !!(tt && tt.kind === 'plane' && tt.id === p.id), progress: p.progress,
         anchor: [p.pos[0], p.pos[1] + 6, p.pos[2]] } })), // pin tip 6 m above the plane (Unity world)
     buttons,
     tutorial: { target: tt ? (tt.kind === 'plane' ? `truck.${tt.id}` : unlockTarget) : null, done: !!(s.tutorial && s.tutorial.done) },
@@ -102,8 +122,8 @@ export function createAirportView(level, ctx) {
   const scene = new THREE.Scene();
   const envCam = env?.graph?.environment?.camera;
   scene.background = new THREE.Color().setRGB(...(envCam?.background || [0.19, 0.3, 0.47]));
-  const camera = new THREE.PerspectiveCamera(15, 1, 0.3, 4000);
-  applyCamera(camera, gameplayCamera(level, env));
+  const camera = airportCamera(level, 1);
+  const renderCamera = camera.clone();
   const world = createWorld({ scene, level, bank, mode: 'play', env });
   const props = createProps(world, scene);
   const actors = new THREE.Group();
@@ -185,7 +205,11 @@ export function createAirportView(level, ctx) {
       seen.add(key);
       let P = planes.get(key);
       if (!P) {
-        const o = model('plane_01', [10, 3, 10], 0xf2f2f2);
+        const id = planeModel(p.id);
+        const o = model(id, [10, 3, 10], 0xf2f2f2);
+        o.userData.model = id;
+        // Bot_2 and Bot_3 use a 1.5x model child under the unscaled actor root.
+        if (id !== 'plane_01' && o.children[0]) o.children[0].scale.multiplyScalar(1.5);
         o.userData.plane = p.id;
         let fanObj = null;
         o.traverse((n) => { if (!fanObj && /^fan/i.test(n.name)) fanObj = n; });
@@ -194,9 +218,11 @@ export function createAirportView(level, ctx) {
       }
       P.id = p.id; P.o.userData.plane = p.id;
       posePlane(P, p, dt);
+      P.trails ??= createWingTrails(actors, P.o);
+      P.trails.update(camera, t, dt);
       anchors.set(`truck.${p.id}`, new THREE.Vector3(p.pos[0], p.pos[1] + 6, -p.pos[2]));
     }
-    for (const [k, P] of planes) if (!seen.has(k)) { P.o.removeFromParent(); planes.delete(k); }
+    for (const [k, P] of planes) if (!seen.has(k)) { P.trails.dispose(); P.o.removeFromParent(); planes.delete(k); }
     for (const g of snap.gates || []) {
       let w = workers.get(g.index);
       if (g.worker) {
@@ -233,20 +259,23 @@ export function createAirportView(level, ctx) {
     // one coin-fly target: FX 3D coins (fxCoins) or src/ui DOM coins (coinTarget) land on the visible wallet; cashDisplay =
     // cash minus the FX coins still flying (= sim cash at rest)
     const fxCoins = !!(fx && fx.settings && fx.settings.on.coinBurst);
+    fx?.update(dt, snap);
+    // Render and project every world anchor from the same pose in this frame.
+    renderCamera.copy(camera, false);
+    if (fx?.cameraOffset) renderCamera.position.add(fx.cameraOffset);
+    renderCamera.updateMatrixWorld();
     ui.update({ ...uiSnapshot(snap), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.config?.ad?.endCard?.name || '' } : null });
     updateBubbles(snap);
-    if (fx) { fx.update(dt, snap); if (fx.cameraOffset) camera.position.add(fx.cameraOffset); }
     render();
-    if (fx && fx.cameraOffset) camera.position.sub(fx.cameraOffset);
   }
 
   // ---- world bubbles (data/ui/map4.studio-ui.json world templates) -------------------------------------------------
   const v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), camUp = new THREE.Vector3();
   function screenOf(p, lift) { // Unity point + lift (m) -> {x, y, ppm, behind}
     v3.set(p[0], (p[1] || 0) + lift, -p[2]);
-    camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    camUp.set(0, 1, 0).applyQuaternion(renderCamera.quaternion);
     v4.copy(v3).add(camUp);
-    v3.project(camera); v4.project(camera);
+    v3.project(renderCamera); v4.project(renderCamera);
     const x = (v3.x * 0.5 + 0.5) * W, y = (-v3.y * 0.5 + 0.5) * H;
     return { x, y, ppm: Math.abs((-v4.y * 0.5 + 0.5) * H - y), behind: v3.z > 1 };
   }
@@ -281,12 +310,12 @@ export function createAirportView(level, ctx) {
   // ---- HUD ---------------------------------------------------------------------------------------------------------
   let W = 1, H = 1;
   const projectPx = (v) => {
-    const p = v.clone().project(camera);
+    const p = v.clone().project(renderCamera);
     return { x: (p.x * 0.5 + 0.5) * W, y: (-p.y * 0.5 + 0.5) * H, behind: p.z > 1 };
   };
   function uiAssets() { return options.uiAssets ? chainAssets(uiAssetsFrom(options.uiAssets), uiAssetsFromBank(bank)) : uiAssetsFromBank(bank); }
   const ui = createUI({
-    root: hud, theme: themeFor(level, options), layout: level.view?.layouts, strings: stringsFor(level), lang: level.ui?.lang || 'en',
+    root: hud, theme: themeFor(level, options), layout: level.view?.layouts, strings: stringsFor(level), lang: 'en',
     assets: uiAssets(), orientation: 'portrait', project: projectPx, worldAnchor: (id) => anchors.get(id) || null,
     unlockBelowTruck: () => level.ui?.unlockBelowTruck !== false, // an unaffordable launcher never covers a plane pin
     scaler: true, worldDoc: worldUi, extraMeasure: () => (wd ? wd.measure() : []),
@@ -297,14 +326,13 @@ export function createAirportView(level, ctx) {
     W = Math.max(1, root.clientWidth || container.clientWidth || 1);
     H = Math.max(1, root.clientHeight || container.clientHeight || 1);
     renderer.setSize(W, H, false);
-    camera.aspect = W / H;
-    camera.updateProjectionMatrix();
+    setAirportFrustum(camera, level, W / H);
     ui.setTheme && ui.setTheme(themeFor(level, options));
   }
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { resize(); if (last) update(last, lastT); }) : null;
   if (ro) ro.observe(root);
   resize();
-  function render() { renderer.render(scene, camera); }
+  function render() { renderer.render(scene, renderCamera); }
   const walletCash = (snap) => (fx && fx.walletCash ? fx.walletCash(snap) : snap.cash);
   const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && el.ownerDocument.defaultView.getComputedStyle(el).visibility !== 'hidden'; };
   function hudEl(key) {
@@ -322,22 +350,45 @@ export function createAirportView(level, ctx) {
     return { x: (a.left - b.left + a.width / 2) / f, y: (a.top - b.top + a.height / 2) / f };
   }
   function screenToWorld(x, y, dist) {
-    const v = new THREE.Vector3((x / W) * 2 - 1, -(y / H) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
-    return camera.position.clone().addScaledVector(v, dist);
+    return new THREE.Vector3((x / W - 0.5) * (camera.right - camera.left) / camera.zoom,
+      (0.5 - y / H) * (camera.top - camera.bottom) / camera.zoom, -dist).applyMatrix4(camera.matrixWorld);
   }
 
   // ---- input -------------------------------------------------------------------------------------------------------
   const ray = new THREE.Raycaster();
   let down = null;
-  const onDown = (e) => { down = { x: e.clientX, y: e.clientY, btn: e.target.closest ? e.target.closest('[data-btn]') : null }; };
+  const onDown = (e) => {
+    if (down || e.button !== 0) return;
+    down = { id: e.pointerId, x: e.clientX, y: e.clientY, pos: camera.position.clone(), btn: e.target.closest('[data-btn]'), dragged: false };
+    if (!down.btn) root.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e) => {
+    if (!down || down.id !== e.pointerId || down.btn || !last || last.intro || last.phase !== 'play') return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.dragged && Math.hypot(dx, dy) < 8) return;
+    down.dragged = true;
+    const g = gameplayCamera(level), d = level.view?.camera?.drag || {};
+    const delta = dragPanDelta(d, dx, dy, root.getBoundingClientRect().width || W, 80);
+    const forward = camera.getWorldDirection(new THREE.Vector3());
+    const yaw = Math.atan2(forward.x, -forward.z);
+    const x = down.pos.x - g.pos[0] + delta.dx * Math.cos(yaw) + delta.dz * Math.sin(yaw);
+    const z = -down.pos.z - g.pos[2] - delta.dx * Math.sin(yaw) + delta.dz * Math.cos(yaw);
+    const pan = clampRotatedPan(d, d.rotated ? dragYaw(d, yaw * 180 / Math.PI) : 0, g.pos[0], g.pos[2], x, z);
+    camera.position.x = g.pos[0] + pan.x;
+    camera.position.z = -(g.pos[2] + pan.z);
+    camera.updateMatrixWorld();
+    update(last, lastT);
+  };
+  const onCancel = (e) => { if (down?.id === e.pointerId) down = null; };
   const onUp = (e) => {
-    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; }
+    if (!down || down.id !== e.pointerId) return;
+    if (down.dragged || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; }
     const btn = down.btn ? down.btn.dataset.btn : null;
     down = null;
     if (last && last.phase === 'ended') { options.onCta && options.onCta(btn === 'cta' ? 'tap' : 'endcard'); return; }
     if (btn) return press(btn);
     const r = root.getBoundingClientRect();
-    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / (r.width || W)) * 2 - 1, -((e.clientY - r.top) / (r.height || H)) * 2 + 1), camera);
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / (r.width || W)) * 2 - 1, -((e.clientY - r.top) / (r.height || H)) * 2 + 1), renderCamera);
     const hit = ray.intersectObjects([...planes.values()].map((P) => P.o), true)[0];
     let o = hit && hit.object;
     while (o && o.userData.plane === undefined) o = o.parent;
@@ -365,6 +416,9 @@ export function createAirportView(level, ctx) {
   }
   root.addEventListener('pointerdown', onDown);
   root.addEventListener('pointerup', onUp);
+  root.addEventListener('pointermove', onMove);
+  root.addEventListener('lostpointercapture', onCancel);
+  root.addEventListener('pointercancel', onCancel);
 
   return {
     update,
@@ -385,9 +439,13 @@ export function createAirportView(level, ctx) {
       if (ro) ro.disconnect();
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('pointerup', onUp);
+      root.removeEventListener('pointermove', onMove);
+      root.removeEventListener('lostpointercapture', onCancel);
+      root.removeEventListener('pointercancel', onCancel);
       ui.destroy && ui.destroy();
       wd && wd.destroy();
       fx && fx.dispose && fx.dispose();
+      for (const p of planes.values()) p.trails.dispose();
       for (const w of workers.values()) w.dispose && w.dispose();
       world.dispose();
       renderer.dispose();

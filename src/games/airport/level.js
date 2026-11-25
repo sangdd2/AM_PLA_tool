@@ -1,3 +1,4 @@
+import { englishHudStrings } from '../../ui/strings.js';
 // 'Airport' gameplay (Map4.unity port): level defaults, fallback layout, normalise, editor field table. Pure: no DOM, no THREE.
 // Level = { gameplay:'airport', schema, name, params, layout, tutorial }. params = every tunable (docs/ECONOMY.md lists the source
 // of each default); layout = positions/routes (docs/SIM.md §Layout schema; the SCENE agent writes data/airport_layout.json).
@@ -85,7 +86,14 @@ export function normalizeAirportLevel(input) {
   const params = { ...clone(DEFAULT_PARAMS) };
   if (isObj(src.params)) for (const [k, v] of Object.entries(src.params)) if (v !== undefined && v !== null) params[k] = v;
   const layout = layoutUsable(src.layout) ? src.layout : AIRPORT_LAYOUT; // shared, read-only: the sim never mutates a layout
-  return { ...src, gameplay: 'airport', schema: AIRPORT_SCHEMA, name: src.name || 'Map_1', params, layout, tutorial: { enabled: true, ...(isObj(src.tutorial) ? src.tutorial : {}) } };
+  const ui = { ...src.ui, lang: 'en', strings: englishHudStrings(src.ui?.strings) };
+  if (src.config?.ad?.ctaText === 'Chơi ngay') src.config.ad.ctaText = 'Play now';
+  const view = src.view || {};
+  const camera = view.camera || {};
+  const gameplay = { pos: [-250, 323, -110], rot: [50, 45, 0], fov: 40, orthographicSize: 150, ...camera.gameplay, orthographic: true };
+  const [x, , z] = gameplay.pos;
+  const drag = { minX: x - 60, maxX: x + 60, minY: z - 60, maxY: z + 60, ...camera.drag };
+  return { ...src, ui, view: { ...view, camera: { ...camera, gameplay, drag } }, gameplay: 'airport', schema: AIRPORT_SCHEMA, name: src.name || 'Map_1', params, layout, tutorial: { enabled: true, ...(isObj(src.tutorial) ? src.tutorial : {}) } };
 }
 export const serializeAirportLevel = (level) => JSON.stringify(normalizeAirportLevel(level), null, 2);
 export const parseAirportLevel = (text) => normalizeAirportLevel(JSON.parse(text));

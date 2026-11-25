@@ -157,10 +157,9 @@ export function exportPlayable(input, opts = {}) {
   // scene graph subset (FIDELITY R3) + the models it draws + models the level adds (addedNodes)
   const { env, report: envReport } = pruneEnv(envIn, level);
   const levelModels = collectModelIds({ ...level, fbxInternalModels: undefined, sources: undefined });
-  // GAMEPLAY REGISTRY: the models the gameplay view draws (descriptor.assetModels; airport view: plane_01, worker)
-  const viewModels = getGameplay(level).assetModels || (getGameplay(level).id === 'airport' ? ['plane_01', 'worker'] : []);
+  const viewModels = getGameplay(level).assetModels || [];
   const objModels = (Array.isArray(level.sceneObjects) ? level.sceneObjects : []).map((d) => d && d.asset).filter(Boolean);
-  const modelIds = new Set([...envModelIds(env), ...levelModels, ...viewModels, ...objModels].filter((id) => !source.index || !source.index.models || source.index.models.some((m) => m.id === id) || levelModels.includes(id)));
+  const modelIds = new Set([...envModelIds(env), ...levelModels, ...viewModels, ...objModels].filter((id) => !source.index || !source.index.models || source.index.models.some((m) => m.id === id) || levelModels.has(id) || viewModels.includes(id)));
   const { pack, report: packReport } = selectPack(source, {
     modelIds,
     materialNames: new Set(collectMaterialNames(env)),
