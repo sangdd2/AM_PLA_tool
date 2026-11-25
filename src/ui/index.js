@@ -43,7 +43,7 @@ const CSS = `
 .lcui-el[data-btn]{pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 /* F1 z-order (docs/PINFIX.md "Stacking"): HUD 0 < truck pins 10 (world layer, one level) < unlock launcher + confirm 20 < tutorial hand 30 */
 .lcui-el[data-ui^="unlock."]{z-index:20}
-.lcui-el[data-ui="taskBar"]{z-index:25}
+.lcui-el[data-ui="taskBar"]{z-index:300}
 .lcui-el[data-ui="hand"]{z-index:30}
 button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;outline:none}
 .lcui-in,.lcui-anim{display:flex;align-items:center;justify-content:center;flex-direction:column;transform-origin:50% 60%}
@@ -486,7 +486,7 @@ export function createUI(opts = {}) {
     const bw = Math.round((spec.size && spec.size[0]) || 304), q = bw / 864.3, u = q / 0.8, barH = Math.round(55 * q * (f.height ? f.height / 19 : 1) * 10) / 10;
     const iz = Math.round(162.9 * q * ((ic.size || 57) / 57)), cw = Math.round(258.5 * u * 10) / 10, ch = Math.round(152.4 * u * 10) / 10;
     e.k = { bw, barH, cw, ch, iz, q, u };
-    const font = (ps, size, color, k) => `font-size:${+size.toFixed(2)}px;font-weight:400;color:${color};` + textCss(ps && ps.font, tk) + (ps && ps.visible === false ? ';display:none' : '') + (k === 0 ? '' : ';' + outl(size, k));
+    const font = (ps, size, color, k) => `font-size:${+size.toFixed(2)}px;font-weight:900;color:${color};` + textCss(ps && ps.font, tk) + (ps && ps.visible === false ? ';display:none' : '') + (k === 0 ? '' : ';' + outl(size, k));
     const at = (x, y) => `left:${+x.toFixed(2)}px;top:${+y.toFixed(2)}px`;
     const cx0 = bw / 2, cy0 = barH / 2; // Root centre; InfoInSlide children are offsets from it
     e.body.style.width = bw + 'px';
@@ -519,7 +519,7 @@ export function createUI(opts = {}) {
       o.card.style.cssText = `width:${cw}px;height:${ch}px;display:${cc.visible === false ? 'none' : 'block'}` + (cu ? `;background-image:url("${cu}")` : `;border-radius:${+(10 * u).toFixed(1)}px;background:${col(cc.color, '#fffae1')}`);
       const df = cc.font || spec.font;
       // TaskDescriptionTMP: stretch, delta -33.7 x -79.1, (-3.2, +28.6); 27.05 (auto-size 20..36), colour #793B1D, no outline
-      o.tx.style.cssText = `${at(X(-3.2), Y(28.6))};width:${+(224.8 * u).toFixed(2)}px;max-height:${+(73.3 * u).toFixed(2)}px;overflow:hidden;` + textCss(df, tk) + (df && df.size ? '' : `;font-size:${+(27.05 * u).toFixed(2)}px`) + (df && df.color ? '' : ';color:#793b1d') + ';font-weight:400;line-height:1.05;text-shadow:none';
+      o.tx.style.cssText = `${at(X(-3.2), Y(28.6))};width:${+(224.8 * u).toFixed(2)}px;max-height:${+(73.3 * u).toFixed(2)}px;overflow:hidden;` + textCss(df, tk) + (df && df.size ? '' : `;font-size:${+(27.05 * u).toFixed(2)}px`) + (df && df.color ? '' : ';color:#793b1d') + ';font-weight:900;line-height:1.05;text-shadow:none';
       // Slider 209.8 x 53 at (-2.4, -32.4): Background = TaskFill (anchors .25-.75 -> 26.5 tall), Fill = Box_Task_3 inset 3
       const tu = imageUrl(cc.trackImage === undefined ? 'task_track' : cc.trackImage), tw = 209.8 * u, th = 26.5 * u;
       o.trk.style.cssText = `${at(X(-2.4) - tw / 2, Y(-32.4) - th / 2)};width:${+tw.toFixed(2)}px;height:${+th.toFixed(2)}px` + (tu ? `;background-image:url("${tu}")` : `;background:${col(cc.track, '#b0552b')};border-radius:99px`);
@@ -585,7 +585,7 @@ export function createUI(opts = {}) {
       put(o.tick, (big ? 81.7 : 57.1) * q, (big ? 69.7 : 44.4) * q, 0.3 * q, 4 * q);
       o.tx.textContent = m.count;
       const fs = fnt && fnt.size ? fnt.size * sc : 46 * q;
-      o.tx.style.cssText = `left:50%;top:calc(50% + ${+((big ? 30.9 : 25.9) * q).toFixed(2)}px);transform:translate(-50%,-50%);font-weight:400;color:#fff;` + textCss(fnt, tk) + `;font-size:${+fs.toFixed(2)}px;` + outl(fs, 0.068) + (claimed ? ';display:none' : '');
+      o.tx.style.cssText = `left:50%;top:calc(50% + ${+((big ? 30.9 : 25.9) * q).toFixed(2)}px);transform:translate(-50%,-50%);font-weight:900;color:#fff;` + textCss(fnt, tk) + `;font-size:${+fs.toFixed(2)}px;` + outl(fs, 0.068) + (claimed ? ';display:none' : '');
       o.tx.style.fontFamily = familyFor(m.count, famOf(fnt));
       delete d.dataset.part;
       if (done ? firstD : firstL) { d.dataset.part = done ? 'milestoneDone' : 'milestone'; if (done) firstD = false; else firstL = false; }

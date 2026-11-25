@@ -146,7 +146,7 @@
    },
    "padding": 0,
    "font": {
-    "weight": 400,
+    "weight": 900,
     "color": "#793b1d"
    },
    "parts": {
@@ -170,7 +170,7 @@
     },
     "reward": {
      "font": {
-      "weight": 400,
+      "weight": 900,
       "color": "#9dfd25"
      }
     },
@@ -186,7 +186,7 @@
      "image": "task_ms_icon",
      "boxImage": "task_ms_box",
      "font": {
-      "weight": 400,
+      "weight": 900,
       "color": "#ffffff"
      }
     },
@@ -207,13 +207,13 @@
     },
     "phase": {
      "font": {
-      "weight": 400,
+      "weight": 900,
       "color": "#ffffff"
      }
     },
     "percent": {
      "font": {
-      "weight": 400,
+      "weight": 900,
       "color": "#ffffff"
      }
     }
