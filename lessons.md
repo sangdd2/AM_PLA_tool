@@ -51,3 +51,8 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Tăng tốc lúc spawn chỉ áp cho máy bay vào ô đỗ (2026-11-26)
 - Hiện tượng: máy bay hết chỗ (bypass) chạy tốc độ thường. Nguyên nhân: launchTo/launchMul chỉ truyền trong nhánh `slot` của `trySpawn` (sim.js); nhánh bypass thiếu. Launch là tính năng riêng của studio (Unity không có), nên không có đối chiếu C#.
 - Cách xử lý: bypass truyền `launchTo: byp.stop` (không có điểm dừng thì cả route). Ease-out kết thúc đúng tại Emoji nên máy bay tới điểm dừng với ~30-44 m/s rồi mới dừng (không giảm hẳn về 0 mượt).
+
+## Vui nhộn 2 (fun2, 2026-11-26)
+- Khối camera `pose` có `pos` kèm `roll` bị `blockTarget` xử lý như pose tương đối (zoom/pan/roll → `relPose`, bỏ qua `pos`) nên camera không bay tới outro. → kiểm `Array.isArray(b.pos)` trước nhánh tương đối; ảnh chụp lộ ra, test dữ liệu thuần không thấy.
+- Chạy `airport_layout.mjs` không có `OUT` sẽ ghi đè `data/airport_layout.json` (Map_01) → luôn đặt `SCENE/GRAPH/OUT` ra thư mục tạm rồi vá đúng field.
+- Đồng hồ sim dừng ở goal + 2 s nên outro dài hơn phải chạy theo dt (`outClk`); khi dựng preset kết dài kiểm bước `controls.step` vẫn đi tiếp.

@@ -98,6 +98,19 @@ const FX = {
     }
   },
 };
+FX.rings = function rings(c, b, t, W, H, sc) { // shock-wave rings from the screen centre (camera arrival)
+  const n = b.count || 3; c.globalCompositeOperation = 'lighter'; c.lineWidth = 6 * sc;
+  for (let i = 0; i < n; i++) {
+    const age = t - (b.at + i * 0.14);
+    if (age < 0 || age > 0.9) continue;
+    c.globalAlpha = clamp01(1 - age / 0.9) * 0.9; c.strokeStyle = i % 2 ? '#fff3a0' : '#7fe3ff';
+    c.beginPath(); c.arc(W / 2, H * 0.5, Math.max(1, outCubic(age / 0.9) * Math.hypot(W, H) * 0.5), 0, 7); c.stroke();
+  }
+  c.globalCompositeOperation = 'source-over';
+};
+FX.flash = function flash(c, b, t, W, H) { // white screen flash
+  const k = clamp01(1 - (t - b.at) / Math.max(0.05, b.dur)); c.globalAlpha = k * 0.55; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+};
 export const FUN_FX_IDS = Object.keys(FX);
 
 // createFunFx(doc, parent) -> { draw(blocks, t, W, H, scale), destroy() }; blocks = timeline blocks with kind 'funfx'

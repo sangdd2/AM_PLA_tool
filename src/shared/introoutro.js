@@ -9,7 +9,7 @@
 import { expandOutroFx } from './outrofx.js'; // OUTROFX: parametric outro presets (fx -> outro.scenes)
 
 export const DEFAULT_PRESET = 'wake';
-export const BUILTIN_IDS = ['airport', 'fun', 'wake', 'race', 'unity', 'celebration', 'playful', 'river_celebration', 'river_playful', 'river_fun', 'river_build']; // RIVER_OUTRO + UIIO-R7: river presets // OUTROFX: the two parametric outros
+export const BUILTIN_IDS = ['airport', 'fun', 'fun2', 'wake', 'race', 'unity', 'celebration', 'playful', 'river_celebration', 'river_playful', 'river_fun', 'river_build']; // RIVER_OUTRO + UIIO-R7: river presets // OUTROFX: the two parametric outros
 
 // UIIO-R7: keeps the entries of the level's gameplay: a river preset (a `river` block) only in river levels, sawmill presets only
 // in the other levels. entries: [{id, preset}] (preset may be null: dropped).
@@ -23,7 +23,7 @@ export function forGameplay(level, entries) {
 export const TRACKS = {
   camera: ['shot', 'pose', 'point', 'follow', 'gameplay', 'shake', 'punch'],
   text: ['caption', 'countdown'],
-  actor: ['logger', 'truck', 'forklift', 'machine', 'truckReact', 'cheer'], // RIVER_OUTRO: cheer = worker hops in place (river) // OUTROFX: truckReact = cab bounce only (<= 5 cm, back to 0)
+  actor: ['logger', 'truck', 'forklift', 'machine', 'truckReact', 'cheer', 'reveal'], // FUN2: reveal = hide / show map nodes (PAOutroCamera lists) // RIVER_OUTRO: cheer = worker hops in place (river) // OUTROFX: truckReact = cab bounce only (<= 5 cm, back to 0)
   vfx: ['confetti', 'coinRain', 'sawdust', 'spotlight', 'vignette', 'tint', 'pointer', 'zzz', 'stars', 'flash', 'speedlines', 'glow', 'rings', 'bubble', 'emoji', 'funfx'], // RIVER_OUTRO: emoji = text bubbles over the worker
   sfx: ['sfx'],
   control: ['handover'],

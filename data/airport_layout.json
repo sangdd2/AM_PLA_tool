@@ -1148,7 +1148,39 @@
    },
    "fov": 15,
    "moveDuration": 1,
-   "holdDuration": 1
+   "holdDuration": 1,
+   "hideOnReveal": {
+    "name": "Trash",
+    "path": "Map_3/Trash",
+    "node": null,
+    "active": false
+   },
+   "showOnReveal": {
+    "name": "AirLine (1)",
+    "path": "Map_3/Asset_Map_3/Line/AirLine (1)",
+    "node": null,
+    "active": false
+   },
+   "hideDuringOutro": [
+    {
+     "name": "Slot",
+     "path": "Canvas/Slot",
+     "node": null,
+     "active": true
+    },
+    {
+     "name": "UI",
+     "path": "Canvas/UI",
+     "node": null,
+     "active": false
+    },
+    {
+     "name": "Tut1",
+     "path": "Canvas/Tut1",
+     "node": null,
+     "active": false
+    }
+   ]
   },
   "portrait": {
    "pos": [

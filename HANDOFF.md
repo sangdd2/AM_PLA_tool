@@ -59,3 +59,8 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## 2026-11-26 - launch boost cho bypass
 - Đã làm: `sim.js` trySpawn nhánh bypass thêm launchTo/launchMul/launchDecay (launchTo = byp.stop); test mới trong `airport_sim_test.mjs` (22 pass); doc `docs/SIM.md`. Seed 3: bypass plane peak ~172-175 m/s, giảm về ~44 trước khi dừng ở Emoji.
 - Đang mở: export Map_01 sha256 sẽ đổi (hành vi sim bypass đổi), chưa tính vì không chạy export_studio; cần chạy ở lượt có phép.
+
+## 2026-11-26 - preset "Vui nhộn 2" (fun2)
+- Đã làm: preset `fun2` (EN "Fun 2") cạnh `fun` (fun không đổi: sha expansion `7468332a5fb024a2`); kết bay nảy tới pose PAOutroCamera của map, nhấn zoom/lắc, vòng sóng, tia nắng, pháo, sao, mưa tiền, banner chữ nhảy; khối mới `actor/reveal` ẩn/hiện node theo PAOutroCamera. `airport_layout.mjs` ghi `camera.outro.{hideOnReveal,showOnReveal,hideDuringOutro}`; vá đúng 3 key vào `data/airport_layout.json` (Map_01, không chạy lại pipeline) và `data/maps/map2/{map2,layout}.json`. Xem `docs/INTROOUTRO.md` §9. Test: `introoutro_fun2_test.mjs`, `introoutro_fun2_shots.mjs` (ảnh `data/_shots/fun2_*`).
+- Đang mở: Map_01 không có node nào của PAOutroCamera trong scene graph cũ (5 object null) nên chưa ẩn/hiện; HUD (thanh tiền, nhiệm vụ) vẫn hiện trong outro (hideDuringOutro chưa áp); pose outro Unity của Map4 và Map5 giống hệt nên Map_02 nhìn vào vùng cạnh biển HIGHWAY, không ra sân bay; chưa có âm thanh riêng cho outro mới.
+- Bước tiếp theo: sinh lại scene graph Map_01 (lượt có phép) để có node ẩn/hiện; quyết định ẩn HUD trong outro; xem lại pose outro Map5.

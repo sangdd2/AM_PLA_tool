@@ -78,6 +78,13 @@ export function createSequence(level, view, opts = {}) {
   let outro = null, goalAt = null, lastTi = 0, outClk = 0; // outClk: outro clock; the sim time stops at the sim's own end (goal + outroMove + outroHold), a longer outro keeps running on frame dt
   let shift = 0; // intro time skipped by a 'follow' block cut short (Unity: the followed plane parked)
   const tutOff = new THREE.Vector3(); // gameplay camera pan the tutorial added to bring the hand's target into view
+  const revealed = new Map(); // FUN2: node Object3D -> visible before the outro touched it
+  function applyReveal(tl, t) { // pure in t: nodes of 'reveal' blocks already started are hidden / shown, the others are back to their own state
+    const want = new Map();
+    if (tl) for (const b of tl.blocks) if (b.kind === 'reveal' && t >= b.at) { for (const id of b.hide || []) want.set(id, false); for (const id of b.show || []) want.set(id, true); }
+    for (const [id, v] of want) { const o = view.nodeObject && view.nodeObject(id); if (!o) continue; if (!revealed.has(o)) revealed.set(o, o.visible); o.visible = v; }
+    for (const [o, v0] of revealed) { const id = [...want.keys()].find((k) => view.nodeObject(k) === o); if (id === undefined) { o.visible = v0; revealed.delete(o); } }
+  }
   let skipFrom = null, cur = copyPose(G), from = null, blockId = null, followSeq = null, followCut = new Set();
 
   // ---- overlay DOM
@@ -144,8 +151,8 @@ export function createSequence(level, view, opts = {}) {
     if (b.id === 'a_out' && outroCamera?.anchorKind === 'custom') {
       return poseOf({ pos: outroCamera.point || b.pos, rot: outroCamera.rot || b.rot, fov: fovForSize(outroCamera.orthographicSize, b.fov) });
     }
-    if (b.zoom !== undefined || b.pan || b.roll !== undefined || b.yaw !== undefined) return relPose(b);
-    if (Array.isArray(b.pos)) return poseOf({ pos: b.pos, rot: b.rot || [0, 0, 0], fov: b.fov ?? G.fov });
+    if (!Array.isArray(b.pos) && (b.zoom !== undefined || b.pan || b.roll !== undefined || b.yaw !== undefined)) return relPose(b); // FUN2: an absolute pose (pos) may carry a roll
+    if (Array.isArray(b.pos)) { const P = poseOf({ pos: b.pos, rot: b.rot || [0, 0, 0], fov: b.fov ?? G.fov }); P.roll = +b.roll || 0; return P; }
     return null; // sawmill-only kinds (ortho shot/point): ignored here
   }
   function cameraAt(tl, t, snap) {
@@ -364,9 +371,10 @@ export function createSequence(level, view, opts = {}) {
     }
     const tl = goalAt !== null ? outro : intro, tt = goalAt !== null ? ot : f.ti;
     drawCaptions(introSkip !== null && goalAt === null ? null : tl, tt);
+    applyReveal(goalAt !== null ? outro : null, ot);
     funfx.draw(tl && (introSkip === null || goalAt !== null) ? tl.blocks : [], tt, root.clientWidth || 1, root.clientHeight || 1, scaleNow());
   }
-  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
+  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { applyReveal(null, 0); funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
 }
 
 // wraps the descriptor's createGameView once (idempotent). ctx.options.sequence === false turns the layer off.

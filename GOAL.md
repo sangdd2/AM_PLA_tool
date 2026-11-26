@@ -30,3 +30,5 @@ Chi tiết và bằng chứng từng dòng: `docs/BAO_CAO_THOMOCSTUDIO.md`.
 | Mục Map (Map_01 / Map_02): chuyển map, layout/camera/scene graph theo map (`docs/MAP_TAB.md`) | Code xong, test node + UI qua; Map_02 thật đã nhúng; `map_tab_ui_test` dùng bundle thật |
 
 - 2026-11-26: tăng tốc lúc spawn áp cho cả máy bay bypass (kết thúc tại điểm dừng Emoji). Xong; export hash Map_01 chưa tính lại (không chạy export_studio).
+
+- 2026-11-26: preset intro/outro "Vui nhộn 2" (`fun2`, outro theo PAOutroCamera từng map + reveal ẩn/hiện). Xong, có test node + ảnh Map_01/Map_02; Map_01 chưa có node reveal (graph cũ), HUD chưa ẩn trong outro.

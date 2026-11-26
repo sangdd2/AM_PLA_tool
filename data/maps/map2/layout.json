@@ -1200,7 +1200,39 @@
    },
    "fov": 15,
    "moveDuration": 1,
-   "holdDuration": 1
+   "holdDuration": 1,
+   "hideOnReveal": {
+    "name": "PreBuildObject",
+    "path": "Map5_asset/Zone_Slot Identity/BuildingManager/B5/body/PreBuildObject",
+    "node": "#h2f45c48c2c",
+    "active": true
+   },
+   "showOnReveal": {
+    "name": "UnlockObject",
+    "path": "Map5_asset/Zone_Slot Identity/BuildingManager/B5/body/UnlockObject",
+    "node": "#h9d54de14bb",
+    "active": false
+   },
+   "hideDuringOutro": [
+    {
+     "name": "Slot",
+     "path": "Canvas/Slot",
+     "node": null,
+     "active": false
+    },
+    {
+     "name": "UI",
+     "path": "Canvas/UI",
+     "node": null,
+     "active": false
+    },
+    {
+     "name": "Tut1",
+     "path": "Canvas/Tut1",
+     "node": null,
+     "active": false
+    }
+   ]
   },
   "portrait": {
    "pos": [

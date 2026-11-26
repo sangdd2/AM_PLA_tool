@@ -1,0 +1,15 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "fun2",
+  "airport": true,
+  "name": { "vi": "Vui nhộn 2 🎊", "en": "Fun 2 🎊" },
+  "desc": {
+    "vi": "Mở đầu giống Vui nhộn. Kết: camera chúi nhẹ rồi bay nảy tới điểm PAOutroCamera của map, nhấn zoom + nghiêng lắc, ẩn/hiện công trình theo PAOutroCamera, vòng sáng, tia nắng, pháo giấy, pháo hoa, sao, mưa tiền, banner nhảy chữ; rồi end card.",
+    "en": "Intro like Fun. Outro: camera dips, then bounces to the map's PAOutroCamera point, zoom punch with a roll wobble, PAOutroCamera hide/show objects, shock rings, sun rays, confetti, fireworks, stars, coin rain and a letter-bouncing banner; then the end card."
+  },
+  "look": { "bg": "linear-gradient(160deg,#7b5cff 0%,#ff5ca8 50%,#ffd23f 100%)", "accent": "#ffffff", "icon": "smile" },
+  "fx": { "kind": "fun2", "params": {}, "removed": ["f_t"] },
+  "intro": { "handover": 3, "skippable": true, "scenes": [] },
+  "outro": { "scenes": [] },
+  "strings": {}
+}

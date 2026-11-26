@@ -742,12 +742,13 @@ function FxParams({ pid, preset }) {
       <input type="text" value={P.texts[k][l]} data-fx-text={k + '.' + l} onInput={(e) => { const v = e.currentTarget.value; commit(label, (q) => { q.texts = { ...(q.texts || {}), [k]: { ...(q.texts?.[k] || P.texts[k]), [l]: v } }; }, `io:${pid}:fx:text:${k}:${l}`); }} />
     </label>
   ));
-  const sum = preset.fx.kind === 'fun' ? tx('Vui nhộn: camera lao xuống có nảy, mây, tia nắng, banner nhảy chữ; kết: lùi camera, pháo giấy, pháo hoa, sao, mưa tiền, end card nảy.', 'Fun: bouncy camera swoop, clouds, sun rays, bouncing-letter banner; outro: pull-back, confetti, fireworks, stars, coin rain, bouncy end card.') : preset.fx.kind === 'celebration' ? tx('Ăn mừng: xe không chạy, camera tới bãi xe, pháo giấy, mưa tiền, đếm tiền.', 'Celebration: trucks stay put, camera to the lot, confetti, coin rain, count-up.') : tx('Vui nhộn: xe tải phản ứng tại chỗ (không chạy), bong bóng emoji, thợ đốn nhảy, banner lắc.', 'Playful: trucks react in place (never drive), emoji bubbles, logger hops, a wobbling banner.');
+  const isFun = preset.fx.kind === 'fun' || preset.fx.kind === 'fun2';
+  const sum = preset.fx.kind === 'fun2' ? tx('Vui nhộn 2: kết = camera chúi rồi bay nảy tới điểm PAOutroCamera của map, nhấn zoom, ẩn/hiện công trình, vòng sáng, tia nắng, pháo giấy/hoa, sao, mưa tiền.', 'Fun 2: outro = camera dips and bounces to the map PAOutroCamera point, zoom punch, hide/show objects, shock rings, sun rays, confetti/fireworks, stars, coin rain.') : preset.fx.kind === 'fun' ? tx('Vui nhộn: camera lao xuống có nảy, mây, tia nắng, banner nhảy chữ; kết: lùi camera, pháo giấy, pháo hoa, sao, mưa tiền, end card nảy.', 'Fun: bouncy camera swoop, clouds, sun rays, bouncing-letter banner; outro: pull-back, confetti, fireworks, stars, coin rain, bouncy end card.') : preset.fx.kind === 'celebration' ? tx('Ăn mừng: xe không chạy, camera tới bãi xe, pháo giấy, mưa tiền, đếm tiền.', 'Celebration: trucks stay put, camera to the lot, confetti, coin rain, count-up.') : tx('Vui nhộn: xe tải phản ứng tại chỗ (không chạy), bong bóng emoji, thợ đốn nhảy, banner lắc.', 'Playful: trucks react in place (never drive), emoji bubbles, logger hops, a wobbling banner.');
   return (
     <div class="io-fx" data-io="fx-params">
       <h4>{tx('Thông số kịch bản', 'Preset parameters')}</h4>
       <p class="small">{sum}</p>
-      {preset.fx.kind === 'fun' && num('introDuration', tx('Thời gian mở đầu trước khi chơi (s)', 'Intro length before play (s)'), 1.5, 6, 0.1)}
+      {isFun && num('introDuration', tx('Thời gian mở đầu trước khi chơi (s)', 'Intro length before play (s)'), 1.5, 6, 0.1)}
       {num('totalDuration', tx('Tổng thời gian hiệu ứng (s)', 'Total effect duration (s)'), 0.5, 30, 0.1)}
       {num('intensity', tx('Cường độ (%, 0–200)', 'Intensity (%, 0–200)'), 0, 200, 5)}
       {num('ctaDelay', tx('CTA sau khi camera tới (s, mặc định kịch bản)', 'CTA after the camera arrives (s, preset default)'), 0, 30, 0.1)}
@@ -763,7 +764,7 @@ function FxParams({ pid, preset }) {
       </label>
       <div class="io-fx-t">
         <b class="small">{tx('Bật / tắt hiệu ứng', 'Effects on / off')}</b>
-        {FX_TOGGLES.filter(([k]) => (FUN_TG.includes(k) ? preset.fx.kind === 'fun' || ['confetti', 'coinRain', 'stars'].includes(k) : preset.fx.kind !== 'fun')).map(([k, vi, en]) => (
+        {FX_TOGGLES.filter(([k]) => (FUN_TG.includes(k) ? isFun || ['confetti', 'coinRain', 'stars'].includes(k) : !isFun)).map(([k, vi, en]) => (
           <label class="io-f" key={k}><span>{tx(vi, en)}</span>
             <input type="checkbox" data-fx-toggle={k} checked={!!P.toggles[k]} onChange={(e) => { const on = e.currentTarget.checked; commit(tx(vi, en), (q) => { q.toggles = { ...(q.toggles || {}), [k]: on }; }, `io:${pid}:fx:t:${k}`); }} />
           </label>
@@ -773,7 +774,7 @@ function FxParams({ pid, preset }) {
         <b class="small">{tx('Chữ (vi / en)', 'Texts (vi / en)')}</b> <span class="small">{tx('Mã: {orders} số đơn, {earned} tiền kiếm, {cash} số dư', 'Tokens: {orders} orders, {earned} earned, {cash} balance')}</span>
         {pair('completed', tx('Tiêu đề hoàn thành', 'Completed title'))}
         {pair('timeout', tx('Tiêu đề hết giờ', 'Timeout title'))}
-        {preset.fx.kind === 'fun' ? <>{pair('title', tx('Tên game ({game} = tên ở tab Xuất bản)', 'Game title ({game} = name from Publish tab)'))}{pair('hint', tx('Gợi ý mở đầu', 'Intro hint'))}</> : pair('badge', tx('Huy hiệu đơn hàng', 'Order badge'))}
+        {isFun ? <>{pair('title', tx('Tên game ({game} = tên ở tab Xuất bản)', 'Game title ({game} = name from Publish tab)'))}{pair('hint', tx('Gợi ý mở đầu', 'Intro hint'))}</> : pair('badge', tx('Huy hiệu đơn hàng', 'Order badge'))}
       </div>
       <label class="io-f"><span>{tx('Emoji bong bóng (tối đa 3, cách nhau bằng dấu phẩy)', 'Emoji bubbles (max 3, comma separated)')}</span>
         <input type="text" value={P.emoji.join(', ')} data-fx="emoji" onChange={(e) => { const v = e.currentTarget.value.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 3); commit(tx('Emoji', 'Emoji'), (q) => { q.emoji = v; }, `io:${pid}:fx:emoji`); }} />

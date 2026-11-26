@@ -452,6 +452,7 @@ export function createAirportView(level, ctx) {
     get scene() { return scene; },
     get ui() { return ui; },
     get bubbles() { return wd; },
+    nodeObject: (id) => world.getNodeObject(id), // FUN2: the sequence layer's PAOutroCamera hide / show
     walletCash, // the wallet number to show (sim cash minus the FX coins in flight): the sequence layer's doc money bar
     fxHost,
     destroy() {

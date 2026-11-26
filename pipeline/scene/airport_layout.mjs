@@ -181,12 +181,15 @@ routes.terminals = { toSlot: 'slot.parkingPoint', slotToGate: 'gate.servicePoint
 const cam = graph.environment.camera;
 const intro = one('PAIntroCamera').body, outro = one('PAOutroCamera').body;
 const camPose = (ref) => { const p = pose(ref); return p && { name: p.name, pos: p.pos, rot: p.rot }; };
+const objRef = (ref) => { const p = pose(ref); return p && { name: p.name, path: p.path, node: p.node, active: p.active }; };
 const camera = {
   note: 'Unity perspective camera, vertical FOV in degrees; the same pose/FOV serves portrait and landscape (Unity keeps vertical FOV; no aspect script in Map4)',
   start: { pos: cam.world.pos, rot: cam.world.rot, fov: num(intro.introFOV, 11), sceneFov: cam.fov, near: cam.near, far: cam.far },
   gameplay: { ...camPose(intro.gameplayPoint), fov: num(intro.gameplayFOV, 37) },
   intro: { introTime: num(intro.introTime, 3), moveBackTime: num(intro.moveBackTime, 1), introFOV: num(intro.introFOV, 11), followsFirstEnteringPlane: true, followReference: camPose(intro.followReference) },
-  outro: { point: camPose(outro.outroPoint), fov: num(outro.outroFOV, 15), moveDuration: num(outro.moveDuration, 1), holdDuration: num(outro.holdDuration, 1) },
+  outro: { point: camPose(outro.outroPoint), fov: num(outro.outroFOV, 15), moveDuration: num(outro.moveDuration, 1), holdDuration: num(outro.holdDuration, 1),
+    // PAOutroCamera reveal lists: GameObjects hidden when the camera arrives / shown then / hidden for the whole outro (HUD, tutorial)
+    hideOnReveal: objRef(outro.hideOnReveal), showOnReveal: objRef(outro.showOnReveal), hideDuringOutro: (outro.hideDuringOutro || []).map(objRef).filter(Boolean) },
   portrait: { pos: null, rot: null, fov: num(intro.gameplayFOV, 37), note: 'use gameplay pose; vertical FOV' },
   landscape: { pos: null, rot: null, fov: num(intro.gameplayFOV, 37), note: 'use gameplay pose; vertical FOV' },
 };
