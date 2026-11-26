@@ -34,6 +34,7 @@ export const tutorialOps = {
   set(i, path, v) { edit('tut.set', (s) => { let o = s[i]; const k = path.split('.'); for (const p of k.slice(0, -1)) { if (typeof o[p] !== 'object' || !o[p]) o[p] = {}; o = o[p]; } o[k[k.length - 1]] = v; }, 'tut.' + i + '.' + path); },
   reset() { M.commit('tut.reset', (l) => { l.tutorial = { ...(l.tutorial || {}), enabled: true, own: true, steps: clone(DEFAULT_STEPS) }; }); },
   unlockGate(v) { M.commit('tut.unlockGate', (l) => { l.tutorial = { ...(l.tutorial || {}), unlockGate: v === 'money' ? 'money' : 'tutorial' }; }); },
+  hint(k, v) { M.commit('tut.hint', (l) => { l.tutorial = { ...(l.tutorial || {}), [k]: v }; }); },
   enable(on) { M.commit('tut.enable', (l) => { l.tutorial = { ...(l.tutorial || {}), enabled: on }; }); },
 };
 
@@ -167,6 +168,10 @@ export function TutorialWorkspace() {
         <label class="fx fx-c"><span class="fx-l">{t('tu.unlockGate')}</span>
           <select data-tu="unlockGate" value={level.tutorial && level.tutorial.unlockGate === 'money' ? 'money' : 'tutorial'} onChange={(e) => tutorialOps.unlockGate(e.currentTarget.value)}>
             <option value="tutorial">{t('tu.ug.tutorial')}</option><option value="money">{t('tu.ug.money')}</option></select></label>
+        {[['hintWidth', 'tu.hintWidth', 0, 390, 'auto'], ['hintSize', 'tu.hintSize', 0, 60, '22']].map(([k, lab, mn, mx, ph]) => (
+          <label class="fx fx-c" key={k}><span class="fx-l">{t(lab)}</span>
+            <input type="number" data-tu={k} min={mn} max={mx} step="1" placeholder={ph} value={(level.tutorial && +level.tutorial[k]) || ''} onChange={(e) => { const n = Math.round(+e.currentTarget.value); tutorialOps.hint(k, Number.isFinite(n) && n > 0 ? Math.min(mx, n) : 0); }} /></label>
+        ))}
         {!own && <p class="muted small">{t('tu.defaultNote')}</p>}
         <ol class="tu-steps">
           {steps.map((x, k) => {

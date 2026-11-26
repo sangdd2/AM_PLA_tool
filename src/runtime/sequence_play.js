@@ -24,7 +24,7 @@ const CSS = `
 .sq-mask{position:absolute;inset:0;display:none}
 .sq-hand{position:absolute;left:0;top:0;width:calc(76px*var(--sq-s,1));height:calc(86px*var(--sq-s,1));display:none;transform-origin:14% 10%;will-change:transform}
 .sq-hand img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
-.sq-text{position:absolute;left:50%;width:max-content;max-width:min(calc(280px*var(--sq-s,1)),86%);transform:translateX(-50%);display:none;padding:calc(10px*var(--sq-s,1)) calc(16px*var(--sq-s,1));border-radius:calc(14px*var(--sq-s,1));background:rgba(10,18,32,.78);color:#fff;font-size:calc(22px*var(--sq-s,1));line-height:1.15;text-align:center;-webkit-text-stroke:0;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sq-text{position:absolute;left:50%;width:max-content;max-width:92%;transform:translateX(-50%);display:none;padding:calc(10px*var(--sq-s,1)) calc(16px*var(--sq-s,1));border-radius:calc(14px*var(--sq-s,1));background:rgba(10,18,32,.78);color:#fff;font-size:calc(22px*var(--sq-s,1));line-height:1.15;text-align:center;-webkit-text-stroke:0;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .sq-cap{position:absolute;left:50%;transform:translateX(-50%);white-space:pre-line;text-align:center;color:#fff;font-size:34px;line-height:1.1;text-shadow:0 3px 0 #000,0 0 10px rgba(0,0,0,.7);-webkit-text-stroke:calc(1.5px*var(--sq-s,1)) #000;paint-order:stroke fill}
 .sq-ribbon{padding:.06em .55em .1em;border-radius:.45em;background:linear-gradient(#ff6a5c,#c9252d);border:calc(3px*var(--sq-s,1)) solid #fff3b0;box-shadow:0 calc(5px*var(--sq-s,1)) 0 #7d1517,0 8px 18px rgba(0,0,0,.4);-webkit-text-stroke:calc(2px*var(--sq-s,1)) #7d1517;white-space:nowrap}
 .sq-pill{padding:.12em .6em;border-radius:99px;background:rgba(10,18,32,.7)}
@@ -256,6 +256,9 @@ export function createSequence(level, view, opts = {}) {
     text.style.display = txt && !dText ? 'block' : 'none';
     if (txt && !dText) {
       if (text.textContent !== txt) text.textContent = txt;
+      const tu = level.tutorial || {}, hw = +tu.hintWidth, hz = +tu.hintSize; // tutorial-wide hint bar width / font size (px @390), 0 / empty = auto
+      text.style.width = hw > 0 ? `${(hw * sc).toFixed(1)}px` : ''; text.style.maxWidth = hw > 0 ? '100%' : '';
+      text.style.fontSize = hz > 0 ? `${(hz * sc).toFixed(1)}px` : '';
       const top = s.textPos === 'top';
       text.style.top = top ? `${Math.round(H * 0.16)}px` : ''; text.style.bottom = top ? '' : `${Math.round(H * 0.12)}px`;
     }
