@@ -1,0 +1,26 @@
+# GOAL – mục tiêu và nhiệm vụ tổng thể
+
+## Mục tiêu
+ThoMocStudio là Studio offline (Three.js + Preact, giao diện tiếng Việt, có chuyển EN) để dựng và xuất **playable ad HTML một file** cho game sân bay Unity `Assets/Scenes/Map4.unity` (project `/home/sangdd/Game/Tho Moc`). Studio phải giống Unity về lối chơi, đường đi, giao diện, màu sắc, và xuất được cho các mạng quảng cáo.
+Tham chiếu: `/home/sangdd/Game/LumberCity_Tool/Tools/LumberCityStudio` (Studio cùng họ, nguồn của nhiều tính năng) và ma trận `docs/BAO_CAO_THOMOCSTUDIO.md` đối chiếu `LumberCityStudio/docs/ACCEPTANCE_MATRIX.md`.
+
+## Ràng buộc cố định
+- HUD Map4 chỉ ở màn **dọc**; riêng EndCard có thiết kế dọc và ngang tách biệt.
+- Sim tất định (bước 0.02 s, có seed). Studio, Xem thử, Chơi thử và bản xuất dùng chung một đường code.
+- Chỉ agent Sonnet/Haiku (xem `CLAUDE.md`); không chạy `export_studio`.
+- Dự án đã lưu giữ bản chụp layout cũ; layout mới chỉ tới project qua nút "Đồng bộ từ Scene" hoặc project mới.
+
+## Phạm vi đã giao và trạng thái
+| Hạng mục | Trạng thái |
+|---|---|
+| Sim sân bay, đường đi từ Scene, ô đỗ, gate, giãn cách máy bay, tăng tốc khi vào | Xong |
+| HUD Map4 dọc, nút mở khóa trên nút máy bay, nút máy bay đổ xăng/bận/thu tiền, ký hiệu "$" | Xong |
+| EndCard (logo, icon, một dòng tên, CTA), dọc/ngang tách biệt, không ép hiệu ứng | Xong |
+| Mở đầu & Kết (timeline, preset "Vui nhộn", xóa khối) | Xong |
+| Hướng dẫn: chữ VI/EN, rộng và cỡ chữ, bàn tay, camera tới bàn tay | Xong |
+| Thanh nhiệm vụ (port từ LumberCity, sprite từ `TaskLayer.prefab`) | Xong; font Baloo chưa có |
+| Màu/ánh sáng theo Unity, Gas_Can ở tay worker | Xong một phần |
+| Template mặc định = project đã tinh chỉnh của tác giả | Xong |
+| Nghiệm thu đầy đủ, xuất theo mạng, điện thoại thật | **Chưa** |
+
+Chi tiết và bằng chứng từng dòng: `docs/BAO_CAO_THOMOCSTUDIO.md`.

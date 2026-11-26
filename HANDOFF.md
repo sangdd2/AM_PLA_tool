@@ -1,0 +1,32 @@
+# HANDOFF – trạng thái hiện tại và bước tiếp theo
+
+Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de525d2` (nhánh `main`, repo git nằm trong thư mục này).
+
+## Đã hoàn thành (chi tiết: `docs/BAO_CAO_THOMOCSTUDIO.md`)
+- Đồng bộ Scene Map4, đường đi và vị trí worker; nút "Đồng bộ từ Scene".
+- HUD dọc: z-order theo ô đỗ, nút mở khóa trên nút máy bay, nút "Đổ xăng"/"Cây xăng bận"/"Thu tiền", "$" trước mọi giá.
+- EndCard dọc/ngang tách riêng, một dòng tên, CTA không bị cắt, icon không bị ép xoay.
+- Mở đầu & Kết: xóa được khối, bỏ "Chữ: {game}", chữ ruy băng tự co.
+- Hướng dẫn: chữ lưu VI/EN, ô rộng và cỡ chữ thanh hướng dẫn, bàn tay chỉ khi cây xăng còn chỗ, camera tới bàn tay.
+- Thanh nhiệm vụ: sim, HUD, panel Gameplay, sprite theo `TaskLayer.prefab`.
+- Template mặc định = project tinh chỉnh của tác giả (`data/templates/user_default.json`).
+- Màu/ánh sáng theo Unity, Gas_Can theo tay worker, máy bay sáng hơn.
+
+## Đang mở / cần biết
+- Test trượt đã biết: xem cuối `lessons.md`. `airport_view_test` trượt tap area ≥ 44 px (nút tác giả chỉnh nhỏ hơn); cần quyết định giữ thiết kế hay phóng to.
+- Chưa chạy bộ test đầy đủ (`node tools/test_all.mjs --jobs 2 --retry-failed`), chưa so sha256 hai lần build.
+- Chưa kiểm: file xuất thật, điện thoại thật, mạng quảng cáo thật, âm thanh bằng tai.
+- Camera trượt tới bàn tay chưa có test riêng, chưa có zoom.
+- Màu chưa so đủ vùng với Game view Unity (cát, mặt bên đá, vạch trắng, tường); font Baloo của thanh nhiệm vụ chưa có.
+- Chồng lớp thanh nhiệm vụ (z 300) với EndCard/popup chưa kiểm hết.
+- iOS store URL trong template để trống.
+
+## Bước tiếp theo đề nghị
+1. `npm run build`, rồi `npm run test:fast`, rồi bộ đầy đủ qua `tools/lane.mjs`; điền KQ thật vào `docs/BAO_CAO_THOMOCSTUDIO.md`.
+2. Xử lý 7 test trượt (sửa hoặc ghi ngoại lệ có hạn).
+3. Mở file xuất thật trên điện thoại; kiểm EndCard, hướng dẫn, thanh nhiệm vụ.
+4. So ảnh Unity và Studio theo các vùng ở mục "Đang mở".
+5. Kiểm chồng lớp thanh nhiệm vụ; điền link iOS.
+
+## Lệnh hay dùng
+`npm run build` · `node tools/lane.mjs -- node tools/tests/<x>.mjs` · `node data/templates/build.mjs [--check]` · pipeline: `node pipeline/scene/build_scene_graph.mjs`, `node pipeline/runtime/build_env.mjs`, `node pipeline/scene/airport_layout.mjs`.
