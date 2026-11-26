@@ -33,7 +33,7 @@ const KIND_NAME = {
   shot: ['Khung hình', 'Shot'], pose: ['Tư thế camera', 'Camera pose'], point: ['Điểm Unity', 'Unity point'], follow: ['Bám theo', 'Follow'], gameplay: ['Về camera chơi', 'Back to gameplay'],
   shake: ['Rung', 'Shake'], punch: ['Giật', 'Punch'], caption: ['Chữ', 'Caption'], countdown: ['Đếm ngược', 'Countdown'],
   logger: ['Thợ đốn', 'Logger'], truck: ['Xe tải', 'Truck'], forklift: ['Xe nâng', 'Forklift'], machine: ['Máy cưa', 'Sawmill'],
-  confetti: ['Pháo giấy', 'Confetti'], coinRain: ['Mưa tiền', 'Coin rain'], sawdust: ['Mùn cưa', 'Sawdust'], spotlight: ['Đèn rọi', 'Spotlight'],
+  confetti: ['Pháo giấy', 'Confetti'], coinRain: ['Mưa tiền', 'Money rain'], sawdust: ['Mùn cưa', 'Sawdust'], spotlight: ['Đèn rọi', 'Spotlight'],
   vignette: ['Viền tối', 'Vignette'], tint: ['Phủ màu', 'Tint'], pointer: ['Tay chỉ', 'Pointer'], zzz: ['Zzz ngủ', 'Zzz'], stars: ['Sao xếp hạng', 'Stars'],
   flash: ['Lóe sáng', 'Flash'], speedlines: ['Vệt tốc độ', 'Speed lines'], sfx: ['Âm thanh', 'Sound'], handover: ['Trao quyền chơi', 'Control handover'], endcard: ['End card + CTA', 'End card + CTA'], funfx: ['Hiệu ứng vui (mây, pháo hoa…)', 'Fun effect (clouds, fireworks…)'],
 };
@@ -594,7 +594,7 @@ function Inspector({ pid, phase, selB, setSelB, orient, multi = [], pick = () =>
       </>}
       {b.track === 'vfx' && <>
         {['confetti', 'coinRain', 'sawdust', 'speedlines'].includes(b.kind) && num('count', tx('Số hạt', 'Count'), 4, b.kind === 'confetti' ? 140 : 60, 1, 40)}
-        {b.kind === 'coinRain' && num('scale', tx('Cỡ tiền (x)', 'Coin size (x)'), 0.5, 4, 0.1, 1)}
+        {b.kind === 'coinRain' && num('scale', tx('Cỡ tiền (x)', 'Cash size (x)'), 0.5, 4, 0.1, 1)}
         {['spotlight', 'vignette', 'tint', 'flash', 'speedlines'].includes(b.kind) && num('strength', tx('Cường độ', 'Strength'), 0, 1, 0.05, 0.5)}
         {b.kind === 'spotlight' && num('radius', tx('Bán kính (px)', 'Radius (px)'), 30, 240, 1, 90)}
         {['spotlight', 'vignette', 'tint', 'flash', 'zzz', 'pointer', 'speedlines'].includes(b.kind) && color('color', tx('Màu', 'Colour'), b.kind === 'tint' ? '#ff9a3c' : b.kind === 'flash' || b.kind === 'pointer' ? '#ffffff' : '#0a1430')}
@@ -718,7 +718,7 @@ function CtaDelay() {
 }
 // OUTROFX: the parametric outro's parameters (preset.fx.params), shown when no block is selected. Every change is a store
 // commit (undo/redo, variant patches, autosave); the preview and the checks re-run. Reset puts back the built-in values.
-const FX_TOGGLES = [['confetti', 'Pháo giấy', 'Confetti'], ['coinRain', 'Mưa tiền', 'Coin rain'], ['stars', 'Sao đánh giá', 'Stars'],
+const FX_TOGGLES = [['confetti', 'Pháo giấy', 'Confetti'], ['coinRain', 'Mưa tiền', 'Money rain'], ['stars', 'Sao đánh giá', 'Stars'],
   ['vignette', 'Viền tối', 'Vignette'], ['tint', 'Màu nền vàng / tối', 'Colour tint'], ['flash', 'Chớp sáng', 'Flash'], ['sawdust', 'Mùn cưa', 'Sawdust'],
   ['logger', 'Thợ đốn nhảy / hát', 'Logger cheers'], ['truckReact', 'Xe tải phản ứng tại chỗ (không chạy)', 'Trucks react in place (never drive)'],
   ['emoji', 'Bong bóng emoji', 'Emoji bubbles'], ['clouds', 'Mây lướt qua', 'Clouds'], ['sunrays', 'Tia nắng', 'Sun rays'], ['sparkle', 'Lấp lánh', 'Sparkles'], ['fireworks', 'Pháo hoa', 'Fireworks'], ['sfx', 'Âm thanh', 'Sound cues'], ['zzz', 'Zzz (hết giờ)', 'Zzz (timeout)']];

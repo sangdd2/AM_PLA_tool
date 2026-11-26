@@ -20,14 +20,14 @@ export const EXTRA_DEFAULTS = {
   floatText: { value: true, label: L('Chữ +$ bay lên trên máy bay', '+$ text over the plane') },
   combo: { value: true, label: L('Chuỗi combo (x2, x3...)', 'Combo streak (x2, x3...)') },
   comboWindow: { value: 2.5, min: 0.5, max: 6, step: 0.1, label: L('Thời gian nối combo', 'Combo window (s)') },
-  walletRoll: { value: true, label: L('Ví đếm theo từng xu', 'Wallet counts up per coin') },
+  walletRoll: { value: true, label: L('Ví đếm theo từng tờ tiền', 'Wallet counts up per banknote') },
   screenBurst: { value: true, label: L('Tia sáng trên màn hình khi mở khóa', 'Screen starburst on unlock') },
   arrive: { value: true, label: L('Máy bay đỗ: bụi + nảy', 'Plane parks: dust + bounce') },
   glint: { value: true, label: L('Lấp lánh khi có tiền để thu', 'Glint when cash is ready') },
   burstColor: { value: '#fff3b0', label: L('Màu tia sáng', 'Starburst colour') },
 };
 export const FX_MODULES = [
-  { id: 'coinBurst', defaults: coinBurst, label: L('Xu bay về ví', 'Coins fly to the wallet') },
+  { id: 'coinBurst', defaults: coinBurst, label: L('Tiền bay về ví', 'Cash flies to the wallet') },
   { id: 'fuelStream', defaults: fuelStream, label: L('Vòi xăng', 'Fuel hose') },
   { id: 'takeoff', defaults: takeoff, label: L('Cất cánh', 'Take-off') },
   { id: 'unlockReveal', defaults: unlockReveal, label: L('Mở khóa chỗ đỗ / cổng', 'Unlock slot / gate') },
@@ -51,7 +51,7 @@ export const FX_PRESETS = {
   },
   sang: {
     label: L('Sang trọng', 'Elegant'), tip: L('Vàng kim và trắng, chậm và mượt, ít giấy pháo, cột sáng cao.', 'Gold and white, slow and smooth, little confetti, tall light pillar.'),
-    coinBurst: { count: 8, color: '#ffd76a', flyDuration: 0.8, spin: 5, jumpPower: 1.4, explodeDuration: 0.45 },
+    coinBurst: { count: 8, flyDuration: 0.8, spin: 5, jumpPower: 1.4, explodeDuration: 0.45 },
     fuelStream: { color: '#ffd76a', flowSpeed: 1.4 },
     takeoff: { dust: 14, speedLines: 8, dustColor: '#efe6d2' },
     unlockReveal: { ringColor: '#ffe9a8', confetti: 25, pillarHeight: 24, duration: 1.8 },

@@ -74,7 +74,7 @@ function Preview({ orient }) {
   );
 }
 const TRY = [
-  ['coins', 'Xu bay về ví', 'Coins to wallet', 'coinBurst'], ['combo', 'Combo x3', 'Combo x3', 'extra'], ['fuel', 'Đổ xăng', 'Refuel', 'fuelStream'],
+  ['coins', 'Tiền bay về ví', 'Cash to wallet', 'coinBurst'], ['combo', 'Combo x3', 'Combo x3', 'extra'], ['fuel', 'Đổ xăng', 'Refuel', 'fuelStream'],
   ['unlock', 'Mở khóa', 'Unlock', 'unlockReveal'], ['takeoff', 'Cất cánh', 'Take-off', 'takeoff'], ['park', 'Máy bay đỗ', 'Plane parks', 'extra'],
   ['goal', 'Ăn mừng', 'Celebrate', 'celebration'],
 ];

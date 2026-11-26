@@ -144,6 +144,7 @@
     "junctionName": "Service_Centre (1)",
     "pointNames": []
    },
+   "reverseOut": true,
    "index": 0,
    "node": "#h548505ab20",
    "managed": true,
@@ -229,6 +230,7 @@
     "junctionName": "Service_Centre (1)",
     "pointNames": []
    },
+   "reverseOut": true,
    "index": 1,
    "node": "#h56a47deacb",
    "managed": true,
@@ -328,6 +330,7 @@
      "Lane_3 (1)"
     ]
    },
+   "reverseOut": true,
    "index": 2,
    "node": "#h05c2421d14",
    "managed": true,
@@ -427,6 +430,7 @@
      "Lane_2 (1)"
     ]
    },
+   "reverseOut": true,
    "index": 3,
    "node": "#ha3c04d90ac",
    "managed": true,
@@ -1187,9 +1191,9 @@
    "point": {
     "name": "PA_CameraOutroPoint",
     "pos": [
-     -190,
-     374,
-     -84.2
+     -126.9,
+     361.8,
+     -110.5
     ],
     "rot": [
      0.3904,

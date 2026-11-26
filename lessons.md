@@ -56,3 +56,8 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Khối camera `pose` có `pos` kèm `roll` bị `blockTarget` xử lý như pose tương đối (zoom/pan/roll → `relPose`, bỏ qua `pos`) nên camera không bay tới outro. → kiểm `Array.isArray(b.pos)` trước nhánh tương đối; ảnh chụp lộ ra, test dữ liệu thuần không thấy.
 - Chạy `airport_layout.mjs` không có `OUT` sẽ ghi đè `data/airport_layout.json` (Map_01) → luôn đặt `SCENE/GRAPH/OUT` ra thư mục tạm rồi vá đúng field.
 - Đồng hồ sim dừng ở goal + 2 s nên outro dài hơn phải chạy theo dt (`outClk`); khi dựng preset kết dài kiểm bước `controls.step` vẫn đi tiếp.
+
+## Camera outro Map_02 mới + xu thành tiền (2026-11-26)
+- Pose PAOutroCamera đổi trong Map5.unity chỉ đổi `pos` ([-126.9, 361.8, -110.5], rot/fov giữ nguyên 15). Chạy lại `build_map2.mjs --step all` giữ nguyên slot/reveal; nó đổi `convert_info.json` (số cổng ngẫu nhiên) và `.cache/artifacts.json` → `git checkout` hai file đó sau khi chạy.
+- Project đã lưu có `view.camera.outro.anchorKind='custom'` giữ pose cũ (anchor lấy `level.view` trước `layout.camera.outro`) → bấm "Đồng bộ từ Scene" hoặc nút "Về mặc định bãi đỗ" ở Camera > Kết thúc để lấy pose mới.
+- Đổi hình xu → tiền chỉ ở VIEW/FX: `coin_burst.js` (hộp phẳng + CanvasTexture 64x36, không thêm asset), `fun_fx.js` coins (vẽ tờ tiền canvas). Tham số `color` giờ là sắc phủ (mặc định trắng), bỏ override vàng của preset "Sang trọng"; `fx_settings_test` đổi 2 assert màu. Giữ key `coinBurst`/`coinRain`.

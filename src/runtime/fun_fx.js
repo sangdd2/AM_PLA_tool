@@ -32,9 +32,12 @@ const FX = {
       const r = rng(id + i), s = b.at + r() * b.dur, age = t - s, vy = H * (0.5 + r() * 0.35);
       if (age < 0 || (age * vy) > H + 60) continue;
       c.save(); c.translate(r() * W, -24 * sc + vy * age); c.scale(Math.max(0.12, Math.abs(Math.cos(age * (5 + r() * 6)))), 1);
-      c.fillStyle = '#ffcf33'; c.strokeStyle = '#b8780a'; c.lineWidth = 2 * sc;
-      c.beginPath(); c.arc(0, 0, 10 * sc, 0, 7); c.fill(); c.stroke();
-      c.fillStyle = '#fff3a8'; c.beginPath(); c.arc(-2.5 * sc, -2.5 * sc, 3.5 * sc, 0, 7); c.fill(); c.restore();
+      // banknote (was a gold coin): green note, darker border, light inner frame, round seal
+      c.fillStyle = '#4fae3a'; c.strokeStyle = '#1f6b24'; c.lineWidth = 2 * sc;
+      c.beginPath(); c.rect(-15 * sc, -9 * sc, 30 * sc, 18 * sc); c.fill(); c.stroke();
+      c.strokeStyle = '#a6e38a'; c.lineWidth = 1.2 * sc; c.strokeRect(-12 * sc, -6.5 * sc, 24 * sc, 13 * sc);
+      c.fillStyle = '#c9f2a8'; c.beginPath(); c.arc(0, 0, 4.6 * sc, 0, 7); c.fill();
+      c.fillStyle = '#2f8a2b'; c.fillRect(-1 * sc, -3 * sc, 2 * sc, 6 * sc); c.restore();
     }
   },
   stars(c, b, t, W, H, sc, id) { // star bursts: groups of 12 stars flying out of a spot

@@ -1,30 +1,40 @@
-// Coin burst -> arc to the wallet (events cash_spawn -> cash_collect). Port of PAMoneyWalletUI.PlayCoinFly in world space:
+// Cash (banknote) burst -> arc to the wallet (events cash_spawn -> cash_collect). Port of PAMoneyWalletUI.PlayCoinFly in world space:
 // each coin jumps out to a random point in a disk (explode), punches, waits, then flies (InBack) to target() and calls onArrive.
-// One InstancedMesh (gold disc, 1 draw call) + sparkles on arrival. target() returns a world point (e.g. the HUD coin icon
+// One InstancedMesh (flat green banknote, 1 draw call) + sparkles on arrival. target() returns a world point (e.g. the HUD coin icon
 // unprojected at 2 m in front of the camera), so coins visibly fly into the wallet.
 import * as THREE from 'three';
 import { EASE, params, rng, createSparks } from './core.js';
 
 const L = (vi, en) => ({ vi, en });
 export const DEFAULTS = {
-  count: { value: 10, min: 1, max: 30, step: 1, label: L('Số xu', 'Coins') },              // Unity coinCount 10
+  count: { value: 10, min: 1, max: 30, step: 1, label: L('Số tờ tiền', 'Banknotes') },              // Unity coinCount 10
   radius: { value: 2.2, min: 0.5, max: 6, step: 0.1, label: L('Bán kính bung', 'Burst radius (m)') },
   jumpPower: { value: 2.0, min: 0, max: 6, step: 0.1, label: L('Độ nảy', 'Jump height (m)') },
   explodeDuration: { value: 0.35, min: 0.1, max: 1, step: 0.05, label: L('Thời gian bung', 'Burst time (s)') },
   delayBeforeFly: { value: 0.15, min: 0, max: 1, step: 0.05, label: L('Chờ trước khi bay', 'Hold (s)') },
   flyDuration: { value: 0.6, min: 0.2, max: 1.5, step: 0.05, label: L('Thời gian bay', 'Fly time (s)') },
   stagger: { value: 0.03, min: 0, max: 0.2, step: 0.01, label: L('Lệch nhịp', 'Stagger (s)') },
-  coinSize: { value: 0.9, min: 0.3, max: 2, step: 0.05, label: L('Cỡ xu', 'Coin size (m)') },
+  coinSize: { value: 0.9, min: 0.3, max: 2, step: 0.05, label: L('Cỡ tờ tiền', 'Note size (m)') },
   spin: { value: 9, min: 0, max: 30, step: 1, label: L('Tốc độ xoay', 'Spin (rad/s)') },
   sparkle: { value: true, label: L('Lấp lánh khi tới ví', 'Sparkle on arrival') },
-  color: { value: '#ffc83a', label: L('Màu xu', 'Coin colour') },
+  color: { value: '#ffffff', label: L('Sắc tiền (trắng = xanh Unity)', 'Cash tint (white = Unity green)') },
 };
 export const BUDGET = { drawCalls: 2, maxInstances: 60, particles: 120, note: 'no allocation per frame; ~0.05 ms CPU for 30 coins' };
 
+// small procedural banknote (64x36, no asset): green note, light frame, seal, bundle band feel via the stripe
+function noteTexture() {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas'); c.width = 64; c.height = 36; const g = c.getContext('2d');
+  g.fillStyle = '#4fae3a'; g.fillRect(0, 0, 64, 36); g.strokeStyle = '#a6e38a'; g.lineWidth = 2; g.strokeRect(4, 4, 56, 28);
+  g.fillStyle = '#c9f2a8'; g.beginPath(); g.arc(32, 18, 9, 0, 7); g.fill();
+  g.fillStyle = '#2f8a2b'; g.fillRect(30, 12, 4, 12); g.fillStyle = '#ffc83a'; g.fillRect(0, 15, 6, 6); g.fillRect(58, 15, 6, 6);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
 export function create(scene, opts = {}) {
   const P = params(DEFAULTS, opts), MAX = 60;
-  const geo = new THREE.CylinderGeometry(0.5, 0.5, 0.14, 20); geo.rotateX(Math.PI / 2);
-  const mat = new THREE.MeshStandardMaterial({ color: P.color, metalness: 0.55, roughness: 0.28, emissive: new THREE.Color(P.color).multiplyScalar(0.35) });
+  const geo = new THREE.BoxGeometry(1, 0.1, 0.55);
+  const mat = new THREE.MeshStandardMaterial({ color: P.color, map: noteTexture(), metalness: 0.05, roughness: 0.6, emissive: new THREE.Color('#2f8a2b'), emissiveIntensity: 0.25 });
   const mesh = new THREE.InstancedMesh(geo, mat, MAX);
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.frustumCulled = false; mesh.renderOrder = 12;
   const zero = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -72,5 +82,5 @@ export function create(scene, opts = {}) {
     sparks.update(dt);
   }
   return { burst, update, get busy() { return coins.length > 0 || sparks.alive > 0; }, params: P,
-    dispose() { scene.remove(mesh); geo.dispose(); mat.dispose(); mesh.dispose(); sparks.dispose(); } };
+    dispose() { scene.remove(mesh); geo.dispose(); if (mat.map) mat.map.dispose(); mat.dispose(); mesh.dispose(); sparks.dispose(); } };
 }
