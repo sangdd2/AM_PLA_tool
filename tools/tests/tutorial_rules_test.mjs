@@ -115,4 +115,13 @@ function play(level, seconds, { follow = true, handover = 0 } = {}) {
   console.log('unlock gating ok');
 }
 
+// 10. the hand never targets a waiting plane while no gate is free (pin = 'Station busy'); text is kept as saved
+{
+  const stp = { target: { kind: 'plane', which: 'waiting' } };
+  const pl = (indicator) => ({ planes: [{ id: 7, state: 'Waiting', indicator }] });
+  ok(resolveTarget(stp, pl('busy')) === null, 'busy station -> no plane target');
+  ok(resolveTarget(stp, pl('ready')).id === 7, 'free station -> plane target');
+  ok(resolveTarget({ target: { kind: 'plane', which: 'any' } }, pl('busy')).id === 7, 'any plane unaffected');
+  ok(tutorialSteps({ tutorial: { own: true, steps: [{ text: 'Mở thêm cổng' }, { text: { vi: 'a', en: 'b' } }] } }).map((x) => typeof x.text === 'string' ? x.text : x.text.vi).join('|') === 'Mở thêm cổng|a', 'step text kept verbatim');
+}
 console.log(`tutorial_rules: ${checks} checks OK`);

@@ -46,6 +46,7 @@ function poseOf(c) {
 }
 const lerpPose = (a, b, k) => ({ p: a.p.clone().lerp(b.p, k), q: a.q.clone().slerp(b.q, k), fov: a.fov + (b.fov - a.fov) * k, roll: (a.roll || 0) + ((b.roll || 0) - (a.roll || 0)) * k });
 const copyPose = (a) => ({ p: a.p.clone(), q: a.q.clone(), fov: a.fov, roll: a.roll || 0 });
+const ZERO3 = new THREE.Vector3(), V3X = new THREE.Vector3(1, 0, 0), V3Y = new THREE.Vector3(0, 1, 0);
 const ROLL = new THREE.Quaternion(), ZAX = new THREE.Vector3(0, 0, 1), YAX = new THREE.Vector3(0, 1, 0);
 
 // the airport level's intro/outro preset (null = Map4 default camera behaviour: none)
@@ -76,6 +77,7 @@ export function createSequence(level, view, opts = {}) {
   const followOff = lay.start && ref ? [start.p.x - ref[0], -start.p.z - ref[2]] : null;
   let outro = null, goalAt = null, lastTi = 0, outClk = 0; // outClk: outro clock; the sim time stops at the sim's own end (goal + outroMove + outroHold), a longer outro keeps running on frame dt
   let shift = 0; // intro time skipped by a 'follow' block cut short (Unity: the followed plane parked)
+  const tutOff = new THREE.Vector3(); // gameplay camera pan the tutorial added to bring the hand's target into view
   let skipFrom = null, cur = copyPose(G), from = null, blockId = null, followSeq = null, followCut = new Set();
 
   // ---- overlay DOM
@@ -254,7 +256,7 @@ export function createSequence(level, view, opts = {}) {
     text.style.display = txt && !dText ? 'block' : 'none';
     if (txt && !dText) {
       if (text.textContent !== txt) text.textContent = txt;
-      const top = s.textPos === 'top' || (s.textPos === 'auto' && r && r.y > H * 0.55);
+      const top = s.textPos === 'top';
       text.style.top = top ? `${Math.round(H * 0.16)}px` : ''; text.style.bottom = top ? '' : `${Math.round(H * 0.12)}px`;
     }
   }
@@ -300,6 +302,26 @@ export function createSequence(level, view, opts = {}) {
     for (const [id, el] of capEls) if (!live.has(id)) { el.remove(); capEls.delete(id); }
   }
 
+  // tutorial: pan the gameplay camera so a world target (plane / gate / slot, not the HUD) of a step with a hand is on screen; back to 0 otherwise
+  function tutorialPan(st, snap, k) {
+    const cam = view.camera, s = st.active && st.target && st.target.kind !== 'ui' ? rules.steps[st.step] : null;
+    let want = null;
+    if (cam && s && s.hand.style !== 'none') {
+      const tg = st.target, o = tg.kind === 'plane' ? (snap.planes || []).find((x) => x.id === tg.id) : ((tg.kind === 'gate' ? snap.gates : snap.slots) || []).find((x) => x.index === tg.index);
+      if (o) {
+        cam.position.sub(tutOff); cam.updateMatrixWorld();
+        const n = V(o.pos).project(cam);
+        cam.position.add(tutOff); cam.updateMatrixWorld();
+        const ex = (v, lo, hi) => Math.max(-1, Math.min(1, v > hi ? v - hi : v < lo ? v - lo : 0));
+        const dx = ex(n.x, -0.55, 0.55), dy = ex(n.y, -0.45, 0.4); // top: task bar, bottom: hint text
+        want = ZERO3.clone().addScaledVector(V3X.clone().applyQuaternion(cam.quaternion), dx * (cam.right - cam.left) / 2 / cam.zoom).addScaledVector(V3Y.clone().applyQuaternion(cam.quaternion), dy * (cam.top - cam.bottom) / 2 / cam.zoom);
+      }
+    }
+    const nx = want ? tutOff.clone().lerp(want, k) : tutOff.clone().multiplyScalar(1 - k);
+    if (nx.distanceToSquared(tutOff) < 1e-12) return;
+    cam.position.add(nx.clone().sub(tutOff)); tutOff.copy(nx); cam.updateMatrixWorld();
+  }
+
   // ---- per frame (called by the wrapped view.update)
   const log = [];
   function frame(snap, t, evs, cmds, instant, dt = 0) {
@@ -314,7 +336,9 @@ export function createSequence(level, view, opts = {}) {
     else if (intro && introSkip !== null && ti < introSkip + 0.35) { const k = ease('outCubic', (ti - introSkip) / 0.35); pose = lerpPose(skipFrom || (skipFrom = copyPose(cur)), G, k); }
     else if (intro && introSkip === null && ti < Math.max(handover, intro.camEnd)) pose = cameraAt(intro, ti, snap);
     else if (blockId !== null || instant) { blockId = null; pose = G; }
-    if (pose) { cur = pose; applyPose(view.camera, pose); }
+    if (pose) { cur = pose; applyPose(view.camera, pose); tutOff.set(0, 0, 0); }
+    const camBusy = goalAt !== null || (intro && (introSkip !== null ? ti < introSkip + 0.35 : ti < Math.max(handover, intro.camEnd)));
+    if (!camBusy) tutorialPan(st, snap, instant ? 1 : 1 - Math.exp(-4 * (dt || 0)));
     // the end card of a goal waits for the outro's endcard block (sim end = Unity outroMove + outroHold otherwise)
     const ecAt = outro && outro.endcard ? outro.endcard.at : 0;
     const endNow = st.endCard && !(st.endReason === 'goal' || st.endReason === 'fail') ? true : st.endCard && (goalAt === null || outClk >= ecAt - 1e-6);

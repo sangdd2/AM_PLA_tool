@@ -89,13 +89,13 @@ try {
   });
   await step('edit text, hand and mask of a step', async () => {
     await page.click('[data-tu-step="1"]');
-    await page.fill('[data-tu="text"]', 'Chạm máy bay đi nào!');
+    await page.fill('[data-tu="text.vi"]', 'Chạm máy bay đi nào!');
     await page.click('[data-tu-mask="spot"]');
     await page.click('[data-tu-anim="bounce"]');
     await page.fill('[data-tu="offX"]', '12');
     await page.locator('[data-tu="offX"]').blur();
     const s = await page.evaluate(() => window.__studio.level.tutorial.steps[1]);
-    assert.equal(s.text, 'Chạm máy bay đi nào!');
+    assert.equal(s.text.vi, 'Chạm máy bay đi nào!');
     assert.equal(s.mask, 'spot');
     assert.equal(s.hand.anim, 'bounce');
     assert.equal(s.hand.offset[0], 12);

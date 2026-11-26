@@ -8,6 +8,7 @@ import { useStore, t } from '../ui.jsx';
 import { Icon } from '../icons.jsx';
 import { LiveGame } from './live.jsx';
 import { DEFAULT_STEPS, SIM_EVENTS, normalizeStep, TARGET_KINDS, DONE_TYPES, TRIGGER_TYPES, HAND_STYLES, HAND_ANIMS, MASKS } from '../../runtime/sequence_rules.js';
+import { textOf } from '../../shared/introoutro.js';
 import './tutorial.css';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -80,7 +81,7 @@ function StepInspector({ i, step, onPick, picking }) {
     <div class="tu-insp" data-tu-insp={i}>
       <section class="card tight">
         <h3><Icon name="edit" />{t('tu.text')}</h3>
-        <textarea class="tu-text" rows="2" value={s.text} data-tu="text" placeholder={t('tu.textPh')} onInput={(e) => set('text', e.currentTarget.value)} />
+        {['vi', 'en'].map((lg) => <textarea key={lg} class="tu-text" rows="2" value={textOf(s.text, lg)} data-tu={'text.' + lg} data-tu-text={lg} placeholder={lg.toUpperCase() + ' · ' + t('tu.textPh')} onInput={(e) => set('text', { vi: textOf(s.text, 'vi'), en: textOf(s.text, 'en'), [lg]: e.currentTarget.value })} />)}
         <div class="seg full sm" role="group" aria-label={t('tu.textPos')}>
           {['auto', 'top', 'bottom'].map((x) => <button key={x} class={s.textPos === x ? 'on' : ''} onClick={() => set('textPos', x)}>{t('tu.pos.' + x)}</button>)}
         </div>
@@ -176,7 +177,7 @@ export function TutorialWorkspace() {
                 onDrop={(e) => { e.preventDefault(); if (drag != null && drag !== k) { tutorialOps.move(drag, k); setSel(k); } setDrag(null); }} onDragEnd={() => setDrag(null)}
                 onClick={() => setSel(k)}>
                 <span class="tu-n">{k + 1}</span>
-                <span class="tu-b"><b>{s.text || <em class="muted">{t('tu.noText')}</em>}</b><em><Icon name={KIND_ICON[s.target.kind] || 'flag'} size={11} /> {targetLabel(s.target)} → {doneLabel(s.done)}</em></span>
+                <span class="tu-b"><b>{textOf(s.text, 'en') || textOf(s.text, 'vi') || <em class="muted">{t('tu.noText')}</em>}</b><em><Icon name={KIND_ICON[s.target.kind] || 'flag'} size={11} /> {targetLabel(s.target)} → {doneLabel(s.done)}</em></span>
                 <span class="tu-act">
                   <button class="icb sm" title={t('tu.up')} aria-label={t('tu.up')} disabled={k === 0} onClick={(e) => { e.stopPropagation(); tutorialOps.move(k, k - 1); setSel(k - 1); }}>↑</button>
                   <button class="icb sm" title={t('tu.down')} aria-label={t('tu.down')} disabled={k === steps.length - 1} onClick={(e) => { e.stopPropagation(); tutorialOps.move(k, k + 1); setSel(k + 1); }}>↓</button>
