@@ -172,10 +172,10 @@ button.lcui-el{background:none;border:0;padding:0;margin:0;font:inherit;color:in
 @keyframes lcuiWob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
 @keyframes lcuiPopIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
 .lcui-fun [data-ui="endcard.logo"]{animation:lcuiDrop .85s both}
-.lcui-fun [data-ui="endcard.icon"]{animation:lcuiDrop .85s .15s both,lcuiWob 1.5s 1.1s ease-in-out infinite}
+.lcui-fun [data-ui="endcard.icon"]{animation:lcuiDrop .85s .15s both}
 .lcui-fun [data-ui="endcard.name"],.lcui-fun [data-ui="endcard.title"],.lcui-fun [data-ui="endcard.cash"]{animation:lcuiPopIn .55s .4s both}
-.lcui-fun [data-ui="endcard.cta"]{animation:lcuiPopIn .6s .7s both,lcuiPulse 1s 1.4s ease-in-out infinite;overflow:hidden}
-.lcui-fun [data-ui="endcard.cta"]::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:lcuiShine 1.8s 1.4s ease-in-out infinite;pointer-events:none}
+.lcui-fun [data-ui="endcard.cta"]{animation:lcuiPopIn .6s .7s both}
+
 `;
 
 function injectCss(doc) {
