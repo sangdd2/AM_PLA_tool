@@ -16,15 +16,16 @@ import { createState, expandScene } from './expand.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const UNITY = process.env.UNITY_ROOT || '/home/sangdd/Game/Tho Moc';
-const SCENE = 'Assets/Scenes/Map4.unity';
-const CONFIG = 'Assets/Script/Map4Flow/Map4AirportConfig.asset';
-const OUT = path.join(ROOT, 'data/airport_layout.json');
+const SCENE = process.env.SCENE || 'Assets/Scenes/Map4.unity';
+const CONFIG = process.env.CONFIG || 'Assets/Script/Map4Flow/Map4AirportConfig.asset';
+// map2+: SCENE=<scene> GRAPH=<scene_graph.json> OUT=<layout.json> (default = Map_01 files)
+const OUT = process.env.OUT ? path.resolve(ROOT, process.env.OUT) : path.join(ROOT, 'data/airport_layout.json');
 
 const index = buildProjectIndex(UNITY);
 const S = createState(index, { fbx: { cacheDir: path.join(HERE, '.cache') } });
 expandScene(S, path.join(UNITY, SCENE));
 const N = S.nodes;
-const graph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/scene_graph.json'), 'utf8'));
+const graph = JSON.parse(fs.readFileSync(process.env.GRAPH ? path.resolve(ROOT, process.env.GRAPH) : path.join(ROOT, 'data/scene_graph.json'), 'utf8'));
 const graphIds = new Set(graph.nodes.map((n) => n.id));
 
 const r4 = (v) => Math.round(v * 1e4) / 1e4;

@@ -362,5 +362,18 @@
   "height": 1024,
   "bytes": 41124,
   "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Texture/T_ground_5.png",
+  "file": "data/textures/t_ground_5.webp",
+  "srcBytes": 230251,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 11328,
+  "alpha": false
  }
 ]

@@ -21,6 +21,7 @@ Tham chiếu: `/home/sangdd/Game/LumberCity_Tool/Tools/LumberCityStudio` (Studio
 | Thanh nhiệm vụ (port từ LumberCity, sprite từ `TaskLayer.prefab`) | Xong; font Baloo chưa có |
 | Màu/ánh sáng theo Unity, Gas_Can ở tay worker | Xong một phần |
 | Template mặc định = project đã tinh chỉnh của tác giả | Xong |
+| Map_02 (Map5.unity): dữ liệu `data/maps/map2/map2.json`, pipeline `build_map2.mjs`, `docs/MAP2.md` | Dữ liệu xong; tích hợp Studio do agent CORE |
 | Nghiệm thu đầy đủ, xuất theo mạng, điện thoại thật | **Chưa** |
 
 Chi tiết và bằng chứng từng dòng: `docs/BAO_CAO_THOMOCSTUDIO.md`.

@@ -1,0 +1,740 @@
+[
+ {
+  "id": "m5_ground",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/TestMap5.fbx",
+  "guid": "e422e574e1010c048928e3512bd91950",
+  "note": "MAP2: Map5 ground (Map5_asset/TestMap5)",
+  "file": "data/models/m5_ground.glb",
+  "bytes": 145788,
+  "meshCount": 39,
+  "verts": 7836,
+  "tris": 7012,
+  "bounds": {
+   "min": [
+    -855.4592,
+    -124.3474,
+    -855.4592
+   ],
+   "max": [
+    855.4592,
+    63.0042,
+    855.4592
+   ],
+   "size": [
+    1710.9185,
+    187.3515,
+    1710.9185
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_decor",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Assets_Map5.fbx",
+  "guid": "b9add906253f13d4fab0456599b093c8",
+  "note": "MAP2: M5_* decor prefabs",
+  "file": "data/models/m5_decor.glb",
+  "bytes": 256476,
+  "meshCount": 49,
+  "verts": 20086,
+  "tris": 15950,
+  "bounds": {
+   "min": [
+    -239.2863,
+    -1.0445,
+    -182.8184
+   ],
+   "max": [
+    23.6261,
+    42.9152,
+    -36.4564
+   ],
+   "size": [
+    262.9124,
+    43.9597,
+    146.3621
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_assets_map",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Assets_Map.fbx",
+  "guid": "35fe5b9400180a942a0ee0b003f2f36e",
+  "note": "MAP2: Assets_Map props (Map5_asset/Assets_002)",
+  "file": "data/models/m5_assets_map.glb",
+  "bytes": 14636,
+  "meshCount": 30,
+  "verts": 856,
+  "tris": 676,
+  "bounds": {
+   "min": [
+    -3.4368,
+    -0.783,
+    -3.0265
+   ],
+   "max": [
+    4.0476,
+    12.7958,
+    4.4022
+   ],
+   "size": [
+    7.4845,
+    13.5788,
+    7.4287
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_penguin",
+  "cat": "map2",
+  "unity": "Assets/_Game/Animations/Penguin/Penguin.fbx",
+  "guid": "a0bc02b255886c54da03624e14386ed2",
+  "note": "MAP2: Penguin decor (static mesh)",
+  "file": "data/models/m5_penguin.glb",
+  "bytes": 20860,
+  "meshCount": 1,
+  "verts": 569,
+  "tris": 978,
+  "bounds": {
+   "min": [
+    -0.3435,
+    0.0007,
+    -0.2324
+   ],
+   "max": [
+    0.3435,
+    0.7506,
+    0.2141
+   ],
+   "size": [
+    0.687,
+    0.75,
+    0.4465
+   ]
+  },
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "clips": []
+ },
+ {
+  "id": "m5_cart",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Cart.fbx",
+  "guid": "bfc3361a6e2d60648b4617afcd1c599b",
+  "note": "MAP2: Worker cart (GeneratedWorldEquipment)",
+  "file": "data/models/m5_cart.glb",
+  "bytes": 24776,
+  "meshCount": 7,
+  "verts": 2078,
+  "tris": 2872,
+  "bounds": {
+   "min": [
+    -2.9475,
+    -0.3262,
+    -2.2177
+   ],
+   "max": [
+    2.9337,
+    4.5563,
+    2.2177
+   ],
+   "size": [
+    5.8812,
+    4.8825,
+    4.4355
+   ]
+  },
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "clips": []
+ },
+ {
+  "id": "m5_cargo_box",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Cargo_Box.fbx",
+  "guid": "23d8973926321254eb2734098b492194",
+  "note": "MAP2: Cargo box on the cart",
+  "file": "data/models/m5_cargo_box.glb",
+  "bytes": 4996,
+  "meshCount": 1,
+  "verts": 240,
+  "tris": 144,
+  "bounds": {
+   "min": [
+    -1.3564,
+    0,
+    -1.3564
+   ],
+   "max": [
+    1.3564,
+    2.7123,
+    1.3564
+   ],
+   "size": [
+    2.7128,
+    2.7123,
+    2.7128
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_letter",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Letter.fbx",
+  "guid": "b638c1b4dffbf914ebd56621542b4465",
+  "note": "MAP2: Letter (worker right hand)",
+  "file": "data/models/m5_letter.glb",
+  "bytes": 5664,
+  "meshCount": 1,
+  "verts": 280,
+  "tris": 300,
+  "bounds": {
+   "min": [
+    -2.4138,
+    -1.7279,
+    -0.3364
+   ],
+   "max": [
+    2.4138,
+    1.7279,
+    0.3364
+   ],
+   "size": [
+    4.8276,
+    3.4559,
+    0.6727
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_gas",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M4.fbx",
+  "guid": "4401e17567149b1459a92216bfc91ccd",
+  "note": "MAP2: GasStation M4",
+  "file": "data/models/m5_bld_gas.glb",
+  "bytes": 172320,
+  "meshCount": 52,
+  "verts": 9034,
+  "tris": 9173,
+  "bounds": {
+   "min": [
+    -12.9394,
+    0,
+    -9.8469
+   ],
+   "max": [
+    27.3656,
+    23.3198,
+    25.8495
+   ],
+   "size": [
+    40.305,
+    23.3198,
+    35.6963
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_gas_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M4_Break.fbx",
+  "guid": "459b6aa980f7d774d9f638a73e043d66",
+  "note": "MAP2: GasStation M4 break",
+  "file": "data/models/m5_bld_gas_break.glb",
+  "bytes": 46912,
+  "meshCount": 5,
+  "verts": 3791,
+  "tris": 3664,
+  "bounds": {
+   "min": [
+    -14.356,
+    -0.2939,
+    7.9009
+   ],
+   "max": [
+    29.1265,
+    11.6958,
+    49.8951
+   ],
+   "size": [
+    43.4826,
+    11.9898,
+    41.9941
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_wash",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M4.fbx",
+  "guid": "a952082419ee924439a6e399a899e672",
+  "note": "MAP2: AircraftWash M4",
+  "file": "data/models/m5_bld_wash.glb",
+  "bytes": 260960,
+  "meshCount": 73,
+  "verts": 14343,
+  "tris": 14782,
+  "bounds": {
+   "min": [
+    -31.3267,
+    -0.0215,
+    -25.4175
+   ],
+   "max": [
+    32.8607,
+    24.8615,
+    24.1962
+   ],
+   "size": [
+    64.1874,
+    24.883,
+    49.6137
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_wash_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M4_Break.fbx",
+  "guid": "3b538bc1985a3db4798840536c0d86ca",
+  "note": "MAP2: AircraftWash M4 break",
+  "file": "data/models/m5_bld_wash_break.glb",
+  "bytes": 77564,
+  "meshCount": 2,
+  "verts": 7921,
+  "tris": 6432,
+  "bounds": {
+   "min": [
+    -31.0492,
+    -0.2172,
+    -25.3423
+   ],
+   "max": [
+    29.9504,
+    17.0693,
+    22.4568
+   ],
+   "size": [
+    60.9996,
+    17.2866,
+    47.7991
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_post",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_PostOffice_M4.fbx",
+  "guid": "f7f46c0f5eec80641bc735e2fb5dd437",
+  "note": "MAP2: PostOffice M4",
+  "file": "data/models/m5_bld_post.glb",
+  "bytes": 42408,
+  "meshCount": 1,
+  "verts": 4410,
+  "tris": 3671,
+  "bounds": {
+   "min": [
+    -13.6838,
+    -0.443,
+    -8.0626
+   ],
+   "max": [
+    12.7562,
+    20.3593,
+    8.3446
+   ],
+   "size": [
+    26.44,
+    20.8023,
+    16.4072
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_post_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_PostOffice_M4 Break.fbx",
+  "guid": "b1042d3bf9a6fd148b564d4623233910",
+  "note": "MAP2: PostOffice M4 break",
+  "file": "data/models/m5_bld_post_break.glb",
+  "bytes": 30208,
+  "meshCount": 1,
+  "verts": 2835,
+  "tris": 2326,
+  "bounds": {
+   "min": [
+    -15.0188,
+    0.0317,
+    -10.8946
+   ],
+   "max": [
+    14.55,
+    10.1171,
+    10.7531
+   ],
+   "size": [
+    29.5688,
+    10.0854,
+    21.6477
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_paint",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M4.fbx",
+  "guid": "57fbe0cf6d96dbf4f91cbb337f51af98",
+  "note": "MAP2: PaintShop M4",
+  "file": "data/models/m5_bld_paint.glb",
+  "bytes": 156024,
+  "meshCount": 50,
+  "verts": 7974,
+  "tris": 7607,
+  "bounds": {
+   "min": [
+    -19.3633,
+    -0.0274,
+    -10.1582
+   ],
+   "max": [
+    17.0655,
+    26.8408,
+    11.5402
+   ],
+   "size": [
+    36.4288,
+    26.8682,
+    21.6984
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_paint_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M4_Break.fbx",
+  "guid": "216f116b9f7caa843b51a08e2a4d2c82",
+  "note": "MAP2: PaintShop M4 break",
+  "file": "data/models/m5_bld_paint_break.glb",
+  "bytes": 38944,
+  "meshCount": 1,
+  "verts": 3775,
+  "tris": 4249,
+  "bounds": {
+   "min": [
+    -18.7126,
+    -0.1098,
+    -9.2725
+   ],
+   "max": [
+    11.8502,
+    21.3211,
+    7.4928
+   ],
+   "size": [
+    30.5627,
+    21.4308,
+    16.7653
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_food",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M4.fbx",
+  "guid": "40e33c531dadab341b29c12879a67f77",
+  "note": "MAP2: FoodStore M4",
+  "file": "data/models/m5_bld_food.glb",
+  "bytes": 142616,
+  "meshCount": 39,
+  "verts": 7691,
+  "tris": 7401,
+  "bounds": {
+   "min": [
+    -21.5358,
+    -0.0159,
+    -10.7768
+   ],
+   "max": [
+    21.4183,
+    22.9187,
+    13.2432
+   ],
+   "size": [
+    42.954,
+    22.9346,
+    24.02
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_food_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M4_Break.fbx",
+  "guid": "98ea274f748e8d441987bb149a1859ca",
+  "note": "MAP2: FoodStore M4 break",
+  "file": "data/models/m5_bld_food_break.glb",
+  "bytes": 34784,
+  "meshCount": 1,
+  "verts": 3773,
+  "tris": 2624,
+  "bounds": {
+   "min": [
+    -21.8882,
+    -1.0104,
+    -11.077
+   ],
+   "max": [
+    23.3333,
+    15.4609,
+    14.3995
+   ],
+   "size": [
+    45.2215,
+    16.4713,
+    25.4765
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_cargo",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M4.fbx",
+  "guid": "9efbafbd6e7ea8947bdadad586db76aa",
+  "note": "MAP2: CargoTerminal M4",
+  "file": "data/models/m5_bld_cargo.glb",
+  "bytes": 93412,
+  "meshCount": 4,
+  "verts": 9997,
+  "tris": 7056,
+  "bounds": {
+   "min": [
+    -33.8662,
+    -0.2199,
+    -20.4601
+   ],
+   "max": [
+    36.5609,
+    35.2564,
+    20.4699
+   ],
+   "size": [
+    70.4271,
+    35.4763,
+    40.93
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_cargo_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M4_Break.fbx",
+  "guid": "5c6803f26a6c7114c8e382da5c4a86dc",
+  "note": "MAP2: CargoTerminal M4 break",
+  "file": "data/models/m5_bld_cargo_break.glb",
+  "bytes": 43000,
+  "meshCount": 2,
+  "verts": 4474,
+  "tris": 3059,
+  "bounds": {
+   "min": [
+    -33.8381,
+    0,
+    -22.6403
+   ],
+   "max": [
+    35.6544,
+    23.2071,
+    18.2031
+   ],
+   "size": [
+    69.4925,
+    23.2071,
+    40.8434
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_repair",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M4.fbx",
+  "guid": "5679c677c475a4047b7f83e17bae3758",
+  "note": "MAP2: RepairShop M4",
+  "file": "data/models/m5_bld_repair.glb",
+  "bytes": 71504,
+  "meshCount": 1,
+  "verts": 7853,
+  "tris": 6758,
+  "bounds": {
+   "min": [
+    -21.1362,
+    -0.0205,
+    -10.1163
+   ],
+   "max": [
+    23.2706,
+    24.0127,
+    6.9274
+   ],
+   "size": [
+    44.4068,
+    24.0332,
+    17.0436
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
+  "id": "m5_bld_repair_break",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M4_Break.fbx",
+  "guid": "535466629c9392a4c89224854f111941",
+  "note": "MAP2: RepairShop M4 break",
+  "file": "data/models/m5_bld_repair_break.glb",
+  "bytes": 31192,
+  "meshCount": 1,
+  "verts": 3059,
+  "tris": 3041,
+  "bounds": {
+   "min": [
+    -25.7223,
+    -0.8681,
+    -10.7802
+   ],
+   "max": [
+    22.7909,
+    17.3164,
+    11.1754
+   ],
+   "size": [
+    48.5133,
+    18.1845,
+    21.9556
+   ]
+  },
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "clips": []
+ },
+ {
+  "id": "m5x_pack",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Assets_pack.fbx",
+  "guid": "037d74a70fb4c5144ae459cce57ce03b",
+  "note": "MAP2: Assets_pack, Map5 keep-list (worker hand equipment)",
+  "file": "data/models/m5x_pack.glb",
+  "bytes": 35284,
+  "meshCount": 93,
+  "verts": 1263,
+  "tris": 1274,
+  "bounds": {
+   "min": [
+    -81.2911,
+    -0.183,
+    -30.8326
+   ],
+   "max": [
+    67.0295,
+    6.739,
+    49.9661
+   ],
+   "size": [
+    148.3206,
+    6.922,
+    80.7987
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": [],
+  "supplementOf": "m4_pack"
+ },
+ {
+  "id": "m5x_slot",
+  "cat": "map2",
+  "unity": "Assets/_Game/Art/Mesh/Asset_Slot.fbx",
+  "guid": "eea97bb1c3c09f74baaafdffc34a3eeb",
+  "note": "MAP2: Asset_Slot, Map5 keep-list (break slot visuals)",
+  "file": "data/models/m5x_slot.glb",
+  "bytes": 3296,
+  "meshCount": 1,
+  "verts": 28,
+  "tris": 26,
+  "bounds": {
+   "min": [
+    -5.1975,
+    0,
+    -7.1685
+   ],
+   "max": [
+    5.1975,
+    0,
+    7.1685
+   ],
+   "size": [
+    10.395,
+    0,
+    14.337
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": [],
+  "supplementOf": "m4_slot"
+ }
+]

@@ -14,7 +14,10 @@ Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de52
 
 - Mục Map (Map_01/Map_02): `src/shared/maps.js`, `map_sync.js`, `scene/map_panel.jsx`, `store.setMap`; export Map_01 giữ nguyên sha256. Xem `docs/MAP_TAB.md`.
 
+- Map_02: `pipeline/scene/build_map2.mjs` sinh `data/maps/map2/map2.json` từ Map5.unity (`docs/MAP2.md`); Map_01 không đổi.
+
 ## Đang mở / cần biết
+- Map_02 chưa chụp ảnh, chưa kiểm trong Studio; `data/` Map_01 cũ hơn Map4.unity hiện tại (xem `docs/MAP2.md`).
 - Test trượt đã biết: xem cuối `lessons.md`. `airport_view_test` trượt tap area ≥ 44 px (nút tác giả chỉnh nhỏ hơn); cần quyết định giữ thiết kế hay phóng to.
 - Chưa chạy bộ test đầy đủ (`node tools/test_all.mjs --jobs 2 --retry-failed`), chưa so sha256 hai lần build.
 - Chưa kiểm: file xuất thật, điện thoại thật, mạng quảng cáo thật, âm thanh bằng tai.
@@ -31,6 +34,8 @@ Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de52
 3. Mở file xuất thật trên điện thoại; kiểm EndCard, hướng dẫn, thanh nhiệm vụ.
 4. So ảnh Unity và Studio theo các vùng ở mục "Đang mở".
 5. Kiểm chồng lớp thanh nhiệm vụ; điền link iOS.
+
+- Tích hợp Map_02 vào Studio (agent CORE), rồi so ảnh Map5 Unity và Studio.
 
 ## Lệnh hay dùng
 `npm run build` · `node tools/lane.mjs -- node tools/tests/<x>.mjs` · `node data/templates/build.mjs [--check]` · pipeline: `node pipeline/scene/build_scene_graph.mjs`, `node pipeline/runtime/build_env.mjs`, `node pipeline/scene/airport_layout.mjs`.

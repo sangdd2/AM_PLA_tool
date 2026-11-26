@@ -4207,5 +4207,6801 @@
   "note": "Bot_3 plane model",
   "mode": "glb",
   "outBytes": 608628
+ },
+ "m5_ground": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/TestMap5.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -855.4592,
+    -124.3474,
+    -855.4592
+   ],
+   "max": [
+    855.4592,
+    63.0042,
+    855.4592
+   ],
+   "size": [
+    1710.9185,
+    187.3515,
+    1710.9185
+   ]
+  },
+  "meshes": [
+   {
+    "name": "BezierCurve002",
+    "skinned": false,
+    "verts": 561,
+    "tris": 187,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane001",
+    "skinned": false,
+    "verts": 6,
+    "tris": 2,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BezierCurve011",
+    "skinned": false,
+    "verts": 249,
+    "tris": 83,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane018",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane011",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane002",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane014",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model079",
+    "skinned": false,
+    "verts": 798,
+    "tris": 266,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane009",
+    "skinned": false,
+    "verts": 222,
+    "tris": 74,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane004",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane008",
+    "skinned": false,
+    "verts": 240,
+    "tris": 80,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model077",
+    "skinned": false,
+    "verts": 588,
+    "tris": 196,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane006",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane013",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane015",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane003",
+    "skinned": false,
+    "verts": 414,
+    "tris": 138,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model089",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane016",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane010",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane007",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane005",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane012",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model062",
+    "skinned": false,
+    "verts": 522,
+    "tris": 174,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane",
+    "skinned": false,
+    "verts": 7794,
+    "tris": 2598,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BezierCurve003",
+    "skinned": false,
+    "verts": 2010,
+    "tris": 670,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model002",
+    "skinned": false,
+    "verts": 126,
+    "tris": 42,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground005",
+    "skinned": false,
+    "verts": 57,
+    "tris": 19,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground006",
+    "skinned": false,
+    "verts": 66,
+    "tris": 22,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground003",
+    "skinned": false,
+    "verts": 57,
+    "tris": 19,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground004",
+    "skinned": false,
+    "verts": 66,
+    "tris": 22,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground002",
+    "skinned": false,
+    "verts": 57,
+    "tris": 19,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BattleC_Ground001",
+    "skinned": false,
+    "verts": 0,
+    "tris": 0,
+    "hasColor": false,
+    "hasUV": false,
+    "materials": [
+     "Default_Material"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model001",
+    "skinned": false,
+    "verts": 744,
+    "tris": 248,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane019",
+    "skinned": false,
+    "verts": 126,
+    "tris": 42,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BezierCurve004",
+    "skinned": false,
+    "verts": 63,
+    "tris": 21,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BezierCurve006",
+    "skinned": false,
+    "verts": 1248,
+    "tris": 416,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_model124",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane017",
+    "skinned": false,
+    "verts": 246,
+    "tris": 82,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BezierCurve001",
+    "skinned": false,
+    "verts": 2136,
+    "tris": 712,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 43,
+  "nodeNames": [
+   "m5_ground",
+   "(unnamed)",
+   "BezierCurve002",
+   "Plane001",
+   "BezierCurve011",
+   "Plane018",
+   "_GROUP_001",
+   "Plane011",
+   "Plane002",
+   "Plane014",
+   "rock_model079",
+   "Plane009",
+   "Plane004",
+   "Plane008",
+   "rock_model077",
+   "Plane006",
+   "Plane013",
+   "Plane015",
+   "Plane003",
+   "rock_model089",
+   "Plane016",
+   "Plane010",
+   "Plane007",
+   "Plane005",
+   "Plane012",
+   "rock_model062",
+   "Plane",
+   "BezierCurve003",
+   "rock_model002",
+   "Gr_001",
+   "BattleC_Ground005",
+   "BattleC_Ground006",
+   "BattleC_Ground003",
+   "BattleC_Ground004",
+   "BattleC_Ground002",
+   "BattleC_Ground001",
+   "rock_model001",
+   "Plane019",
+   "BezierCurve004",
+   "BezierCurve006",
+   "rock_model124",
+   "Plane017",
+   "BezierCurve001"
+  ],
+  "animations": [],
+  "glbBytes": 734644,
+  "id": "m5_ground",
+  "src": "_Game/Art/Mesh/TestMap5.fbx",
+  "cat": "map2",
+  "note": "MAP2: Map5 ground (Map5_asset/TestMap5)",
+  "mode": "glb",
+  "outBytes": 734644
+ },
+ "m5_decor": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Assets_Map5.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -239.2863,
+    -1.0445,
+    -182.8184
+   ],
+   "max": [
+    23.6261,
+    42.9152,
+    -36.4564
+   ],
+   "size": [
+    262.9124,
+    43.9597,
+    146.3621
+   ]
+  },
+  "meshes": [
+   {
+    "name": "M5_Captreo_2",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_2",
+    "skinned": false,
+    "verts": 7836,
+    "tris": 2612,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_2",
+    "skinned": false,
+    "verts": 438,
+    "tris": 146,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Snowman",
+    "skinned": false,
+    "verts": 3528,
+    "tris": 1176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_9",
+    "skinned": false,
+    "verts": 714,
+    "tris": 238,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_3",
+    "skinned": false,
+    "verts": 561,
+    "tris": 187,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_1",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_hangrao",
+    "skinned": false,
+    "verts": 444,
+    "tris": 148,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_House_3",
+    "skinned": false,
+    "verts": 2580,
+    "tris": 860,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Heat_3",
+    "skinned": false,
+    "verts": 1032,
+    "tris": 344,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Rock_4",
+    "skinned": false,
+    "verts": 3690,
+    "tris": 1230,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_7",
+    "skinned": false,
+    "verts": 429,
+    "tris": 143,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Wood_1",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Ice_3",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_6",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_qc_3",
+    "skinned": false,
+    "verts": 408,
+    "tris": 136,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Rock_2",
+    "skinned": false,
+    "verts": 4320,
+    "tris": 1440,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Ice_5",
+    "skinned": false,
+    "verts": 228,
+    "tris": 76,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M4_Snow_4",
+    "skinned": false,
+    "verts": 462,
+    "tris": 154,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Heat_1",
+    "skinned": false,
+    "verts": 2418,
+    "tris": 806,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_5",
+    "skinned": false,
+    "verts": 519,
+    "tris": 173,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_tower",
+    "skinned": false,
+    "verts": 2610,
+    "tris": 870,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Rock_3",
+    "skinned": false,
+    "verts": 3825,
+    "tris": 1275,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_qc_1",
+    "skinned": false,
+    "verts": 5076,
+    "tris": 1692,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Wood_2",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Ice_1",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_light",
+    "skinned": false,
+    "verts": 504,
+    "tris": 168,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Heat_2",
+    "skinned": false,
+    "verts": 912,
+    "tris": 304,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_3",
+    "skinned": false,
+    "verts": 690,
+    "tris": 230,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_asset",
+    "skinned": false,
+    "verts": 1794,
+    "tris": 598,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Rock_1",
+    "skinned": false,
+    "verts": 3456,
+    "tris": 1152,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_House_1",
+    "skinned": false,
+    "verts": 2580,
+    "tris": 860,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Ice_4",
+    "skinned": false,
+    "verts": 864,
+    "tris": 288,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Ice_2",
+    "skinned": false,
+    "verts": 831,
+    "tris": 277,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_qc002",
+    "skinned": false,
+    "verts": 864,
+    "tris": 288,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_qc001",
+    "skinned": false,
+    "verts": 108,
+    "tris": 36,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_qc",
+    "skinned": false,
+    "verts": 108,
+    "tris": 36,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_bench",
+    "skinned": false,
+    "verts": 444,
+    "tris": 148,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Captreo_1",
+    "skinned": false,
+    "verts": 984,
+    "tris": 328,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M4_Snow_1",
+    "skinned": false,
+    "verts": 369,
+    "tris": 123,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_4",
+    "skinned": false,
+    "verts": 294,
+    "tris": 98,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_4",
+    "skinned": false,
+    "verts": 1014,
+    "tris": 338,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Tree_6",
+    "skinned": false,
+    "verts": 480,
+    "tris": 160,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M4_Snow_2",
+    "skinned": false,
+    "verts": 369,
+    "tris": 123,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_5",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M4_Snow_3",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Captreo_3",
+    "skinned": false,
+    "verts": 1920,
+    "tris": 640,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_House_2",
+    "skinned": false,
+    "verts": 2580,
+    "tris": 860,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "M5_Train_1",
+    "skinned": false,
+    "verts": 288,
+    "tris": 96,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 52,
+  "nodeNames": [
+   "m5_decor",
+   "(unnamed)",
+   "M5_Captreo_2",
+   "M5_Train_2",
+   "M5_Tree_2",
+   "M5_Snowman",
+   "M5_Tree_9",
+   "M5_Tree_3",
+   "M5_Tree_1",
+   "M5_hangrao",
+   "M5_House_3",
+   "M5_Heat_3",
+   "M5_Rock_4",
+   "M5_Tree_7",
+   "M5_Wood_1",
+   "M5_Ice_3",
+   "M5_Train_6",
+   "M5_qc_3",
+   "M5_Rock_2",
+   "M5_Ice_5",
+   "M4_Snow_4",
+   "M5_Heat_1",
+   "M5_Tree_5",
+   "M5_tower",
+   "M5_Rock_3",
+   "M5_qc_1",
+   "M5_Wood_2",
+   "M5_Ice_1",
+   "M5_light",
+   "M5_Heat_2",
+   "M5_Train_3",
+   "M5_asset",
+   "M5_Rock_1",
+   "M5_House_1",
+   "M5_Ice_4",
+   "M5_Ice_2",
+   "M5_qc003",
+   "M5_qc002",
+   "M5_qc001",
+   "M5_qc",
+   "M5_bench",
+   "M5_Captreo_1",
+   "M4_Snow_1",
+   "M5_Tree_4",
+   "M5_Train_4",
+   "M5_Tree_6",
+   "M4_Snow_2",
+   "M5_Train_5",
+   "M4_Snow_3",
+   "M5_Captreo_3",
+   "M5_House_2",
+   "M5_Train_1"
+  ],
+  "animations": [],
+  "glbBytes": 2184780,
+  "id": "m5_decor",
+  "src": "_Game/Art/Mesh/Assets_Map5.fbx",
+  "cat": "map2",
+  "note": "MAP2: M5_* decor prefabs",
+  "mode": "glb",
+  "outBytes": 2184780
+ },
+ "m5_assets_map": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Assets_Map.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -3.4368,
+    -0.783,
+    -3.0265
+   ],
+   "max": [
+    4.0476,
+    12.7958,
+    4.4022
+   ],
+   "size": [
+    7.4845,
+    13.5788,
+    7.4287
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Assets_010",
+    "skinned": false,
+    "verts": 1800,
+    "tris": 600,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_001",
+    "skinned": false,
+    "verts": 384,
+    "tris": 128,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_035",
+    "skinned": false,
+    "verts": 1752,
+    "tris": 584,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_015",
+    "skinned": false,
+    "verts": 336,
+    "tris": 112,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_012",
+    "skinned": false,
+    "verts": 2880,
+    "tris": 960,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_017",
+    "skinned": false,
+    "verts": 336,
+    "tris": 112,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_025",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_004",
+    "skinned": false,
+    "verts": 486,
+    "tris": 162,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_029",
+    "skinned": false,
+    "verts": 1098,
+    "tris": 366,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001",
+     "Material.004"
+    ],
+    "groups": 1
+   },
+   {
+    "name": "Assets_002",
+    "skinned": false,
+    "verts": 516,
+    "tris": 172,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_005",
+    "skinned": false,
+    "verts": 210,
+    "tris": 70,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_011",
+    "skinned": false,
+    "verts": 396,
+    "tris": 132,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_028",
+    "skinned": false,
+    "verts": 1020,
+    "tris": 340,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_013",
+    "skinned": false,
+    "verts": 600,
+    "tris": 200,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_014",
+    "skinned": false,
+    "verts": 10854,
+    "tris": 3618,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_036",
+    "skinned": false,
+    "verts": 1212,
+    "tris": 404,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_034",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_007",
+    "skinned": false,
+    "verts": 1578,
+    "tris": 526,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_026",
+    "skinned": false,
+    "verts": 576,
+    "tris": 192,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001",
+     "Material.002"
+    ],
+    "groups": 1
+   },
+   {
+    "name": "Assets_008",
+    "skinned": false,
+    "verts": 2700,
+    "tris": 900,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_024",
+    "skinned": false,
+    "verts": 324,
+    "tris": 108,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_009",
+    "skinned": false,
+    "verts": 1764,
+    "tris": 588,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_009002",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_009001",
+    "skinned": false,
+    "verts": 672,
+    "tris": 224,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_027",
+    "skinned": false,
+    "verts": 2442,
+    "tris": 814,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_021",
+    "skinned": false,
+    "verts": 3618,
+    "tris": 1206,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_020",
+    "skinned": false,
+    "verts": 156,
+    "tris": 52,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_003",
+    "skinned": false,
+    "verts": 210,
+    "tris": 70,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_006",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Assets_033",
+    "skinned": false,
+    "verts": 1116,
+    "tris": 372,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 35,
+  "nodeNames": [
+   "m5_assets_map",
+   "(unnamed)",
+   "Assets_010",
+   "Assets_001",
+   "Assets_035",
+   "Assets_015",
+   "Assets_012",
+   "Assets_017",
+   "Assets_025",
+   "Assets_004",
+   "Assets_030",
+   "Assets_029",
+   "Assets_002",
+   "Assets_005",
+   "Assets_011",
+   "Assets_028",
+   "Assets_031",
+   "Assets_013",
+   "Assets_014",
+   "Assets_036",
+   "Assets_034",
+   "Assets_007",
+   "Assets_026",
+   "Assets_008",
+   "Assets_024",
+   "Assets_009",
+   "Assets_009002",
+   "Assets_009001",
+   "Assets_027",
+   "Assets_032",
+   "Assets_021",
+   "Assets_020",
+   "Assets_003",
+   "Assets_006",
+   "Assets_033"
+  ],
+  "animations": [],
+  "glbBytes": 1347100,
+  "id": "m5_assets_map",
+  "src": "_Game/Art/Mesh/Assets_Map.fbx",
+  "cat": "map2",
+  "note": "MAP2: Assets_Map props (Map5_asset/Assets_002)",
+  "mode": "glb",
+  "outBytes": 1347100
+ },
+ "m5_penguin": {
+  "url": "http://127.0.0.1:36437/src/_Game/Animations/Penguin/Penguin.fbx",
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "bounds": {
+   "min": [
+    -0.3435,
+    0.0007,
+    -0.2324
+   ],
+   "max": [
+    0.3435,
+    0.7506,
+    0.2141
+   ],
+   "size": [
+    0.687,
+    0.75,
+    0.4465
+   ]
+  },
+  "meshes": [
+   {
+    "name": "penguin1",
+    "skinned": true,
+    "verts": 2934,
+    "tris": 978,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 13,
+  "nodeNames": [
+   "m5_penguin",
+   "(unnamed)",
+   "Root_M",
+   "joint4_M",
+   "joint6_R",
+   "joint8_R",
+   "joint1_R",
+   "joint2_R",
+   "joint6_L",
+   "joint8_L",
+   "joint1_L",
+   "joint2_L",
+   "penguin1"
+  ],
+  "animations": [],
+  "glbBytes": 178560,
+  "id": "m5_penguin",
+  "src": "_Game/Animations/Penguin/Penguin.fbx",
+  "cat": "map2",
+  "note": "MAP2: Penguin decor (static mesh)",
+  "mode": "glb",
+  "outBytes": 178560
+ },
+ "m5_cart": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Cart.fbx",
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "bounds": {
+   "min": [
+    -2.9475,
+    -0.3262,
+    -2.2177
+   ],
+   "max": [
+    2.9337,
+    4.5563,
+    2.2177
+   ],
+   "size": [
+    5.8812,
+    4.8825,
+    4.4355
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube383",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder138",
+    "skinned": false,
+    "verts": 444,
+    "tris": 148,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder140",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder141",
+    "skinned": false,
+    "verts": 3624,
+    "tris": 1208,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder142",
+    "skinned": false,
+    "verts": 3624,
+    "tris": 1208,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder143",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane034",
+    "skinned": false,
+    "verts": 720,
+    "tris": 240,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 9,
+  "nodeNames": [
+   "m5_cart",
+   "Building_Cargo_Terminal_M1_2",
+   "Cube383",
+   "Cylinder138",
+   "Cylinder140",
+   "Cylinder141",
+   "Cylinder142",
+   "Cylinder143",
+   "Plane034"
+  ],
+  "animations": [],
+  "glbBytes": 285232,
+  "id": "m5_cart",
+  "src": "_Game/Art/Mesh/Cart.fbx",
+  "cat": "map2",
+  "note": "MAP2: Worker cart (GeneratedWorldEquipment)",
+  "mode": "glb",
+  "outBytes": 285232
+ },
+ "m5_cargo_box": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Cargo_Box.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -1.3564,
+    0,
+    -1.3564
+   ],
+   "max": [
+    1.3564,
+    2.7123,
+    1.3564
+   ],
+   "size": [
+    2.7128,
+    2.7123,
+    2.7128
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cargo_Box",
+    "skinned": false,
+    "verts": 432,
+    "tris": 144,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_cargo_box",
+   "(unnamed)",
+   "Cargo_Box"
+  ],
+  "animations": [],
+  "glbBytes": 15640,
+  "id": "m5_cargo_box",
+  "src": "_Game/Art/Mesh/Cargo_Box.fbx",
+  "cat": "map2",
+  "note": "MAP2: Cargo box on the cart",
+  "mode": "glb",
+  "outBytes": 15640
+ },
+ "m5_letter": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Letter.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -2.4138,
+    -1.7279,
+    -0.3364
+   ],
+   "max": [
+    2.4138,
+    1.7279,
+    0.3364
+   ],
+   "size": [
+    4.8276,
+    3.4559,
+    0.6727
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Letter",
+    "skinned": false,
+    "verts": 900,
+    "tris": 300,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_letter",
+   "(unnamed)",
+   "Letter"
+  ],
+  "animations": [],
+  "glbBytes": 30532,
+  "id": "m5_letter",
+  "src": "_Game/Art/Mesh/Letter.fbx",
+  "cat": "map2",
+  "note": "MAP2: Letter (worker right hand)",
+  "mode": "glb",
+  "outBytes": 30532
+ },
+ "m5_bld_gas": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_GasStation_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -12.9394,
+    0,
+    -9.8469
+   ],
+   "max": [
+    27.3656,
+    23.3198,
+    25.8495
+   ],
+   "size": [
+    40.305,
+    23.3198,
+    35.6963
+   ]
+  },
+  "meshes": [
+   {
+    "name": "polySurface344",
+    "skinned": false,
+    "verts": 1362,
+    "tris": 454,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface344002",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface317",
+    "skinned": false,
+    "verts": 1713,
+    "tris": 571,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface344001",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface168",
+    "skinned": false,
+    "verts": 18,
+    "tris": 6,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface206",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube844",
+    "skinned": false,
+    "verts": 102,
+    "tris": 34,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface329",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface184",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface194",
+    "skinned": false,
+    "verts": 1998,
+    "tris": 666,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface189",
+    "skinned": false,
+    "verts": 108,
+    "tris": 36,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface166",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface191",
+    "skinned": false,
+    "verts": 246,
+    "tris": 82,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437002",
+    "skinned": false,
+    "verts": 672,
+    "tris": 224,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface178",
+    "skinned": false,
+    "verts": 54,
+    "tris": 18,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface327",
+    "skinned": false,
+    "verts": 246,
+    "tris": 82,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube086",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface217",
+    "skinned": false,
+    "verts": 957,
+    "tris": 319,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface190",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437012",
+    "skinned": false,
+    "verts": 1056,
+    "tris": 352,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface178001",
+    "skinned": false,
+    "verts": 54,
+    "tris": 18,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface218",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface172",
+    "skinned": false,
+    "verts": 720,
+    "tris": 240,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface306",
+    "skinned": false,
+    "verts": 1284,
+    "tris": 428,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube846",
+    "skinned": false,
+    "verts": 102,
+    "tris": 34,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface188",
+    "skinned": false,
+    "verts": 342,
+    "tris": 114,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface187",
+    "skinned": false,
+    "verts": 249,
+    "tris": 83,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface327004",
+    "skinned": false,
+    "verts": 366,
+    "tris": 122,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface205",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437004",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube085",
+    "skinned": false,
+    "verts": 126,
+    "tris": 42,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube049",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface185001",
+    "skinned": false,
+    "verts": 90,
+    "tris": 30,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437006",
+    "skinned": false,
+    "verts": 354,
+    "tris": 118,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface348",
+    "skinned": false,
+    "verts": 1812,
+    "tris": 604,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube089",
+    "skinned": false,
+    "verts": 912,
+    "tris": 304,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437011",
+    "skinned": false,
+    "verts": 714,
+    "tris": 238,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface185",
+    "skinned": false,
+    "verts": 90,
+    "tris": 30,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface343",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface202",
+    "skinned": false,
+    "verts": 348,
+    "tris": 116,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437001",
+    "skinned": false,
+    "verts": 858,
+    "tris": 286,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface348002",
+    "skinned": false,
+    "verts": 1812,
+    "tris": 604,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437003",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface199",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder049",
+    "skinned": false,
+    "verts": 1404,
+    "tris": 468,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface204",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437007",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface203",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437008",
+    "skinned": false,
+    "verts": 1872,
+    "tris": 624,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface201",
+    "skinned": false,
+    "verts": 348,
+    "tris": 116,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface437009",
+    "skinned": false,
+    "verts": 1380,
+    "tris": 460,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface186002",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 56,
+  "nodeNames": [
+   "m5_bld_gas",
+   "(unnamed)",
+   "Building_GasStation_M4_2",
+   "polySurface344",
+   "polySurface344002",
+   "polySurface317",
+   "polySurface344001",
+   "Building_GasStation_M4_1",
+   "polySurface168",
+   "polySurface206",
+   "Cube844",
+   "polySurface329",
+   "polySurface184",
+   "polySurface194",
+   "polySurface189",
+   "polySurface166",
+   "polySurface191",
+   "polySurface437002",
+   "polySurface178",
+   "polySurface327",
+   "Cube086",
+   "polySurface217",
+   "polySurface190",
+   "polySurface437012",
+   "polySurface178001",
+   "polySurface218",
+   "polySurface172",
+   "polySurface306",
+   "Cube846",
+   "polySurface188",
+   "polySurface187",
+   "polySurface327004",
+   "polySurface205",
+   "polySurface437004",
+   "Cube085",
+   "Cube049",
+   "polySurface185001",
+   "polySurface437006",
+   "polySurface348",
+   "Cube089",
+   "polySurface437011",
+   "polySurface185",
+   "polySurface343",
+   "polySurface202",
+   "polySurface437001",
+   "polySurface348002",
+   "polySurface437003",
+   "polySurface199",
+   "Cylinder049",
+   "polySurface204",
+   "polySurface437007",
+   "polySurface203",
+   "polySurface437008",
+   "polySurface201",
+   "polySurface437009",
+   "polySurface186002"
+  ],
+  "animations": [],
+  "glbBytes": 999060,
+  "id": "m5_bld_gas",
+  "src": "_Game/Art/Mesh/Building_GasStation_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: GasStation M4",
+  "mode": "glb",
+  "outBytes": 999060
+ },
+ "m5_bld_gas_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_GasStation_M4_Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -14.356,
+    -0.2939,
+    7.9009
+   ],
+   "max": [
+    29.1265,
+    11.6958,
+    49.8951
+   ],
+   "size": [
+    43.4826,
+    11.9898,
+    41.9941
+   ]
+  },
+  "meshes": [
+   {
+    "name": "polySurface492",
+    "skinned": false,
+    "verts": 276,
+    "tris": 92,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface492002",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube844",
+    "skinned": false,
+    "verts": 252,
+    "tris": 84,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface492001",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "polySurface481",
+    "skinned": false,
+    "verts": 10308,
+    "tris": 3436,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 9,
+  "nodeNames": [
+   "m5_bld_gas_break",
+   "(unnamed)",
+   "Building_GasStation_M4_2_Break",
+   "polySurface492",
+   "polySurface492002",
+   "Cube844",
+   "polySurface492001",
+   "Building_GasStation_M4_1_Break",
+   "polySurface481"
+  ],
+  "animations": [],
+  "glbBytes": 366768,
+  "id": "m5_bld_gas_break",
+  "src": "_Game/Art/Mesh/Building_GasStation_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: GasStation M4 break",
+  "mode": "glb",
+  "outBytes": 366768
+ },
+ "m5_bld_wash": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_AircraftWash_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -31.3267,
+    -0.0215,
+    -25.4175
+   ],
+   "max": [
+    32.8607,
+    24.8615,
+    24.1962
+   ],
+   "size": [
+    64.1874,
+    24.883,
+    49.6137
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube002",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube088",
+    "skinned": false,
+    "verts": 96,
+    "tris": 32,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube011",
+    "skinned": false,
+    "verts": 288,
+    "tris": 96,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube",
+    "skinned": false,
+    "verts": 1065,
+    "tris": 355,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder008",
+    "skinned": false,
+    "verts": 990,
+    "tris": 330,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump003",
+    "skinned": false,
+    "verts": 408,
+    "tris": 136,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump004",
+    "skinned": false,
+    "verts": 1920,
+    "tris": 640,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder004",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube005",
+    "skinned": false,
+    "verts": 480,
+    "tris": 160,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube003",
+    "skinned": false,
+    "verts": 138,
+    "tris": 46,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump006",
+    "skinned": false,
+    "verts": 1008,
+    "tris": 336,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube004",
+    "skinned": false,
+    "verts": 42,
+    "tris": 14,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder006",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube440",
+    "skinned": false,
+    "verts": 1500,
+    "tris": 500,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "cleaning_3",
+    "skinned": false,
+    "verts": 720,
+    "tris": 240,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump009",
+    "skinned": false,
+    "verts": 1008,
+    "tris": 336,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump002",
+    "skinned": false,
+    "verts": 882,
+    "tris": 294,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump007",
+    "skinned": false,
+    "verts": 534,
+    "tris": 178,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube013",
+    "skinned": false,
+    "verts": 492,
+    "tris": 164,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube012",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder028",
+    "skinned": false,
+    "verts": 960,
+    "tris": 320,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube010",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder019",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder002",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump005",
+    "skinned": false,
+    "verts": 882,
+    "tris": 294,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder001",
+    "skinned": false,
+    "verts": 1548,
+    "tris": 516,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder017",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder005",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump001",
+    "skinned": false,
+    "verts": 474,
+    "tris": 158,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall004",
+    "skinned": false,
+    "verts": 2748,
+    "tris": 916,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube001",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder048",
+    "skinned": false,
+    "verts": 1662,
+    "tris": 554,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder027",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump018",
+    "skinned": false,
+    "verts": 534,
+    "tris": 178,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube080",
+    "skinned": false,
+    "verts": 462,
+    "tris": 154,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube072",
+    "skinned": false,
+    "verts": 30,
+    "tris": 10,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube209",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder009",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump011",
+    "skinned": false,
+    "verts": 753,
+    "tris": 251,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder020",
+    "skinned": false,
+    "verts": 162,
+    "tris": 54,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube065",
+    "skinned": false,
+    "verts": 96,
+    "tris": 32,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube081",
+    "skinned": false,
+    "verts": 1380,
+    "tris": 460,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube071",
+    "skinned": false,
+    "verts": 288,
+    "tris": 96,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder024",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube068",
+    "skinned": false,
+    "verts": 492,
+    "tris": 164,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0002",
+    "skinned": false,
+    "verts": 3240,
+    "tris": 1080,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube074",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube008",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube292",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube006",
+    "skinned": false,
+    "verts": 540,
+    "tris": 180,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump015",
+    "skinned": false,
+    "verts": 1920,
+    "tris": 640,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder021",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder022",
+    "skinned": false,
+    "verts": 162,
+    "tris": 54,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder025",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump017",
+    "skinned": false,
+    "verts": 882,
+    "tris": 294,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube067",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube077",
+    "skinned": false,
+    "verts": 684,
+    "tris": 228,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube084",
+    "skinned": false,
+    "verts": 462,
+    "tris": 154,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder018",
+    "skinned": false,
+    "verts": 372,
+    "tris": 124,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump016",
+    "skinned": false,
+    "verts": 882,
+    "tris": 294,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder023",
+    "skinned": false,
+    "verts": 1278,
+    "tris": 426,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump014",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump008",
+    "skinned": false,
+    "verts": 1008,
+    "tris": 336,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube066",
+    "skinned": false,
+    "verts": 684,
+    "tris": 228,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump010",
+    "skinned": false,
+    "verts": 1008,
+    "tris": 336,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump012",
+    "skinned": false,
+    "verts": 813,
+    "tris": 271,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall001",
+    "skinned": false,
+    "verts": 4764,
+    "tris": 1588,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder026",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Pump013",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube075",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube087",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube007",
+    "skinned": false,
+    "verts": 1137,
+    "tris": 379,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.006"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 77,
+  "nodeNames": [
+   "m5_bld_wash",
+   "(unnamed)",
+   "Building_AircraftWash_M4_1",
+   "Cube002",
+   "Cube088",
+   "Cube011",
+   "Cube",
+   "Cylinder008",
+   "Pump003",
+   "Pump004",
+   "Cylinder004",
+   "Cube005",
+   "Cube003",
+   "Pump006",
+   "Cube004",
+   "Cylinder006",
+   "Cube440",
+   "cleaning_3",
+   "Pump009",
+   "Pump002",
+   "Pump007",
+   "Cube013",
+   "Cube012",
+   "Cylinder028",
+   "Cube010",
+   "Cylinder019",
+   "Cylinder002",
+   "Pump005",
+   "Cylinder001",
+   "Cylinder017",
+   "Cylinder005",
+   "Pump001",
+   "Retopo_SnowBall004",
+   "Cube001",
+   "Cylinder048",
+   "Building_AircraftWash_M4_2",
+   "Cylinder027",
+   "Pump018",
+   "Cube080",
+   "Cube072",
+   "Cube209",
+   "Cylinder009",
+   "Pump011",
+   "Cylinder020",
+   "Cube065",
+   "Cube081",
+   "Cube071",
+   "Cylinder024",
+   "Cube068",
+   "model_0002",
+   "Cube074",
+   "Cube008",
+   "Cube292",
+   "Cube006",
+   "Pump015",
+   "Cylinder021",
+   "Cylinder022",
+   "Cylinder025",
+   "Pump017",
+   "Cube067",
+   "Cube077",
+   "Cube084",
+   "Cylinder018",
+   "Pump016",
+   "Cylinder023",
+   "Pump014",
+   "Cylinder",
+   "Pump008",
+   "Cube066",
+   "Pump010",
+   "Pump012",
+   "Retopo_SnowBall001",
+   "Cylinder026",
+   "Pump013",
+   "Cube075",
+   "Cube087",
+   "Cube007"
+  ],
+  "animations": [],
+  "glbBytes": 1880768,
+  "id": "m5_bld_wash",
+  "src": "_Game/Art/Mesh/Building_AircraftWash_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: AircraftWash M4",
+  "mode": "glb",
+  "outBytes": 1880768
+ },
+ "m5_bld_wash_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_AircraftWash_M4_Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -31.0492,
+    -0.2172,
+    -25.3423
+   ],
+   "max": [
+    29.9504,
+    17.0693,
+    22.4568
+   ],
+   "size": [
+    60.9996,
+    17.2866,
+    47.7991
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Building_AircraftWash_M4_2_Break001",
+    "skinned": false,
+    "verts": 9927,
+    "tris": 3309,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Building_AircraftWash_M4_1_Break001",
+    "skinned": false,
+    "verts": 9369,
+    "tris": 3123,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 6,
+  "nodeNames": [
+   "m5_bld_wash_break",
+   "(unnamed)",
+   "Building_AircraftWash_M4_2_Break",
+   "Building_AircraftWash_M4_2_Break001",
+   "Building_AircraftWash_M4_1_Break",
+   "Building_AircraftWash_M4_1_Break001"
+  ],
+  "animations": [],
+  "glbBytes": 734816,
+  "id": "m5_bld_wash_break",
+  "src": "_Game/Art/Mesh/Building_AircraftWash_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: AircraftWash M4 break",
+  "mode": "glb",
+  "outBytes": 734816
+ },
+ "m5_bld_post": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_PostOffice_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -13.6838,
+    -0.443,
+    -8.0626
+   ],
+   "max": [
+    12.7562,
+    20.3593,
+    8.3446
+   ],
+   "size": [
+    26.44,
+    20.8023,
+    16.4072
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Building_PostOffice_M4_1",
+    "skinned": false,
+    "verts": 11013,
+    "tris": 3671,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_post",
+   "Building_PostOffice_M4",
+   "Building_PostOffice_M4_1"
+  ],
+  "animations": [],
+  "glbBytes": 487020,
+  "id": "m5_bld_post",
+  "src": "_Game/Art/Mesh/Building_PostOffice_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: PostOffice M4",
+  "mode": "glb",
+  "outBytes": 487020
+ },
+ "m5_bld_post_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_PostOffice_M4%20Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -15.0188,
+    0.0317,
+    -10.8946
+   ],
+   "max": [
+    14.55,
+    10.1171,
+    10.7531
+   ],
+   "size": [
+    29.5688,
+    10.0854,
+    21.6477
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Model_Building_CargoTerminal_M4",
+    "skinned": false,
+    "verts": 6978,
+    "tris": 2326,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_post_break",
+   "Building_PostOffice_M4_Break",
+   "Model_Building_CargoTerminal_M4"
+  ],
+  "animations": [],
+  "glbBytes": 309460,
+  "id": "m5_bld_post_break",
+  "src": "_Game/Art/Mesh/Building_PostOffice_M4 Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: PostOffice M4 break",
+  "mode": "glb",
+  "outBytes": 309460
+ },
+ "m5_bld_paint": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_PaintShop_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -19.3633,
+    -0.0274,
+    -10.1582
+   ],
+   "max": [
+    17.0655,
+    26.8408,
+    11.5402
+   ],
+   "size": [
+    36.4288,
+    26.8682,
+    21.6984
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube056",
+    "skinned": false,
+    "verts": 408,
+    "tris": 136,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube061",
+    "skinned": false,
+    "verts": 42,
+    "tris": 14,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder003",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube019",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube060",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall002",
+    "skinned": false,
+    "verts": 2652,
+    "tris": 884,
+    "hasColor": false,
+    "hasUV": false,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder015",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder014",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube020",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube021",
+    "skinned": false,
+    "verts": 324,
+    "tris": 108,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube044",
+    "skinned": false,
+    "verts": 66,
+    "tris": 22,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube042",
+    "skinned": false,
+    "verts": 18,
+    "tris": 6,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube057",
+    "skinned": false,
+    "verts": 108,
+    "tris": 36,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder016",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube009",
+    "skinned": false,
+    "verts": 348,
+    "tris": 116,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube027",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube041",
+    "skinned": false,
+    "verts": 18,
+    "tris": 6,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder011",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube479",
+    "skinned": false,
+    "verts": 708,
+    "tris": 236,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube018",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube015",
+    "skinned": false,
+    "verts": 90,
+    "tris": 30,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder007",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube014",
+    "skinned": false,
+    "verts": 117,
+    "tris": 39,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane",
+    "skinned": false,
+    "verts": 102,
+    "tris": 34,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube025",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube017",
+    "skinned": false,
+    "verts": 660,
+    "tris": 220,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube062",
+    "skinned": false,
+    "verts": 312,
+    "tris": 104,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube047",
+    "skinned": false,
+    "verts": 396,
+    "tris": 132,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube235",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder013",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder012",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube028",
+    "skinned": false,
+    "verts": 72,
+    "tris": 24,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube532",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0001",
+    "skinned": false,
+    "verts": 3336,
+    "tris": 1112,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube473",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube022",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube526",
+    "skinned": false,
+    "verts": 108,
+    "tris": 36,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube029sada002",
+    "skinned": false,
+    "verts": 210,
+    "tris": 70,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube016",
+    "skinned": false,
+    "verts": 510,
+    "tris": 170,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube744",
+    "skinned": false,
+    "verts": 432,
+    "tris": 144,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube043",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube024",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane001",
+    "skinned": false,
+    "verts": 144,
+    "tris": 48,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube583",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder010",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube037",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube026",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall003",
+    "skinned": false,
+    "verts": 3609,
+    "tris": 1203,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube053",
+    "skinned": false,
+    "verts": 147,
+    "tris": 49,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube055",
+    "skinned": false,
+    "verts": 540,
+    "tris": 180,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 52,
+  "nodeNames": [
+   "m5_bld_paint",
+   "Building_PaintShop_M4",
+   "Cube056",
+   "Cube061",
+   "Cylinder003",
+   "Cube019",
+   "Cube060",
+   "Retopo_SnowBall002",
+   "Cylinder015",
+   "Cylinder014",
+   "Cube020",
+   "Cube021",
+   "Cube044",
+   "Cube042",
+   "Cube057",
+   "Cylinder016",
+   "Cube009",
+   "Cube027",
+   "Cube041",
+   "Cylinder011",
+   "Cube479",
+   "Cube018",
+   "Cube015",
+   "Cylinder007",
+   "Cube014",
+   "Plane",
+   "Cube025",
+   "Cube017",
+   "Cube062",
+   "Cube047",
+   "Cube235",
+   "Cylinder013",
+   "Cylinder012",
+   "Cube028",
+   "Cube532",
+   "model_0001",
+   "Cube473",
+   "Cube022",
+   "Cube526",
+   "Cube029sada002",
+   "Cube016",
+   "Cube744",
+   "Cube043",
+   "Cube024",
+   "Plane001",
+   "Cube583",
+   "Cylinder010",
+   "Cube037",
+   "Cube026",
+   "Retopo_SnowBall003",
+   "Cube053",
+   "Cube055"
+  ],
+  "animations": [],
+  "glbBytes": 785320,
+  "id": "m5_bld_paint",
+  "src": "_Game/Art/Mesh/Building_PaintShop_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: PaintShop M4",
+  "mode": "glb",
+  "outBytes": 785320
+ },
+ "m5_bld_paint_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_PaintShop_M4_Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -18.7126,
+    -0.1098,
+    -9.2725
+   ],
+   "max": [
+    11.8502,
+    21.3211,
+    7.4928
+   ],
+   "size": [
+    30.5627,
+    21.4308,
+    16.7653
+   ]
+  },
+  "meshes": [
+   {
+    "name": "polySurface1513",
+    "skinned": false,
+    "verts": 12747,
+    "tris": 4249,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_paint_break",
+   "Building_PaintShop_M4_Break",
+   "polySurface1513"
+  ],
+  "animations": [],
+  "glbBytes": 410032,
+  "id": "m5_bld_paint_break",
+  "src": "_Game/Art/Mesh/Building_PaintShop_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: PaintShop M4 break",
+  "mode": "glb",
+  "outBytes": 410032
+ },
+ "m5_bld_food": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_FoodStore_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -21.5358,
+    -0.0159,
+    -10.7768
+   ],
+   "max": [
+    21.4183,
+    22.9187,
+    13.2432
+   ],
+   "size": [
+    42.954,
+    22.9346,
+    24.02
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube030",
+    "skinned": false,
+    "verts": 192,
+    "tris": 64,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube050",
+    "skinned": false,
+    "verts": 510,
+    "tris": 170,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube082",
+    "skinned": false,
+    "verts": 156,
+    "tris": 52,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube039",
+    "skinned": false,
+    "verts": 435,
+    "tris": 145,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube023",
+    "skinned": false,
+    "verts": 420,
+    "tris": 140,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube036",
+    "skinned": false,
+    "verts": 402,
+    "tris": 134,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube058",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube034",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube035",
+    "skinned": false,
+    "verts": 510,
+    "tris": 170,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube054",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube069",
+    "skinned": false,
+    "verts": 360,
+    "tris": 120,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube076",
+    "skinned": false,
+    "verts": 66,
+    "tris": 22,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube078",
+    "skinned": false,
+    "verts": 174,
+    "tris": 58,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall007",
+    "skinned": false,
+    "verts": 1581,
+    "tris": 527,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube083",
+    "skinned": false,
+    "verts": 504,
+    "tris": 168,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane004",
+    "skinned": false,
+    "verts": 246,
+    "tris": 82,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube033",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube040",
+    "skinned": false,
+    "verts": 510,
+    "tris": 170,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube070",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall005",
+    "skinned": false,
+    "verts": 2028,
+    "tris": 676,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane005",
+    "skinned": false,
+    "verts": 246,
+    "tris": 82,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane003",
+    "skinned": false,
+    "verts": 984,
+    "tris": 328,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube059",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane002",
+    "skinned": false,
+    "verts": 186,
+    "tris": 62,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder030",
+    "skinned": false,
+    "verts": 1002,
+    "tris": 334,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube032",
+    "skinned": false,
+    "verts": 258,
+    "tris": 86,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube079",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube051",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube052",
+    "skinned": false,
+    "verts": 156,
+    "tris": 52,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube048",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube031",
+    "skinned": false,
+    "verts": 936,
+    "tris": 312,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube046",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall006",
+    "skinned": false,
+    "verts": 2652,
+    "tris": 884,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube038",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Retopo_SnowBall008",
+    "skinned": false,
+    "verts": 1581,
+    "tris": 527,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube045",
+    "skinned": false,
+    "verts": 1152,
+    "tris": 384,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder029",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube029",
+    "skinned": false,
+    "verts": 420,
+    "tris": 140,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Text",
+    "skinned": false,
+    "verts": 3012,
+    "tris": 1004,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.004"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 41,
+  "nodeNames": [
+   "m5_bld_food",
+   "Building_FoodStore_M4",
+   "Cube030",
+   "Cube050",
+   "Cube082",
+   "Cube039",
+   "Cube023",
+   "Cube036",
+   "Cube058",
+   "Cube034",
+   "Cube035",
+   "Cube054",
+   "Cube069",
+   "Cube076",
+   "Cube078",
+   "Retopo_SnowBall007",
+   "Cube083",
+   "Plane004",
+   "Cube033",
+   "Cube040",
+   "Cube070",
+   "Retopo_SnowBall005",
+   "Plane005",
+   "Plane003",
+   "Cube059",
+   "Plane002",
+   "Cylinder030",
+   "Cube032",
+   "Cube079",
+   "Cube051",
+   "Cube052",
+   "Cube048",
+   "Cube031",
+   "Cube046",
+   "Retopo_SnowBall006",
+   "Cube038",
+   "Retopo_SnowBall008",
+   "Cube045",
+   "Cylinder029",
+   "Cube029",
+   "Text"
+  ],
+  "animations": [],
+  "glbBytes": 772980,
+  "id": "m5_bld_food",
+  "src": "_Game/Art/Mesh/Building_FoodStore_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: FoodStore M4",
+  "mode": "glb",
+  "outBytes": 772980
+ },
+ "m5_bld_food_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_FoodStore_M4_Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -21.8882,
+    -1.0104,
+    -11.077
+   ],
+   "max": [
+    23.3333,
+    15.4609,
+    14.3995
+   ],
+   "size": [
+    45.2215,
+    16.4713,
+    25.4765
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Building_FoodStore_M4",
+    "skinned": false,
+    "verts": 7872,
+    "tris": 2624,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_food_break",
+   "Building_FoodStore_M4_Break",
+   "Building_FoodStore_M4"
+  ],
+  "animations": [],
+  "glbBytes": 348768,
+  "id": "m5_bld_food_break",
+  "src": "_Game/Art/Mesh/Building_FoodStore_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: FoodStore M4 break",
+  "mode": "glb",
+  "outBytes": 348768
+ },
+ "m5_bld_cargo": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_CargoTerminal_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -33.8662,
+    -0.2199,
+    -20.4601
+   ],
+   "max": [
+    36.5609,
+    35.2564,
+    20.4699
+   ],
+   "size": [
+    70.4271,
+    35.4763,
+    40.93
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Building_CargoTerminal_M4_4",
+    "skinned": false,
+    "verts": 576,
+    "tris": 192,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.005"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Building_CargoTerminal_M4_2",
+    "skinned": false,
+    "verts": 96,
+    "tris": 32,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.005"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Building_CargoTerminal_M4_3",
+    "skinned": false,
+    "verts": 516,
+    "tris": 172,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.005"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Building_CargoTerminal_M4_1",
+    "skinned": false,
+    "verts": 19980,
+    "tris": 6660,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.005"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 6,
+  "nodeNames": [
+   "m5_bld_cargo",
+   "Building_CargoTerminal_M4",
+   "Building_CargoTerminal_M4_4",
+   "Building_CargoTerminal_M4_2",
+   "Building_CargoTerminal_M4_3",
+   "Building_CargoTerminal_M4_1"
+  ],
+  "animations": [],
+  "glbBytes": 939064,
+  "id": "m5_bld_cargo",
+  "src": "_Game/Art/Mesh/Building_CargoTerminal_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: CargoTerminal M4",
+  "mode": "glb",
+  "outBytes": 939064
+ },
+ "m5_bld_cargo_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_CargoTerminal_M4_Break.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -33.8381,
+    0,
+    -22.6403
+   ],
+   "max": [
+    35.6544,
+    23.2071,
+    18.2031
+   ],
+   "size": [
+    69.4925,
+    23.2071,
+    40.8434
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Cube264",
+    "skinned": false,
+    "verts": 24,
+    "tris": 8,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Building_CargoTerminal_M4_Break",
+    "skinned": false,
+    "verts": 9153,
+    "tris": 3051,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 4,
+  "nodeNames": [
+   "m5_bld_cargo_break",
+   "(unnamed)",
+   "Cube264",
+   "Building_CargoTerminal_M4_Break"
+  ],
+  "animations": [],
+  "glbBytes": 406784,
+  "id": "m5_bld_cargo_break",
+  "src": "_Game/Art/Mesh/Building_CargoTerminal_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: CargoTerminal M4 break",
+  "mode": "glb",
+  "outBytes": 406784
+ },
+ "m5_bld_repair": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_RepairShop_M4.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -21.1362,
+    -0.0205,
+    -10.1163
+   ],
+   "max": [
+    23.2706,
+    24.0127,
+    6.9274
+   ],
+   "size": [
+    44.4068,
+    24.0332,
+    17.0436
+   ]
+  },
+  "meshes": [
+   {
+    "name": "polySurface15001",
+    "skinned": false,
+    "verts": 20274,
+    "tris": 6758,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_repair",
+   "Building_RepairShop_M4",
+   "polySurface15001"
+  ],
+  "animations": [],
+  "glbBytes": 894496,
+  "id": "m5_bld_repair",
+  "src": "_Game/Art/Mesh/Building_RepairShop_M4.fbx",
+  "cat": "map2",
+  "note": "MAP2: RepairShop M4",
+  "mode": "glb",
+  "outBytes": 894496
+ },
+ "m5_bld_repair_break": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Building_RepairShop_M4_Break.fbx",
+  "unitScaleFactor": 1,
+  "appliedScale": 0.01,
+  "bounds": {
+   "min": [
+    -25.7223,
+    -0.8681,
+    -10.7802
+   ],
+   "max": [
+    22.7909,
+    17.3164,
+    11.1754
+   ],
+   "size": [
+    48.5133,
+    18.1845,
+    21.9556
+   ]
+  },
+  "meshes": [
+   {
+    "name": "polySurface1546",
+    "skinned": false,
+    "verts": 9123,
+    "tris": 3041,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5_bld_repair_break",
+   "Building_RepairShop_M4_Break",
+   "polySurface1546"
+  ],
+  "animations": [],
+  "glbBytes": 293972,
+  "id": "m5_bld_repair_break",
+  "src": "_Game/Art/Mesh/Building_RepairShop_M4_Break.fbx",
+  "cat": "map2",
+  "note": "MAP2: RepairShop M4 break",
+  "mode": "glb",
+  "outBytes": 293972
+ },
+ "m5x_pack": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Assets_pack.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -81.2911,
+    -0.183,
+    -30.8326
+   ],
+   "max": [
+    67.0295,
+    6.739,
+    49.9661
+   ],
+   "size": [
+    148.3206,
+    6.922,
+    80.7987
+   ]
+  },
+  "meshes": [
+   {
+    "name": "trash_2",
+    "skinned": false,
+    "verts": 540,
+    "tris": 180,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_4",
+    "skinned": false,
+    "verts": 120,
+    "tris": 40,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_1",
+    "skinned": false,
+    "verts": 96,
+    "tris": 32,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "cleaning_2",
+    "skinned": false,
+    "verts": 600,
+    "tris": 200,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Package002",
+    "skinned": false,
+    "verts": 69,
+    "tris": 23,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "trash_2001",
+    "skinned": false,
+    "verts": 555,
+    "tris": 185,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube209",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane",
+    "skinned": false,
+    "verts": 204,
+    "tris": 68,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "hammer",
+    "skinned": false,
+    "verts": 630,
+    "tris": 210,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube292",
+    "skinned": false,
+    "verts": 858,
+    "tris": 286,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "wrench",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "cleaning_3",
+    "skinned": false,
+    "verts": 720,
+    "tris": 240,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0008",
+    "skinned": false,
+    "verts": 516,
+    "tris": 172,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0013",
+    "skinned": false,
+    "verts": 216,
+    "tris": 72,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_1",
+    "skinned": false,
+    "verts": 45,
+    "tris": 15,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube299",
+    "skinned": false,
+    "verts": 444,
+    "tris": 148,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube289",
+    "skinned": false,
+    "verts": 708,
+    "tris": 236,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0011",
+    "skinned": false,
+    "verts": 324,
+    "tris": 108,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "trash_1",
+    "skinned": false,
+    "verts": 510,
+    "tris": 170,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder121",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_2",
+    "skinned": false,
+    "verts": 114,
+    "tris": 38,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube144",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_2",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder124",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube291",
+    "skinned": false,
+    "verts": 156,
+    "tris": 52,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane029",
+    "skinned": false,
+    "verts": 1056,
+    "tris": 352,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0027",
+    "skinned": false,
+    "verts": 3240,
+    "tris": 1080,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0010",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0016",
+    "skinned": false,
+    "verts": 1068,
+    "tris": 356,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube382",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Wet_floor_caution002",
+    "skinned": false,
+    "verts": 414,
+    "tris": 138,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder068",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder114",
+    "skinned": false,
+    "verts": 528,
+    "tris": 176,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_1002",
+    "skinned": false,
+    "verts": 45,
+    "tris": 15,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane025",
+    "skinned": false,
+    "verts": 288,
+    "tris": 96,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0014",
+    "skinned": false,
+    "verts": 180,
+    "tris": 60,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane033",
+    "skinned": false,
+    "verts": 1056,
+    "tris": 352,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder217",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube729",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder215",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube159",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder212",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube728",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder213",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube734",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder218",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube691",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube725",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube733",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube731",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder216",
+    "skinned": false,
+    "verts": 60,
+    "tris": 20,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube727",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube732",
+    "skinned": false,
+    "verts": 132,
+    "tris": 44,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.002"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube293",
+    "skinned": false,
+    "verts": 150,
+    "tris": 50,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder118",
+    "skinned": false,
+    "verts": 648,
+    "tris": 216,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0004",
+    "skinned": false,
+    "verts": 384,
+    "tris": 128,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0012",
+    "skinned": false,
+    "verts": 324,
+    "tris": 108,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder123",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Plane032",
+    "skinned": false,
+    "verts": 756,
+    "tris": 252,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0007",
+    "skinned": false,
+    "verts": 3114,
+    "tris": 1038,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Spray_color",
+    "skinned": false,
+    "verts": 828,
+    "tris": 276,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder120",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_4",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_3",
+    "skinned": false,
+    "verts": 33,
+    "tris": 11,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube287",
+    "skinned": false,
+    "verts": 198,
+    "tris": 66,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "rock_3",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder122",
+    "skinned": false,
+    "verts": 792,
+    "tris": 264,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0018",
+    "skinned": false,
+    "verts": 348,
+    "tris": 116,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "model_0001",
+    "skinned": false,
+    "verts": 2814,
+    "tris": 938,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder119",
+    "skinned": false,
+    "verts": 468,
+    "tris": 156,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "breakslot_1001",
+    "skinned": false,
+    "verts": 45,
+    "tris": 15,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "Material.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube288",
+    "skinned": false,
+    "verts": 414,
+    "tris": 138,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube143",
+    "skinned": false,
+    "verts": 348,
+    "tris": 116,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube476",
+    "skinned": false,
+    "verts": 462,
+    "tris": 154,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder064",
+    "skinned": false,
+    "verts": 912,
+    "tris": 304,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder065",
+    "skinned": false,
+    "verts": 624,
+    "tris": 208,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube125",
+    "skinned": false,
+    "verts": 432,
+    "tris": 144,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder052",
+    "skinned": false,
+    "verts": 1674,
+    "tris": 558,
+    "hasColor": true,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube295",
+    "skinned": false,
+    "verts": 228,
+    "tris": 76,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube381",
+    "skinned": false,
+    "verts": 36,
+    "tris": 12,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Food_box",
+    "skinned": false,
+    "verts": 630,
+    "tris": 210,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube642",
+    "skinned": false,
+    "verts": 456,
+    "tris": 152,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube286",
+    "skinned": false,
+    "verts": 84,
+    "tris": 28,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube380",
+    "skinned": false,
+    "verts": 612,
+    "tris": 204,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube475",
+    "skinned": false,
+    "verts": 744,
+    "tris": 248,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cube467",
+    "skinned": false,
+    "verts": 672,
+    "tris": 224,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Cylinder067",
+    "skinned": false,
+    "verts": 720,
+    "tris": 240,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "Gas_Can",
+    "skinned": false,
+    "verts": 2184,
+    "tris": 728,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "trash_3",
+    "skinned": false,
+    "verts": 306,
+    "tris": 102,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "color3.001"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BreakSlotnew_003",
+    "skinned": false,
+    "verts": 24,
+    "tris": 8,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BreakSlotnew_002",
+    "skinned": false,
+    "verts": 6,
+    "tris": 2,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   },
+   {
+    "name": "BreakSlotnew_001",
+    "skinned": false,
+    "verts": 42,
+    "tris": 14,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 99,
+  "nodeNames": [
+   "m5x_pack",
+   "(unnamed)",
+   "Assets_pack",
+   "trash_2",
+   "rock_4",
+   "rock_1",
+   "cleaning_2",
+   "Package002",
+   "trash_2001",
+   "Cube209",
+   "cleaning_1",
+   "Plane",
+   "Cylinder",
+   "hammer",
+   "Cube292",
+   "wrench",
+   "cleaning_3",
+   "model_0008",
+   "model_0013",
+   "breakslot_1",
+   "Cube299",
+   "Cube289",
+   "model_0011",
+   "trash_1",
+   "Cylinder121",
+   "rock_2",
+   "Cube144",
+   "breakslot_2",
+   "Cylinder124",
+   "Cube291",
+   "Plane029",
+   "model_0027",
+   "model_0010",
+   "model_0016",
+   "Cube382",
+   "Wet_floor_caution002",
+   "Cylinder068",
+   "Cylinder114",
+   "breakslot_1002",
+   "Plane025",
+   "model_0014",
+   "Plane033",
+   "Scissor_Lift",
+   "Cylinder217",
+   "Cube729",
+   "Cylinder215",
+   "Cube159",
+   "Cylinder212",
+   "Cube728",
+   "Cylinder213",
+   "Cube734",
+   "Cylinder218",
+   "Cube691",
+   "Cube725",
+   "Cube733",
+   "Cube731",
+   "Cylinder216",
+   "Cube727",
+   "Cube732",
+   "Cube293",
+   "Cylinder118",
+   "model_0004",
+   "model_0012",
+   "Cylinder123",
+   "Plane032",
+   "model_0007",
+   "Spray_color",
+   "Cylinder120",
+   "breakslot_4",
+   "breakslot_3",
+   "Cube287",
+   "rock_3",
+   "Cylinder122",
+   "model_0018",
+   "model_0001",
+   "Cylinder119",
+   "breakslot_1001",
+   "Cube288",
+   "Cube143",
+   "Cube476",
+   "Cylinder064",
+   "Cylinder065",
+   "gas_tank_1",
+   "Cube125",
+   "Cylinder052",
+   "Cube295",
+   "Cube381",
+   "Food_box",
+   "Cube642",
+   "Cube286",
+   "Cube380",
+   "Cube475",
+   "Cube467",
+   "Cylinder067",
+   "Gas_Can",
+   "trash_3",
+   "BreakSlotnew_003",
+   "BreakSlotnew_002",
+   "BreakSlotnew_001"
+  ],
+  "animations": [],
+  "glbBytes": 1633224,
+  "id": "m5x_pack",
+  "src": "_Game/Art/Mesh/Assets_pack.fbx",
+  "cat": "map2",
+  "note": "MAP2: Assets_pack, Map5 keep-list (worker hand equipment)",
+  "mode": "glb",
+  "outBytes": 1633224
+ },
+ "m5x_slot": {
+  "url": "http://127.0.0.1:36437/src/_Game/Art/Mesh/Asset_Slot.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -5.1975,
+    0,
+    -7.1685
+   ],
+   "max": [
+    5.1975,
+    0,
+    7.1685
+   ],
+   "size": [
+    10.395,
+    0,
+    14.337
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Plane002",
+    "skinned": false,
+    "verts": 78,
+    "tris": 26,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "__DEFAULT"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "m5x_slot",
+   "Slot",
+   "Plane002"
+  ],
+  "animations": [],
+  "glbBytes": 4700,
+  "id": "m5x_slot",
+  "src": "_Game/Art/Mesh/Asset_Slot.fbx",
+  "cat": "map2",
+  "note": "MAP2: Asset_Slot, Map5 keep-list (break slot visuals)",
+  "mode": "glb",
+  "outBytes": 4700
  }
 }

@@ -1,0 +1,152 @@
+{
+ "materials": [
+  {
+   "name": "M_Terrain_5",
+   "unity": "Assets/_Game/Art/Material/M_Terrain_5.mat",
+   "shader": "Assets/Art/Shader/Terrain4details.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#d0c3d4",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/Untitled.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_terrain_lumber1_baked_map2.webp",
+    "baked": "terrain colour layers lerped by _Mask in linear space",
+    "srcFile": "data/textures/t_terrain_lumber1_baked.webp"
+   },
+   "usedBy": {
+    "renderers": 7,
+    "instances": 77,
+    "meshes": [
+     "m5_ground|Plane",
+     "m5_ground|BattleC_Ground.003",
+     "m5_ground|BattleC_Ground.004",
+     "m5_ground|BattleC_Ground.001",
+     "m5_ground|BattleC_Ground.006",
+     "m5_ground|BattleC_Ground.005",
+     "m5_ground|BattleC_Ground.002"
+    ]
+   },
+   "shading": {
+    "shader": "Horus/Terrain with 4 detail layers",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_ground_5",
+   "unity": "Assets/_Game/Art/Material/M_ground_5.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_ground_5.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_ground_5.webp"
+   },
+   "usedBy": {
+    "renderers": 8,
+    "instances": 44,
+    "meshes": [
+     "m5x_pack|breakslot_1",
+     "m5x_pack|breakslot_2",
+     "m5x_pack|breakslot_3",
+     "m4_pack|breakslot_4",
+     "m5_bld_cargo_break|Cube.264",
+     "m5x_pack|BreakSlotnew_001",
+     "m4_pack|BreakSlotnew_002",
+     "m4_pack|BreakSlotnew_003"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  }
+ ],
+ "glbMaterialMap": {
+  "m5_assets_map": {
+   "*": "M_Color 3"
+  },
+  "m5_ground": {
+   "*": "M_Terrain_5"
+  },
+  "m5_decor": {
+   "*": "M_Color 3"
+  },
+  "m5_penguin": {
+   "*": "M_Color 3"
+  },
+  "m5x_pack": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_cargo_break": {
+   "*": "M_ground_5"
+  },
+  "m5_bld_paint": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_food": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_post_break": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_cargo": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_repair_break": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_paint_break": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_post": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_repair": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_wash": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_gas": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_gas_break": {
+   "*": "M_Color 3"
+  },
+  "m5_bld_wash_break": {
+   "*": "M_Color 3"
+  },
+  "m5_letter": {
+   "*": "M_Color 3"
+  },
+  "m5_cargo_box": {
+   "*": "M_Color 3"
+  },
+  "m5_cart": {
+   "*": "M_Color 3"
+  }
+ }
+}

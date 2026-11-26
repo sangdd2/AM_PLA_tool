@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const g = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/scene_graph.json'), 'utf8'));
+const g = JSON.parse(fs.readFileSync(process.env.GRAPH ? path.resolve(ROOT, process.env.GRAPH) : path.join(ROOT, 'data/scene_graph.json'), 'utf8'));
 const r = (v, k = 1e4) => Math.round(v * k) / k;
 const idx = new Map(g.nodes.map((n, i) => [n.id, i]));
 const usedKeys = new Set();
@@ -54,6 +54,6 @@ const env = {
   models: models.map((model) => ({ model })), materials,
   groups: [], unplaced: [],
 };
-const out = path.join(ROOT, 'data/env.json');
+const out = process.env.OUT ? path.resolve(ROOT, process.env.OUT) : path.join(ROOT, 'data/env.json'); // map2: GRAPH=<scene_graph.json> OUT=<env.json>
 fs.writeFileSync(out, JSON.stringify(env));
 console.log(`env.json ${fs.statSync(out).size} bytes, ${nodes.length} nodes, ${Object.keys(meshMatrices).length} mesh matrices, ${models.length} models`);

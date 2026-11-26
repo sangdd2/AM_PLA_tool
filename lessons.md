@@ -31,3 +31,10 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - **Test node import `store.js` báo `lc-optional:` / `Gameplay "airport" is not available`** → cần `register('./map_hooks.mjs')` TRƯỚC khi import động `app/v2.js` (import tĩnh bị hoist) và `await loadGameplay('airport')`.
 - **`pack.mjs` đẩy chuỗi tên material vào danh sách material** khi bundle map theo contract `materials:["name"]` → chỉ nhận mục kiểu object có `name`/`file`.
 - **`scene_airport_test` (camera 382 vs 323) và `route_editor_test` (25 vs 27 routes) trượt sẵn trước thay đổi Map** → không phải lỗi Map tab.
+
+## Map_02
+- **Chạy lại pipeline Map_01 cho ra khác byte data đã commit** (1345 vs 1385 node) → Map4.unity đã sửa sau lần sinh dữ liệu. → Không chạy pipeline Map_01 tại chỗ; script nhận `SCENE`/`OUT_DIR`/`GRAPH`/`OUT` để ghi sang `data/maps/<id>/`; kiểm tương đương bằng cùng scene, bản cũ vs mới.
+- **Script asset ghi đè `data/materials.json` nguyên khối** → chạy chúng trong bản sao tạm (`/tmp/thomoc_map2_work`) và chỉ lấy mục mới.
+- **Texture bake trùng tên nhưng khác nội dung** (`t_terrain_lumber1_baked.webp`, Map4 vs Map5) → so byte, đổi tên `_map2` và sửa `texture.file` của material.
+- **GLB đã tối ưu thiếu node mà Map5 cần** (đồ cầm tay trong `m4_pack`) → thêm model cùng FBX với `supplementOf`, resolver thử từng node.
+- **`rm -rf data/maps/map2/*` bị chặn** bởi kiểm tra an toàn → ghi đè file thay vì xóa.

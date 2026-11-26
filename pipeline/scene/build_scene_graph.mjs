@@ -24,8 +24,11 @@ const ROOT = path.resolve(HERE, '../..');
 const UNITY = process.env.UNITY_ROOT || '/home/sangdd/Game/Tho Moc';
 const SCENE = process.env.SCENE || 'Assets/Scenes/Map4.unity';
 const CACHE = path.join(HERE, '.cache');
-const OUT = path.join(ROOT, 'data/scene_graph.json');
-const REPORT = path.join(HERE, 'scene_graph_report.json');
+// OUT_DIR (map2+): graph/report/new sprite materials go there; data/materials.json and existing data/textures stay untouched
+const OUT_DIR = process.env.OUT_DIR ? path.resolve(ROOT, process.env.OUT_DIR) : null;
+const OUT = OUT_DIR ? path.join(OUT_DIR, 'scene_graph.json') : path.join(ROOT, 'data/scene_graph.json');
+const REPORT = OUT_DIR ? path.join(OUT_DIR, 'scene_graph_report.json') : path.join(HERE, 'scene_graph_report.json');
+if (OUT_DIR) fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.mkdirSync(CACHE, { recursive: true });
 
 // ThoMoc Map4: the inactive Map_3 root (old map left in the scene, never shown) is not part of the graph
@@ -82,6 +85,9 @@ function goPath(goKey) {
 
 // ---- 3. models ----------------------------------------------------------------------------------------------
 const modelIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/models/index.json'), 'utf8'));
+// map2+: models_additions.json = new GLBs; an entry with supplementOf (same FBX as an existing model, other keep-list) is only a fallback for nodes the primary GLB lacks
+const suppByGuid = new Map();
+if (OUT_DIR && fs.existsSync(path.join(OUT_DIR, 'models_additions.json'))) { const have = new Set(modelIndex.models.map((m) => m.id)); for (const m of JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'models_additions.json'), 'utf8'))) if (!have.has(m.id)) { if (m.supplementOf) suppByGuid.set(m.guid, [...(suppByGuid.get(m.guid) || []), m]); else modelIndex.models.push(m); } }
 const md5 = (p) => crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex');
 const modelByGuid = new Map(modelIndex.models.map((m) => [m.guid, m]));
 const modelByHash = new Map();
@@ -174,7 +180,11 @@ for (const [k, n] of N) {
         if (!model) r.issue = 'FBX not converted: ' + rel;
         else {
           r.model = model.id; r.node = mn;
-          if (n.classId === 23) { const mk = meshMatrix(model, mn); if (!mk) r.issue = 'GLB node missing: ' + mn; }
+          if (n.classId === 23) {
+            let mk = meshMatrix(model, mn);
+            if (!mk) for (const sm of suppByGuid.get(guid) || []) if ((mk = meshMatrix(sm, mn))) { r.model = sm.id; break; }
+            if (!mk) r.issue = 'GLB node missing: ' + mn;
+          }
         }
       }
     } else if (modelByGuid.get(guid)?.space === 'unity') {
@@ -210,7 +220,7 @@ for (const [k, n] of N) {
   if (!spriteMats.has(id)) {
     const file = 'sprite_' + base.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.webp';
     const max = 512;
-    await sharp(path.join(UNITY, rel)).resize({ width: Math.min(info.width, max), height: Math.min(info.height, max), fit: 'inside' }).webp({ quality: 85, alphaQuality: 90 }).toFile(path.join(ROOT, 'data/textures', file));
+    if (!(OUT_DIR && fs.existsSync(path.join(ROOT, 'data/textures', file)))) await sharp(path.join(UNITY, rel)).resize({ width: Math.min(info.width, max), height: Math.min(info.height, max), fit: 'inside' }).webp({ quality: 85, alphaQuality: 90 }).toFile(path.join(ROOT, 'data/textures', file));
     spriteMats.set(id, { name: id, unity: rel, shader: 'builtin:Sprites-Default', shaderClass: 'transparent', renderMode: 'transparent', color: '#ffffff', alpha: 1,
       texture: { unity: rel, tiling: [1, 1], offset: [0, 0], file: 'data/textures/' + file }, shading: { kind: 'sprite', shader: 'Sprites/Default', color: '#ffffff', map: true } });
   }
@@ -222,8 +232,8 @@ for (const [k, n] of N) {
 {
   const MJ = path.join(ROOT, 'data/materials.json');
   const mj = JSON.parse(fs.readFileSync(MJ, 'utf8'));
-  mj.materials = mj.materials.filter((m) => !String(m.name).startsWith('sprite:')).concat([...spriteMats.values()]);
-  fs.writeFileSync(MJ, JSON.stringify(mj, null, 1));
+  if (OUT_DIR) { const have = new Set(mj.materials.map((m) => m.name)); fs.writeFileSync(path.join(OUT_DIR, 'materials_additions.json'), JSON.stringify([...spriteMats.values()].filter((m) => !have.has(m.name)), null, 1)); }
+  else { mj.materials = mj.materials.filter((m) => !String(m.name).startsWith('sprite:')).concat([...spriteMats.values()]); fs.writeFileSync(MJ, JSON.stringify(mj, null, 1)); }
 }
 const spriteByGo = new Map(sprites.map((s) => [s.go, s]));
 
@@ -260,7 +270,7 @@ function layerOf(go, r) {
   const ent = entityAncestor(go);
   const p = goPath(go);
   const m = r?.model || '';
-  if (ent || /^(Bot_1|ParkingSlot|Map4Flow)(\/|$| \()/.test(p) || /^Asset_Map4\/BuildingManager\/Gas\/body\/Slot\//.test(p)) return 'gameplay';
+  if (ent || /^(Bot_1|ParkingSlot|Map4Flow)(\/|$| \()/.test(p) || /^Asset_Map[0-9]*\/BuildingManager\/Gas\/body\/Slot\//.test(p)) return 'gameplay';
   if (/^m4_(ground|road|road_text)$/.test(m)) return /Water/.test(p) ? 'ground' : /Road/i.test(r?.node || '') ? 'road' : 'ground';
   if (/^bld_/.test(m)) return 'buildings';
   if (/Tree/i.test(p)) return 'trees';
