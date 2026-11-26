@@ -21,9 +21,9 @@ Tham chiếu: `/home/sangdd/Game/LumberCity_Tool/Tools/LumberCityStudio` (Studio
 | Thanh nhiệm vụ (port từ LumberCity, sprite từ `TaskLayer.prefab`) | Xong; font Baloo chưa có |
 | Màu/ánh sáng theo Unity, Gas_Can ở tay worker | Xong một phần |
 | Template mặc định = project đã tinh chỉnh của tác giả | Xong |
-| Map_02 (Map5.unity): dữ liệu `data/maps/map2/map2.json`, pipeline `build_map2.mjs`, `docs/MAP2.md` | Dữ liệu xong; tích hợp Studio do agent CORE |
+| Map_02 (Map5.unity): dữ liệu `data/maps/map2/map2.json`, pipeline `build_map2.mjs`, `docs/MAP2.md` | Xong end-to-end: Studio chạy, pack đủ model, export applovin 3.03 MB chạy được (chưa tinh chỉnh HUD/camera so Unity) |
 | Nghiệm thu đầy đủ, xuất theo mạng, điện thoại thật | **Chưa** |
 
 Chi tiết và bằng chứng từng dòng: `docs/BAO_CAO_THOMOCSTUDIO.md`.
 
-| Mục Map (Map_01 / Map_02): chuyển map, layout/camera/scene graph theo map (`docs/MAP_TAB.md`) | Code xong, test node + UI qua; Map_02 chờ `data/maps/map2/map2.json` từ PIPE |
+| Mục Map (Map_01 / Map_02): chuyển map, layout/camera/scene graph theo map (`docs/MAP_TAB.md`) | Code xong, test node + UI qua; Map_02 thật đã nhúng; `map_tab_ui_test` dùng bundle thật |

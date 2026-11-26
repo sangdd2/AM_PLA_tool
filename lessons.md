@@ -38,3 +38,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - **Texture bake trùng tên nhưng khác nội dung** (`t_terrain_lumber1_baked.webp`, Map4 vs Map5) → so byte, đổi tên `_map2` và sửa `texture.file` của material.
 - **GLB đã tối ưu thiếu node mà Map5 cần** (đồ cầm tay trong `m4_pack`) → thêm model cùng FBX với `supplementOf`, resolver thử từng node.
 - **`rm -rf data/maps/map2/*` bị chặn** bởi kiểm tra an toàn → ghi đè file thay vì xóa.
+- **Studio pack chỉ có 25 model/37 texture dù đã có Map_02** → `pack.mjs` chỉ nhận `models`/`materials` dạng object, bundle thật để object trong `modelDefs`/`materialDefs` (`models` chỉ có `{id}`). → đọc cả hai khóa; sau sửa pack = 41 model. Export Map_01 giữ sha256 `cfba9eb0f96b…cfce2f6` (applovin, `thomoc_map1.project.json`; kiểm bằng git worktree HEAD~2).
+- **`scene_airport_test` "Camera game" (y 382 vs 323) trượt sẵn ở HEAD~2** → viewport game dùng `setAirportFrustum` fit khung, không phải lỗi Map tab; chưa sửa test.
+- **Tên project vẫn "ThoMoc Map_1 (Sân bay)" sau khi chọn Map_02** (chỉ `level.name`/export tên là Map_02) → cosmetic.

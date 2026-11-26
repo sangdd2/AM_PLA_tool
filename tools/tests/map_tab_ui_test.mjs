@@ -11,7 +11,14 @@ try {
   const st = () => page.evaluate(() => ({ dis2: document.querySelector('[data-map="map2"]').disabled, on: document.querySelector('.seg button.on[data-map]')?.dataset.map, label: document.querySelector('[data-map="map1"]').textContent }));
   let s = await st();
   ok(s.label === 'Map_01' && s.on === 'map1', 'Map_01 selected', s);
-  ok(s.dis2 || (await page.evaluate(() => !!window.__studio.mapId)), 'Map_02 button state known');
+  // real embedded bundle (build/build.mjs registers data/maps/map2/map2.json): button enabled, graph has 2214 nodes
+  ok(!s.dis2, 'Map_02 button enabled with the real bundle', s);
+  await page.click('[data-map="map2"]');
+  await page.waitForTimeout(1500);
+  const real = await page.evaluate(() => { const g = window.__vp.env.graph; return { id: window.__studio.mapId, nodes: Object.keys(g.nodes || {}).length || (g.n && g.n.length) || 0, cam: window.__studio.level.view.camera.gameplay.pos }; });
+  ok(real.id === 'map2' && real.nodes === 2214 && Math.abs(real.cam[0] + 155.6) < 0.1, 'real Map_02: 2214 nodes + Map5 camera', real);
+  await page.evaluate(() => window.__studio.undo());
+  ok(await page.evaluate(() => window.__studio.mapId === 'map1'), 'undo back to Map_01 (real)');
   const r = await page.evaluate(() => {
     const M = window.__studio;
     const lo = structuredClone(M.level.layout);

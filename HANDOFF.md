@@ -1,6 +1,6 @@
 # HANDOFF – trạng thái hiện tại và bước tiếp theo
 
-Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de525d2` (nhánh `main`, repo git nằm trong thư mục này).
+Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời điểm viết: `de525d2` (nhánh `main`, repo git nằm trong thư mục này).
 
 ## Đã hoàn thành (chi tiết: `docs/BAO_CAO_THOMOCSTUDIO.md`)
 - Đồng bộ Scene Map4, đường đi và vị trí worker; nút "Đồng bộ từ Scene".
@@ -39,3 +39,7 @@ Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de52
 
 ## Lệnh hay dùng
 `npm run build` · `node tools/lane.mjs -- node tools/tests/<x>.mjs` · `node data/templates/build.mjs [--check]` · pipeline: `node pipeline/scene/build_scene_graph.mjs`, `node pipeline/runtime/build_env.mjs`, `node pipeline/scene/airport_layout.mjs`.
+
+## Map_02 end-to-end (agent INTEG, 2026-11-26)
+- Đã làm: `build/pack.mjs` đọc `modelDefs`/`materialDefs` của bundle (pack Studio 41 model); Studio chạy Map_02 (2214 node, camera Map5, Preview chạy, 0 lỗi console); export applovin Map_02 3025017 B (Map_01 2535357 B) mở được, state running, 0 lỗi; sha Map_01 không đổi; `map_tab_ui_test` dùng bundle thật. Ảnh: `data/_shots/map2/` (git-ignored).
+- Đang mở: HUD/camera/orthoSize Map_02 chưa tinh chỉnh so Unity Map5; chưa kiểm worker/máy bay đi đúng waypoint bằng mắt chi tiết; `scene_airport_test` trượt sẵn (xem lessons).
