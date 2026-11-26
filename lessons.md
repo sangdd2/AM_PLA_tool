@@ -47,3 +47,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - **Cờ `reverseOutOfSlot` cấp máy bay không được sim đọc (luôn lùi leg đầu)** → thay bằng `layout.slots[i].reverseOut` (boolean, thiếu = true); `normalizeAirportLevel` chỉ ghi field khi cần (cờ cũ false / giá trị không boolean) để Map_01 không đổi byte. Bật/tắt: Scene dock > tab Sân bay > từng Chỗ đỗ > "Xe đi lùi".
 - **Hướng dẫn hiện tiếng Việt dù game en** → chữ bước nằm trong template `user_default.json` (không sinh từ DEFAULT_STEPS: build.mjs chỉ đọc nó). → sửa cả user_default.json rồi `node data/templates/build.mjs`; project cũ có `tutorial.steps` riêng không bị đổi.
 - `editor_tutorial_test` "intro camera fov 11" trượt (fov 42-43 lúc 0.6-2.5 s), không liên quan đổi tutorial; chưa điều tra.
+
+## Tăng tốc lúc spawn chỉ áp cho máy bay vào ô đỗ (2026-11-26)
+- Hiện tượng: máy bay hết chỗ (bypass) chạy tốc độ thường. Nguyên nhân: launchTo/launchMul chỉ truyền trong nhánh `slot` của `trySpawn` (sim.js); nhánh bypass thiếu. Launch là tính năng riêng của studio (Unity không có), nên không có đối chiếu C#.
+- Cách xử lý: bypass truyền `launchTo: byp.stop` (không có điểm dừng thì cả route). Ease-out kết thúc đúng tại Emoji nên máy bay tới điểm dừng với ~30-44 m/s rồi mới dừng (không giảm hẳn về 0 mượt).

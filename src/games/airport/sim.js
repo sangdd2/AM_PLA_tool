@@ -220,8 +220,8 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
     let ok;
     if (byp.stop >= 0) {
       p.state = 'BypassingToEmoji';
-      ok = moveAlong(p, byp.pts.slice(0, byp.stop + 1), spd('bypass'), { boostFrom: byp.boostFrom <= byp.stop ? byp.boostFrom : -1, mult: P.entryBoost, turnSpeed: P.planeTurnSpeed, faceStart: true, onArrive: () => { if (p.state === 'BypassingToEmoji') showEmoji(p); } });
-    } else { p.state = 'Leaving'; ok = moveAlong(p, byp.pts, spd('bypass'), { boostFrom: byp.boostFrom, mult: P.entryBoost, turnSpeed: P.planeTurnSpeed, onArrive: () => { if (p.state === 'Leaving') returnToPool(p); } }); }
+      ok = moveAlong(p, byp.pts.slice(0, byp.stop + 1), spd('bypass'), { boostFrom: byp.boostFrom <= byp.stop ? byp.boostFrom : -1, mult: P.entryBoost, launchTo: byp.stop, launchMul: P.entryBoostMul, launchDecay: P.entryBoostDecay, turnSpeed: P.planeTurnSpeed, faceStart: true, onArrive: () => { if (p.state === 'BypassingToEmoji') showEmoji(p); } });
+    } else { p.state = 'Leaving'; ok = moveAlong(p, byp.pts, spd('bypass'), { boostFrom: byp.boostFrom, mult: P.entryBoost, launchTo: byp.pts.length - 1, launchMul: P.entryBoostMul, launchDecay: P.entryBoostDecay, turnSpeed: P.planeTurnSpeed, onArrive: () => { if (p.state === 'Leaving') returnToPool(p); } }); }
     if (!ok) { returnToPool(p); return false; }
     ledger.spawned++; ledger.bypassed++;
     emit('plane_spawn', { plane: p.id, seq: p.seq, slot: null, bypass: true });

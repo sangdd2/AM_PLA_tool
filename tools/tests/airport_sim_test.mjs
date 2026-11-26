@@ -195,6 +195,17 @@ test('launch boost: starts at mul x speed, decays monotonically to the base spee
   assert.ok(k > 0 && sp.slice(k).every((v) => v < 30.5 && v >= 29.99), 'ends at base speed');
   for (let i = 1; i < k; i++) assert.ok(sp[i] <= sp[i - 1] + 1e-9, 'non-increasing');
 });
+test('launch boost: bypass plane (all slots full) also launches; boost ends at the Emoji stop', () => {
+  const sim = createSim(L0, { seed: 3 }), seen = new Map();
+  for (let i = 0; i < T(40); i++) {
+    sim.step();
+    for (const p of sim.snapshot().planes) {
+      if (p.state === 'BypassingToEmoji') { const r = seen.get(p.id) || seen.set(p.id, { max: 0, last: 0 }).get(p.id); r.max = Math.max(r.max, p.speed); r.last = p.speed; }
+    }
+  }
+  assert.ok(seen.size >= 1, 'a bypass plane exists');
+  for (const r of seen.values()) { assert.ok(r.max > 60, `bypass launch speed ${r.max}`); assert.ok(r.last < r.max, `boost decays toward the stop ${r.last}`); }
+});
 test('launch boost: deterministic and validated', () => {
   const a = runBot(L0).digests, b = runBot(L0).digests;
   assert.deepEqual(a, b);

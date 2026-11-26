@@ -55,3 +55,7 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## Hướng dẫn tiếng Anh + bước 6 "Drag to view map" (2026-11-26)
 - Đã làm: mọi chữ bước mặc định tiếng Anh (template + DEFAULT_STEPS + mẫu UI editor); bước 6 timer (done `time` 2.5 s, không target/bàn tay), xem `docs/TUTORIAL_GATING.md`. Export applovin Map_01 (template) 2535614 B, sha256 `2d5c77f0af5f9724d538548b68ce63b2c3eb117f371b68e745955f0bcaf97a0f` (đổi vì chữ + bước 6; gồm cả thay đổi chưa commit của agent "xe đi lùi").
 - Đang mở: `editor_tutorial_test` bước "intro fov" trượt (chưa rõ nguyên nhân); chưa chụp ảnh Map_02 riêng cho bước 6.
+
+## 2026-11-26 - launch boost cho bypass
+- Đã làm: `sim.js` trySpawn nhánh bypass thêm launchTo/launchMul/launchDecay (launchTo = byp.stop); test mới trong `airport_sim_test.mjs` (22 pass); doc `docs/SIM.md`. Seed 3: bypass plane peak ~172-175 m/s, giảm về ~44 trước khi dừng ở Emoji.
+- Đang mở: export Map_01 sha256 sẽ đổi (hành vi sim bypass đổi), chưa tính vì không chạy export_studio; cần chạy ở lượt có phép.
