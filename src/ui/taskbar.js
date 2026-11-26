@@ -15,7 +15,7 @@ export function taskBarView(tb, S) {
   const cardOf = (t) => {
     const prog = +t.progress || 0, vars = { target: t.target, reward: moneyOf(S, t.reward), n: Math.min(t.target, Math.floor(prog)) };
     // complete = completed:true, claimed:false (claimable); a claimed task is never shown. Old sims (no `visible`): target reached = complete
-    return { text: t.text || fmt(S['taskbar.' + t.kind] || S['taskbar.earn'], vars), count: `${vars.n}/${t.target}`, frac: t.target > 0 ? Math.min(1, Math.max(0, prog / t.target)) : 0, reward: fmt(S['taskbar.reward'], vars), complete: !t.claimed && (!!t.completed || (legacy && t.target > 0 && prog >= t.target)), cta: !!t.cta, index: t.index != null ? t.index : tasks.findIndex((x) => x.id === t.id) };
+    return { text: t.text || fmt(S['taskbar.' + t.kind] || S['taskbar.earn'], t.kind === 'earn' ? { ...vars, target: moneyOf(S, t.target) } : vars), count: `${vars.n}/${t.target}`, frac: t.target > 0 ? Math.min(1, Math.max(0, prog / t.target)) : 0, reward: fmt(S['taskbar.reward'], vars), complete: !t.claimed && (!!t.completed || (legacy && t.target > 0 && prog >= t.target)), cta: !!t.cta, index: t.index != null ? t.index : tasks.findIndex((x) => x.id === t.id) };
   };
   const cards = vis.slice(0, 1).map(cardOf); // ONE real task; card 2 = second.text
   const milestones = (Array.isArray(tb.milestones) ? tb.milestones : []).filter((m) => m && m.at > 0 && m.at <= n)
