@@ -1113,7 +1113,7 @@ export function createUI(opts = {}) {
     let tutText = !ended && !tut.done && tut.text ? (custom ? tut.text : S[stepKey] || tut.text) : '';
     if (tutText && !tut.target && waitOn) tutText = '';
     const tipSpec = styleEl(tip);
-    const tipMax = Math.round(Math.min(tipSpec.maxWidth || 300, W - safe.left - safe.right - 32)) + 'px';
+    const tipMax = Math.round(W - safe.left - safe.right - 32) + 'px'; // one line whenever it fits the screen (a fixed 300 max width wrapped one word onto a 2nd line)
     if (tip.body.style.maxWidth !== tipMax) { tip.body.style.maxWidth = tipMax; tip.size = null; }
     const htt = hudOf('tutorialText');
     const tipOn = !!tutText && (!htt || htt.visible !== false);
