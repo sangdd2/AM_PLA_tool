@@ -678,10 +678,10 @@
   "guid": "037d74a70fb4c5144ae459cce57ce03b",
   "note": "MAP2: Assets_pack, Map5 keep-list (worker hand equipment)",
   "file": "data/models/m5x_pack.glb",
-  "bytes": 35284,
+  "bytes": 10024,
   "meshCount": 93,
-  "verts": 1263,
-  "tris": 1274,
+  "verts": 60,
+  "tris": 52,
   "bounds": {
    "min": [
     -81.2911,

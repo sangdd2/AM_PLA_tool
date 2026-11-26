@@ -43,3 +43,7 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## Map_02 end-to-end (agent INTEG, 2026-11-26)
 - Đã làm: `build/pack.mjs` đọc `modelDefs`/`materialDefs` của bundle (pack Studio 41 model); Studio chạy Map_02 (2214 node, camera Map5, Preview chạy, 0 lỗi console); export applovin Map_02 3025017 B (Map_01 2535357 B) mở được, state running, 0 lỗi; sha Map_01 không đổi; `map_tab_ui_test` dùng bundle thật. Ảnh: `data/_shots/map2/` (git-ignored).
 - Đang mở: HUD/camera/orthoSize Map_02 chưa tinh chỉnh so Unity Map5; chưa kiểm worker/máy bay đi đúng waypoint bằng mắt chi tiết; `scene_airport_test` trượt sẵn (xem lessons).
+
+## Map_02 sửa Asset_Slot + đồng bộ Map5.unity mới (2026-11-26)
+- Đã làm: sửa gốc lỗi Asset_Slot trôi (cờ `LC_NESTED_ROOTS=1` trong `build_map2.mjs`); sinh lại `data/maps/map2/*` từ Map5.unity (15:01): 1614 node (cũ 2214), layout.slots khớp node graph; ảnh trước/sau `data/_shots/map2/slots_*.png`; `tools/map2_slot_shot.mjs`. Map_01 sha256 data + export applovin `cfba9eb0...` giữ nguyên.
+- Đang mở: Worker/Cart ở ô tòa nhà bị scene bỏ (m_RemovedGameObjects) nên sim Map_02 chỉ còn 4 worker gate: cần tác giả xác nhận là cố ý; PaintShop/PostOffice (UnlockObject) nay inactive trong Map5.

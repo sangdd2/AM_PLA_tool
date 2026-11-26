@@ -138,15 +138,9 @@
   ],
   "m5x_pack": [
    "BreakSlotnew_001",
-   "Cylinder",
-   "Food_box",
-   "Plane",
-   "Spray_color",
    "breakslot_1",
    "breakslot_2",
-   "breakslot_3",
-   "cleaning_2",
-   "wrench"
+   "breakslot_3"
   ],
   "m4_road_text": [
    "Text.001"
@@ -211,21 +205,6 @@
    "Assets_002",
    "Assets_011",
    "Assets_033"
-  ],
-  "m5_cart": [
-   "Cube.383",
-   "Cylinder.138",
-   "Cylinder.140",
-   "Cylinder.141",
-   "Cylinder.142",
-   "Cylinder.143",
-   "Plane.034"
-  ],
-  "m5_letter": [
-   "Letter"
-  ],
-  "m5_cargo_box": [
-   "Cargo_Box"
   ],
   "scissor_up": [
    "Scissor_11",
@@ -441,12 +420,12 @@
   ]
  },
  "stats": {
-  "nodes": 2214,
-  "renderers": 1624,
-  "visibleRenderers": 1320,
-  "rendererNodes": 1701,
+  "nodes": 1614,
+  "renderers": 1216,
+  "visibleRenderers": 865,
+  "rendererNodes": 1269,
   "rendererExceptions": 13,
-  "meshMatrices": 365,
+  "meshMatrices": 350,
   "meshMatrixMaxRotDeg": 12.53199,
   "meshMatrixWorst": "scissor_up|Scissor_12",
   "fbxIds": {
@@ -485,10 +464,10 @@
    "Assets/_Game/Art/Mesh/Building_FoodStore_M4.fbx: artifact",
    "Assets/Map3/Building_M3.fbx: artifact"
   ],
-  "sprites": 77,
-  "visibleSprites": 70,
+  "sprites": 53,
+  "visibleSprites": 46,
   "layers": {
-   "props": 2074,
+   "props": 1474,
    "gameplay": 4,
    "ground": 25,
    "trees": 111

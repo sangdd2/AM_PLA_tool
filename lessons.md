@@ -41,3 +41,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - **Studio pack chỉ có 25 model/37 texture dù đã có Map_02** → `pack.mjs` chỉ nhận `models`/`materials` dạng object, bundle thật để object trong `modelDefs`/`materialDefs` (`models` chỉ có `{id}`). → đọc cả hai khóa; sau sửa pack = 41 model. Export Map_01 giữ sha256 `cfba9eb0f96b…cfce2f6` (applovin, `thomoc_map1.project.json`; kiểm bằng git worktree HEAD~2).
 - **`scene_airport_test` "Camera game" (y 382 vs 323) trượt sẵn ở HEAD~2** → viewport game dùng `setAirportFrustum` fit khung, không phải lỗi Map tab; chưa sửa test.
 - **Tên project vẫn "ThoMoc Map_1 (Sân bay)" sau khi chọn Map_02** (chỉ `level.name`/export tên là Map_02) → cosmetic.
+- **Map_02: `Asset_Slot` nằm ở root graph, không dưới `P_Slot_*`** (p=-1, 8 nút, Hierarchy có Asset_Slot ở đầu/cuối cây) → prefab có root là instance lồng thì cần `LC_NESTED_ROOTS=1` (xem `expand.mjs`). → `build_map2.mjs` đặt cờ cho các script con; kiểm bằng ảnh Scene tab + parentId. Map_01 không chạy lại.
+- **`map_tab_ui_test` cứng 2214 node** → vỡ khi Map5.unity đổi; nay đọc số node từ `map2.json`.
+- **Số node/model Map_02 đổi mạnh sau khi tác giả sửa scene** (2214 -> 1614: bỏ Worker/Cart ở ô tòa nhà, PaintShop/PostOffice thành inactive) → đối chiếu bằng cách giữ bản cũ `map2.json` và so theo đường dẫn Hierarchy trước khi kết luận lỗi pipeline.

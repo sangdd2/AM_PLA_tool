@@ -1133,9 +1133,9 @@
   "note": "Unity perspective camera, vertical FOV in degrees; the same pose/FOV serves portrait and landscape (Unity keeps vertical FOV; no aspect script in Map4)",
   "start": {
    "pos": [
-    -155.6,
-    317.8,
-    -213.4
+    -126.9,
+    361.8,
+    -110.5
    ],
    "rot": [
     0.39045,
@@ -1144,7 +1144,7 @@
     0.83732
    ],
    "fov": 11,
-   "sceneFov": 37,
+   "sceneFov": 15,
    "near": 0.3,
    "far": 1000
   },

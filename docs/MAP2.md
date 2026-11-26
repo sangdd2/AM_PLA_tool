@@ -34,3 +34,6 @@ Map5 dùng tòa nhà bản M4 (`Building_*_M4`), có thêm RepairShop, Cart/Carg
 - `data/` Map_01 đã commit sinh từ phiên bản Map4.unity cũ: chạy lại pipeline Map_01 trên Map4.unity hiện tại (sửa 25/11 15:24, sau commit dữ liệu) cho ra 1345 node và khác byte. Vì vậy KHÔNG chạy lại pipeline Map_01 tại chỗ; đã kiểm bản script mới = bản script cũ trên cùng scene (cùng sha256 env/scene_graph). Việc đồng bộ Map_01 là quyết định riêng của tác giả.
 - 13 renderer `BattleC_Ground.001` (m5_ground) có mesh rỗng 0 đỉnh trong FBX: không vẽ gì, được ghi là "GLB node missing" trong report.
 - Chưa chụp ảnh Map5 (`airport_shot.mjs` chưa tham số hóa); Penguin chỉ có mesh tĩnh; chưa kiểm hiển thị trong Studio (việc của CORE).
+
+## Asset_Slot trôi khỏi P_Slot (sửa 2026-11-26)
+`ParkingSlot.prefab` có root là instance lồng `Asset_Slot.fbx` nên không có root riêng; `expand.mjs` (khi không có `LC_NESTED_ROOTS=1`) không gắn nó vào `P_Slot_*` -> 8 `Asset_Slot` nằm ở root graph (p=-1). `build_map2.mjs` nay truyền `LC_NESTED_ROOTS=1` cho mọi script con (Map_01 không chạy lại, sha256 không đổi). QA ảnh: `node tools/lane.mjs -- node tools/map2_slot_shot.mjs out.png`.

@@ -21,7 +21,8 @@ const step = process.argv.includes('--step') ? process.argv[process.argv.indexOf
 const want = (s) => step === 'all' || step === s;
 fs.mkdirSync(OUT, { recursive: true });
 const node = (args, env = {}, cwd = ROOT) => execFileSync(process.execPath, args, { cwd, stdio: 'inherit', env: { ...process.env, ...env } });
-const env = { SCENE, OUT_DIR: rel(OUT), UNITY_ROOT: UNITY };
+// LC_NESTED_ROOTS: ParkingSlot.prefab's root is a nested Asset_Slot instance; without it the pads float at the origin (expand.mjs)
+const env = { SCENE, OUT_DIR: rel(OUT), UNITY_ROOT: UNITY, LC_NESTED_ROOTS: '1' };
 const readJ = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 // FBX Map_01 has no GLB for (id, Assets/-relative source, category). m5x_* = same FBX as an existing model but another keep-list

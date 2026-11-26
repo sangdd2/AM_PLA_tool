@@ -66,12 +66,12 @@
     "renderers": 8,
     "instances": 44,
     "meshes": [
+     "m5_bld_cargo_break|Cube.264",
+     "m5x_pack|BreakSlotnew_001",
      "m5x_pack|breakslot_1",
      "m5x_pack|breakslot_2",
      "m5x_pack|breakslot_3",
      "m4_pack|breakslot_4",
-     "m5_bld_cargo_break|Cube.264",
-     "m5x_pack|BreakSlotnew_001",
      "m4_pack|BreakSlotnew_002",
      "m4_pack|BreakSlotnew_003"
     ]
@@ -97,10 +97,10 @@
   "m5_penguin": {
    "*": "M_Color 3"
   },
-  "m5x_pack": {
-   "*": "M_Color 3"
-  },
   "m5_bld_cargo_break": {
+   "*": "M_ground_5"
+  },
+  "m5x_pack": {
    "*": "M_ground_5"
   },
   "m5_bld_paint": {
@@ -137,15 +137,6 @@
    "*": "M_Color 3"
   },
   "m5_bld_wash_break": {
-   "*": "M_Color 3"
-  },
-  "m5_letter": {
-   "*": "M_Color 3"
-  },
-  "m5_cargo_box": {
-   "*": "M_Color 3"
-  },
-  "m5_cart": {
    "*": "M_Color 3"
   }
  }
