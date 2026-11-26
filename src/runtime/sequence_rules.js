@@ -30,13 +30,15 @@ export const TRACK_EVENTS = ['game_start', 'first_interaction', 'tutorial_step',
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const num = (v, d) => (Number.isFinite(+v) ? +v : d);
 
-// Map4 (docs/RULES.md §8): unlock gate 0 -> dispatch -> collect -> buy the next gate and slot
+// Map4 (docs/RULES.md §8): unlock gate 0 -> dispatch -> collect -> buy the next gate and slot -> 'Drag to view map' (timer step)
 export const DEFAULT_STEPS = [
   { id: 'gate0', text: 'Tap to unlock the first gate', target: { kind: 'gate', index: 0 }, done: { type: 'unlock', kind: 'gate', index: 0 }, trigger: { type: 'start' }, skipIfDone: true },
   { id: 'dispatch', text: 'Tap the plane to send it to the gate', target: { kind: 'plane', which: 'waiting' }, done: { type: 'tapPlane' }, trigger: { type: 'after' } },
   { id: 'collect', text: 'Tap to collect the cash', target: { kind: 'plane', which: 'ready' }, done: { type: 'collect' }, trigger: { type: 'after' } },
   { id: 'gate1', text: 'Unlock another gate', target: { kind: 'gate', index: 'next' }, done: { type: 'unlock', kind: 'gate' }, trigger: { type: 'event', event: 'cash_collect' }, skipIfDone: true, waitAffordable: true },
   { id: 'slot1', text: 'Unlock another parking slot', target: { kind: 'slot', index: 'next' }, done: { type: 'unlock', kind: 'slot' }, trigger: { type: 'after' }, skipIfDone: true, waitAffordable: true },
+  // text-only hint shown right after the previous (really last) step finished or was skipped, hides itself after done.sec
+  { id: 'drag', text: 'Drag to view map', target: { kind: 'none' }, hand: { style: 'none' }, done: { type: 'time', sec: 2.5 }, trigger: { type: 'after' } },
 ];
 const HAND0 = { style: 'tap', anim: 'tap', offset: [0, 0], scale: 1, rot: 0 };
 

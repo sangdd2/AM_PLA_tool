@@ -39,7 +39,7 @@ try {
     await page.waitForSelector('[data-workspace-tutorial]');
     await page.waitForFunction(() => window.__tutorialGame && window.__tutorialGame.view && window.__tutorialGame.view.sequence, null, { timeout: 60000 });
     const n = await page.locator('[data-tu-step]').count();
-    assert.equal(n, 5);
+    assert.equal(n, 6);
     return { steps: n };
   });
   await step('intro camera follows (fov 11) then gameplay (fov 40)', async () => {
@@ -73,17 +73,17 @@ try {
     await page.click('[data-tu-step="0"]');
     await page.click('[data-tu="add"]');
     let n = await page.locator('[data-tu-step]').count();
-    assert.equal(n, 6);
+    assert.equal(n, 7);
     const own = await page.evaluate(() => window.__studio.level.tutorial.steps.map((s) => s.id));
     await page.locator('[data-tu-step="1"] button[title]').first().click(); // ↑ : new step to the top
     const moved = await page.evaluate(() => window.__studio.level.tutorial.steps.map((s) => s.id));
     assert.equal(moved[0], own[1]);
     await page.click('[data-tu-del="0"]');
     n = await page.locator('[data-tu-step]').count();
-    assert.equal(n, 5);
+    assert.equal(n, 6);
     await page.evaluate(() => window.__studio.undo());
     n = await page.locator('[data-tu-step]').count();
-    assert.equal(n, 6);
+    assert.equal(n, 7);
     await page.evaluate(() => { window.__studio.undo(); window.__studio.undo(); });
     return { added: own[1], movedFirst: moved[0], afterUndo: n };
   });

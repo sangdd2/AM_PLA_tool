@@ -45,3 +45,5 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - **`map_tab_ui_test` cứng 2214 node** → vỡ khi Map5.unity đổi; nay đọc số node từ `map2.json`.
 - **Số node/model Map_02 đổi mạnh sau khi tác giả sửa scene** (2214 -> 1614: bỏ Worker/Cart ở ô tòa nhà, PaintShop/PostOffice thành inactive) → đối chiếu bằng cách giữ bản cũ `map2.json` và so theo đường dẫn Hierarchy trước khi kết luận lỗi pipeline.
 - **Cờ `reverseOutOfSlot` cấp máy bay không được sim đọc (luôn lùi leg đầu)** → thay bằng `layout.slots[i].reverseOut` (boolean, thiếu = true); `normalizeAirportLevel` chỉ ghi field khi cần (cờ cũ false / giá trị không boolean) để Map_01 không đổi byte. Bật/tắt: Scene dock > tab Sân bay > từng Chỗ đỗ > "Xe đi lùi".
+- **Hướng dẫn hiện tiếng Việt dù game en** → chữ bước nằm trong template `user_default.json` (không sinh từ DEFAULT_STEPS: build.mjs chỉ đọc nó). → sửa cả user_default.json rồi `node data/templates/build.mjs`; project cũ có `tutorial.steps` riêng không bị đổi.
+- `editor_tutorial_test` "intro camera fov 11" trượt (fov 42-43 lúc 0.6-2.5 s), không liên quan đổi tutorial; chưa điều tra.

@@ -48,11 +48,12 @@ try {
   const seen = [];
   await step('0 s: no unlock pin / price bubble', async () => { const p = await page.evaluate(probe); assert.deepEqual(p.unlocks, []); return { t: +p.t.toFixed(2) }; });
   await page.evaluate(() => window.__PLAYABLE__.game.controls.setSpeed(2));
-  let taps = 0, seenFor = 0, shot2 = false, shot4 = false, bad = 0, firstUnlockAt = null, guard = Date.now() + 240000;
+  let dragShot = false, dragT0 = null, taps = 0, seenFor = 0, shot2 = false, shot4 = false, bad = 0, firstUnlockAt = null, guard = Date.now() + 240000;
   while (Date.now() < guard) {
     const p = await page.evaluate(probe);
     seen.push(p);
     if (p.unlocks.length && !p.done) { firstUnlockAt ??= { t: +p.t.toFixed(2), id: p.id }; if (!(p.active && p.target && (p.target.kind === 'gate' || p.target.kind === 'slot'))) { bad++; console.log('BAD', JSON.stringify(p)); } }
+    if (p.id === 'drag' && p.active) { dragT0 ??= p.t; if (!dragShot) { dragShot = true; await page.screenshot({ path: SHOT('drag') }); } }
     if (p.done) break;
     if (p.id === 'dispatch' && p.active && !shot2) { shot2 = true; await page.screenshot({ path: SHOT('step2') }); }
     if (p.id === 'gate1' && p.active && p.unlocks.length && !shot4) { shot4 = true; await page.screenshot({ path: SHOT('step4') }); }
@@ -65,7 +66,8 @@ try {
   await page.screenshot({ path: SHOT('done') });
   const end = await page.evaluate(probe);
   await step('pins only while an unlock step targets them', async () => { assert.equal(bad, 0); assert.ok(firstUnlockAt, 'unlock pin never shown'); assert.equal(firstUnlockAt.id, 'gate0'); return firstUnlockAt; });
-  await step('5 real taps finish the 5 steps', async () => { assert.ok(end.done, 'not done ' + JSON.stringify(end)); assert.equal(taps, 5); return { taps, t: +end.t.toFixed(1) }; });
+  await step('5 real taps finish the 5 tap steps (+ timer step 6)', async () => { assert.ok(end.done, 'not done ' + JSON.stringify(end)); assert.equal(taps, 5); return { taps, t: +end.t.toFixed(1) }; });
+  await step('step 6 "Drag to view map" shown without a tap, hidden after 2.5 s (game time)', async () => { assert.ok(dragT0 !== null, 'never shown'); assert.ok(end.t - dragT0 >= 2.4, 'hidden too early'); return { shownAt: +dragT0.toFixed(1), doneAt: +end.t.toFixed(1) }; });
   await step('screenshots step 2 and step 4 taken', async () => { assert.ok(shot2 && shot4); return {}; });
   await step('no console errors', async () => { assert.deepEqual(errors, []); return {}; });
 } finally { await browser.close(); }

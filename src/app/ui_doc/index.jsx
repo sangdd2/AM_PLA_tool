@@ -76,7 +76,7 @@ export function saveDoc(doc, label = 'ud.edit', co) { const d = fromStage(doc); 
 const sampleScope = (doc) => {
   const s = doc.sample || {};
   const st = (M.level.ui && M.level.ui.strings) || {};
-  return { ...s, hudVisible: true, tutorial: { show: true, text: 'Chạm máy bay để đưa vào cổng', target: null }, texts: { cta: st.cta || 'Chơi ngay', title: st['endcard.title'] || '' } };
+  return { ...s, hudVisible: true, tutorial: { show: true, text: 'Tap the plane to send it to the gate', target: null }, texts: { cta: st.cta || 'Chơi ngay', title: st['endcard.title'] || '' } };
 };
 
 // editor warnings from the laid-out stage: text / button leaves that overlap, leave the safe area, or have no text

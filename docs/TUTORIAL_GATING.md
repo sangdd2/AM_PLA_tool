@@ -27,3 +27,9 @@ on its unlock step.
 `tools/tests/tutorial_rules_test.mjs` (section 9), browser `tools/tests/tutorial_gating_test.mjs`
 (shots data/_shots/tut_{0s,step2,step4,done}.png). Note: a tap in the first ~0.5 s after a pin/plane bubble appears can be
 lost (enter animation), the test waits 3 polls before tapping, like a human.
+
+## Step 6 "Drag to view map" (timer step, 2026-11-26)
+- `DEFAULT_STEPS` (sequence_rules.js) ends with `{id:'drag', target:{kind:'none'}, hand:{style:'none'}, done:{type:'time', sec:2.5}, trigger:{type:'after'}}`; the existing `time` condition is the timer (editor field "Thời gian" = `done.sec`, 2-3 s recommended).
+- It appears the moment the previous step finishes OR is skipped (skipIfDone), so it still shows when step 5 was already done; it hides itself after `sec` with no tap, no hand, no camera move. While it shows the tutorial is not done, so unlock pins stay hidden (tutorial gating) for those 2.5 s.
+- All default texts are English (plain strings in DEFAULT_STEPS; `{vi,en}` both English in `data/templates/user_default.json` and the rebuilt `thomoc_map1.project.json`). Saved projects with their own steps are untouched; a project whose steps are empty and not `own` falls back to DEFAULT_STEPS (now 6 steps, English).
+- Tests: tutorial_rules_test section 11, tutorial_gating_test (shot `tut_drag.png`).

@@ -52,3 +52,6 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 - Đã làm: `slot.reverseOut` (sim.js dispatch, level.js normalize, airport_panel.jsx công tắc, airport_layout.mjs ghi mặc định, map2.json slots = true, test trong airport_sim_test). Map_01 không đổi hành vi.
 - Đang mở: người dùng tự tắt từng bãi Map_02 trong Studio; chưa kiểm bằng mắt hướng mặt khi chạy tiến.
 - Bước tiếp theo: kiểm ảnh Preview Map_02 sau khi tắt bãi.
+## Hướng dẫn tiếng Anh + bước 6 "Drag to view map" (2026-11-26)
+- Đã làm: mọi chữ bước mặc định tiếng Anh (template + DEFAULT_STEPS + mẫu UI editor); bước 6 timer (done `time` 2.5 s, không target/bàn tay), xem `docs/TUTORIAL_GATING.md`. Export applovin Map_01 (template) 2535614 B, sha256 `2d5c77f0af5f9724d538548b68ce63b2c3eb117f371b68e745955f0bcaf97a0f` (đổi vì chữ + bước 6; gồm cả thay đổi chưa commit của agent "xe đi lùi").
+- Đang mở: `editor_tutorial_test` bước "intro fov" trượt (chưa rõ nguyên nhân); chưa chụp ảnh Map_02 riêng cho bước 6.

@@ -39,7 +39,7 @@ function play(level, seconds, { follow = true, handover = 0 } = {}) {
   const lv = defaultAirportLevel();
   ok(tutorialSteps(lv).length === DEFAULT_STEPS.length, 'default steps used when level has none');
   const r = play(lv, 40, { handover: 4 });
-  assert.deepEqual(r.order, ['gate0', 'dispatch', 'collect', 'gate1', 'slot1']); checks++;
+  assert.deepEqual(r.order, ['gate0', 'dispatch', 'collect', 'gate1', 'slot1', 'drag']); checks++;
   const first = r.log.find((e) => e.name === 'tutorial_step');
   ok(first.t >= 4, 'no step before the intro handover');
   ok(r.log.some((e) => e.name === 'tutorial_done'), 'tutorial_done tracked');
@@ -123,5 +123,25 @@ function play(level, seconds, { follow = true, handover = 0 } = {}) {
   ok(resolveTarget(stp, pl('ready')).id === 7, 'free station -> plane target');
   ok(resolveTarget({ target: { kind: 'plane', which: 'any' } }, pl('busy')).id === 7, 'any plane unaffected');
   ok(tutorialSteps({ tutorial: { own: true, steps: [{ text: 'Mở thêm cổng' }, { text: { vi: 'a', en: 'b' } }] } }).map((x) => typeof x.text === 'string' ? x.text : x.text.vi).join('|') === 'Mở thêm cổng|a', 'step text kept verbatim');
+}
+// 11. timer step 'Drag to view map': text only, shows right after the previous step, hides itself after 2.5 s without a tap
+{
+  const lv = defaultAirportLevel();
+  const last = DEFAULT_STEPS[DEFAULT_STEPS.length - 1];
+  ok(last.id === 'drag' && last.text === 'Drag to view map' && last.done.type === 'time' && last.done.sec === 2.5 && last.target.kind === 'none', 'step 6 definition');
+  ok(DEFAULT_STEPS.every((x) => !/[^\x00-\x7f]/.test(JSON.stringify(x.text))), 'default texts are English');
+  const sim = createSim(lv, { seed: 1 }), rules = createAdRules(lv);
+  let tSlot = null, tShow = null, tHide = null, cmds = [];
+  for (let n = 0; n < 60 / DT && tHide === null; n++) {
+    sim.step(DT);
+    const st = rules.frame(sim.snapshot(), sim.t, sim.drainEvents(), cmds.splice(0));
+    if (st.target && st.target.kind === 'slot' && tSlot === null) tSlot = 1;
+    if (st.stepId === 'drag' && st.active && tShow === null) { tShow = sim.t; ok(st.target === null, 'step 6 has no target'); }
+    if (tShow !== null && !st.active) tHide = sim.t;
+    if (n % 25 === 0 && st.target) { const tg = st.target; if (tg.kind === 'plane') cmds.push({ name: 'tapPlane', args: [tg.id], ok: !!sim.cmd.tapPlane(tg.id) }); else if (tg.kind === 'gate' || tg.kind === 'slot') cmds.push({ name: 'unlock', args: [], ok: !!sim.cmd.unlock(tg.kind, tg.index) }); }
+  }
+  ok(tShow !== null && tHide !== null, 'step 6 shown then hidden');
+  ok(Math.abs(tHide - tShow - 2.5) < 0.06, 'step 6 hides after 2.5 s (' + (tHide - tShow).toFixed(2) + ')');
+  ok(rules.state.done, 'tutorial done after step 6');
 }
 console.log(`tutorial_rules: ${checks} checks OK`);

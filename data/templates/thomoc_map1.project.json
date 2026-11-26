@@ -65,7 +65,10 @@
    "steps": [
     {
      "id": "gate0",
-     "text": "Chạm để mở cổng đầu tiên",
+     "text": {
+      "vi": "Tap to unlock the first gate",
+      "en": "Tap to unlock the first gate"
+     },
      "target": {
       "kind": "gate",
       "index": 0
@@ -82,7 +85,10 @@
     },
     {
      "id": "dispatch",
-     "text": "Chạm máy bay để đưa vào cổng",
+     "text": {
+      "vi": "Tap the plane to send it to the gate",
+      "en": "Tap the plane to send it to the gate"
+     },
      "target": {
       "kind": "plane",
       "which": "waiting"
@@ -96,7 +102,10 @@
     },
     {
      "id": "collect",
-     "text": "Chạm để thu tiền",
+     "text": {
+      "vi": "Tap to collect the cash",
+      "en": "Tap to collect the cash"
+     },
      "target": {
       "kind": "plane",
       "which": "ready"
@@ -110,7 +119,10 @@
     },
     {
      "id": "gate1",
-     "text": "Mở thêm cổng",
+     "text": {
+      "vi": "Unlock another gate",
+      "en": "Unlock another gate"
+     },
      "target": {
       "kind": "gate",
       "index": "next"
@@ -128,7 +140,10 @@
     },
     {
      "id": "slot1",
-     "text": "Mở thêm bãi đỗ",
+     "text": {
+      "vi": "Unlock another parking slot",
+      "en": "Unlock another parking slot"
+     },
      "target": {
       "kind": "slot",
       "index": "next"
@@ -142,6 +157,26 @@
      },
      "skipIfDone": true,
      "waitAffordable": true
+    },
+    {
+     "id": "drag",
+     "text": {
+      "vi": "Drag to view map",
+      "en": "Drag to view map"
+     },
+     "target": {
+      "kind": "none"
+     },
+     "hand": {
+      "style": "none"
+     },
+     "done": {
+      "type": "time",
+      "sec": 2.5
+     },
+     "trigger": {
+      "type": "after"
+     }
     }
    ]
   },
