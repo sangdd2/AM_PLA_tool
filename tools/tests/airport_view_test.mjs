@@ -80,7 +80,7 @@ try {
     check(`${o}: worker Refueling clip while refueling`, refuelSeen);
     check(`${o}: locked / unlocked visuals follow the sim`, !visualsBad.length, visualsBad.slice(0, 6).join(' '));
     check(`${o}: world bubbles never overlap`, !overlap.length, overlap.slice(0, 6).join(' '));
-    check(`${o}: world tap areas >= 44 px`, !small.length && taps.every((t) => Math.min(t.w, t.h) >= 44), small.slice(0, 6).join(' '));
+    check(`${o}: world tap areas >= 44 px`, !small.length && taps.every((t) => Math.min(t.w, t.h) >= 44), small.slice(0, 6).join(' ') + ' taps:' + taps.filter((t) => Math.min(t.w, t.h) < 44).slice(0, 4).map((t) => t.btn + ':' + t.w + 'x' + t.h).join(','));
     const png = await page.screenshot({ path: path.join(SHOTS, `view_${o}_play.png`) });
     check(`${o}: canvas non-blank`, (await pixelStats(png)).nonBlank);
     // end card (bot to the end), end-card buttons >= 44 px
