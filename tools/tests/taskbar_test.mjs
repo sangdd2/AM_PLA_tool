@@ -65,4 +65,14 @@ test('HUD view model from the sim snapshot (uiSnapshot passes it through)', () =
   assert.ok(v && v.card && v.milestones.length === 3 && v.pct === 0 && v.second.text);
   assert.equal(taskBarView(uiSnapshot(createSim(L0).snapshot()).taskBar, {}), null);
 });
+test('task bar money: rewards (card + milestones) carry the currency sign, counts stay plain', () => {
+  const tb = { enabled: true, totalSlots: 9, done: 0, tasks: [{ id: 'a', kind: 'earn', target: 5, reward: 100, progress: 2, completed: false, claimed: false, cta: false, text: '', index: 0 }],
+    visible: [{ id: 'a', kind: 'earn', target: 5, reward: 100, progress: 2, completed: false, claimed: false, cta: false, text: '', index: 0 }],
+    milestones: [{ at: 3, reward: 300, claimed: false }] };
+  const en = taskBarView(tb, resolveStrings({}, 'en')), vi = taskBarView(tb, resolveStrings({}, 'vi'));
+  assert.equal(en.cards[0].reward, '+$100'); assert.equal(en.milestones[0].count, '+$300'); assert.equal(en.cards[0].count, '2/5');
+  assert.equal(vi.cards[0].reward, '+$100'); assert.equal(vi.milestones[0].count, '+$300');
+  const eur = taskBarView(tb, resolveStrings({ currency: '€' }, 'en'));
+  assert.equal(eur.cards[0].reward, '+€100'); assert.equal(eur.milestones[0].count, '+€300');
+});
 console.log(`${pass} passed`);

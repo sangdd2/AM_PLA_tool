@@ -125,3 +125,5 @@ export function resolveStrings(overrides = {}, lang = 'en') {
 export function fmt(tpl, vars = {}) {
   return String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
 }
+// every money amount on screen: the currency sign of the strings table in front of the number ("$600"), as the popup and the truck pins
+export const moneyOf = (S, v) => (S.currency ?? '$') + v;

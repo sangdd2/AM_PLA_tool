@@ -1012,7 +1012,7 @@ export function createUI(opts = {}) {
     const hm = hudOf('money');
     const moneyOn = !ended && (!hm || hm.visible !== false);
     styleEl(money);
-    setText(money, String(Math.round(shownCash)));
+    setText(money, money$(Math.round(shownCash)));
     show(money, moneyOn);
     if (moneyOn) { const a = anchorPx('money') || { x: 60, y: 30 }; place(money, a.x, a.y, (a.h ? a.h.scale ?? 1 : 1) * orientK(money.spec), 12, a.pv); }
 
@@ -1223,9 +1223,7 @@ export function createUI(opts = {}) {
       // styleEl is cached per state: restore its own z (spec.z / CSS 20) whenever the rule no longer applies
       e.w.style.zIndex = '200'; // unlock buttons always above the plane pins (slotStackZ tops out near 140)
       const cost = b ? b.cost : 0;
-      const coin = (spec.parts && spec.parts.coin) || spec.subIcon;
-      const coinOk = coin && coin.image && coin.visible !== false && imageUrl(coin.image);
-      const label = state === 'unlocked' ? S['unlock.done'] : state === 'unlocking' ? S['unlock.unlocking'] : cost === 0 ? S['unlock.free'] : (coinOk ? String(cost) : money$(cost));
+      const label = state === 'unlocked' ? S['unlock.done'] : state === 'unlocking' ? S['unlock.unlocking'] : cost === 0 ? S['unlock.free'] : money$(cost);
       setText(e, label);
       if (confirmOpen) confirms.push({ id, b, cost });
       else if (cf) show(cf, false);
@@ -1281,12 +1279,10 @@ export function createUI(opts = {}) {
       if (!lp || !els.get(c.id).shown) { show(cf, false); continue; }
       cf.w.dataset.state = 'confirm';
       const spec = styleEl(cf, 'confirm');
-      const coin = (spec.parts && spec.parts.coin) || spec.subIcon;
-      const coinOk = coin && coin.image && coin.visible !== false && imageUrl(coin.image);
       const title = S['unlock.confirm'] || '';
       if (cf.ctitle.textContent !== title) { cf.ctitle.textContent = title; cf.ctitle.style.fontFamily = familyFor(title, famOf(cf.tf)); }
       cf.ctitle.style.display = title ? '' : 'none';
-      setText(cf, c.cost === 0 ? S['unlock.free'] : coinOk ? String(c.cost) : money$(c.cost));
+      setText(cf, c.cost === 0 ? S['unlock.free'] : money$(c.cost));
       cf.sig += '|' + title;
       if (c.b && c.b.hint) cf.w.dataset.guided = '1'; else delete cf.w.dataset.guided;
       show(cf, true);
@@ -1403,7 +1399,7 @@ export function createUI(opts = {}) {
       const gname = String(endInfo.name || '');
       if (end.name.textContent !== gname) { end.name.textContent = gname; textFont(end.name, gname, end.titleFont); }
       end.name.style.display = gname && end.title.style.display !== 'none' ? '' : 'none';
-      const ct = fmt(S['endcard.cash'], { cash: Math.round(endInfo.cash ?? snap.cash) });
+      const ct = fmt(S['endcard.cash'], { cash: money$(Math.round(endInfo.cash ?? snap.cash)) });
       if (end.cash.textContent !== ct) { end.cash.textContent = ct; textFont(end.cash, ct, end.cashFont); }
       end.cashRow.style.display = ct && !end.cashHidden ? 'flex' : 'none';
       setText(end.cta, S.cta);
