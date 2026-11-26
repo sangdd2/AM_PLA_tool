@@ -272,7 +272,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
     const slot = p.slot, r = routeSlotToGate(LO, slot.d, g.d);
     p.gate = g; slot.plane = null; p.slot = null;
     p.state = 'MovingToGate'; p.timeout = P.moveTimeout; p.aligning = null; p.leg = 'slotToGate'; p.prio = ++prioSeq; p.waited = 0;
-    if (!moveAlong(p, r ? r.pts : [g.d.pos], spd('slotToGate'), { boostFrom: r ? r.boostFrom : -1, mult: P.serviceBoost, reverseUntil: r ? r.firstLeg : -1, turnSpeed: P.planeTurnSpeed, onArrive: () => arriveGate(p) })) {
+    if (!moveAlong(p, r ? r.pts : [g.d.pos], spd('slotToGate'), { boostFrom: r ? r.boostFrom : -1, mult: P.serviceBoost, reverseUntil: r && slot.d.reverseOut !== false ? r.firstLeg : -1, turnSpeed: P.planeTurnSpeed, onArrive: () => arriveGate(p) })) {
       g.reserved = 0; returnToPool(p); return false;
     }
     if (spawning && spawnTimer > P.dispatchSpawnCap) spawnTimer = P.dispatchSpawnCap;

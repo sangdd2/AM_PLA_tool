@@ -90,7 +90,12 @@ export function normalizeAirportLevel(input) {
   const src = isObj(input) ? clone(input) : {};
   const params = { ...clone(DEFAULT_PARAMS) };
   if (isObj(src.params)) for (const [k, v] of Object.entries(src.params)) if (v !== undefined && v !== null) params[k] = v;
-  const layout = layoutUsable(src.layout) ? src.layout : AIRPORT_LAYOUT; // shared, read-only: the sim never mutates a layout
+  let layout = layoutUsable(src.layout) ? src.layout : AIRPORT_LAYOUT; // shared, read-only: the sim never mutates a layout
+  // slot.reverseOut (boolean; missing = true). Old flag layout.controller.reverseOutOfSlot === false -> false for slots without the field.
+  const oldOff = layout.controller?.reverseOutOfSlot === false;
+  if (layout.slots.some((s) => ('reverseOut' in s && typeof s.reverseOut !== 'boolean') || (oldOff && !('reverseOut' in s)))) {
+    layout = { ...layout, slots: layout.slots.map((s) => ('reverseOut' in s ? { ...s, reverseOut: !!s.reverseOut } : oldOff ? { ...s, reverseOut: false } : s)) };
+  }
   const ui = { ...src.ui, lang: 'en', strings: englishHudStrings(src.ui?.strings) };
   if (src.config?.ad?.ctaText === 'Chơi ngay') src.config.ad.ctaText = 'Play now';
   const view = src.view || {};

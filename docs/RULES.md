@@ -41,7 +41,7 @@ the gate service window (plane parked at the gate until it is ready to leave).
 - Spawn -> slot: Entry Trunk from SpawnPoint to the slot's junction (EmojiStop for all 4 slots), branch points, ParkingPoint.
 - Slot -> gate: ParkingPoint, slot join point, Service Trunk from the slot junction to the gate junction (both =
   Service_Centre), gate branch point (Gate_0_In / Gate_1_In), gate transform. The first segment is driven **in reverse**
-  (backing out of the slot, `reverseOutOfSlot` = true default).
+  (backing out of the slot) only when `layout.slots[i].reverseOut !== false` (per slot, missing = true; the old `controller.reverseOutOfSlot === false` maps to false on slots without the field).
 - Gate -> exit: gate exit branch point, Service Trunk from Service_PosOut to its end, Service_Exit (airborne, y 98.5).
 - Speed = planeMoveSpeed 30 m/s; x2 after passing the Entry Trunk boost point Lane_3 (take-off run). The Service
   Trunk boost point (Gate_2_Service) is on no route, so it never applies.

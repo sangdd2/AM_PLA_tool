@@ -50,6 +50,10 @@ export function AirportPanel() {
           <strong onClick={() => focus(s.pos)} style={{ cursor: 'pointer' }}>{L('Chỗ đỗ', 'Parking slot')} {i + 1} <span class="muted small">{s.name || s.id}</span></strong>
           <Vec label={L('Vị trí', 'Position')} value={s.pos} path={['slots', i, 'pos']} />
           <Num label={L('Hướng', 'Yaw')} value={s.yaw} path={['slots', i, 'yaw']} unit="°" />
+          <label class="fx" data-airport={`slots.${i}.reverseOut`} title={L('Tắt = máy bay chạy tiến ngay khi rời ô', 'Off = the plane drives forward as soon as it leaves the slot')}>
+            <span class="fx-l">{L('Xe đi lùi', 'Reverse out')}</span>
+            <input type="checkbox" checked={s.reverseOut !== false} onChange={(e) => setLayout(['slots', i, 'reverseOut'], e.currentTarget.checked, `slots.${i}.reverseOut`)} />
+          </label>
         </section>
       ))}
       {(lo.gates || []).map((g, i) => (

@@ -47,3 +47,8 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## Map_02 sửa Asset_Slot + đồng bộ Map5.unity mới (2026-11-26)
 - Đã làm: sửa gốc lỗi Asset_Slot trôi (cờ `LC_NESTED_ROOTS=1` trong `build_map2.mjs`); sinh lại `data/maps/map2/*` từ Map5.unity (15:01): 1614 node (cũ 2214), layout.slots khớp node graph; ảnh trước/sau `data/_shots/map2/slots_*.png`; `tools/map2_slot_shot.mjs`. Map_01 sha256 data + export applovin `cfba9eb0...` giữ nguyên.
 - Đang mở: Worker/Cart ở ô tòa nhà bị scene bỏ (m_RemovedGameObjects) nên sim Map_02 chỉ còn 4 worker gate: cần tác giả xác nhận là cố ý; PaintShop/PostOffice (UnlockObject) nay inactive trong Map5.
+
+## Xe đi lùi theo ô đỗ (2026-11-26)
+- Đã làm: `slot.reverseOut` (sim.js dispatch, level.js normalize, airport_panel.jsx công tắc, airport_layout.mjs ghi mặc định, map2.json slots = true, test trong airport_sim_test). Map_01 không đổi hành vi.
+- Đang mở: người dùng tự tắt từng bãi Map_02 trong Studio; chưa kiểm bằng mắt hướng mặt khi chạy tiến.
+- Bước tiếp theo: kiểm ảnh Preview Map_02 sau khi tắt bãi.

@@ -209,7 +209,7 @@ const simSlots = slotOrder.map((i) => {
   const d = parkingSlots.find((s) => s.index === i);
   const eb = R.slotEntryBranches.find((b) => b.slot === i), jb = R.slotJoinBranches.find((b) => b.slot === i);
   const { pos: slotPos, rot: slotRot, ...rest } = d;
-  return { id: `slot${i}`, name: d.name, pos: d.parkingPose.pos, yaw: yawOf(d.parkingPose.rot), entry: eb && br(eb, R.entryTrunk), join: jb && br(jb, R.serviceTrunk), ...rest, slotPos, slotRot };
+  return { id: `slot${i}`, name: d.name, pos: d.parkingPose.pos, yaw: yawOf(d.parkingPose.rot), entry: eb && br(eb, R.entryTrunk), join: jb && br(jb, R.serviceTrunk), reverseOut: planes.controller?.reverseOutOfSlot !== false, ...rest, slotPos, slotRot };
 });
 const simGates = gateOrder.map((i) => {
   const d = gates.find((g) => g.index === i);

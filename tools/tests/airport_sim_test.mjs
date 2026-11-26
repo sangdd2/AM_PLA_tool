@@ -73,6 +73,24 @@ test('snapshot poses: plane pos/yaw/speed, attendant pose/state each step', () =
   assert.ok(sawReverse && sawRefuel && sawBoost, `reverse ${sawReverse} refuel ${sawRefuel} boost ${sawBoost}`);
 });
 
+test('slot.reverseOut: false drives forward out of the slot, true/missing reverses', () => {
+  const sawRev = (flag) => {
+    const lv = JSON.parse(JSON.stringify(L0));
+    if (flag !== undefined) lv.layout.slots.forEach((sl) => { sl.reverseOut = flag; });
+    const sim = createSim(normalizeAirportLevel(lv)); sim.cmd.unlock('gate', 0);
+    let rev = false, left = false;
+    for (let i = 0; i < T(60); i++) {
+      for (const p of sim.snapshot().planes) { if (p.tappable) sim.cmd.tapPlane(p.id); if (p.reversing) rev = true; if (p.gate != null && p.speed > 0.5) left = true; }
+      sim.step();
+    }
+    assert.ok(left, 'plane left the slot');
+    return rev;
+  };
+  assert.equal(sawRev(false), false); assert.equal(sawRev(true), true); assert.equal(sawRev(undefined), true);
+  const old = JSON.parse(JSON.stringify(L0)); old.layout.controller = { reverseOutOfSlot: false };
+  assert.ok(normalizeAirportLevel(old).layout.slots.every((sl) => sl.reverseOut === false));
+});
+
 test('determinism: same seed -> same digests and events', () => {
   const a = runBot(L0), b = runBot(L0);
   assert.deepEqual(a.digests, b.digests);
