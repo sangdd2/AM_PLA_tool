@@ -28,3 +28,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Test còn trượt (biết trước, không phải lỗi mới)
 `ui_inspector_test`, `ui_runtime_test`, `introoutro_multiselect_test`, `editor_i18n_test`, `land_check`, `editor_tutorial_test` (intro fov 11), `airport_view_test` (tap area ≥ 44 px, do kích thước nút tác giả chọn).
+- **Test node import `store.js` báo `lc-optional:` / `Gameplay "airport" is not available`** → cần `register('./map_hooks.mjs')` TRƯỚC khi import động `app/v2.js` (import tĩnh bị hoist) và `await loadGameplay('airport')`.
+- **`pack.mjs` đẩy chuỗi tên material vào danh sách material** khi bundle map theo contract `materials:["name"]` → chỉ nhận mục kiểu object có `name`/`file`.
+- **`scene_airport_test` (camera 382 vs 323) và `route_editor_test` (25 vs 27 routes) trượt sẵn trước thay đổi Map** → không phải lỗi Map tab.

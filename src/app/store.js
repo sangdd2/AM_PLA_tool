@@ -14,6 +14,7 @@ import {
   measurePacing, runPreflight, templateById, TEMPLATES, VARIANT_COLORS, newId, PROJECT_SCHEMA,
   applyMergePatch,
 } from './v2.js';
+import { mapIdOf, mapBaseLevel, getMap } from '../shared/maps.js'; // MAP tab
 
 export const HISTORY_CAP = 200;
 export const COALESCE_MS = 900;
@@ -422,8 +423,26 @@ class Studio {
     });
   }
 
-  // (MAP tab removed: ThoMoc Studio has one map, Map_1)
-  get mapId() { return 'map1'; }
+  // ---------- maps (Map tab, docs/MAP_TAB.md) ----------
+  get mapId() { return mapIdOf(this.project); }
+  // Switch the working scene to another map as ONE undoable project change. The current map's base + variants are
+  // stashed in project.mapStash[id] (nothing is lost) and the target's stash (or a fresh base from its layout) is loaded.
+  setMap(id) {
+    if (!this.project || !getMap(id) || !getMap(id).load() || id === this.mapId) return false;
+    return this.commitProject('map.switch', (p) => {
+      const cur = mapIdOf(p);
+      const stash = { ...(p.mapStash || {}) };
+      stash[cur] = { base: p.base, variants: p.variants, activeVariant: p.activeVariant };
+      const next = stash[id];
+      delete stash[id];
+      const tpl = templateById(p.template) || templateById('thomoc_map1') || TEMPLATES[0];
+      p.base = next ? next.base : mapBaseLevel(tpl.project.base, id, applyMergePatch);
+      p.variants = next ? next.variants : [];
+      p.activeVariant = next ? next.activeVariant : null;
+      p.mapStash = stash;
+      p.map = id;
+    }, { detail: id });
+  }
 
   renameProject(name) { return this.commitProject('project.rename', (p) => { p.name = name; }, { key: 'p:name' }); }
 

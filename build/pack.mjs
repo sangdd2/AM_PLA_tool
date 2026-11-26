@@ -36,8 +36,8 @@ export function readSourcePack(root = ROOT) {
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir).filter((x) => /^map.*\.json$/.test(x))) {
       const mp = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-      for (const m of mp.models || []) if (!index.models.some((x) => x.id === m.id)) { index.models.push(m); if (m.file && fs.existsSync(path.join(root, m.file))) models[m.id] = read(m.file); }
-      for (const m of mp.materials || []) if (!materials.materials.some((x) => x.name === m.name)) { materials.materials.push(m); if (m.texture && m.texture.file) texFiles.add(m.texture.file); }
+      for (const m of (mp.models || []).filter((x) => x && typeof x === 'object' && x.file)) if (!index.models.some((x) => x.id === m.id)) { index.models.push(m); if (m.file && fs.existsSync(path.join(root, m.file))) models[m.id] = read(m.file); }
+      for (const m of (mp.materials || []).filter((x) => x && typeof x === 'object' && x.name)) if (!materials.materials.some((x) => x.name === m.name)) { materials.materials.push(m); if (m.texture && m.texture.file) texFiles.add(m.texture.file); }
       for (const tf of mp.textures || []) texFiles.add(tf);
       if (mp.glbMaterialMap) materials.glbMaterialMap = { ...(materials.glbMaterialMap || {}), ...Object.fromEntries(Object.entries(mp.glbMaterialMap).filter(([id]) => !(materials.glbMaterialMap || {})[id])) };
     }

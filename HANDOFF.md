@@ -12,6 +12,8 @@ Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de52
 - Template mặc định = project tinh chỉnh của tác giả (`data/templates/user_default.json`).
 - Màu/ánh sáng theo Unity, Gas_Can theo tay worker, máy bay sáng hơn.
 
+- Mục Map (Map_01/Map_02): `src/shared/maps.js`, `map_sync.js`, `scene/map_panel.jsx`, `store.setMap`; export Map_01 giữ nguyên sha256. Xem `docs/MAP_TAB.md`.
+
 ## Đang mở / cần biết
 - Test trượt đã biết: xem cuối `lessons.md`. `airport_view_test` trượt tap area ≥ 44 px (nút tác giả chỉnh nhỏ hơn); cần quyết định giữ thiết kế hay phóng to.
 - Chưa chạy bộ test đầy đủ (`node tools/test_all.mjs --jobs 2 --retry-failed`), chưa so sha256 hai lần build.
@@ -20,6 +22,8 @@ Cập nhật: 2026-11-26. Commit mới nhất tại thời điểm viết: `de52
 - Màu chưa so đủ vùng với Game view Unity (cát, mặt bên đá, vạch trắng, tường); font Baloo của thanh nhiệm vụ chưa có.
 - Chồng lớp thanh nhiệm vụ (z 300) với EndCard/popup chưa kiểm hết.
 - iOS store URL trong template để trống.
+
+- Map_02: chưa có `data/maps/map2/map2.json` (PIPE); khi có, `npm run build` rồi kiểm HUD/camera/hướng worker bằng mắt, chạy `map_tab_ui_test` với bundle thật; cân chỉnh `orthoSize` (đang dùng của Map_01).
 
 ## Bước tiếp theo đề nghị
 1. `npm run build`, rồi `npm run test:fast`, rồi bộ đầy đủ qua `tools/lane.mjs`; điền KQ thật vào `docs/BAO_CAO_THOMOCSTUDIO.md`.

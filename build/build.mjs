@@ -84,6 +84,8 @@ const embeddedPlugin = (runtimeJs, bootJs, runtimes) => ({
         // SHELL: data/ is written by SCENE / UIAUDIO; a missing file embeds null (the studio still builds)
         ...[['env', 'data/env.json'], ['audio', 'data/audio/embedded.json'], ['ui', 'data/ui/embedded.json']].map(([n, f]) =>
           (fs.existsSync(path.join(ROOT, f)) ? `import ${n} from './${f}';` : `const ${n} = null;`)),
+        ...(fs.existsSync(path.join(ROOT, 'data/maps/map2/map2.json')) // MAP tab: Map_02 data (docs/MAP_TAB.md); missing file = button disabled
+          ? ["import { registerMapBundle } from './src/shared/maps.js';", "import map2 from './data/maps/map2/map2.json';", "registerMapBundle('map2', map2);"] : []),
         'export const EMBEDDED_PACK = pack;',
         'export const EMBEDDED_ENV = env;',
         'export const EMBEDDED_MEDIA = { audio, ui };',

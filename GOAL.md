@@ -24,3 +24,5 @@ Tham chiếu: `/home/sangdd/Game/LumberCity_Tool/Tools/LumberCityStudio` (Studio
 | Nghiệm thu đầy đủ, xuất theo mạng, điện thoại thật | **Chưa** |
 
 Chi tiết và bằng chứng từng dòng: `docs/BAO_CAO_THOMOCSTUDIO.md`.
+
+| Mục Map (Map_01 / Map_02): chuyển map, layout/camera/scene graph theo map (`docs/MAP_TAB.md`) | Code xong, test node + UI qua; Map_02 chờ `data/maps/map2/map2.json` từ PIPE |

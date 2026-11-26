@@ -27,6 +27,7 @@ import { builtinUIAssets } from '../ui/assets.js';
 import { EXTRA_FONTS, usedUiFonts } from '../ui/fonts_extra.js';
 import { fontCovers } from '../ui/fonts.js';
 import { docOn, docOf, docImageIds } from '../playable/ui/airport_doc.js';
+import { mapEnv, mapIdOf } from '../shared/maps.js';
 import { EMBEDDED_RUNTIMES, EMBEDDED_PACK, EMBEDDED_BOOT, EMBEDDED_ENV, EMBEDDED_MEDIA } from './embedded.js';
 import { NETWORK_PROFILES } from '../playable/network.js';
 import { PROFILE_IDS, getProfile } from './networks/profiles.js'; // NETCORE: the nine Unity networks + generic/mraid/luna
@@ -149,7 +150,7 @@ export function exportPlayable(input, opts = {}) {
   const compress = opts.compress !== false;
   const bootJs = opts.bootJs || EMBEDDED_BOOT;
   if (compress && !bootJs) throw new Error('exportPlayable: no boot loader (node: pass bootJs from nodeExportDefaults())');
-  const envIn = opts.env === undefined ? (EMBEDDED_ENV || null) : opts.env; // MAP tab: the project's selected map
+  const envIn = opts.env === undefined ? (EMBEDDED_ENV ? mapEnv(EMBEDDED_ENV, mapIdOf(project || { map: opts.map })) : null) : opts.env; // MAP tab: the project's selected map
   const media = EMBEDDED_MEDIA || {};
   const audioSrc = opts.audio === false ? null : (opts.audioAssets === undefined ? media.audio || null : opts.audioAssets);
   const uiSrc = opts.uiAssets === undefined ? media.ui || null : opts.uiAssets;

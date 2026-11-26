@@ -19,15 +19,16 @@ import { exportVariants, zipExports, variantFileName } from '../src/export/varia
 import { preflight } from '../src/export/preflight.js';
 import { exportNetwork, exportAllNetworks, PROFILE_IDS, PAID_IDS } from '../src/export/networks/index.js';
 import { isProject } from '../src/shared/project.js';
+import { mapEnv, mapIdOf, registerMapBundle } from '../src/shared/maps.js';
 import { nodeExportDefaults } from './playable_bundle.mjs';
 import { ROOT } from './pack.mjs';
 import { loadGameplay } from '../src/games/loader.js';
 await loadGameplay('airport'); // registers the airport gameplay + its view (the Studio loader does this lazily)
 
-const USAGE = 'usage: node build/export-cli.mjs <project.json|level.json> [--variant <id>] [--network <id>|--all] [-o out] [--store-ios url] [--store-android url] [--store-default url] [--force] [--no-audio] [--env env.json] | [--all-variants] [--zip] [--preflight]';
+const USAGE = 'usage: node build/export-cli.mjs <project.json|level.json> [--variant <id>] [--network <id>|--all] [-o out] [--store-ios url] [--store-android url] [--store-default url] [--force] [--no-audio] [--env env.json] [--map data/maps/map2/map2.json] | [--all-variants] [--zip] [--preflight]';
 
 function parseArgs(argv) {
-  const o = { network: null, force: false, out: null, input: null, env: null, variant: null, allVariants: false, all: false,
+  const o = { network: null, force: false, out: null, input: null, env: null, map: null, variant: null, allVariants: false, all: false,
     zip: false, audio: true, preflight: false, storeUrls: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -35,6 +36,7 @@ function parseArgs(argv) {
     else if (a === '-o') o.out = argv[++i];
     else if (a === '--force') o.force = true;
     else if (a === '--env') o.env = argv[++i];
+    else if (a === '--map') o.map = argv[++i];
     else if (a === '--variant') o.variant = argv[++i];
     else if (a === '--all') o.all = true;
     else if (a === '--all-variants') o.allVariants = true;
@@ -84,6 +86,16 @@ try {
   const input = JSON.parse(fs.readFileSync(inPath, 'utf8'));
   const defaults = nodeExportDefaults();
   if (args.env) defaults.env = JSON.parse(fs.readFileSync(path.resolve(args.env), 'utf8'));
+  else if (defaults.env) { // MAP tab: --map <bundle>, else the bundle of the project's map (Map_01 = data/env.json, unchanged)
+    const mid = mapIdOf(input);
+    const mapFile = args.map || (mid !== 'map1' ? path.join(ROOT, `data/maps/${mid}/${mid}.json`) : null);
+    if (mapFile) {
+      if (!fs.existsSync(path.resolve(mapFile))) throw new Error(`map bundle not found: ${mapFile} (project map ${mid})`);
+      const bundle = JSON.parse(fs.readFileSync(path.resolve(mapFile), 'utf8'));
+      registerMapBundle(bundle.id, bundle);
+      defaults.env = mapEnv(defaults.env, bundle.id);
+    }
+  }
   const base = path.basename(inPath).replace(/(\.project|\.lcproj)?\.json$/, '');
   const variantId = isProject(input) && args.variant && args.variant !== 'base' ? args.variant : null;
   let failed = 0;

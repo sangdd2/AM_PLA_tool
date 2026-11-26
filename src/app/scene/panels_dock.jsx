@@ -5,13 +5,14 @@ import { ViewPanel, HistoryPanel } from '../panels.jsx';
 import { HierarchyPanel, AssetPanel, LayersPanel, InspectorPanel, CameraPanel, ValidationPanel } from './panels.jsx';
 import { AirportPanel } from '../airport_panel.jsx'; // SHELL: 'Sân bay' tab (level.layout: slots, gates, trunks)
 import { RoutePanel } from '../route/panel.jsx'; // ROUTE: 'Đường đi' tab (plane routes of level.layout)
+import { MapPanel } from './map_panel.jsx'; // MAP tab (docs/MAP_TAB.md)
 import { ts } from './i18n.js';
 import { ctx } from './edit.js';
 import './scene.css';
 
 export const LEFT = [['hierarchy', 'tab.hierarchy', HierarchyPanel], ['assets', 'tab.assets', AssetPanel], ['layers', 'tab.layers', LayersPanel]];
 export const RIGHT = [['inspector', 'tab.inspector', InspectorPanel], ['airport', 'tab.airport', AirportPanel], ['routepath', 'tab.routepath', RoutePanel], ['camera', 'tab.camera', CameraPanel],
-  ['view', 'tab.view', ViewPanel], ['validation', 'tab.validation', ValidationPanel], ['history', 'tab.history', HistoryPanel]];
+  ['view', 'tab.view', ViewPanel], ['validation', 'tab.validation', ValidationPanel], ['history', 'tab.history', HistoryPanel], ['map', 'tab.map', MapPanel]];
 
 const VIEWS = ['persp', 'top', 'front', 'side', 'game'];
 export function SceneToolbar() {

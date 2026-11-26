@@ -26,6 +26,7 @@ import { AUDIO_BUDGET_BYTES } from '../shared/audio.js';
 import { decodeContainer, textOf } from './container.js';
 import { validateLevel, createSim, createBot } from './preflight_shared.js';
 import { getGameplay, hasGameplay, gameplayIdOf } from '../shared/index.js'; // GAMEPLAY REGISTRY: descriptor.preflight
+import { mapEnv, mapIdOf } from '../shared/maps.js';
 import { EMBEDDED_PACK, EMBEDDED_ENV, EMBEDDED_MEDIA } from './embedded.js';
 import { UI_FONT } from '../ui/fonts.js';
 import { builtinUIAssets } from '../ui/assets.js';
@@ -210,7 +211,7 @@ function runPreflight(input, variantId, opts, network) {
     return [issue('error', 'export.failed', `Không đọc được dự án: ${e.message}`, `Cannot read the project: ${e.message}`)];
   }
   const { project, level } = ctx;
-  const envIn = opts.env === undefined ? EMBEDDED_ENV : opts.env; // MAP tab
+  const envIn = opts.env === undefined ? (EMBEDDED_ENV ? mapEnv(EMBEDDED_ENV, mapIdOf(project)) : EMBEDDED_ENV) : opts.env; // MAP tab
   const source = opts.assets || EMBEDDED_PACK;
   const media = EMBEDDED_MEDIA || {};
   const audioSrc = opts.audioAssets === undefined ? media.audio || null : opts.audioAssets;

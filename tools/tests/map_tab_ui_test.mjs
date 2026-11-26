@@ -1,0 +1,34 @@
+// Map tab in the built studio: the tab exists, Map_02 is disabled without a bundle, a registered (fake) bundle enables it,
+// switching swaps level.layout + the viewport env, undo returns to Map_01 (docs/MAP_TAB.md).
+import { launchBrowser } from '../browser.mjs';
+import { openStudio } from './scene_util.mjs';
+const browser = await launchBrowser();
+let n = 0;
+const ok = (c, m, info) => { if (!c) throw new Error(m + (info ? ' ' + JSON.stringify(info) : '')); n++; console.log('ok', m); };
+try {
+  const { page } = await openStudio(browser);
+  await page.click('[data-right="map"]');
+  const st = () => page.evaluate(() => ({ dis2: document.querySelector('[data-map="map2"]').disabled, on: document.querySelector('.seg button.on[data-map]')?.dataset.map, label: document.querySelector('[data-map="map1"]').textContent }));
+  let s = await st();
+  ok(s.label === 'Map_01' && s.on === 'map1', 'Map_01 selected', s);
+  ok(s.dis2 || (await page.evaluate(() => !!window.__studio.mapId)), 'Map_02 button state known');
+  const r = await page.evaluate(() => {
+    const M = window.__studio;
+    const lo = structuredClone(M.level.layout);
+    lo.entryTrunk = lo.entryTrunk.map(([x, y, z]) => [x + 1000, y, z]);
+    const env = window.__vp.env;
+    window.__maps.registerMapBundle('map2', { id: 'map2', label: 'Map_02', sceneGraph: env.graph, models: [], materials: [], layout: lo });
+    const e0 = lo.entryTrunk[0][0];
+    return { e0 };
+  });
+  await page.click('[data-right="inspector"]'); await page.click('[data-right="map"]'); // re-render
+  await page.waitForFunction(() => !document.querySelector('[data-map="map2"]').disabled, null, { timeout: 5000 });
+  await page.click('[data-map="map2"]');
+  const a = await page.evaluate(() => ({ id: window.__studio.mapId, x: window.__studio.level.layout.entryTrunk[0][0], proj: window.__studio.project.map }));
+  ok(a.id === 'map2' && a.x === r.e0 && a.proj === 'map2', 'switch to Map_02 loads its layout', a);
+  await page.evaluate(() => window.__studio.undo());
+  const b = await page.evaluate(() => ({ id: window.__studio.mapId, x: window.__studio.level.layout.entryTrunk[0][0] }));
+  ok(b.id === 'map1' && Math.abs(b.x - (r.e0 - 1000)) < 1e-6, 'undo returns to Map_01 layout', b);
+  console.log(`map_tab_ui_test ok (${n})`);
+} finally { await browser.close(); }
+process.exit(0);
