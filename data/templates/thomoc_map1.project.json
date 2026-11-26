@@ -66,8 +66,8 @@
     {
      "id": "gate0",
      "text": {
-      "vi": "Tap to unlock the first gate",
-      "en": "Tap to unlock the first gate"
+      "vi": "Tap to unlock ",
+      "en": "Tap to unlock"
      },
      "target": {
       "kind": "gate",
@@ -86,8 +86,8 @@
     {
      "id": "dispatch",
      "text": {
-      "vi": "Tap the plane to send it to the gate",
-      "en": "Tap the plane to send it to the gate"
+      "vi": "Tap the plane to the Refuel",
+      "en": "Tap the plane to the Refuel"
      },
      "target": {
       "kind": "plane",
@@ -114,14 +114,15 @@
       "type": "collect"
      },
      "trigger": {
-      "type": "after"
+      "type": "event",
+      "event": "cash_spawn"
      }
     },
     {
      "id": "gate1",
      "text": {
-      "vi": "Unlock another gate",
-      "en": "Unlock another gate"
+      "vi": "Unlock another Refuel",
+      "en": "Unlock another Refuel"
      },
      "target": {
       "kind": "gate",
@@ -178,7 +179,8 @@
       "type": "after"
      }
     }
-   ]
+   ],
+   "own": true
   },
   "view": {
    "camera": {
@@ -812,7 +814,7 @@
    }
   },
   "introOutro": {
-   "active": "fun",
+   "active": "fun2",
    "presets": {
     "fun": {
      "schema": "lumbercity.iopreset/1",
@@ -853,6 +855,40 @@
         "pose": {}
        }
       ]
+     },
+     "outro": {
+      "scenes": []
+     },
+     "strings": {}
+    },
+    "fun2": {
+     "schema": "lumbercity.iopreset/1",
+     "airport": true,
+     "name": {
+      "vi": "Vui nhộn 2 🎊",
+      "en": "Fun 2 🎊"
+     },
+     "desc": {
+      "vi": "Mở đầu giống Vui nhộn. Kết: camera chúi nhẹ rồi bay nảy tới điểm PAOutroCamera của map, nhấn zoom + nghiêng lắc, ẩn/hiện công trình theo PAOutroCamera, vòng sáng, tia nắng, pháo giấy, pháo hoa, sao, mưa tiền, banner nhảy chữ; rồi end card.",
+      "en": "Intro like Fun. Outro: camera dips, then bounces to the map's PAOutroCamera point, zoom punch with a roll wobble, PAOutroCamera hide/show objects, shock rings, sun rays, confetti, fireworks, stars, coin rain and a letter-bouncing banner; then the end card."
+     },
+     "look": {
+      "bg": "linear-gradient(160deg,#7b5cff 0%,#ff5ca8 50%,#ffd23f 100%)",
+      "accent": "#ffffff",
+      "icon": "smile"
+     },
+     "fx": {
+      "kind": "fun2",
+      "params": {},
+      "removed": [
+       "f_t",
+       "f_h"
+      ]
+     },
+     "intro": {
+      "handover": 3,
+      "skippable": true,
+      "scenes": []
      },
      "outro": {
       "scenes": []
@@ -1029,7 +1065,7 @@
     {
      "id": "earn",
      "kind": "earn",
-     "target": 500,
+     "target": 300,
      "reward": 100,
      "cta": false,
      "text": ""
@@ -1047,7 +1083,7 @@
      "kind": "unlock",
      "target": 1,
      "reward": 200,
-     "cta": true,
+     "cta": false,
      "text": ""
     }
    ],
@@ -2221,7 +2257,39 @@
      },
      "fov": 15,
      "moveDuration": 1,
-     "holdDuration": 1
+     "holdDuration": 1,
+     "hideOnReveal": {
+      "name": "Trash",
+      "path": "Map_3/Trash",
+      "node": null,
+      "active": false
+     },
+     "showOnReveal": {
+      "name": "AirLine (1)",
+      "path": "Map_3/Asset_Map_3/Line/AirLine (1)",
+      "node": null,
+      "active": false
+     },
+     "hideDuringOutro": [
+      {
+       "name": "Slot",
+       "path": "Canvas/Slot",
+       "node": null,
+       "active": true
+      },
+      {
+       "name": "UI",
+       "path": "Canvas/UI",
+       "node": null,
+       "active": false
+      },
+      {
+       "name": "Tut1",
+       "path": "Canvas/Tut1",
+       "node": null,
+       "active": false
+      }
+     ]
     },
     "portrait": {
      "pos": [
