@@ -9,7 +9,7 @@
 import { expandOutroFx } from './outrofx.js'; // OUTROFX: parametric outro presets (fx -> outro.scenes)
 
 export const DEFAULT_PRESET = 'wake';
-export const BUILTIN_IDS = ['airport', 'fun', 'fun2', 'wake', 'race', 'unity', 'celebration', 'playful', 'river_celebration', 'river_playful', 'river_fun', 'river_build']; // RIVER_OUTRO + UIIO-R7: river presets // OUTROFX: the two parametric outros
+export const BUILTIN_IDS = ['airport', 'fun', 'fun2', 'fun3', 'wake', 'race', 'unity', 'celebration', 'playful', 'river_celebration', 'river_playful', 'river_fun', 'river_build']; // RIVER_OUTRO + UIIO-R7: river presets // OUTROFX: the two parametric outros
 
 // UIIO-R7: keeps the entries of the level's gameplay: a river preset (a `river` block) only in river levels, sawmill presets only
 // in the other levels. entries: [{id, preset}] (preset may be null: dropped).

@@ -18,7 +18,7 @@
 // rotate or reverse a truck (docs/OUTROLOGIC.md). Caps: confetti 140, coinRain 60, sawdust 40, rings 4, bubbles 3.
 import { outroAnchor, OUTRO_EASES, ctaDelayOf } from './outro.js';
 
-export const OUTROFX_KINDS = ['celebration', 'playful', 'fun', 'fun2']; // fun = FUN preset (airport): generates intro AND outro
+export const OUTROFX_KINDS = ['celebration', 'playful', 'fun', 'fun2', 'fun3']; // fun = FUN preset (airport): generates intro AND outro
 export const TRUCK_REACT_MAX = 0.05; // m, cab bounce amplitude limit (outro.truck_react_limit)
 export const OUTRO_MAX_DEFAULT = 10; // s, CTA time limit when a preset does not set maxOutro (outro.too_long)
 export const INTENSITY_MAX = 200;
@@ -52,6 +52,15 @@ export const OUTROFX_DEFAULTS = {
   // punches the zoom, reveals / hides the PAOutroCamera objects and fires a rings + sun rays + confetti show before the end card
   fun2: {
     totalDuration: 3.4, maxOutro: 6, intensity: 100, cameraMove: { duration: 1.3, ease: null }, ctaDelay: 1.8, introDuration: 3,
+    toggles: { clouds: true, sunrays: true, sparkle: true, confetti: true, coinRain: true, stars: true, fireworks: true },
+    texts: { completed: { vi: 'Bạn thật giỏi!', en: 'Great job!' }, timeout: { vi: 'Quay lại nhé!', en: 'Come back soon!' }, badge: { vi: '', en: '' },
+      title: { vi: '{game}', en: '{game}' }, hint: { vi: 'Chạm để chơi!', en: 'Tap to play!' } },
+    emoji: [],
+  },
+  // FUN3 (airport): the same intro as fun; the outro pulls the camera far back / up to frame the WHOLE map (bounds of its layout), orbits it
+  // slowly while rings pulse on the beat, with fireworks, confetti, stars, banknote rain and a letter-bouncing banner, then the end card
+  fun3: {
+    totalDuration: 4.3, maxOutro: 7, intensity: 100, cameraMove: { duration: 1.8, ease: null }, ctaDelay: 2.4, introDuration: 3,
     toggles: { clouds: true, sunrays: true, sparkle: true, confetti: true, coinRain: true, stars: true, fireworks: true },
     texts: { completed: { vi: 'Bạn thật giỏi!', en: 'Great job!' }, timeout: { vi: 'Quay lại nhé!', en: 'Come back soon!' }, badge: { vi: '', en: '' },
       title: { vi: '{game}', en: '{game}' }, hint: { vi: 'Chạm để chơi!', en: 'Tap to play!' } },
@@ -103,6 +112,7 @@ function expandFx(preset, level) {
   const P = paramsOf(kind, preset.fx.params);
   const anchor = outroAnchor(level);
   if (kind === 'fun') return expandFun(preset, level, P);
+  if (kind === 'fun3') { const f = expandFun(preset, level, P); return { ...f, outro: { ...(preset.outro || {}), scenes: outroFun3(level, P) } }; }
   if (kind === 'fun2') { const f = expandFun(preset, level, P); return { ...f, outro: { ...(preset.outro || {}), scenes: outroFun2(level, P) } }; }
   const explicit = P.cameraMove.duration !== null || P.cameraMove.ease !== null;
   const arrival = P.cameraMove.duration !== null ? P.cameraMove.duration : anchor.moveDuration;
@@ -262,6 +272,48 @@ function outroFun2(level, P) {
     } else {
       F('ring', 'rings', arr, 0.9, { count: 2 });
       if (tg.sparkle) F('sp', 'sparkle', 0.3, 1.8, { count: n(8, 20) });
+    }
+    add({ id: `${e}_end`, track: 'endcard', kind: 'endcard', at: cta, style: 'fun', rays: done, cash: 'earned', countUp: 1.2 });
+  }
+  return out;
+}
+
+// FUN3 outro "Toàn cảnh": anticipation dip, a bouncy (outBack) pull-back that frames the whole map (camera block `frame: 'all'`, the runtime
+// fits the bounds of the layout in the live aspect, so every map gets its own framing), then a slow orbit (yaw -15 -> +15) while rings
+// pulse on the beat (`beat` fx), fireworks / confetti / stars / banknotes / sparkles play and the banner letters bounce. Pure of time.
+function outroFun3(level, P) {
+  const I = P.intensity / 100, tg = P.toggles, T = P.totalDuration, A0 = 0.3, A = round3(A0 + (P.cameraMove.duration ?? 1.8)), arr = A - 0.2;
+  const fx = (id, k, at, dur, extra = {}) => ({ id, track: 'vfx', kind: 'funfx', fx: k, at: round3(at), dur: round3(dur), ...extra });
+  const n = (v, cap = 140) => Math.round(clamp(v * I, 1, cap));
+  const out = [];
+  for (const ending of ['completed', 'timeout']) {
+    const done = ending === 'completed', w = { when: ending }, e = ending[0];
+    const lv = ctaDelayOf(level), cta = round3(A + (lv !== null ? lv : P.ctaDelay)), lim = Math.min(T, cta - 0.05);
+    const add = (b) => { if (b.at < (b.track === 'endcard' ? Infinity : lim)) out.push({ ...b, ...w }); };
+    const F = (id, k, at, dur, ex) => { if (at < lim) add(fx(`${e}_${id}`, k, at, Math.min(dur, lim - at), ex)); };
+    const cam = (id, at, dur, ease, ex) => add({ id: `${e}_${id}`, track: 'camera', kind: 'pose', at: round3(at), dur: round3(dur), ease, ...ex });
+    if (done) {
+      cam('c0', 0, A0, 'inOutCubic', { zoom: 1.1, pan: [0, -0.03], roll: -2.5, yaw: -4 });
+      cam('c1', A0, A - A0, 'outBack', { frame: 'all', yaw: -15, roll: 1.5 });
+      cam('c2', A, cta - A + 0.2, 'inOutSine', { frame: 'all', yaw: 15, roll: -1.5 });
+    } else {
+      cam('c1', 0, A, 'inOutCubic', { frame: 'all', yaw: -8, roll: 0 });
+      cam('c2', A, cta - A + 0.2, 'inOutSine', { frame: 'all', yaw: 8, roll: 0 });
+    }
+    add({ id: `${e}_title`, track: 'text', kind: 'caption', at: done ? 0.35 : 0.2, dur: round3(cta - (done ? 0.45 : 0.3)), text: done ? P.texts.completed : P.texts.timeout, pos: 'center', y: done ? 0.16 : 0.4, size: done ? 46 : 34, anim: done ? 'letters' : 'squash', bg: 'ribbon' });
+    if (done) {
+      F('flash', 'flash', 0, 0.3, { count: 1 }); F('flash2', 'flash', arr, 0.35, { count: 1 });
+      if (tg.sunrays) F('sr', 'sunrays', 0.15, 3.2);
+      F('ring', 'rings', arr, 1.0, { count: 3 });
+      F('beat', 'beat', arr, Math.max(0.6, lim - arr), { count: 4 });
+      if (tg.stars) { F('st1', 'stars', 0.4, 1.2, { count: n(24, 48) }); F('st2', 'stars', arr + 0.3, 1.4, { count: n(24, 48) }); }
+      if (tg.confetti) { F('conf', 'confetti', 0.25, 2.6, { count: n(110) }); F('conf2', 'confetti', arr + 0.4, 1.8, { count: n(60) }); }
+      if (tg.fireworks) F('fw', 'fireworks', 0.8, 3, { count: n(7, 10) });
+      if (tg.coinRain) F('coins', 'coins', 0.9, 2.8, { count: n(40, 60) });
+      if (tg.sparkle) F('sp', 'sparkle', 0.7, 3, { count: n(24, 40) });
+    } else {
+      F('ring', 'rings', arr, 0.9, { count: 2 });
+      if (tg.sparkle) F('sp', 'sparkle', 0.3, 2, { count: n(8, 20) });
     }
     add({ id: `${e}_end`, track: 'endcard', kind: 'endcard', at: cta, style: 'fun', rays: done, cash: 'earned', countUp: 1.2 });
   }

@@ -64,3 +64,10 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Tắt HUD khi chạy Outro (2026-11-26)
 - Hiện tượng: outro vẫn hiện thanh nhiệm vụ, thanh tiền, nút. Nguyên nhân: `hudVisible` của `src/ui` chỉ tắt theo `snap.intro`; HUD doc chỉ tắt theo intro/endcard. Cách xử lý: `sequence_play` đặt `shown.outroHud = goalAt !== null && !endNow`; `view.js` ẩn `src/ui` + pin thế giới theo cờ đó, doc `hudVisible` thêm `goalAt === null`. Ẩn theo lớp HUD, không phụ thuộc node `hideDuringOutro` (Map_01 node null). Không fade (ẩn ngay). Test dò phần tử phải kiểm "endcard hiện" bằng kích thước/visibility: node `[data-endcard]` luôn tồn tại (ẩn).
+
+## Nhập project của tác giả làm mặc định Map_01 (2026-11-26)
+- Quy trình: `user_default.json` = {base (bỏ `layout`), variants, publish (bỏ `last/lastAt` = kết quả export)}; layout luôn lấy từ `data/airport_layout.json` trong `build.mjs`; bỏ `mapStash` (Map_02 tự dựng qua `mapBaseLevel`). Layout trong file người dùng thiếu 3 key outro (`hideOnReveal/showOnReveal/hideDuringOutro`) so với repo -> không dùng. Sau đó `node data/templates/build.mjs`.
+- `preflight_test` ("anchor outside the frame") và `export_test` ("bold theme uses same UI images") trượt cả trước khi đổi template.
+
+## Test camera: mốc "camera chơi" phải lấy sau intro (2026-11-26)
+- Hiện tượng: test gate cam báo camera "đã lia" ngay từ 0,3 s. Nguyên nhân: lấy mẫu đầu (đang trong intro swoop) làm pose chơi. Cách xử lý: mốc = mẫu lúc intro đã về (t >= 2,85 s); chiếu gate cần đảo dấu z (Unity -> three `V()` đặt -z).

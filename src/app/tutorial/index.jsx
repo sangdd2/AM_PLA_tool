@@ -168,6 +168,9 @@ export function TutorialWorkspace() {
         <label class="fx fx-c"><span class="fx-l">{t('tu.unlockGate')}</span>
           <select data-tu="unlockGate" value={level.tutorial && level.tutorial.unlockGate === 'money' ? 'money' : 'tutorial'} onChange={(e) => tutorialOps.unlockGate(e.currentTarget.value)}>
             <option value="tutorial">{t('tu.ug.tutorial')}</option><option value="money">{t('tu.ug.money')}</option></select></label>
+        <label class="fx fx-c"><input type="checkbox" checked={!(level.tutorial && level.tutorial.gateCam === false)} data-tu="gateCam" onChange={(e) => tutorialOps.hint('gateCam', e.currentTarget.checked)} /><span class="fx-l">{t('tu.gateCam')}</span></label>
+        <label class="fx fx-c"><span class="fx-l">{t('tu.gateCamHold')}</span>
+          <input type="number" data-tu="gateCamHold" min="0.5" max="6" step="0.25" value={(level.tutorial && +level.tutorial.gateCamHold) || 1.75} onChange={(e) => { const n = +e.currentTarget.value; if (e.currentTarget.value !== '' && Number.isFinite(n)) tutorialOps.hint('gateCamHold', Math.min(6, Math.max(0.5, n))); }} /></label>
         {[['hintWidth', 'tu.hintWidth', 0, 390, 'auto'], ['hintSize', 'tu.hintSize', 0, 60, '22']].map(([k, lab, mn, mx, ph]) => (
           <label class="fx fx-c" key={k}><span class="fx-l">{t(lab)}</span>
             <input type="number" data-tu={k} min={mn} max={mx} step="1" placeholder={ph} value={(level.tutorial && +level.tutorial[k]) || ''} onChange={(e) => { const n = Math.round(+e.currentTarget.value); tutorialOps.hint(k, Number.isFinite(n) && n > 0 ? Math.min(mx, n) : 0); }} /></label>

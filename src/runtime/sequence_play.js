@@ -138,7 +138,28 @@ export function createSequence(level, view, opts = {}) {
     P.roll = +b.roll || 0;
     return P;
   }
+  // FUN3: ground points of the whole map (slots, gates, ground-level named points of the layout) -> the pose that frames them all
+  let mapPts = null;
+  function fitPose(b) {
+    if (!mapPts) {
+      const L = level.layout || {}, pts = [];
+      for (const o of [...(L.slots || []), ...(L.gates || [])]) if (o && o.pos) pts.push(o.pos);
+      for (const o of Object.values(L.points || {})) if (o && Array.isArray(o.pos) && o.pos[1] < 30) pts.push(o.pos);
+      mapPts = pts.map((p) => V(p));
+    }
+    const P = relPose({ yaw: b.yaw, roll: b.roll }), cam = view.camera;
+    if (!mapPts.length || !cam) return P;
+    const c = cam.clone(); c.zoom = 1; c.position.copy(P.p); c.quaternion.copy(P.q); c.updateMatrixWorld(); c.updateProjectionMatrix();
+    let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    for (const p of mapPts) { const n = p.clone().project(c); x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); }
+    const m = 1 + (+b.margin || 0.3), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + 0.06; // 0.06: leave room for the banner on top
+    const z = Math.max(0.15, Math.min(1.2, 1 / Math.max((x1 - x0) / 2 * m, (y1 - y0) / 2 * m, 1e-3)));
+    P.p.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(P.q), cx * (c.right - c.left) / 2).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(P.q), cy * (c.top - c.bottom) / 2);
+    P.fov = 2 * Math.atan(Math.tan((G.fov * Math.PI) / 360) / z) * 180 / Math.PI;
+    return P;
+  }
   function blockTarget(b, snap) {
+    if (b.frame === 'all') return fitPose(b);
     if (b.kind === 'gameplay') return G;
     if (b.kind === 'follow') {
       let p = (snap.planes || []).find((q) => q.seq === followSeq);
@@ -313,23 +334,51 @@ export function createSequence(level, view, opts = {}) {
   }
 
   // tutorial: pan the gameplay camera so a world target (plane / gate / slot, not the HUD) of a step with a hand is on screen; back to 0 otherwise
-  function tutorialPan(st, snap, k) {
-    const cam = view.camera, s = st.active && st.target && st.target.kind !== 'ui' ? rules.steps[st.step] : null;
+  function tutorialTarget(st, snap) {
+    const s = st.active && st.target && st.target.kind !== 'ui' ? rules.steps[st.step] : null;
+    if (!s || s.hand.style === 'none') return null;
+    const tg = st.target;
+    return tg.kind === 'plane' ? (snap.planes || []).find((x) => x.id === tg.id) || null : ((tg.kind === 'gate' ? snap.gates : snap.slots) || []).find((x) => x.index === tg.index) || null;
+  }
+  // o = world object to bring on screen (null = back to the gameplay camera); centre = glide it to the middle instead of just into view
+  function tutorialPan(o, k, centre) {
+    const cam = view.camera;
     let want = null;
-    if (cam && s && s.hand.style !== 'none') {
-      const tg = st.target, o = tg.kind === 'plane' ? (snap.planes || []).find((x) => x.id === tg.id) : ((tg.kind === 'gate' ? snap.gates : snap.slots) || []).find((x) => x.index === tg.index);
-      if (o) {
-        cam.position.sub(tutOff); cam.updateMatrixWorld();
-        const n = V(o.pos).project(cam);
-        cam.position.add(tutOff); cam.updateMatrixWorld();
-        const ex = (v, lo, hi) => Math.max(-1, Math.min(1, v > hi ? v - hi : v < lo ? v - lo : 0));
-        const dx = ex(n.x, -0.55, 0.55), dy = ex(n.y, -0.45, 0.4); // top: task bar, bottom: hint text
-        want = ZERO3.clone().addScaledVector(V3X.clone().applyQuaternion(cam.quaternion), dx * (cam.right - cam.left) / 2 / cam.zoom).addScaledVector(V3Y.clone().applyQuaternion(cam.quaternion), dy * (cam.top - cam.bottom) / 2 / cam.zoom);
-      }
+    if (cam && o) {
+      cam.position.sub(tutOff); cam.updateMatrixWorld();
+      const n = V(o.pos).project(cam);
+      cam.position.add(tutOff); cam.updateMatrixWorld();
+      const ex = (v, lo, hi) => Math.max(-1, Math.min(1, v > hi ? v - hi : v < lo ? v - lo : 0));
+      const dx = centre ? n.x : ex(n.x, -0.55, 0.55), dy = centre ? n.y - 0.1 : ex(n.y, -0.45, 0.4); // top: task bar, bottom: hint text
+      want = ZERO3.clone().addScaledVector(V3X.clone().applyQuaternion(cam.quaternion), dx * (cam.right - cam.left) / 2 / cam.zoom).addScaledVector(V3Y.clone().applyQuaternion(cam.quaternion), dy * (cam.top - cam.bottom) / 2 / cam.zoom);
     }
     const nx = want ? tutOff.clone().lerp(want, k) : tutOff.clone().multiplyScalar(1 - k);
     if (nx.distanceToSquared(tutOff) < 1e-12) return;
     cam.position.add(nx.clone().sub(tutOff)); tutOff.copy(nx); cam.updateMatrixWorld();
+  }
+  // GATE CAM: when the next gate's unlock button shows (previous gate open + affordable, and the tutorial gating lets it show), glide to
+  // that gate for `hold` s (sim time), then back to the gameplay camera. Once per appearance (gc.key = gate index fired for); never in the
+  // intro / outro, never twice with a tutorial step that already pans to that gate, never while / after the player drags the map.
+  const gcfg = level.tutorial || {};
+  const gc = { key: null, until: -1 };
+  let dragNow = false, downAt = null;
+  const gcActive = (t) => gc.until >= 0 && t < gc.until;
+  const onDown = (e) => { downAt = [e.clientX, e.clientY]; };
+  const onMove = (e) => { if (downAt && !dragNow && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) { dragNow = true; if (gc.until >= 0) { gc.until = -1; tutOff.set(0, 0, 0); } } }; // the player's drag owns the camera: keep it where it is
+  const onUp = () => { downAt = null; dragNow = false; };
+  const dragEv = [['pointerdown', onDown], ['pointermove', onMove], ['pointerup', onUp], ['pointercancel', onUp]];
+  for (const [n, f] of dragEv) opts.container.addEventListener(n, f);
+  function gateCamTarget(st, snap, t, tutObj, busy) {
+    const g = gcfg.gateCam === false ? null : (snap.gates || []).find((x) => !x.unlocked);
+    const vis = !!g && g.canUnlock && (!st.unlockShow || st.unlockShow.includes('unlock.1')) && goalAt === null && !st.endCard && snap.phase === 'play';
+    if (!vis) { gc.key = null; gc.until = -1; return null; }
+    if (gc.key !== g.index) {
+      if (busy) return null; // intro: stays armed until it is over
+      gc.key = g.index;
+      const same = tutObj && tutObj.index === g.index && tutObj.unlocked === false && (snap.gates || []).includes(tutObj);
+      gc.until = same || dragNow ? -1 : t + Math.min(6, Math.max(0.5, +gcfg.gateCamHold || 1.75));
+    }
+    return gcActive(t) ? g : null;
   }
 
   // ---- per frame (called by the wrapped view.update)
@@ -348,7 +397,8 @@ export function createSequence(level, view, opts = {}) {
     else if (blockId !== null || instant) { blockId = null; pose = G; }
     if (pose) { cur = pose; applyPose(view.camera, pose); tutOff.set(0, 0, 0); }
     const camBusy = goalAt !== null || (intro && (introSkip !== null ? ti < introSkip + 0.35 : ti < Math.max(handover, intro.camEnd)));
-    if (!camBusy) tutorialPan(st, snap, instant ? 1 : 1 - Math.exp(-4 * (dt || 0)));
+    if (!camBusy) { const to = tutorialTarget(st, snap), go = gateCamTarget(st, snap, t, to, false); tutorialPan(to || go, instant ? 1 : 1 - Math.exp(-4 * (dt || 0)), !to && !!go); }
+    else gateCamTarget(st, snap, t, null, true);
     // the end card of a goal waits for the outro's endcard block (sim end = Unity outroMove + outroHold otherwise)
     const ecAt = outro && outro.endcard ? outro.endcard.at : 0;
     const endNow = st.endCard && !(st.endReason === 'goal' || st.endReason === 'fail') ? true : st.endCard && (goalAt === null || outClk >= ecAt - 1e-6);
@@ -375,7 +425,7 @@ export function createSequence(level, view, opts = {}) {
     applyReveal(goalAt !== null ? outro : null, ot);
     funfx.draw(tl && (introSkip === null || goalAt !== null) ? tl.blocks : [], tt, root.clientWidth || 1, root.clientHeight || 1, scaleNow());
   }
-  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { applyReveal(null, 0); funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
+  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { for (const [n, f] of dragEv) opts.container.removeEventListener(n, f); applyReveal(null, 0); funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
 }
 
 // wraps the descriptor's createGameView once (idempotent). ctx.options.sequence === false turns the layer off.

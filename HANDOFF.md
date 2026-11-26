@@ -69,3 +69,11 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 - Đã làm: `layout.camera.outro.point.pos` của map2 = [-126.9, 361.8, -110.5] (đọc từ PAOutroCamera trong Map5.unity, rot/fov không đổi); xu → tờ tiền xanh ở outro (fun/fun2 `coinRain`) và khi thu tiền ở Gas/gate (`coinBurst`), nhãn VI/EN "tiền". Sim/Map_01 không đổi.
 - Đang mở: project đã lưu có outro `anchorKind: custom` giữ pose cũ -> bấm "Về mặc định bãi đỗ"/"Đồng bộ từ Scene". Tiền chưa dùng sprite `icon_cash.webp` của Unity (tờ vẽ canvas); DOM coin trong `src/ui` đã dùng icon_cash.
 - Outro tắt toàn bộ HUD gameplay (thanh nhiệm vụ, thanh tiền, nút, pin) mọi preset/map, EndCard giữ; `tools/tests/introoutro_hud_test.mjs` (12 ca) + ảnh `data/_shots/hud_*`. Chưa fade; chưa kiểm seek ngược trong Studio bằng mắt. `fx_live_test` trượt "fx adds 23 draw calls (>16)", chưa xác định có sẵn từ trước không; `airport_view_test` chạy nhưng kết quả bị mất (chưa biết).
+
+## Mặc định Map_01 = Map_4.lcproj.json của tác giả (2026-11-26)
+- Đã làm: `data/templates/user_default.json` thay bằng base/variants/publish của file; sinh lại `thomoc_map1.project.json`; export applovin Map_01 2538614 B, sha256 `58732c07b3b9a4fec570f5f1b2f039eaeaf42a41b5898030f4a642f1d5bb7a73`. Khác template cũ: tutorial 6 bước chữ mới, taskBar earn 300, introOutro.active=fun2 + preset fun2, tutorial.own=true, publish.
+- Đang mở: preflight_test/export_test trượt sẵn.
+
+## Cam lia tới nút Gate + Outro fun3 "Vui nhộn 3 – Toàn cảnh" (2026-11-26)
+- Đã làm: (1) camera lia tới nút mở cổng khi nút hiện (tái dùng `tutorialPan`, giữ 1,75 s rồi về; một lần mỗi lần hiện; chỉ Gate; không intro/outro/khi kéo; bật/tắt + thời gian giữ ở tab Hướng dẫn, lưu `level.tutorial.gateCam/gateCamHold`). (2) preset `fun3` (outro toàn cảnh tự khung theo bounds layout, xoay chậm, fx `beat` mới). Xem `docs/INTROOUTRO.md` §10-11. Test: `introoutro_fun3_test.mjs`, `introoutro_fun3_shots.mjs`, `gate_cam_test.mjs`; ảnh `data/_shots/fun3_*`, `gatecam_*`.
+- Đang mở: gate cam không có zoom, seek giữa lúc giữ bắt đầu lại từ lúc nút hiện; fun3 không có máy bay/worker vẫy; chưa kiểm Studio bằng mắt (dropdown fun3, công tắc gate cam); khung fun3 Map_02 còn nhiều khoảng trống quanh đảo.

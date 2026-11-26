@@ -6,6 +6,7 @@ import unity from '../../data/presets/unity.json' with { type: 'json' };
 import celebration from '../../data/presets/celebration.json' with { type: 'json' }; // OUTROFX (parametric outro)
 import playful from '../../data/presets/playful.json' with { type: 'json' }; // OUTROFX (parametric outro)
 import fun from '../../data/presets/fun.json' with { type: 'json' }; // FUN (parametric intro + outro, airport)
+import fun3 from '../../data/presets/fun3.json' with { type: 'json' }; // FUN3 (Vui nhộn 3 – Toàn cảnh: whole-map overview outro, airport)
 import fun2 from '../../data/presets/fun2.json' with { type: 'json' }; // FUN2 (Vui nhộn 2: PAOutroCamera outro, airport)
 import { registerPresets } from '../shared/introoutro.js';
 
@@ -32,5 +33,5 @@ export const AIRPORT_PRESET = {
   strings: {},
 };
 
-export const BUILTIN_PRESETS = { airport: AIRPORT_PRESET, fun, fun2, wake, race, unity, celebration, playful };
+export const BUILTIN_PRESETS = { airport: AIRPORT_PRESET, fun, fun2, fun3, wake, race, unity, celebration, playful };
 registerPresets(BUILTIN_PRESETS);

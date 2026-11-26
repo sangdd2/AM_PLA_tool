@@ -111,6 +111,13 @@ FX.rings = function rings(c, b, t, W, H, sc) { // shock-wave rings from the scre
   }
   c.globalCompositeOperation = 'source-over';
 };
+FX.beat = function beat(c, b, t, W, H) { // screen-edge glow pulsing on the beat (0.5 s period), colours cycle
+  const per = 0.5, age = (t - b.at) % per, i = Math.floor((t - b.at) / per);
+  if (t < b.at || t > b.at + b.dur) return;
+  const k = clamp01(1 - age / 0.35), g = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) * 0.55);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, ['rgba(255,93,168,1)', 'rgba(255,210,63,1)', 'rgba(94,200,255,1)'][i % 3]);
+  c.globalAlpha = k * 0.4; c.fillStyle = g; c.fillRect(0, 0, W, H);
+};
 FX.flash = function flash(c, b, t, W, H) { // white screen flash
   const k = clamp01(1 - (t - b.at) / Math.max(0.05, b.dur)); c.globalAlpha = k * 0.55; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
 };

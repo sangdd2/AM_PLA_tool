@@ -1,0 +1,15 @@
+{
+  "schema": "lumbercity.iopreset/1",
+  "id": "fun3",
+  "airport": true,
+  "name": { "vi": "Vui nhộn 3 – Toàn cảnh 🌍", "en": "Fun 3 – Overview 🌍" },
+  "desc": {
+    "vi": "Mở đầu giống Vui nhộn. Kết: camera chúi nhẹ rồi lùi/bay cao nảy ra TOÀN CẢNH cả map (khung tự tính từ bounds của map), xoay chậm quanh đảo, vòng sóng theo nhịp beat, tia nắng, pháo giấy, pháo hoa, sao, mưa tiền, banner nhảy chữ; rồi end card.",
+    "en": "Intro like Fun. Outro: camera dips, then pulls back / flies up with a bounce to an OVERVIEW of the whole map (framing fitted to the map bounds), slow orbit, beat-pulsing rings, sun rays, confetti, fireworks, stars, banknote rain and a letter-bouncing banner; then the end card."
+  },
+  "look": { "bg": "linear-gradient(160deg,#7b5cff 0%,#ff5ca8 50%,#ffd23f 100%)", "accent": "#ffffff", "icon": "smile" },
+  "fx": { "kind": "fun3", "params": {}, "removed": ["f_t"] },
+  "intro": { "handover": 3, "skippable": true, "scenes": [] },
+  "outro": { "scenes": [] },
+  "strings": {}
+}
