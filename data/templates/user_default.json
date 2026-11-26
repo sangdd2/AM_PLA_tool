@@ -1,0 +1,1058 @@
+{
+ "base": {
+  "schema": "thomoc.airport/1",
+  "name": "Map_1 Sân bay",
+  "gameplay": "airport",
+  "params": {
+   "startingCash": 0,
+   "rewardPerPlane": 100,
+   "slotUnlockCosts": [
+    0,
+    50,
+    150,
+    300
+   ],
+   "gateUnlockCosts": [
+    0,
+    50,
+    200,
+    250
+   ],
+   "slotUnlockedByDefault": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "gateUnlockedByDefault": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "maxActivePlanes": 8,
+   "planeSpawnInterval": 3.6,
+   "spawnRetry": 0.25,
+   "dispatchSpawnCap": 0.35,
+   "planeMoveSpeed": 45,
+   "planeTurnSpeed": 360,
+   "serviceAlignSpeed": 360,
+   "entryBoost": 2,
+   "entryBoostMul": 6,
+   "entryBoostDecay": 0.5,
+   "serviceBoost": 2,
+   "fuelWorkerMoveSpeed": 8,
+   "refuelDuration": 3,
+   "moveTimeout": 15,
+   "emojiPauseDuration": 0.5,
+   "introTime": 3,
+   "introMoveBack": 1,
+   "outroMove": 1,
+   "outroHold": 1,
+   "timeLimit": 0,
+   "spawnClearDistance": 10,
+   "planeSpacing": 5,
+   "poolSize": 4
+  },
+  "tutorial": {
+   "enabled": true,
+   "steps": [
+    {
+     "id": "gate0",
+     "text": "Chạm để mở cổng đầu tiên",
+     "target": {
+      "kind": "gate",
+      "index": 0
+     },
+     "done": {
+      "type": "unlock",
+      "kind": "gate",
+      "index": 0
+     },
+     "trigger": {
+      "type": "start"
+     },
+     "skipIfDone": true
+    },
+    {
+     "id": "dispatch",
+     "text": "Chạm máy bay để đưa vào cổng",
+     "target": {
+      "kind": "plane",
+      "which": "waiting"
+     },
+     "done": {
+      "type": "tapPlane"
+     },
+     "trigger": {
+      "type": "after"
+     }
+    },
+    {
+     "id": "collect",
+     "text": "Chạm để thu tiền",
+     "target": {
+      "kind": "plane",
+      "which": "ready"
+     },
+     "done": {
+      "type": "collect"
+     },
+     "trigger": {
+      "type": "after"
+     }
+    },
+    {
+     "id": "gate1",
+     "text": "Mở thêm cổng",
+     "target": {
+      "kind": "gate",
+      "index": "next"
+     },
+     "done": {
+      "type": "unlock",
+      "kind": "gate"
+     },
+     "trigger": {
+      "type": "event",
+      "event": "cash_collect"
+     },
+     "skipIfDone": true,
+     "waitAffordable": true
+    },
+    {
+     "id": "slot1",
+     "text": "Mở thêm bãi đỗ",
+     "target": {
+      "kind": "slot",
+      "index": "next"
+     },
+     "done": {
+      "type": "unlock",
+      "kind": "slot"
+     },
+     "trigger": {
+      "type": "after"
+     },
+     "skipIfDone": true,
+     "waitAffordable": true
+    }
+   ]
+  },
+  "view": {
+   "camera": {
+    "gameplay": {
+     "pos": [
+      -250,
+      382,
+      -110
+     ],
+     "rot": [
+      50,
+      45,
+      360
+     ],
+     "fov": 40,
+     "orthographicSize": 150,
+     "orthographic": true
+    },
+    "drag": {
+     "minX": -310,
+     "maxX": -190,
+     "minY": -170,
+     "maxY": -50
+    }
+   },
+   "layouts": {
+    "portrait": {
+     "orthoSize": 126.5,
+     "focus": [
+      -214.9933,
+      196.0357
+     ],
+     "hud": {
+      "money": {
+       "anchor": [
+        0.05,
+        0.04
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.0": {
+       "anchor": [
+        0.5,
+        0.22
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.1": {
+       "anchor": [
+        0.5,
+        0.3
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.2": {
+       "anchor": [
+        0.5,
+        0.38
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.3": {
+       "anchor": [
+        0.5,
+        0.46
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.4": {
+       "anchor": [
+        0.5,
+        0.54
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "dispatch": {
+       "anchor": [
+        0.5,
+        0.88
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "hand": {
+       "anchor": [
+        0.5,
+        0.7
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "tutorialText": {
+       "anchor": [
+        0.5,
+        0.62
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": false
+      },
+      "timer": {
+       "anchor": [
+        0.95,
+        0.04
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": false
+      },
+      "endcard": {
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "cta": {
+       "anchor": [
+        0.5,
+        0.78
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": false
+      },
+      "taskBar": {
+       "anchor": [
+        0.5,
+        0.1652
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 0.98,
+       "visible": true
+      },
+      "wait": {
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": false
+      }
+     }
+    },
+    "landscape": {
+     "orthoSize": 83,
+     "focus": [
+      -214.9933,
+      196.0357
+     ],
+     "hud": {
+      "money": {
+       "anchor": [
+        0.04,
+        0.06
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.0": {
+       "anchor": [
+        0.1,
+        0.85
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.1": {
+       "anchor": [
+        0.28,
+        0.85
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.2": {
+       "anchor": [
+        0.46,
+        0.85
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.3": {
+       "anchor": [
+        0.64,
+        0.85
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "unlock.4": {
+       "anchor": [
+        0.82,
+        0.85
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "dispatch": {
+       "anchor": [
+        0.9,
+        0.7
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "hand": {
+       "anchor": [
+        0.5,
+        0.6
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "tutorialText": {
+       "anchor": [
+        0.5,
+        0.42
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "timer": {
+       "anchor": [
+        0.96,
+        0.06
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": false
+      },
+      "endcard": {
+       "anchor": [
+        0.5,
+        0.5
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "cta": {
+       "anchor": [
+        0.5,
+        0.7
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      },
+      "taskBar": {
+       "anchor": [
+        0.5,
+        0.14
+       ],
+       "offset": [
+        0,
+        0
+       ],
+       "scale": 1,
+       "visible": true
+      }
+     }
+    }
+   }
+  },
+  "ui": {
+   "theme": "lumber_classic",
+   "lang": "en",
+   "strings": {
+    "cta": "Play now",
+    "endcard.title": "Airplane Manager: Tycoon Empire",
+    "endcard.retry": "Play again",
+    "tutorial.unlock": "Tap to build the Gas",
+    "tutorial.dispatch": "Tap to send the Plane",
+    "tutorial.collect": "Tap to collect the cash",
+    "tutorial.wait": "Wait for the Plane to load",
+    "wait.truck_loading": "Truck loading {n}/{m}",
+    "wait.machine_input": "Sawing logs {n}/{m}",
+    "wait.no_logs": "Waiting for logs",
+    "wait.truck_coming": "Truck on the way",
+    "wait.need_cash": "Need ${n}"
+   },
+   "overrides": {},
+   "unlockBelowTruck": true,
+   "overridesBy": {
+    "portrait": {
+     "components": {
+      "button.truck": {
+       "parts": {
+        "emojiAngry": {
+         "visible": false
+        }
+       },
+       "states": {
+        "ready": {
+         "parts": {
+          "icon": {
+           "offset": [
+            4,
+            3
+           ]
+          }
+         }
+        },
+        "busy": {
+         "parts": {
+          "icon": {
+           "offset": [
+            4,
+            3
+           ],
+           "image": ""
+          }
+         },
+         "bg": {
+          "image": "emoji_angry"
+         }
+        },
+        "collect": {
+         "bg": {
+          "image": "pin_green"
+         },
+         "parts": {
+          "icon": {
+           "size": 45
+          }
+         }
+        },
+        "emoji": {
+         "parts": {
+          "emojiAngry": {
+           "visible": true
+          }
+         }
+        }
+       },
+       "scaleLandscape": 0.5,
+       "scalePortrait": 0.8
+      },
+      "button.unlock": {
+       "scaleLandscape": 1,
+       "states": {
+        "locked": {
+         "parts": {
+          "pin": {
+           "visible": false
+          }
+         }
+        },
+        "poor": {
+         "visible": false
+        },
+        "affordable": {
+         "parts": {
+          "pin": {
+           "image": ""
+          },
+          "label": {
+           "font": {
+            "color": "#ffffff",
+            "stroke": {
+             "width": 1
+            }
+           }
+          },
+          "coin": {
+           "size": 24
+          }
+         },
+         "shadow": "@glow",
+         "bg": {
+          "color": "#6cf722"
+         },
+         "size": [
+          50,
+          25
+         ]
+        },
+        "guided": {
+         "parts": {
+          "pin": {
+           "image": ""
+          },
+          "label": {
+           "font": {
+            "color": "#ffffff",
+            "stroke": {
+             "width": 1
+            }
+           }
+          }
+         },
+         "bg": {
+          "color": "#14ff30"
+         }
+        },
+        "unlocked": {
+         "visible": false
+        }
+       },
+       "scalePortrait": 0.9
+      },
+      "tooltip": {
+       "shadow": "none",
+       "opacity": 0
+      },
+      "endcard": {
+       "cash": {
+        "visible": false
+       },
+       "retry": {
+        "visible": false
+       },
+       "icon": {
+        "icon": {
+         "image": "icon_game"
+        },
+        "size": [
+         150,
+         150
+        ],
+        "offset": [
+         0,
+         -54
+        ]
+       },
+       "cta": {
+        "bg": {
+         "image": "button_playnow"
+        },
+        "hideText": true,
+        "shadow": "none",
+        "offset": [
+         3,
+         14
+        ]
+       },
+       "logo": {
+        "offset": [
+         0,
+         -24
+        ]
+       },
+       "title": {
+        "offset": [
+         0,
+         -18
+        ],
+        "font": {
+         "size": 20
+        }
+       }
+      },
+      "hud.taskbar": {
+       "parts": {
+        "milestone": {
+         "image": "icon_cash"
+        }
+       }
+      },
+      "toast": {
+       "visible": false,
+       "opacity": 0
+      }
+     }
+    },
+    "landscape": {
+     "components": {
+      "endcard": {
+       "cash": {
+        "visible": false
+       },
+       "retry": {
+        "visible": false
+       },
+       "icon": {
+        "icon": {
+         "image": "icon_game"
+        },
+        "offset": [
+         140,
+         4
+        ]
+       },
+       "cta": {
+        "hideText": true,
+        "bg": {
+         "image": "button_playnow"
+        },
+        "offset": [
+         -164,
+         149
+        ]
+       },
+       "title": {
+        "offset": [
+         -157,
+         139
+        ]
+       },
+       "logo": {
+        "offset": [
+         316,
+         -124
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "config": {
+   "ad": {
+    "storeUrlIos": "",
+    "storeUrlAndroid": "https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon",
+    "ctaText": "Play now",
+    "autoEndCardOnTimer": true,
+    "showTutorial": true,
+    "endCard": {
+     "afterSeconds": 0,
+     "afterTaps": 0,
+     "tap": "card",
+     "name": "Airplane Manager Tycoon Empire"
+    },
+    "storeUrlDefault": ""
+   }
+  },
+  "introOutro": {
+   "active": "fun",
+   "presets": {
+    "fun": {
+     "schema": "lumbercity.iopreset/1",
+     "airport": true,
+     "name": {
+      "vi": "Vui nhộn 🎉",
+      "en": "Fun 🎉"
+     },
+     "desc": {
+      "vi": "Mở đầu ~3 s: camera lao từ trên cao xuống có nảy + nghiêng, mây và tia nắng lướt qua, banner tên game nhảy từng chữ, lấp lánh, gợi ý Chạm để chơi (chạm để bỏ qua). Kết: camera lùi và xoay nhẹ, pháo giấy, pháo hoa, sao, mưa tiền, chữ nảy; end card rơi vào, icon lắc, CTA nhấp nháy.",
+      "en": "~3 s intro: camera swoops down from high with a bouncy overshoot and roll, clouds and sun rays sweep by, a game-name banner with bouncing letters, sparkles and a Tap-to-play hint (tap skips). Outro: pull-back orbit, confetti, fireworks, star bursts, coin rain, squashing text; the end card drops in, icon wobbles, CTA pulses with a shine."
+     },
+     "look": {
+      "bg": "linear-gradient(160deg,#ff9a5c 0%,#ffd23f 50%,#5ad1ff 100%)",
+      "accent": "#ffffff",
+      "icon": "smile"
+     },
+     "fx": {
+      "kind": "fun",
+      "params": {},
+      "removed": [
+       "f_h",
+       "f_t"
+      ]
+     },
+     "intro": {
+      "handover": 3,
+      "skippable": true,
+      "scenes": [
+       {
+        "id": "posw9j5d",
+        "track": "camera",
+        "kind": "pose",
+        "at": 3.62,
+        "dur": 0.8,
+        "blend": 0.4,
+        "ease": "inOutCubic",
+        "pose": {}
+       }
+      ]
+     },
+     "outro": {
+      "scenes": []
+     },
+     "strings": {}
+    }
+   }
+  },
+  "sceneOverrides": {
+   "#h1155d79c00": {
+    "hidden": true
+   },
+   "#hf73ed28377": {
+    "hidden": true
+   },
+   "#hf000438d2b": {
+    "hidden": true
+   },
+   "#heb73b4ca75": {
+    "hidden": true
+   },
+   "#hce75103b88": {
+    "hidden": true
+   },
+   "#hcb8a14ffe0": {
+    "hidden": true
+   },
+   "#hc8536e28d2": {
+    "hidden": true
+   },
+   "#hc41ad3589b": {
+    "hidden": true
+   },
+   "#hb67b21044c": {
+    "hidden": true
+   },
+   "#ha95e7ff8e0": {
+    "hidden": true
+   },
+   "#h9fe3c3d883": {
+    "hidden": true
+   },
+   "#h8daf9f4ac8": {
+    "hidden": true
+   },
+   "#h7b20d481e4": {
+    "hidden": true
+   },
+   "#h7a228d29b8": {
+    "hidden": true
+   },
+   "#h690f351414": {
+    "hidden": true
+   },
+   "#h5b4a636f9b": {
+    "hidden": true
+   },
+   "#h54e7dff66c": {
+    "hidden": true
+   },
+   "#h4750fef6b4": {
+    "hidden": true
+   },
+   "#h42d5e6f1cf": {
+    "hidden": true
+   },
+   "#h381f29ea49": {
+    "hidden": true
+   },
+   "#h369c818be2": {
+    "hidden": true
+   },
+   "#h28ae67f301": {
+    "hidden": true
+   },
+   "#h1e95440abe": {
+    "hidden": true
+   },
+   "#h1bfc01e817": {
+    "hidden": true
+   },
+   "#h13c2f7554a": {
+    "hidden": true
+   }
+  },
+  "addedNodes": [],
+  "pacing": {
+   "preStockSource": 0,
+   "preStockInput": 0,
+   "preStockOutput": 0,
+   "firstOrderSize": 0,
+   "firstOrders": 1,
+   "firstOrderReward": 0,
+   "minPartialLoad": 1,
+   "dispatchWhen": "parked",
+   "autoDispatchDelay": -1,
+   "autoCollectDelay": -1,
+   "truckLoadPerPlank": 0.15,
+   "firstTruckDelay": 0,
+   "sawPipelined": false,
+   "unlockSpawnTruck": false,
+   "waitForFreeSlot": false,
+   "hideUnaffordable": true,
+   "unlockedFlash": 1,
+   "botReaction": 0.5,
+   "maxFirstRewardSec": 20,
+   "idleGapMax": 3
+  },
+  "juice": {
+   "logJump": {
+    "height": 1.6,
+    "duration": 0.4,
+    "stagger": 0.15,
+    "spin": 0,
+    "landSquash": 0,
+    "ease": "linear"
+   },
+   "productJump": {
+    "height": 1.6,
+    "duration": 0.4,
+    "stagger": 0.15,
+    "spin": 0,
+    "landSquash": 0,
+    "ease": "linear"
+   },
+   "cashBurst": {
+    "count": 28,
+    "spread": 180,
+    "duration": 1.25,
+    "stagger": 0.025,
+    "jump": 70
+   },
+   "unlockBuild": {
+    "duration": 0.5,
+    "dropHeight": 0,
+    "dust": false
+   },
+   "camera": {
+    "guide": true,
+    "punch": 0
+   },
+   "audio": {
+    "master": 1,
+    "sfx": 1,
+    "music": 0.6
+   },
+   "fx": {
+    "enabled": true,
+    "particles": true,
+    "maxParticles": 160,
+    "sawdust": true,
+    "exhaust": true,
+    "truckMotion": true,
+    "treeFall": true,
+    "machineShake": true,
+    "sparkle": true,
+    "coins": true,
+    "maxCoins": 28,
+    "settle": 0.22,
+    "guideDelay": 1.6,
+    "guideSpeed": 2.2
+   }
+  },
+  "goal": {
+   "kind": "allUnlocks",
+   "value": null,
+   "endCardDelay": 2.2,
+   "ctaAfter": null
+  },
+  "taskBar": {
+   "enabled": true,
+   "totalSlots": 9,
+   "tasks": [
+    {
+     "id": "earn",
+     "kind": "earn",
+     "target": 500,
+     "reward": 100,
+     "cta": false,
+     "text": ""
+    },
+    {
+     "id": "trucks",
+     "kind": "trucks",
+     "target": 3,
+     "reward": 150,
+     "cta": false,
+     "text": ""
+    },
+    {
+     "id": "unlock",
+     "kind": "unlock",
+     "target": 1,
+     "reward": 200,
+     "cta": true,
+     "text": ""
+    }
+   ],
+   "repeat": {
+    "enabled": true,
+    "targetMult": 1.5,
+    "rewardMult": 1.25
+   },
+   "milestones": [
+    {
+     "at": 3,
+     "reward": 300
+    },
+    {
+     "at": 6,
+     "reward": 600
+    },
+    {
+     "at": 9,
+     "reward": 1000
+    }
+   ]
+  }
+ },
+ "variants": [
+  {
+   "id": "nhanh",
+   "name": "Nhanh",
+   "description": "Máy bay đến mỗi 1 s, có sẵn $30.",
+   "color": "#ffb41f",
+   "patch": {
+    "params": {
+     "startingCash": 30,
+     "planeSpawnInterval": 1
+    }
+   }
+  }
+ ],
+ "publish": {
+  "nets": [
+   "applovin"
+  ],
+  "storeUrls": {
+   "ios": "",
+   "android": "https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon",
+   "default": ""
+  }
+ }
+}

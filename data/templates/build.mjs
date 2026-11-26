@@ -33,14 +33,18 @@ export function map1Level() {
   // EDITOR (docs/EDITOR.md): Map4's tutorial as editable steps, the airport intro/outro preset (Unity cameras)
   L.tutorial = { enabled: true, steps: JSON.parse(JSON.stringify(DEFAULT_STEPS)) };
   L.introOutro = { active: 'airport', presets: {} };
-  return L;
+  // the author's tuned settings (exported from the studio, layout excluded: it always comes from the scene) are the defaults
+  const U = readOpt('templates/user_default.json');
+  return U ? { ...JSON.parse(JSON.stringify(U.base)), ...(L.layout ? { layout: L.layout } : {}) } : L;
 }
 
 export function buildTemplate() {
   const p = projectFromLevel(map1Level(), 'thomoc_map1', { id: 'thomoc_map1', name: 'ThoMoc Map_1 (Sân bay)', now: NOW });
   for (const o of ['portrait', 'landscape']) p.base.view.layouts[o].hud.timer.visible = false; // no session timer (params.timeLimit 0)
   p.meta = { notes: 'Map_1 = sân bay của Map4.unity: máy bay đỗ, nhân viên đổ xăng, khách lên máy bay, thu tiền, mở khóa chỗ đỗ / cổng.' };
-  p.variants = [{ id: 'nhanh', name: 'Nhanh', description: 'Máy bay đến mỗi 1 s, có sẵn $30.', color: '#ffb41f', patch: { params: { planeSpawnInterval: 1, startingCash: 30 } } }];
+  const U = readOpt('templates/user_default.json');
+  if (U) p.meta.publish = JSON.parse(JSON.stringify(U.publish));
+  p.variants = U ? JSON.parse(JSON.stringify(U.variants)) : [{ id: 'nhanh', name: 'Nhanh', description: 'Máy bay đến mỗi 1 s, có sẵn $30.', color: '#ffb41f', patch: { params: { planeSpawnInterval: 1, startingCash: 30 } } }];
   return p;
 }
 
