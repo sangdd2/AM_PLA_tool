@@ -353,7 +353,8 @@ export function createSequence(level, view, opts = {}) {
     const ecAt = outro && outro.endcard ? outro.endcard.at : 0;
     const endNow = st.endCard && !(st.endReason === 'goal' || st.endReason === 'fail') ? true : st.endCard && (goalAt === null || outClk >= ecAt - 1e-6);
     for (const e of st.track) { log.push({ t: +t.toFixed(2), name: e.name, data: e.data }); if (log.length > 200) log.shift(); if (opts.onTrack) try { opts.onTrack(e.name, e.data); } catch (x) { /* host hook */ } }
-    const shown = { ...snap, intro: introOn && introSkip === null, endStyle: outro && outro.endcard ? outro.endcard.style : undefined, phase: endNow ? 'ended' : snap.phase === 'ended' ? 'ending' : snap.phase, tutorial: { step: snap.tutorial && snap.tutorial.step, target: viewTarget(st), done: !st.active }, unlockShow: st.unlockShow }; // the rules' target: world buttons show their guided / hint state
+    const shown = { ...snap, intro: introOn && introSkip === null, outroHud: goalAt !== null && !endNow, // outro running (before the end card): src/ui HUD + task bar + buttons hidden
+       endStyle: outro && outro.endcard ? outro.endcard.style : undefined, phase: endNow ? 'ended' : snap.phase === 'ended' ? 'ending' : snap.phase, tutorial: { step: snap.tutorial && snap.tutorial.step, target: viewTarget(st), done: !st.active }, unlockShow: st.unlockShow }; // the rules' target: world buttons show their guided / hint state
     return { shown, st, endNow, introOn, ti };
   }
   const tut = { show: false, text: '' };
@@ -366,7 +367,7 @@ export function createSequence(level, view, opts = {}) {
       if (Math.abs(cash - cashShown) < 1) cashShown = cash;
       const end = f.endNow ? (snap.endReason === 'Timeout' || f.st.endReason === 'fail' ? 'lose' : 'win') : null;
       if (end !== docEnd) { if (docEnd) dui.hide(docEnd); if (end) dui.show(end); docEnd = end; }
-      dui.update(dt || 0, { cashShown: Math.round(cashShown), gems: 0, hudVisible: !f.introOn && !f.endNow, tutorial: { show: tut.show, text: tut.text, target: null },
+      dui.update(dt || 0, { cashShown: Math.round(cashShown), gems: 0, hudVisible: !f.introOn && !f.endNow && goalAt === null, tutorial: { show: tut.show, text: tut.text, target: null },
         reward: (level.params && level.params.rewardPerPlane) || 600, price: 0, texts: { cta: ctaText, title: strings['endcard.title'] || '' } });
     }
     const tl = goalAt !== null ? outro : intro, tt = goalAt !== null ? ot : f.ti;

@@ -281,7 +281,7 @@ export function createAirportView(level, ctx) {
     if (fx?.cameraOffset) renderCamera.position.add(fx.cameraOffset);
     renderCamera.updateMatrixWorld();
     // endCard.name: the UI tab's endcard.title is the one name line; the Publish name is only the fallback
-    ui.update({ ...uiSnapshot(snap, level.params?.rewardPerPlane ?? 0), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.ui?.strings?.['endcard.title'] ? '' : (level.config?.ad?.endCard?.name || ''), fun: snap.endStyle === 'fun' } : null });
+    ui.update({ ...uiSnapshot(snap, level.params?.rewardPerPlane ?? 0), ...(fxCoins ? { cashDisplay: walletCash(snap) } : {}) }, events, { t, ended, hudVisible: !snap.intro && !snap.outroHud, fxCoins, coinTarget: hudTarget('coin'), endCard: ended ? { show: true, t: clock - endAt, reason: snap.endReason || 'Completed', cash: snap.cash, name: level.ui?.strings?.['endcard.title'] ? '' : (level.config?.ad?.endCard?.name || ''), fun: snap.endStyle === 'fun' } : null });
     updateBubbles(snap);
     render();
   }
@@ -300,7 +300,7 @@ export function createAirportView(level, ctx) {
   const wd = worldUi ? createWorldDoc({ root: hud, doc: docOf(level), assets: uiAssets(), boost: level.ui?.worldScale ?? 1.5 }) : null;
   function updateBubbles(snap) {
     if (!wd) return;
-    const hidden = snap.intro || snap.phase === 'ended';
+    const hidden = snap.intro || snap.outroHud || snap.phase === 'ended';
     const tt = snap.tutorial && snap.tutorial.target;
     const items = [];
     if (!hidden) {
