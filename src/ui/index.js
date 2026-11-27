@@ -977,9 +977,10 @@ export function createUI(opts = {}) {
       for (const ev of list) {
         let p = worldScreen(ev.truckId);
         if (p && (p.behind || p.x < -bleedPx() || p.x > W + bleedPx() || p.y < 0 || p.y > H)) p = null;
+        // no plane on screen: no "+$" next to the money HUD (the runtime FX already floats it over the plane)
+        if (p) popup(fmt(S.reward, { amount: money$(Math.round(ev.amount ?? 0)) }), p.x, p.y - 20, rspec);
         if (!p && money.placed) p = { x: money.placed.x, y: money.placed.y + 44 };
         if (!p) p = { x: W / 2, y: H / 3 };
-        popup(fmt(S.reward, { amount: money$(Math.round(ev.amount ?? 0)) }), p.x, p.y - 20, rspec);
         if (!ctx.fxCoins) coinBurst(p.x, p.y, rspec.coins || 5, ctx.coinTarget); // ctx.fxCoins: the runtime FX draws the coins
       }
     }
