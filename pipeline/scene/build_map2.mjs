@@ -119,6 +119,9 @@ function bundle() { // data/maps/map2/map2.json = thomoc.map/1
   const sprNames = new Set(spr.map((m) => m.name));
   const missing = [...newMats, ...env2.graph.materialNames.filter((m) => m.startsWith('sprite:') && !mat1.has(m))].filter((m) => !defs.some((d) => d.name === m) && !m.startsWith('fbx:'));
   const graphNodes = new Set(env2.graph.nodes.map((n) => n.i));
+  // build_env.mjs drops models only hidden nodes use; Map_02 reveals inactive nodes at runtime (outro UnlockObject), so keep every referenced model
+  const gm = readJ(path.join(OUT, 'scene_graph.json')).nodes.map((n) => n.model).filter((m) => m && !m.startsWith('builtin:') && m !== 'sprite');
+  const mod2 = [...new Set([...env2.models.map((m) => m.model), ...gm])].sort();
   const dangling = [];
   const chk = (id, what) => { if (id && !graphNodes.has(id)) dangling.push(what + ' ' + id); };
   for (const s of lay.slots) { chk(s.node, 'slot ' + s.id); chk(s.lockedVisual, 'slot.locked ' + s.id); chk(s.unlockedVisual, 'slot.unlocked ' + s.id); }
@@ -127,13 +130,13 @@ function bundle() { // data/maps/map2/map2.json = thomoc.map/1
   const bundleObj = {
     schema: 'thomoc.map/1', id: 'map2', label: 'Map_02',
     sceneGraph: env2.graph,
-    models: env2.models.filter((m) => !m1.has(m.model)).map((m) => ({ id: m.model })),
+    models: mod2.filter((m) => !m1.has(m)).map((m) => ({ id: m })),
     materials: newMats,
     layout: lay,
     sourceScene: SCENE,
     // extras (CORE may ignore): definitions of the new materials (data/materials.json entry shape), GLB index entries, textures they reference
     materialDefs: defs, glbMaterialMap: mn.glbMaterialMap,
-    modelDefs: readJ(path.join(OUT, 'models_additions.json')).filter((m) => env2.models.some((x) => x.model === m.id)),
+    modelDefs: readJ(path.join(OUT, 'models_additions.json')).filter((m) => mod2.includes(m.id)),
     textures: [...new Set(defs.map((m) => m.texture?.file).filter(Boolean))],
   };
   fs.writeFileSync(path.join(OUT, 'map2.json'), JSON.stringify(bundleObj));

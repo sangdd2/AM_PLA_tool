@@ -21,7 +21,7 @@ for (const map of ['map1', 'map2']) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-fun2-'));
   try {
     const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/templates/thomoc_map1.project.json'), 'utf8'));
-    if (map !== 'map1') p.map = map;
+    if (map !== 'map1') { p.map = map; p.base.layout = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/maps/map2/map2.json'), 'utf8')).layout; } // Studio stores the map layout in the level (mapBaseLevel)
     p.base.introOutro = { active: 'fun2', presets: {} };
     const pf = path.join(dir, 'p.json'); fs.writeFileSync(pf, JSON.stringify(p));
     execFileSync('node', [path.join(ROOT, 'build/export-cli.mjs'), pf, '--network', 'generic', '-o', dir], { stdio: 'pipe' });
@@ -42,6 +42,11 @@ for (const map of ['map1', 'map2']) {
       await page.evaluate(STEP(at - e)); e = at;
       await page.screenshot({ path: path.join(SHOTS, `fun2_${map}_${String(at).replace('.', '_')}.png`) });
       if (at === 1.8) hidden = await page.evaluate(() => { const g = window.__PLAYABLE__.game, q = g.view.camera; return { fov: +q.fov.toFixed(2), y: +q.position.y.toFixed(1) }; });
+    }
+    if (map === 'map2') { // B5 UnlockObject (inactive in the scene) must hold visible meshes after the reveal
+      const unlockId = p.base.layout.camera.outro.showOnReveal.node; // id changes whenever Map_02 data is regenerated
+      const u = await page.evaluate((id) => { const o = window.__PLAYABLE__.game.view.nodeObject(id); let m = 0, vis = 0; o && o.traverse((c) => { if (c.isMesh) { m++; if (c.visible) vis++; } }); return { found: !!o, visible: o && o.visible, meshes: m }; }, unlockId);
+      check('map2 B5 UnlockObject visible with meshes', u.found && u.visible && u.meshes > 0, JSON.stringify(u));
     }
     check(`${map} camera fov near outro fov 15 at 1.8 s`, hidden && hidden.fov > 12 && hidden.fov < 18, JSON.stringify(hidden));
     check(`${map} end card DOM`, await page.evaluate(() => !!document.querySelector('[data-endcard],[data-ui="endcard"]')));

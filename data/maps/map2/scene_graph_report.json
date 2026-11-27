@@ -11,10 +11,6 @@
   "Assets/_Game/Art/Model/Material/M_Character.mat"
  ],
  "usedNodes": {
-  "m4_road": [
-   "arrow_2",
-   "line_2"
-  ],
   "m4_pack": [
    "BreakSlotnew_002",
    "BreakSlotnew_003",
@@ -34,53 +30,9 @@
    "trash_2",
    "trash_3"
   ],
-  "m5_ground": [
-   "BattleC_Ground.001",
-   "BattleC_Ground.002",
-   "BattleC_Ground.003",
-   "BattleC_Ground.004",
-   "BattleC_Ground.005",
-   "BattleC_Ground.006",
-   "BezierCurve.001",
-   "BezierCurve.002",
-   "BezierCurve.003",
-   "BezierCurve.004",
-   "BezierCurve.006",
-   "BezierCurve.011",
-   "Plane",
-   "Plane.001",
-   "Plane.002",
-   "Plane.003",
-   "Plane.004",
-   "Plane.005",
-   "Plane.006",
-   "Plane.007",
-   "Plane.008",
-   "Plane.009",
-   "Plane.010",
-   "Plane.011",
-   "Plane.012",
-   "Plane.013",
-   "Plane.014",
-   "Plane.015",
-   "Plane.016",
-   "Plane.017",
-   "Plane.018",
-   "Plane.019",
-   "rock_model.001",
-   "rock_model.002",
-   "rock_model.062",
-   "rock_model.077",
-   "rock_model.079",
-   "rock_model.089",
-   "rock_model.124"
-  ],
-  "m5_bld_gas_break": [
-   "Cube.844",
-   "polySurface481",
-   "polySurface492",
-   "polySurface492.001",
-   "polySurface492.002"
+  "m4_road": [
+   "arrow_2",
+   "line_2"
   ],
   "m5_bld_gas": [
    "Cube.049",
@@ -136,20 +88,62 @@
    "polySurface437.011",
    "polySurface437.012"
   ],
+  "m5_ground": [
+   "BattleC_Ground.001",
+   "BattleC_Ground.002",
+   "BattleC_Ground.003",
+   "BattleC_Ground.004",
+   "BattleC_Ground.005",
+   "BattleC_Ground.006",
+   "BezierCurve.001",
+   "BezierCurve.002",
+   "BezierCurve.003",
+   "BezierCurve.004",
+   "BezierCurve.006",
+   "BezierCurve.011",
+   "Plane",
+   "Plane.001",
+   "Plane.002",
+   "Plane.003",
+   "Plane.004",
+   "Plane.005",
+   "Plane.006",
+   "Plane.007",
+   "Plane.008",
+   "Plane.009",
+   "Plane.010",
+   "Plane.011",
+   "Plane.012",
+   "Plane.013",
+   "Plane.014",
+   "Plane.015",
+   "Plane.016",
+   "Plane.017",
+   "Plane.018",
+   "Plane.019",
+   "rock_model.001",
+   "rock_model.002",
+   "rock_model.062",
+   "rock_model.077",
+   "rock_model.079",
+   "rock_model.089",
+   "rock_model.124"
+  ],
   "m5x_pack": [
    "BreakSlotnew_001",
    "breakslot_1",
    "breakslot_2",
    "breakslot_3"
   ],
+  "m5_bld_gas_break": [
+   "Cube.844",
+   "polySurface481",
+   "polySurface492",
+   "polySurface492.001",
+   "polySurface492.002"
+  ],
   "m4_road_text": [
    "Text.001"
-  ],
-  "m4_slot": [
-   "Plane.002"
-  ],
-  "worker": [
-   "MC_Worker1_2k3"
   ],
   "m5_decor": [
    "M4_Snow_1",
@@ -200,6 +194,9 @@
   "m5_bld_cargo_break": [
    "Building_CargoTerminal_M4_Break",
    "Cube.264"
+  ],
+  "m4_slot": [
+   "Plane.002"
   ],
   "m5_assets_map": [
    "Assets_002",
@@ -368,6 +365,9 @@
   "m5_bld_food_break": [
    "Building_FoodStore_M4"
   ],
+  "worker": [
+   "MC_Worker1_2k3"
+  ],
   "m5_bld_paint_break": [
    "polySurface1513"
   ],
@@ -429,21 +429,20 @@
   "meshMatrixMaxRotDeg": 12.53199,
   "meshMatrixWorst": "scissor_up|Scissor_12",
   "fbxIds": {
-   "total": 2936,
-   "resolved": 2935,
-   "stale": 1,
+   "total": 3448,
+   "resolved": 3445,
+   "stale": 3,
    "unresolved": 0
   },
   "fbxSources": [
+   "Assets/_Game/Animations/Penguin/Penguin.fbx: artifact",
    "Assets/_Game/Art/Mesh/Asset_Slot.fbx: artifact",
    "Assets/_Game/Animations/MC_Worker/MC_Worker.fbx: artifact",
    "Assets/_Game/Art/Mesh/Cargo_Box.fbx: artifact",
-   "Assets/_Game/Animations/Penguin/Penguin.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_CargoTerminal_M4_Break.fbx: artifact",
    "Assets/Art/3d/Building_Aircraft Wash_M2_Break.fbx: artifact",
    "Assets/Linh tinh/car-lowpoly/source/pedro.fbx: artifact",
    "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx: artifact",
-   "Assets/_Game/Art/Mesh/TestMap5.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_AircraftWash_M4.fbx: artifact",
    "Assets/Linh tinh/free-retro-france-car-cartoon-low-poly/source/OldCar/OldCar.fbx: artifact",
    "Assets/Art/3d/BackGround.fbx: artifact",
@@ -474,24 +473,27 @@
   },
   "entities": 0,
   "expand": {
-   "staleMods": 97,
+   "staleMods": 40,
    "bugMods": 0,
    "staleRefs": 0,
    "bugRefs": 0,
    "staleStripped": 0,
    "bugStripped": 0,
-   "fbxInternalStripped": 28,
-   "fbxInternalRefs": 28
+   "fbxInternalStripped": 9,
+   "fbxInternalRefs": 9
   }
  },
  "fbxRefs": {
-  "total": 2936,
-  "resolved": 2935,
+  "total": 3448,
+  "resolved": 3445,
   "stale": [
+   "Assets/Scenes/Map5.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map5.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
    "Assets/_Game/Prefabs/Worker.prefab -> Assets/_Game/Animations/MC_Worker/MC_Worker.fbx -41492948485395478 (absent from Unity's own import: stale, ignored by Unity)"
   ],
   "unresolved": [],
   "staleByKind": {
+   "Map5.unity -> Asset_Map_3.fbx ?": 2,
    "Worker.prefab -> MC_Worker.fbx target m_Materials": 1
   }
  },
@@ -559,6 +561,12 @@
    "visibleInUnity": true
   },
   {
+   "id": "#5372934698827670115",
+   "path": "Map5_asset/TestMap5/Gr_001/BattleC_Ground.001",
+   "issue": "GLB node missing: BattleC_Ground.001",
+   "visibleInUnity": true
+  },
+  {
    "id": "#4875875210434639657",
    "path": "Map5_asset/TestMap5/Gr_001 (9)/BattleC_Ground.001",
    "issue": "GLB node missing: BattleC_Ground.001",
@@ -567,12 +575,6 @@
   {
    "id": "#6767271291484197795",
    "path": "Map5_asset/TestMap5/Gr_001 (3)/BattleC_Ground.001",
-   "issue": "GLB node missing: BattleC_Ground.001",
-   "visibleInUnity": true
-  },
-  {
-   "id": "/1882048705660169229#fbx:5804611019055943278",
-   "path": "Map5_asset/TestMap5/Gr_001/BattleC_Ground.001",
    "issue": "GLB node missing: BattleC_Ground.001",
    "visibleInUnity": true
   }

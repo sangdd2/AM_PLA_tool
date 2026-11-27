@@ -20,6 +20,9 @@ function levelNodeRefs(level) {
   const ov = (level && level.sceneOverrides) || {};
   for (const [id, o] of Object.entries(ov)) if (isObj(o)) keep.add(id);
   for (const a of (level && level.addedNodes) || []) if (a && a.parentId) keep.add(a.parentId);
+  // PAOutroCamera lists: the outro un-hides these (Unity-inactive) nodes, so their subtree must reach the export
+  const co = level && level.layout && level.layout.camera && level.layout.camera.outro;
+  for (const l of [co && co.hideOnReveal, co && co.showOnReveal]) for (const x of Array.isArray(l) ? l : [l]) if (x && typeof x.node === 'string') keep.add(x.node);
   return keep;
 }
 

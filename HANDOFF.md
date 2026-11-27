@@ -70,6 +70,10 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 - Đang mở: project đã lưu có outro `anchorKind: custom` giữ pose cũ -> bấm "Về mặc định bãi đỗ"/"Đồng bộ từ Scene". Tiền chưa dùng sprite `icon_cash.webp` của Unity (tờ vẽ canvas); DOM coin trong `src/ui` đã dùng icon_cash.
 - Outro tắt toàn bộ HUD gameplay (thanh nhiệm vụ, thanh tiền, nút, pin) mọi preset/map, EndCard giữ; `tools/tests/introoutro_hud_test.mjs` (12 ca) + ảnh `data/_shots/hud_*`. Chưa fade; chưa kiểm seek ngược trong Studio bằng mắt. `fx_live_test` trượt "fx adds 23 draw calls (>16)", chưa xác định có sẵn từ trước không; `airport_view_test` chạy nhưng kết quả bị mất (chưa biết).
 
+## Map_02 outro: B5 UnlockObject hiện (2026-11-26)
+- Đã làm: sửa gốc 2 chỗ (`build_map2.mjs` bundle: models gồm model của node inactive, map2.json +5 model: m5_bld_post/paint/food_break/repair_break/wash_break; `src/export/select.js`: giữ subtree show/hideOnReveal). map2.json chỉ khác models/modelDefs; export Map_02 (cùng cấu hình test shots) 2960621 -> 3007029 B (< 5MB; Map_01 2538015 B). Ảnh `data/_shots/fun2_map2_*.png`: 0.9 s thấy PreBuild (đống đổ nát), 1.8 s thấy tòa PostOffice tím, EndCard vẫn thấy tòa phía sau.
+- Đang mở: export-cli không tự gộp layout map vào level (cần project đã lưu layout như Studio). Chưa kiểm Studio Xem thử bằng mắt.
+
 ## Mặc định Map_01 = Map_4.lcproj.json của tác giả (2026-11-26)
 - Đã làm: `data/templates/user_default.json` thay bằng base/variants/publish của file; sinh lại `thomoc_map1.project.json`; export applovin Map_01 2538614 B, sha256 `58732c07b3b9a4fec570f5f1b2f039eaeaf42a41b5898030f4a642f1d5bb7a73`. Khác template cũ: tutorial 6 bước chữ mới, taskBar earn 300, introOutro.active=fun2 + preset fun2, tutorial.own=true, publish.
 - Đang mở: preflight_test/export_test trượt sẵn.
@@ -83,6 +87,14 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 - Đang mở: preset không-fx (airport, wake, race, unity) vẫn phát tiếng sim trong outro, chưa có block; tiếng gameplay (takeoff, cash...) trong 2 s outro của preset fx không còn phát (chỉ còn block sfx); preview editor tắt audio nên chưa nghe bằng tai.
 - Bước tiếp theo: thêm block sfx mặc định cho preset không-fx nếu tác giả cần.
 
+## Thanh nhiệm vụ editor == Preview (2026-11-27)
+- Đã hoàn thành: editor Giao diện dùng cùng canvas scaler với HUD thật (`src/app/ui_editor/editor.jsx`), test `ui_taskbar_wysiwyg_test.mjs` (ip14/se/pixel7/promax khớp <= 3 px).
+- Đang mở: `ui_inspector_test` lỗi sẵn ở bước chọn ảnh `icon_lumber` (thiếu asset, không do thay đổi này); chưa kiểm tab Giao diện bằng mắt ở thiết bị khác 844 cao (kéo/đổi cỡ khi ks != 1).
+
 ## Model Plane_05 (Bot_3) cập nhật (2026-11-27)
 - Đã hoàn thành: re-import plane_05.glb (+ tier opt), vệt cánh plane_05 x 8.46 -> 6.3 theo Bot_3.prefab. Ảnh so sánh: data/_shots/planes_{before,after}_plane_05.png.
 - Đang mở: chưa chạy test nào (không có test riêng cho plane/wing); đường bay/va chạm dùng kích thước plane_05 chưa kiểm lại theo mesh nhỏ hơn.
+
+## Map_02 resync từ Map5.unity 2026-11-27 15:49 + select.js (2026-11-27)
+- Đã làm: chạy lại `build_map2.mjs --step graph|layout|bundle`. Đổi: serviceTrunk 8 -> 9 (thêm Service_Centre (2)), points 45 -> 41, slot join/gate branch dùng Service_Centre (2); gate0/1/3 mất điểm Gate_*_Out, gate2 và gate1 cùng Gate_0_In (cảnh tác giả bỏ điểm). Giữ nguyên: entryTrunk 7, spawn/exit, thứ tự slot P_Slot_3,2,0,1 + reverseOut, camera outro [-126.9,361.8,-110.5]. Id node đổi toàn bộ (TestMap5 không còn là instance FBX). `select.js` chỉ còn diff 3 dòng (bản kia đổi CRLF->LF toàn file).
+- Đang mở: sim bot map2 chạy hết (4 máy bay) nhưng route gate2/gate1 trùng điểm vào chưa xem bằng mắt.

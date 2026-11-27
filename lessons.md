@@ -65,6 +65,11 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Tắt HUD khi chạy Outro (2026-11-26)
 - Hiện tượng: outro vẫn hiện thanh nhiệm vụ, thanh tiền, nút. Nguyên nhân: `hudVisible` của `src/ui` chỉ tắt theo `snap.intro`; HUD doc chỉ tắt theo intro/endcard. Cách xử lý: `sequence_play` đặt `shown.outroHud = goalAt !== null && !endNow`; `view.js` ẩn `src/ui` + pin thế giới theo cờ đó, doc `hudVisible` thêm `goalAt === null`. Ẩn theo lớp HUD, không phụ thuộc node `hideDuringOutro` (Map_01 node null). Không fade (ẩn ngay). Test dò phần tử phải kiểm "endcard hiện" bằng kích thước/visibility: node `[data-endcard]` luôn tồn tại (ẩn).
 
+## B5 UnlockObject (Map_02 outro) không hiện hình (2026-11-26)
+- Hiện tượng: outro "Vui nhộn 2" Map_02 ẩn PreBuildObject nhưng UnlockObject (a:0) không hiện.
+- Nguyên nhân: ba lớp cùng loại "bỏ cái chỉ node inactive dùng". (1) `build_env.mjs` bỏ model chỉ node hidden dùng (m5_bld_post/paint/...); (2) `src/export/select.js pruneEnv` bỏ cả subtree a:0 không được level tham chiếu; (3) test shots dùng export-cli không có `layout` của map trong level nên không có reveal nào (test cũ pass giả).
+- Cách xử lý: `build_map2.mjs bundle()` lấy models từ mọi node của graph; `levelNodeRefs` giữ node trong `layout.camera.outro.hide/showOnReveal`; `introoutro_fun2_shots` nạp layout map2 vào level và kiểm B5 UnlockObject có mesh visible. Export phải mang `level.layout` (Studio lưu qua mapBaseLevel).
+
 ## Nhập project của tác giả làm mặc định Map_01 (2026-11-26)
 - Quy trình: `user_default.json` = {base (bỏ `layout`), variants, publish (bỏ `last/lastAt` = kết quả export)}; layout luôn lấy từ `data/airport_layout.json` trong `build.mjs`; bỏ `mapStash` (Map_02 tự dựng qua `mapBaseLevel`). Layout trong file người dùng thiếu 3 key outro (`hideOnReveal/showOnReveal/hideDuringOutro`) so với repo -> không dùng. Sau đó `node data/templates/build.mjs`.
 - `preflight_test` ("anchor outside the frame") và `export_test` ("bold theme uses same UI images") trượt cả trước khi đổi template.
@@ -77,7 +82,15 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Nguyên nhân: (1) `playOutro` chạy sim tới hết rồi `resume()`; khung đầu sau resume có dt = 0 nên `sequencedView` coi là seek và tạo lại sequence (mất `goalAt`, outro biến mất); `seek` của host không phát lại sự kiện. (2) Tiếng outro là tiếng sự kiện sim (goal, end, cash_collect, takeoff...) do host phát; block `sfx` của preset dùng id cũ (`cash.collect`...) và sequence airport không phát block sfx.
 - Cách xử lý: `previewApi` đọc `goalAt` trước resume rồi `seekOutro` (seek tới trước goal 0,1 s rồi `step` qua goal). Preset parametric (fx) gắn `outro.ownAudio` + block sfx goal/cash/end (xóa được qua `fx.removed`); sequence phát block sfx (`firedBetween`) và host bỏ tiếng sim sau goal. Đừng spread `ctx` có getter trỏ biến `const` khai báo sau (TDZ): dùng hàm `getAudio`.
 
+## Thanh nhiệm vụ lệch giữa tab Giao diện và Preview thật (2026-11-27)
+- Hiện tượng: trên máy khác iPhone 14 (SE, Pixel 7, Pro Max), thanh nhiệm vụ trong khung editor khác vị trí/kích thước so với Preview/export (bar 298 px vs 235-329 px).
+- Nguyên nhân: Preview/export gọi `createUI({scaler:true})` (co theo chiều cao, `uiScale(w,h)`); editor không truyền `scaler` nên mọi px tác giả giữ nguyên. Chỉ khớp ở 390x844 (hệ số = 1).
+- Cách xử lý: editor truyền `scaler:true`, đổi safe area sang px stage (`/uiScale`) và nhân `measure()` với `ui.scale` cho khung chọn. Test `tools/tests/ui_taskbar_wysiwyg_test.mjs` (4 thiết bị, sai số <= 3 px).
+
 ## Model Plane_05 (Bot_3) đổi trong Unity (2026-11-27)
 - Hiện tượng: Plane_05.fbx và Bot_3.prefab được sửa (15:41/15:42), mesh nhỏ hơn (cánh 13.39 -> 10.73 m), vệt cánh trên prefab đổi từ x 8.46 sang 6.3.
 - Cách xử lý: `convert_models --only=plane_05` -> `optimize_glb plane_05` -> `embed_textures plane_05` -> `build_opt_tiers --no-audio`; `WINGS.plane_05.x = 6.3` (z 2.3, widths giữ nguyên). Material M_Plane_05 và texture không đổi nên không chạy scan_materials.
 - Lưu ý: chạy lại build_opt_tiers làm đổi byte tier plane_01@* và worker@* (không tất định hoặc tiers cũ lỗi thời); đã ghép lại blob cũ cho mọi model khác, chỉ plane_05@75/50/25 mới.
+
+## Id node Map_02 đổi mỗi khi cảnh đổi cấu trúc (2026-11-27)
+- Hiện tượng: test cứng id `#h9d54de14bb` hỏng sau khi sinh lại. Nguyên nhân: id băm từ unityKey, đổi khi tác giả đổi instance/prefab. Cách xử lý: test đọc id từ `layout.camera.outro.showOnReveal.node`. Cũng: sửa file có CRLF lẫn LF bằng editor chuẩn hóa EOL tạo diff cả file; dùng `git diff --ignore-cr-at-eol` để kiểm.
