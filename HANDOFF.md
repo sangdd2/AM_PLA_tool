@@ -77,3 +77,8 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## Cam lia tới nút Gate + Outro fun3 "Vui nhộn 3 – Toàn cảnh" (2026-11-26)
 - Đã làm: (1) camera lia tới nút mở cổng khi nút hiện (tái dùng `tutorialPan`, giữ 1,75 s rồi về; một lần mỗi lần hiện; chỉ Gate; không intro/outro/khi kéo; bật/tắt + thời gian giữ ở tab Hướng dẫn, lưu `level.tutorial.gateCam/gateCamHold`). (2) preset `fun3` (outro toàn cảnh tự khung theo bounds layout, xoay chậm, fx `beat` mới). Xem `docs/INTROOUTRO.md` §10-11. Test: `introoutro_fun3_test.mjs`, `introoutro_fun3_shots.mjs`, `gate_cam_test.mjs`; ảnh `data/_shots/fun3_*`, `gatecam_*`.
 - Đang mở: gate cam không có zoom, seek giữa lúc giữ bắt đầu lại từ lúc nút hiện; fun3 không có máy bay/worker vẫy; chưa kiểm Studio bằng mắt (dropdown fun3, công tắc gate cam); khung fun3 Map_02 còn nhiều khoảng trống quanh đảo.
+
+## Outro preview + âm thanh outro trên Timeline (2026-11-27)
+- Đã hoàn thành: sửa preview Outro đứng ở end card (`seekOutro` trong `src/app/introoutro/index.jsx`); tiếng outro của preset fun/fun2/fun3/celebration/playful là block sfx (goal, cash, end) xóa được, xóa là hết tiếng ở preview và export; test `tools/tests/introoutro_audio_test.mjs`.
+- Đang mở: preset không-fx (airport, wake, race, unity) vẫn phát tiếng sim trong outro, chưa có block; tiếng gameplay (takeoff, cash...) trong 2 s outro của preset fx không còn phát (chỉ còn block sfx); preview editor tắt audio nên chưa nghe bằng tai.
+- Bước tiếp theo: thêm block sfx mặc định cho preset không-fx nếu tác giả cần.

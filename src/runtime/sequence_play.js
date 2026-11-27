@@ -12,7 +12,7 @@ import { gameplayCamera } from '../games/airport/view.js';
 import { builtinUIAssets, uiAssetsFrom, chainAssets } from '../ui/assets.js';
 import { ensureFont } from '../ui/fonts.js';
 import { resolvePreset, textOf } from '../shared/introoutro.js';
-import { prepare, ease } from './sequence_core.js';
+import { prepare, ease, firedBetween } from './sequence_core.js';
 import { createAdRules, endCardRules } from './sequence_rules.js';
 import { uiScale } from '../ui/scaler.js';
 import { createUi } from '../playable/ui/runtime.js';
@@ -405,11 +405,20 @@ export function createSequence(level, view, opts = {}) {
     for (const e of st.track) { log.push({ t: +t.toFixed(2), name: e.name, data: e.data }); if (log.length > 200) log.shift(); if (opts.onTrack) try { opts.onTrack(e.name, e.data); } catch (x) { /* host hook */ } }
     const shown = { ...snap, intro: introOn && introSkip === null, outroHud: goalAt !== null && !endNow, // outro running (before the end card): src/ui HUD + task bar + buttons hidden
        endStyle: outro && outro.endcard ? outro.endcard.style : undefined, phase: endNow ? 'ended' : snap.phase === 'ended' ? 'ending' : snap.phase, tutorial: { step: snap.tutorial && snap.tutorial.step, target: viewTarget(st), done: !st.active }, unlockShow: st.unlockShow }; // the rules' target: world buttons show their guided / hint state
-    return { shown, st, endNow, introOn, ti };
+    return { shown, st, endNow, introOn, ti, instant };
   }
   const tut = { show: false, text: '' };
+  // outro sfx blocks -> audio (the timeline's Sound track); the sim-event sounds are silenced while ownAudio (see audioSilenced)
+  let sfxPrev = -1;
+  function fireSfx(instant) {
+    const prev = sfxPrev; sfxPrev = outClk;
+    if (goalAt === null || !outro || instant || !(outClk > prev)) return;
+    const a = opts.audio && opts.audio();
+    if (a) for (const b of firedBetween(outro, prev, outClk)) if (b.kind === 'sfx') { if (b.clip && a.hasClip(b.clip)) a.playClip(b.clip, { volume: b.volume ?? 1 }); else if (b.event) a.trigger(b.event); }
+  }
   function draw(f, snap, t, dt) {
     const ot = outClk;
+    fireSfx(f.instant);
     drawTutorial(f.st, snap, f.endNow || f.introOn);
     if (dui) {
       const cash = view.walletCash ? view.walletCash(snap) : snap.cash; // INTEGRATE: FX coins still flying are not in the wallet yet
@@ -425,7 +434,9 @@ export function createSequence(level, view, opts = {}) {
     applyReveal(goalAt !== null ? outro : null, ot);
     funfx.draw(tl && (introSkip === null || goalAt !== null) ? tl.blocks : [], tt, root.clientWidth || 1, root.clientHeight || 1, scaleNow());
   }
-  return { frame, draw, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { for (const [n, f] of dragEv) opts.container.removeEventListener(n, f); applyReveal(null, 0); funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
+  // the host skips sim-event audio once the goal is reached (or in the batch that carries it) when the preset's outro owns its sounds
+  const audioSilenced = (evs) => !!(preset && preset.outro && preset.outro.ownAudio) && (goalAt !== null || (evs || []).some((e) => e.type === 'goal'));
+  return { frame, draw, audioSilenced, rules, log, root, get handover() { return handover; }, get goalAt() { return goalAt; }, get preset() { return preset; }, get ui() { return dui; }, destroy() { for (const [n, f] of dragEv) opts.container.removeEventListener(n, f); applyReveal(null, 0); funfx.destroy(); if (ro) ro.disconnect(); if (dui) dui.destroy(); opts.container.classList.remove('sq-doc', 'sq-on'); root.remove(); } };
 }
 
 // wraps the descriptor's createGameView once (idempotent). ctx.options.sequence === false turns the layer off.
@@ -444,7 +455,7 @@ export function installSequence(gp) {
       return o.onCta ? o.onCta(source) : false;
     };
     const view = orig(level, { ...ctx, command, options: { ...o, onCta } });
-    const make = () => createSequence(level, view, { container: ctx.container, onTrack: o.onTrack, uiAssets: o.uiAssets, cta: onCta });
+    const make = () => createSequence(level, view, { container: ctx.container, onTrack: o.onTrack, uiAssets: o.uiAssets, cta: onCta, audio: () => ctx.getAudio && ctx.getAudio() });
     seq = make();
     const update = view.update.bind(view);
     let lastT = -1;

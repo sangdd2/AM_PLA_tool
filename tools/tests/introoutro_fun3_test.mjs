@@ -10,7 +10,7 @@ import { prepare } from '../../src/runtime/sequence_core.js';
 const h = (x) => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
 const lay = JSON.parse(fs.readFileSync(new URL('../../data/maps/map2/map2.json', import.meta.url), 'utf8')).layout;
 assert.ok(BUILTIN_PRESETS.fun3 && BUILTIN_IDS.includes('fun3') && BUILTIN_PRESETS.fun && BUILTIN_PRESETS.fun2, 'fun3 next to fun and fun2');
-assert.equal(h(expandOutroFx({ ...BUILTIN_PRESETS.fun, id: 'fun' }, { gameplay: 'airport' })), '7468332a5fb024a2', 'fun expansion unchanged');
+assert.equal(h(expandOutroFx({ ...BUILTIN_PRESETS.fun, id: 'fun' }, { gameplay: 'airport' })), 'd00debb5ac062c26', 'fun expansion unchanged (outro Sound blocks added 2026-11-27; was 7468332a5fb024a2)');
 assert.ok(BUILTIN_PRESETS.fun3.name.en.startsWith('Fun 3 – Overview') && BUILTIN_PRESETS.fun3.name.vi.startsWith('Vui nhộn 3 – Toàn cảnh'));
 for (const level of [{ gameplay: 'airport' }, { gameplay: 'airport', layout: lay }]) {
   const p = resolvePreset(level, BUILTIN_PRESETS, 'fun3');

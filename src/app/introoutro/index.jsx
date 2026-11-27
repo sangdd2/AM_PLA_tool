@@ -80,6 +80,13 @@ function runEnd(p, maxS) {
   const r = p.controls.result;
   return { done: !!p.controls.done, reason: r && r.reason === 'Timeout' ? 'timeout' : r ? 'completed' : null };
 }
+// host seek() replays no events, so the sequence layer would lose the goal (no outro): re-sim to just before the goal, then step across it
+function seekOutro(p, t) {
+  const from = Math.max(0, PV.doneT - 0.1);
+  p.controls.seek(from);
+  const dt = PV.doneT + Math.max(0, t) - from;
+  if (dt > 0.02) p.controls.step(dt);
+}
 const trucksOn = (p) => { try { return p.game.sim.snapshot().trucks.length; } catch { return 0; } };
 export const previewApi = {
   get playable() { return PV.p; },
@@ -94,7 +101,8 @@ export const previewApi = {
       if (p.controls.forceEnd) { for (let i = 0; i < 1200 && trucksOn(p) < PV.trucks; i++) p.controls.step(0.5); p.controls.forceEnd('completed'); }
     }
     const r = runEnd(p, 600);
-    PV.doneT = presT(p) - (outroT(p) || 0);
+    PV.doneT = p.controls.outroT === undefined && seqOf(p) && seqOf(p).goalAt != null ? seqOf(p).goalAt : presT(p) - (outroT(p) || 0); // read before resume(): the first frame after it re-creates the sequence layer
+    if (p.controls.outroT === undefined) seekOutro(p, 0);
     PV.reason = r.reason;
     PV.note = r.done ? (reason === 'completed' && r.reason !== 'completed' ? tx('Bot không hoàn thành mục tiêu trong phiên: đây là kết hết giờ.', 'The bot did not reach the goal: this is the timeout ending.') : '') : tx('Phiên chưa kết thúc sau 600 s mô phỏng.', 'The session did not end within 600 s of simulation.');
     p.resume();
@@ -106,7 +114,7 @@ export const previewApi = {
   scrub(t) {
     const p = PV.p; if (!p) return;
     if (PV.mode === 'intro') p.controls.seek(Math.max(0, t));
-    else if (PV.doneT !== null) p.controls.seek(PV.doneT + Math.max(0, t));
+    else if (PV.doneT !== null) { if (p.controls.outroT === undefined) seekOutro(p, t); else p.controls.seek(PV.doneT + Math.max(0, t)); }
     pvEmit();
   },
 };

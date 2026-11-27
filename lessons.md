@@ -71,3 +71,8 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Test camera: mốc "camera chơi" phải lấy sau intro (2026-11-26)
 - Hiện tượng: test gate cam báo camera "đã lia" ngay từ 0,3 s. Nguyên nhân: lấy mẫu đầu (đang trong intro swoop) làm pose chơi. Cách xử lý: mốc = mẫu lúc intro đã về (t >= 2,85 s); chiếu gate cần đảo dấu z (Unity -> three `V()` đặt -z).
+
+## Preview Outro đứng ở end card + âm thanh outro không có trên Timeline (2026-11-27)
+- Hiện tượng: Xem trước Outro (mọi biến thể Vui nhộn) chỉ thấy end card ngay, không chạy outro; nghe nhiều tiếng mà Timeline không có track âm thanh để xóa.
+- Nguyên nhân: (1) `playOutro` chạy sim tới hết rồi `resume()`; khung đầu sau resume có dt = 0 nên `sequencedView` coi là seek và tạo lại sequence (mất `goalAt`, outro biến mất); `seek` của host không phát lại sự kiện. (2) Tiếng outro là tiếng sự kiện sim (goal, end, cash_collect, takeoff...) do host phát; block `sfx` của preset dùng id cũ (`cash.collect`...) và sequence airport không phát block sfx.
+- Cách xử lý: `previewApi` đọc `goalAt` trước resume rồi `seekOutro` (seek tới trước goal 0,1 s rồi `step` qua goal). Preset parametric (fx) gắn `outro.ownAudio` + block sfx goal/cash/end (xóa được qua `fx.removed`); sequence phát block sfx (`firedBetween`) và host bỏ tiếng sim sau goal. Đừng spread `ctx` có getter trỏ biến `const` khai báo sau (TDZ): dùng hàm `getAudio`.

@@ -29,7 +29,7 @@ export function createGameplayHost({ container, level: rawLevel, bank, env, opti
     if (!replaying) moves.push({ n: stepN, name, args });
     return sim.cmd[name](...args);
   };
-  const ctx = { container, bank, env, options, inputMode: gp.inputMode, cameraMode: gp.cameraMode, gameplay: gp, command };
+  const ctx = { container, bank, env, options, inputMode: gp.inputMode, cameraMode: gp.cameraMode, gameplay: gp, command, getAudio: () => audio }; // audio: lazy, the sequence layer fires outro sfx blocks through it
   const view = gp.createGameView(level, ctx);
   // audio: the descriptor may map sim events to sounds (gp.createAudioCues(audio) -> {handle(events, t), cues}); the audio
   // context starts only on the first pointer down (the gesture rule of src/runtime/audio.js)
@@ -41,7 +41,8 @@ export function createGameplayHost({ container, level: rawLevel, bank, env, opti
   audio.unlock();
   const evListeners = new Set(); // AUDIO-R8 controls.onEvent: sim events of each frame (the Audio Lab monitor)
   const viewUpdate = (snap, t, dt, evs, instant = false) => {
-    if (cues) cues.handle(evs, t, { instant }); view.update(snap, t, dt, evs);
+    const sq = view.sequence;
+    if (cues && !(sq && sq.audioSilenced && sq.audioSilenced(evs))) cues.handle(evs, t, { instant }); view.update(snap, t, dt, evs);
     if (evListeners.size) for (const ev of evs) for (const fn of evListeners) fn(ev, { replay: false });
   };
   const host = {

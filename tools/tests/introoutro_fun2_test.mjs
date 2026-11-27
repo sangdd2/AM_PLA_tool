@@ -10,9 +10,9 @@ import { prepare } from '../../src/runtime/sequence_core.js';
 const rd = (f) => JSON.parse(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'));
 const lay2 = rd('data/maps/map2/map2.json').layout, lay1 = rd('data/airport_layout.json');
 assert.ok(BUILTIN_PRESETS.fun2 && BUILTIN_IDS.includes('fun2') && BUILTIN_PRESETS.fun, 'fun2 registered next to fun');
-// 'fun' unchanged: sha of its expansion at the commit before fun2 (7468332a5fb024a2)
+// 'fun' unchanged: sha of its expansion (re-pinned when the outro Sound blocks were added)
 const h = (x) => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
-assert.equal(h(expandOutroFx({ ...BUILTIN_PRESETS.fun, id: 'fun' }, { gameplay: 'airport' })), '7468332a5fb024a2', 'fun expansion unchanged');
+assert.equal(h(expandOutroFx({ ...BUILTIN_PRESETS.fun, id: 'fun' }, { gameplay: 'airport' })), 'd00debb5ac062c26', 'fun expansion unchanged (outro Sound blocks added 2026-11-27; was 7468332a5fb024a2)');
 for (const [name, layout] of [['map1', lay1], ['map2', lay2]]) {
   const level = { gameplay: 'airport', layout };
   const p = resolvePreset(level, BUILTIN_PRESETS, 'fun2');

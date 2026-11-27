@@ -98,8 +98,23 @@ export function ctaTimeOf(P, level, ending, arrival) {
 }
 
 // expandOutroFx(preset, level) -> preset with outro.scenes generated from fx (identity for presets without fx).
+// AUDIO: a parametric outro owns its sounds (the host silences the sim-event sounds after the goal): the game's own jingles become
+// Sound-track blocks the author can delete (goal at 0, cash for the completed ending, end at the end card)
+function withSfx(r) {
+  if (!r || !r.fx || !r.outro || !Array.isArray(r.outro.scenes)) return r;
+  const add = [];
+  for (const e of ['completed', 'timeout']) {
+    const card = r.outro.scenes.find((b) => b.kind === 'endcard' && b.when === e);
+    const w = { track: 'sfx', kind: 'sfx', dur: 0, when: e, volume: 1 };
+    add.push({ ...w, id: `${e[0]}_sfx_goal`, at: 0, event: 'goal' });
+    if (e === 'completed') add.push({ ...w, id: `${e[0]}_sfx_cash`, at: 0.8, event: 'cash_collect' });
+    if (card) add.push({ ...w, id: `${e[0]}_sfx_end`, at: Math.min(card.at, 2), event: 'end' }); // 2 s = when the sim used to play its own 'end' jingle (goal + outro move + hold)
+  }
+  const have = new Set(r.outro.scenes.map((b) => b.id));
+  return { ...r, outro: { ...r.outro, ownAudio: true, scenes: [...r.outro.scenes, ...add.filter((b) => !have.has(b.id))] } };
+}
 export function expandOutroFx(preset, level) {
-  const r = expandFx(preset, level);
+  const r = withSfx(expandFx(preset, level));
   // fx.removed = ids of generated blocks the author deleted (generated scenes would otherwise come back on every read)
   const rm = r && r.fx && Array.isArray(r.fx.removed) ? r.fx.removed : null;
   if (!rm || !rm.length) return r;
@@ -144,9 +159,9 @@ function expandFx(preset, level) {
       S('title', 'text', 'caption', arrival * 0.5, cta - arrival * 0.5 - 0.15, { text: title, pos: 'top', anim: 'stamp', bg: 'ribbon', size: 34, stroke: '#7d1517' });
       S('badge', 'text', 'caption', arrival + 0.1, cta - arrival - 0.3, { text: P.texts.badge, pos: 'bottom', anim: 'slide', bg: 'pill', size: 20 });
       if (tg.sfx) {
-        S('cash1', 'sfx', 'sfx', arrival * 0.7, 0, { event: 'cash.collect' });
-        S('cash2', 'sfx', 'sfx', arrival * 0.85, 0, { event: 'cash.collect' });
-        S('horn', 'sfx', 'sfx', 0.1, 0, { event: 'truck.arrive', volume: 0.8 });
+        S('cash1', 'sfx', 'sfx', arrival * 0.7, 0, { event: 'cash_collect' });
+        S('cash2', 'sfx', 'sfx', arrival * 0.85, 0, { event: 'cash_collect' });
+        S('horn', 'sfx', 'sfx', 0.1, 0, { event: 'plane_spawn', volume: 0.8 });
       }
       if (tg.stars) S('stars', 'vfx', 'stars', cta, 1.0, { count: 'auto' });
     } else if (ending === 'completed') { // playful
@@ -166,13 +181,13 @@ function expandFx(preset, level) {
       if (tg.logger && shiftOk(arrival * 0.25)) scenes.push({ id: 'c_pop', track: 'actor', kind: 'logger', at: round3(arrival * 0.25), dur: 0.8, action: 'hop', times: 2, height: 0.8, when: ending });
       if (tg.confetti) S('conf', 'vfx', 'confetti', arrival * 0.3, 1.6, { origin: 'corners', count: Math.round(clamp(30 * I, 0, 140)) });
       S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'wobble', idle: 'wobble', bg: 'pill', size: 30 });
-      if (tg.sfx) S('horn', 'sfx', 'sfx', arrival * 0.2, 0, { event: 'truck.arrive', volume: 0.8 });
+      if (tg.sfx) S('horn', 'sfx', 'sfx', arrival * 0.2, 0, { event: 'plane_spawn', volume: 0.8 });
     } else if (kind === 'celebration') { // timeout, calm palette, fewer confetti
       if (tg.tint) S('dusk', 'vfx', 'tint', 0, limit, { color: '#3a4a8a', blend: 'multiply', strength: round3(clamp(0.35 * I, 0, 0.6)), fadeIn: 0.04, fadeOut: 0.001 });
       if (tg.vignette) S('vig', 'vfx', 'vignette', 0, limit, { strength: round3(clamp(0.35 * I, 0, 0.6)), fadeIn: 0.04, fadeOut: 0.001 });
       if (tg.confetti) S('conf', 'vfx', 'confetti', arrival * 0.4, 1.5, { origin: 'corners', count: Math.round(clamp(12 * I, 0, 140)) });
       if (tg.sawdust) S('dust', 'vfx', 'sawdust', arrival * 0.5, 0.8, { target: 'sawmill', count: Math.round(clamp(10 * I, 0, 40)) });
-      if (tg.sfx) S('move', 'sfx', 'sfx', arrival * 0.5, 0, { event: 'truck.move', volume: 0.6 });
+      if (tg.sfx) S('move', 'sfx', 'sfx', arrival * 0.5, 0, { event: 'takeoff', volume: 0.6 });
       S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'slide', bg: 'pill', size: 24 });
       S('badge', 'text', 'caption', arrival + 0.1, cta - arrival - 0.3, { text: P.texts.badge, pos: 'bottom', anim: 'fade', bg: 'pill', size: 18 });
     } else { // playful timeout: the trucks react to waiting, in place
@@ -184,7 +199,7 @@ function expandFx(preset, level) {
       }
       if (tg.emoji) S('emo0', 'vfx', 'bubble', arrival * 0.5, 1.5, { target: 'screen-truck', emoji: P.emoji[2] || '👍' });
       if (tg.zzz) S('zzz', 'vfx', 'zzz', arrival * 0.6, 1.6, { target: 'logger' });
-      if (tg.sfx) { S('h1', 'sfx', 'sfx', arrival * 0.4, 0, { event: 'truck.arrive', volume: 0.8 }); S('h2', 'sfx', 'sfx', arrival * 1.0, 0, { event: 'truck.arrive', volume: 0.8 }); }
+      if (tg.sfx) { S('h1', 'sfx', 'sfx', arrival * 0.4, 0, { event: 'plane_spawn', volume: 0.8 }); S('h2', 'sfx', 'sfx', arrival * 1.0, 0, { event: 'plane_spawn', volume: 0.8 }); }
       S('title', 'text', 'caption', arrival * 0.3, cta - arrival * 0.3 - 0.15, { text: title, pos: 'top', anim: 'wobble', idle: 'wobble', bg: 'pill', size: 26 });
     }
     // end card = the CTA (pops in celebration, waves in with a bounce in playful)
