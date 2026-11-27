@@ -473,20 +473,20 @@
    }
   },
   "plane_05": {
-   "bytes": 103136,
+   "bytes": 103584,
    "tris": 6322,
    "skinned": false,
    "levels": {
     "25": {
-     "bytes": 61632,
+     "bytes": 61732,
      "tris": 1580
     },
     "50": {
-     "bytes": 75372,
+     "bytes": 75808,
      "tris": 3160
     },
     "75": {
-     "bytes": 87892,
+     "bytes": 88200,
      "tris": 4740
     }
    }
@@ -590,14 +590,6 @@
     "ow": 1024,
     "oh": 1024
    },
-   "data/textures/t_terrain_lumber1_baked.webp": {
-    "bytes": 828,
-    "w": 256,
-    "h": 256,
-    "orig": 3028,
-    "ow": 512,
-    "oh": 512
-   },
    "data/textures/t_plane_02.webp": {
     "bytes": 4588,
     "w": 256,
@@ -613,6 +605,14 @@
     "orig": 41124,
     "ow": 1024,
     "oh": 1024
+   },
+   "data/textures/t_terrain_lumber1_baked.webp": {
+    "bytes": 828,
+    "w": 256,
+    "h": 256,
+    "orig": 3028,
+    "ow": 512,
+    "oh": 512
    }
   },
   "balanced": {
@@ -712,14 +712,6 @@
     "ow": 1024,
     "oh": 1024
    },
-   "data/textures/t_terrain_lumber1_baked.webp": {
-    "bytes": 2550,
-    "w": 512,
-    "h": 512,
-    "orig": 3028,
-    "ow": 512,
-    "oh": 512
-   },
    "data/textures/t_plane_02.webp": {
     "bytes": 14372,
     "w": 512,
@@ -735,6 +727,14 @@
     "orig": 41124,
     "ow": 1024,
     "oh": 1024
+   },
+   "data/textures/t_terrain_lumber1_baked.webp": {
+    "bytes": 2550,
+    "w": 512,
+    "h": 512,
+    "orig": 3028,
+    "ow": 512,
+    "oh": 512
    }
   }
  },

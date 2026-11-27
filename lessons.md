@@ -76,3 +76,8 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Hiện tượng: Xem trước Outro (mọi biến thể Vui nhộn) chỉ thấy end card ngay, không chạy outro; nghe nhiều tiếng mà Timeline không có track âm thanh để xóa.
 - Nguyên nhân: (1) `playOutro` chạy sim tới hết rồi `resume()`; khung đầu sau resume có dt = 0 nên `sequencedView` coi là seek và tạo lại sequence (mất `goalAt`, outro biến mất); `seek` của host không phát lại sự kiện. (2) Tiếng outro là tiếng sự kiện sim (goal, end, cash_collect, takeoff...) do host phát; block `sfx` của preset dùng id cũ (`cash.collect`...) và sequence airport không phát block sfx.
 - Cách xử lý: `previewApi` đọc `goalAt` trước resume rồi `seekOutro` (seek tới trước goal 0,1 s rồi `step` qua goal). Preset parametric (fx) gắn `outro.ownAudio` + block sfx goal/cash/end (xóa được qua `fx.removed`); sequence phát block sfx (`firedBetween`) và host bỏ tiếng sim sau goal. Đừng spread `ctx` có getter trỏ biến `const` khai báo sau (TDZ): dùng hàm `getAudio`.
+
+## Model Plane_05 (Bot_3) đổi trong Unity (2026-11-27)
+- Hiện tượng: Plane_05.fbx và Bot_3.prefab được sửa (15:41/15:42), mesh nhỏ hơn (cánh 13.39 -> 10.73 m), vệt cánh trên prefab đổi từ x 8.46 sang 6.3.
+- Cách xử lý: `convert_models --only=plane_05` -> `optimize_glb plane_05` -> `embed_textures plane_05` -> `build_opt_tiers --no-audio`; `WINGS.plane_05.x = 6.3` (z 2.3, widths giữ nguyên). Material M_Plane_05 và texture không đổi nên không chạy scan_materials.
+- Lưu ý: chạy lại build_opt_tiers làm đổi byte tier plane_01@* và worker@* (không tất định hoặc tiers cũ lỗi thời); đã ghép lại blob cũ cho mọi model khác, chỉ plane_05@75/50/25 mới.

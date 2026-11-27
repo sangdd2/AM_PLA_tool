@@ -4159,24 +4159,24 @@
   "outBytes": 491972
  },
  "plane_05": {
-  "url": "http://127.0.0.1:36131/src/Art/3d/Plane_05.fbx",
+  "url": "http://127.0.0.1:43709/src/Art/3d/Plane_05.fbx",
   "unitScaleFactor": 1,
   "appliedScale": 0.013999999999999999,
   "bounds": {
    "min": [
-    -6.6935,
+    -5.3627,
     0.0165,
-    -5.4406
+    -4.546
    ],
    "max": [
-    6.6935,
-    5.0571,
-    7.7679
+    5.3627,
+    4.3807,
+    6.1523
    ],
    "size": [
-    13.3869,
-    5.0406,
-    13.2085
+    10.7254,
+    4.3642,
+    10.6983
    ]
   },
   "meshes": [
@@ -4200,13 +4200,13 @@
    "Plane_05"
   ],
   "animations": [],
-  "glbBytes": 608628,
+  "glbBytes": 608776,
   "id": "plane_05",
   "src": "Art/3d/Plane_05.fbx",
   "cat": "gameplay",
   "note": "Bot_3 plane model",
   "mode": "glb",
-  "outBytes": 608628
+  "outBytes": 608776
  },
  "m5_ground": {
   "url": "http://127.0.0.1:40333/src/_Game/Art/Mesh/TestMap5.fbx",

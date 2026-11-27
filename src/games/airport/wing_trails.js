@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const WINGS = {
   plane_01: { x: 5.39, z: 1, widths: [0.59905624, 0.59905624] },
   plane_02: { x: 5.4, z: 0, widths: [0.59905624, 0.59905624] },
-  plane_05: { x: 8.46, z: 2.3, widths: [1, 0.9962959] },
+  plane_05: { x: 6.3, z: 2.3, widths: [1, 0.9962959] },
 };
 const LIFETIME = 0.2, MIN_DISTANCE = 0.1, CAPACITY = 48;
 

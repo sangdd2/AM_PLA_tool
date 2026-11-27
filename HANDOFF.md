@@ -82,3 +82,7 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 - Đã hoàn thành: sửa preview Outro đứng ở end card (`seekOutro` trong `src/app/introoutro/index.jsx`); tiếng outro của preset fun/fun2/fun3/celebration/playful là block sfx (goal, cash, end) xóa được, xóa là hết tiếng ở preview và export; test `tools/tests/introoutro_audio_test.mjs`.
 - Đang mở: preset không-fx (airport, wake, race, unity) vẫn phát tiếng sim trong outro, chưa có block; tiếng gameplay (takeoff, cash...) trong 2 s outro của preset fx không còn phát (chỉ còn block sfx); preview editor tắt audio nên chưa nghe bằng tai.
 - Bước tiếp theo: thêm block sfx mặc định cho preset không-fx nếu tác giả cần.
+
+## Model Plane_05 (Bot_3) cập nhật (2026-11-27)
+- Đã hoàn thành: re-import plane_05.glb (+ tier opt), vệt cánh plane_05 x 8.46 -> 6.3 theo Bot_3.prefab. Ảnh so sánh: data/_shots/planes_{before,after}_plane_05.png.
+- Đang mở: chưa chạy test nào (không có test riêng cho plane/wing); đường bay/va chạm dùng kích thước plane_05 chưa kiểm lại theo mesh nhỏ hơn.
