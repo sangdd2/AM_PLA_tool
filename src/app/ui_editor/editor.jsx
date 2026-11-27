@@ -13,6 +13,7 @@ import { diffPatch, overridesFor, splitOverrides } from '../../ui/theme.js';
 import { EXTRA_FONTS } from '../../ui/fonts_extra.js';
 import { defaultLayouts } from '../../shared/index.js';
 import allImages from '../../../data/ui/embedded.json';
+import { uiScale } from '../../ui/scaler.js';
 import { taskBarOn, DEVICES, ELEMENTS, SCENARIOS, elementById, childrenOf, rootOf, previewFrames, canonicalId, TRUCK_PREVIEW_STATES, TASKBAR_CARD_STATES, TASKBAR_MS_STATES } from './preview.js';
 import { Inspector, STATE_INFO, TRUCK_STATE_INFO, getIn, setIn, deleteIn } from './inspector.jsx';
 
@@ -200,12 +201,13 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
   const theme = orient === 'landscape' ? themeL : themeP;
   const layouts = drag ? drag.layouts : (level?.view?.layouts || defaultLayouts(level));
   const uiLang = 'en';
+  const stageSafe = useMemo(() => { const k = uiScale(dev.w, dev.h); return Object.fromEntries(Object.entries(dev.safe).map(([a, v]) => [a, v / k])); }, [dev.w, dev.h, JSON.stringify(dev.safe)]); // device px -> stage px (createUI's scaler)
   const strings = englishHudStrings(level?.ui?.strings);
 
   // createUI instance (same code as the ad)
   useEffect(() => {
     if (!screenRef.current) return undefined;
-    const ui = createUI({ root: screenRef.current, theme: themeP, themeLandscape: themeL, layout: layouts, strings, lang: uiLang, assets: ASSETS, orientation: orient, safeArea: dev.safe, editMode: true });
+    const ui = createUI({ root: screenRef.current, theme: themeP, themeLandscape: themeL, layout: layouts, strings, lang: uiLang, assets: ASSETS, orientation: orient, safeArea: stageSafe, editMode: true, scaler: true }); // scaler = the real HUD's canvas scaler (WYSIWYG on every device)
     uiRef.current = ui;
     window.__ueUI = ui;
     return () => { ui.destroy(); uiRef.current = null; };
@@ -213,7 +215,7 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
   useEffect(() => {
     const ui = uiRef.current;
     if (!ui || !active || !level) return;
-    ui.setSafeArea(dev.safe);
+    ui.setSafeArea(stageSafe);
     ui.setTheme(themeP, themeL);
     ui.setStrings(strings, uiLang);
     ui.setLayout(layouts);
@@ -222,9 +224,10 @@ export function UIEditorPanel({ active = true, lang = 'en', level, themes = {}, 
     ui.setTruckProjector((b, t) => { const a = truckAnchorUnity(b, t); return a ? P.px(a) : null; }, () => P.pxPerMetre);
     const frames = previewFrames(level, scen, scen === 'end' ? null : ustate, scen === 'end' ? null : tstate, { card: tbCard, ms: tbMs });
     for (const [s, ev, ctx] of frames) ui.update(s, scen === 'reward' ? ev : [], { ...ctx, instant: scen !== 'reward' });
-    const m = ui.measure();
+    const m = ui.measure(), ks = ui.scale || 1; // measure() is in stage px; the frame overlay (selection boxes) is in device px
+    const px = (q) => (q && q.w != null ? { x: q.x * ks, y: q.y * ks, w: q.w * ks, h: q.h * ks } : q);
     const r = {};
-    for (const it of m) r[it.elementId] = it;
+    for (const it of m) r[it.elementId] = { ...it, rect: px(it.rect), parts: it.parts ? Object.fromEntries(Object.entries(it.parts).map(([k, v]) => [k, px(v)])) : it.parts };
     setRects(r);
     setChecks(checksFromMeasure(m));
   }, [active, level, themeP, themeL, layouts, devId, landscape, scen, ustate, tstate, tbCard, tbMs, JSON.stringify(strings), uiLang]);
