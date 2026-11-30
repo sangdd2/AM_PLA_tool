@@ -103,3 +103,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Map_03 QA camera (2026-11-30)
 - Hiện tượng: Map6 giữ camera Map5 nên gate nằm ngoài khung dọc; script QA tìm `P_Slot_*` ra 0 vì Map6 đặt ô đỗ là `QueueSlot*`. Nguyên nhân: camera chỉ đọc `gameplay.pos` và `layouts.<orient>.orthoSize` (`focus` không dùng); tên node khác giữa map. Cách xử lý: `levelPatch` trong bundle chỉnh pos/drag/orthoSize; tính chiếu u=(x-z)*.707, v=(x+z)*.707*sin(pitch) để chọn tâm; tìm slot theo `layout.slots[].node`, không theo tên.
+
+## Map_03 sửa prefab sau lần sinh (2026-11-30)
+- Hiện tượng: tác giả báo sửa Map6 nhưng Map6.unity không đổi; chỉ ParkingSlot.prefab (prefab lồng trong ô) đổi hướng 180 độ. Cách xử: `find Assets -newer map3.json` (bỏ .meta) trước khi kết luận, rồi sinh lại và so layout theo đường dẫn; pipeline đã mở rộng prefab nên sinh lại là đủ.

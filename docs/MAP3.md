@@ -32,3 +32,8 @@ Thứ tự `parkingSlotOrder` [0,1,2,3]; gate0 dùng `Slot_Gas_map5`, các cổn
 ## Gap / chưa kiểm
 - Chưa kiểm ngang (không có layout ngang), chưa kiểm các mạng khác ngoài applovin, chưa chơi hết 4 gate/4 ô (bot mở khóa 2/8 trong 60 s).
 - `Helicopter` (node ẩn) bỏ; nếu tác giả bật trong outro cần thêm job. Camera intro/outro Map6 chưa đối chiếu với cảnh Unity (giữ như Map_02).
+
+## Cập nhật 2026-11-30 13:40 (sau khi tác giả sửa lại)
+- Map6.unity không đổi (mtime 11:19, trước lần sinh 11:28); chỉ `Assets/_Game/Prefabs/ParkingSlot.prefab` (11:42) mới hơn, không FBX/material nào đổi. Sinh lại `build_map6.mjs` (exit 0): chỉ `layout` khác (+41 B, 506735 B); sceneGraph, models, materials, levelPatch camera, config, gates, workers, vị trí ô giống hệt.
+- Khác thật: 4 ô đỗ `yaw`/`parkingPose.rot` quay 180 độ (slot0/1 -147.12 -> 32.88, slot2/3 -57.12 -> 122.88; máy bay đỗ quay đầu ngược lại), kéo theo `points/QueueSlot*/Pos_1` (rot, curve) và `routesSampled.slotToGate` (đường ô -> gate vẽ lại).
+- Camera: không đổi (levelPatch còn áp, cam gameplay (-146,317.8,-139), 4 ô + 4 gate trong khung). Chơi tap thật applovin: Completed t=59.4 s, 32 tap, CTA mraid.open, 0 lỗi, 0 request ngoài; export 3133403 B. Map_01 applovin sha `2cc569c53e80` giữ, Map_01/02 data không đổi byte; `map_tab` + `map_tab_ui` pass. Ảnh làm mới trong `data/_shots/map3/`.
