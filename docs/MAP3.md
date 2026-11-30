@@ -23,7 +23,12 @@ Map_01/Map_02 không đổi: sha256 `data/env.json`, `data/scene_graph.json`, `d
 | config (cash 0, reward 600, 4 máy bay, spawn 1.5 s, speed 30) | `Map4AirportConfig.asset` | cùng asset, giá trị y hệt (layout.config bằng nhau) |
 Thứ tự `parkingSlotOrder` [0,1,2,3]; gate0 dùng `Slot_Gas_map5`, các cổng nối `Service_Centre (2)`.
 
+## QA (2026-11-30): ảnh `data/_shots/map3/`, `tools/map3_qa_shot.mjs`
+- Studio: Map_03 mở được, 2175 node, 0 lỗi console. Ô đỗ trong Map6 là `Zone_Map5/QueueController/QueueSlot*` (không có `P_Slot_*`), mỗi QueueSlot có `Asset_Slot` + `pre_spawn` làm con; 0 `Asset_Slot` ở root, 40 Asset_Slot đều có cha hợp lệ (ảnh `slots_top.png`).
+- Camera: camera Map5 không gồm gate trong khung dọc (gate ở (33..81, 70..108), ngoài khung, ô đỗ lệch trái). Sửa bằng `levelPatch` trong bundle (`LEVEL_PATCH` ở `build_map6.mjs`): gameplay.pos (-146,317.8,-139) (dời +9.6/+74.4 trên mặt đất, ortho nên chỉ đổi tâm), drag theo pos, `layouts.portrait.orthoSize` 110, focus (42.6,49.7). Tính chiếu: cả 4 ô và 4 gate nằm trong khung 9:16, gate dưới thanh nhiệm vụ. Lưu ý: camera chỉ đọc `gameplay.pos` + `layouts.<orient>.orthoSize`; `focus` chỉ là dữ liệu.
+- Chơi bằng tap thật 360x640 @3 (applovin): máy bay vào ô, đổ xăng, thu tiền, mở khóa `unlock.0`, end card, CTA (mraid.open Play Store), `reason: Completed` ở t=60.6 s, 33 tap, 0 lỗi, 0 request ngoài file. Export applovin Map_03 3133392 B (62.7 % của 5 MB; Map_01 2541609 B, sha `2cc569c53e80...` giữ nguyên). Project: `project.map='map3'` lấy từ Studio (`setMap('map3')` rồi `JSON.stringify(__studio.project)`).
+- test:fast 30/34; 4 fail (editor_i18n, export, net_static, preflight) có sẵn, do sửa dở `src/ui/index.js`, `outrofx.js`, `store.js`, `networks/index.js`, template chưa commit của agent khác (thiếu khóa i18n `tut.hint`/`scene.camera`, theme bold, cảnh báo store url, over_budget); không thuộc Map_03. `map_tab` pass.
+
 ## Gap / chưa kiểm
-- Camera Map6 vẫn là camera Map5 (tác giả chưa dời); tia giữa màn hình chạm đất ~(33,0,-25), ô đỗ ở quanh đó nhưng gate (72..85, 70..115) nằm xa mép, cần xem trong Studio xem có lọt khung dọc.
-- Chưa chụp ảnh, chưa mở trong Studio/chưa đăng ký map (việc của CORE, `src/shared/maps.js`); chưa chạy sim bot map3.
-- `Helicopter` (node ẩn) bỏ; nếu tác giả bật trong outro cần thêm job.
+- Chưa kiểm ngang (không có layout ngang), chưa kiểm các mạng khác ngoài applovin, chưa chơi hết 4 gate/4 ô (bot mở khóa 2/8 trong 60 s).
+- `Helicopter` (node ẩn) bỏ; nếu tác giả bật trong outro cần thêm job. Camera intro/outro Map6 chưa đối chiếu với cảnh Unity (giữ như Map_02).

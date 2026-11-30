@@ -107,6 +107,7 @@ function materials() {
   console.log('materials: new', add.map((m) => m.name).join(', '), '| textures added', newIdx.length);
 }
 
+const LEVEL_PATCH = {"view": {"camera": {"gameplay": {"pos": [-146.0, 317.8, -139.0]}, "drag": {"minX": -206.0, "maxX": -86.0, "minY": -199.0, "maxY": -79.0}}, "layouts": {"portrait": {"focus": [42.6, 49.7], "orthoSize": 110}}}};
 function bundle() { // data/maps/map3/map3.json = thomoc.map/1
   node([path.join(ROOT, 'pipeline/runtime/build_env.mjs')], { GRAPH: rel(path.join(OUT, 'scene_graph.json')), OUT: rel(path.join(OUT, 'env.json')) });
   const env2 = readJ(path.join(OUT, 'env.json')), env1 = readJ(path.join(ROOT, 'data/env.json'));
@@ -133,6 +134,8 @@ function bundle() { // data/maps/map3/map3.json = thomoc.map/1
     materials: newMats,
     layout: lay,
     sourceScene: SCENE,
+    // Map6 keeps Map5's camera, which cuts off slots/gates in portrait: move the gameplay camera so the 4 slots + 4 gates fit (QA, docs/MAP3.md)
+    levelPatch: LEVEL_PATCH,
     // extras (CORE may ignore): definitions of the new materials (data/materials.json entry shape), GLB index entries, textures they reference
     materialDefs: defs, glbMaterialMap: mn.glbMaterialMap,
     modelDefs: readJ(path.join(OUT, 'models_additions.json')).filter((m) => mod2.includes(m.id)),
