@@ -1,6 +1,6 @@
 # HANDOFF – trạng thái hiện tại và bước tiếp theo
 
-Cập nhật: 2026-11-30 (Map_03 QA; Map_02 end-to-end 11-26). Commit mới nhất tại thời điểm viết: `de525d2` (nhánh `main`, repo git nằm trong thư mục này).
+Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01, xem docs/MAP3.md; Map_03 QA; Map_02 end-to-end 11-26). Commit mới nhất tại thời điểm viết: `de525d2` (nhánh `main`, repo git nằm trong thư mục này).
 
 ## Đã hoàn thành (chi tiết: `docs/BAO_CAO_THOMOCSTUDIO.md`)
 - Map_03 QA (11-30): `levelPatch` camera dọc, chơi tap thật tới CTA 0 lỗi, export applovin 3133392 B, Map_01 sha giữ `2cc569c5`; chi tiết `docs/MAP3.md`. Đang mở: 4 test fail có sẵn do sửa dở `src/ui` của agent khác (editor_i18n, export, net_static, preflight); chưa kiểm các mạng khác và ngang cho Map_03. Cập nhật 13:40: sinh lại map3 sau sửa ParkingSlot.prefab, 4 ô đỗ quay 180 độ (yaw, route), camera giữ, QA lại 0 lỗi. 14:xx: tác giả sửa đường đi (Map6 save 13:59): serviceTrunk 9->8 (bỏ Service_PosOut), thêm Gate_0_Out (1), exit branch gate0/1 đổi; sinh lại, pipeline không cần sửa, chơi tap thật 0 lỗi, export 3131294 B; xem `docs/MAP3.md`.

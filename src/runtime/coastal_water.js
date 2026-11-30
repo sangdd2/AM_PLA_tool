@@ -122,8 +122,8 @@ function floatingDecor(nodes, root, water, height) {
   root.traverseVisible(obj => { if (obj.isMesh) visible.add(obj); });
   const ground = [], props = [];
   for (const h of nodes.values()) {
-    if (h.def.model === 'm4_ground') ground.push(...h.meshes.filter(m => visible.has(m) && !water.includes(m)));
-    else if (h.def.model === 'm4_decor' && !/^Terrain_009(?:$|\s*\()/i.test(h.def.name)) props.push(h);
+    if (/^m[46]_ground$/.test(h.def.model)) ground.push(...h.meshes.filter(m => visible.has(m) && !water.includes(m)));
+    else if (/^m[46]_decor$/.test(h.def.model) && !/^Terrain_009(?:$|\s*\()/i.test(h.def.name)) props.push(h);
   }
   const ray = new THREE.Raycaster(), center = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
   const animated = [];

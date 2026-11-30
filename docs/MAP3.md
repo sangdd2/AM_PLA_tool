@@ -46,3 +46,10 @@ Thứ tự `parkingSlotOrder` [0,1,2,3]; gate0 dùng `Slot_Gas_map5`, các cổn
 - Pipeline `airport_layout.mjs` đọc danh sách trunk/branch từ component RoadNetwork nên hiểu đúng, không cần sửa. Không đổi byte Map_01/02 (sha256 env, scene_graph, airport_layout, map2.json kiểm trước/sau).
 - Hình: `tools/map3_route_shot.mjs` (mới) chụp tab Đường đi top-down 1080x1920 -> `data/_shots/map3/route_*.png`. Camera levelPatch giữ, 4 ô + 4 gate trong khung. Chơi tap thật applovin: Completed t=60.1 s, 34 tap, CTA mraid.open, 0 lỗi, 0 request ngoài; export 3131294 B. Map_01 applovin sha `2cc569c53e80` giữ; `map_tab` + `map_tab_ui` pass.
 - Gap: chưa kiểm bằng mắt từng tuyến cắt địa hình (ảnh top-down có dùng được nhưng zoom theo viewport); chưa có shot ngang/mạng khác.
+
+## Nước biển phẳng (2026-11-30 14:20)
+- Hiện tượng: nước Map_03 một màu phẳng, không bờ/gợn. Nguyên nhân: nước Map_01 không phải texture bake mà là shader runtime `src/runtime/coastal_water.js` (độ sâu theo khoảng cách tới đường bờ, bọt, gợn), gắn bằng `world.js` cho node `Water` có model đúng `m4_ground`; Map6 dùng model `m6_ground` nên bị bỏ qua (chỉ lambert phẳng). `bake_water_map2/3/4.mjs` là của LumberCity cũ, không dùng cho Map_01/02/03.
+- Sửa: 3 chỗ regex `^m[46]_ground$` / `^m[46]_decor$` (world.js 1, coastal_water.js 2). Chỉ `m6_*` (chỉ có ở Map_03) thêm vào, hành vi Map_01/02 không đổi; không đổi dữ liệu map3.json. Byte runtime đổi nên export Map_01 applovin 2541609 -> 2541619 B (sha đổi theo; vốn đã lệch `2cc569c5` do thay đổi chưa commit của agent khác); data Map_01/02 sha256 y nguyên.
+- Ảnh `data/_shots/map3/`: `water_map1(_zoom).png` (mẫu Map_01), `water_map3_before.png` (trước), `water_map3_after(_zoom).png` (sau: bờ bọt, thềm nông, gợn). `tools/map3_water_shot.mjs <map1|map3> <out>` (env `OH`=zoom).
+- Chơi tap thật applovin Map_03: Completed 66 s, CTA ok, 0 lỗi, 0 request ngoài; export 3131304 B; `map_tab` + `map_tab_ui` pass.
+- Gap: chưa có ảnh "trước" zoom gần; `Water.001` (đáy, y thấp) vẫn dùng material terrain; chưa so màu chi tiết với Unity.

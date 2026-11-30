@@ -110,3 +110,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Map_03 sửa đường đi (2026-11-30 14:xx)
 - Hiện tượng: node route bị bỏ (Service_PosOut) vẫn còn trong scene. Nguyên nhân: pipeline lấy trunk từ danh sách của component RoadNetwork, không từ cây Hierarchy; GameObject mồ côi không ảnh hưởng. Cách xử lý: so `layout.points/routes` cũ/mới (giữ bản cũ trong scratchpad) và chú ý junction index đổi theo.
 - Mẹo: `tools/map3_route_shot.mjs <outDir>` chụp từng route top-down để QA.
+
+## Map_03 nước phẳng (2026-11-30 14:20)
+- Hiện tượng: biển Map_03 một màu. Nguyên nhân: shader nước ở runtime (`coastal_water.js`) chỉ áp cho node `Water` của model `m4_ground`; `m6_ground` bị bỏ qua. Cách xử lý: mở regex `^m[46]_ground$`; không cần bake. `bake_water_map*.mjs` là rác LumberCity cũ.
+- Mẹo: export Map_03 bằng `node build/export-cli.mjs <project> --network applovin --map data/maps/map3/map3.json -o samples/thomoc_map1_map3.applovin.html`; `make_samples` luôn xuất Map_01 (EMBEDDED_ENV null) kể cả khi project.map=map3.

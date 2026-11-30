@@ -22,7 +22,7 @@ Tham chiếu: `/home/sangdd/Game/LumberCity_Tool/Tools/LumberCityStudio` (Studio
 | Màu/ánh sáng theo Unity, Gas_Can ở tay worker | Xong một phần |
 | Template mặc định = project đã tinh chỉnh của tác giả | Xong |
 | Map_02 (Map5.unity): dữ liệu `data/maps/map2/map2.json`, pipeline `build_map2.mjs`, `docs/MAP2.md` | Xong end-to-end: Studio chạy, pack đủ model, export applovin 3.03 MB chạy được (chưa tinh chỉnh HUD/camera so Unity); 2026-11-26: sửa Asset_Slot trôi khỏi P_Slot, sinh lại từ Map5 mới (1614 node) |
-| Map_03 (Map6.unity): dữ liệu `data/maps/map3/map3.json`, pipeline `build_map6.mjs`, `docs/MAP3.md` | Xong: đăng ký, camera dọc chỉnh (levelPatch) thấy đủ 4 ô + 4 gate, chơi tap thật tới CTA 0 lỗi, export applovin 3.13 MB; ảnh `data/_shots/map3/`; 11-30 13:40 sinh lại sau sửa ParkingSlot.prefab (ô đỗ quay 180 độ), QA lại đạt; 11-30 14:xx sinh lại sau khi sửa cấu trúc đường đi (bỏ Service_PosOut, thêm Gate_0_Out (1)), QA đạt |
+| Map_03 (Map6.unity): dữ liệu `data/maps/map3/map3.json`, pipeline `build_map6.mjs`, `docs/MAP3.md` | Xong: đăng ký, camera dọc chỉnh (levelPatch) thấy đủ 4 ô + 4 gate, chơi tap thật tới CTA 0 lỗi, export applovin 3.13 MB; ảnh `data/_shots/map3/`; 11-30 13:40 sinh lại sau sửa ParkingSlot.prefab (ô đỗ quay 180 độ), QA lại đạt; 11-30 14:xx sinh lại sau khi sửa cấu trúc đường đi (bỏ Service_PosOut, thêm Gate_0_Out (1)), QA đạt; 14:20 nước biển Map_03 dùng shader coastal (regex m[46]_ground) |
 | Ô đỗ `layout.slots[i].reverseOut` (Xe đi lùi, mặc định true; tab Sân bay) thay cờ cấp máy bay | Xong (sim + UI + test) |
 | Nghiệm thu đầy đủ, xuất theo mạng, điện thoại thật | **Chưa** |
 
