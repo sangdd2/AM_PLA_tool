@@ -1,0 +1,275 @@
+{
+ "materialPaths": [
+  "Assets/Art/Material/Grey.mat",
+  "Assets/Art/Material/M_Color 3.mat",
+  "Assets/Art/Material/M_ground_1.mat",
+  "Assets/Material/M_Plane_01.mat",
+  "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+  "Assets/_Game/Art/Material/M_Color 3 shadowonly.mat",
+  "Assets/_Game/Art/Material/M_Color 5_Tree.mat",
+  "Assets/_Game/Art/Material/M_Color 6.mat",
+  "Assets/_Game/Art/Material/M_Color 6_Tree.mat",
+  "Assets/_Game/Art/Material/M_Roadline 1.mat",
+  "Assets/_Game/Art/Material/M_Roadline 7.mat",
+  "Assets/_Game/Art/Material/M_Terrain_7.mat",
+  "Assets/_Game/Art/Material/M_ground_5.mat",
+  "Assets/_Game/Art/Material/M_roadPlane.mat",
+  "Assets/_Game/Art/Material/M_road_7.mat",
+  "Assets/_Game/Art/Material/Warter.mat",
+  "Assets/_Game/Art/Model/Material/M_Character.mat",
+  "Assets/_Game/Art/Model/Material/M_Helicopter.mat"
+ ],
+ "usedNodes": {
+  "m7_decor": [
+   "Assets_015",
+   "Assets_017",
+   "Assets_023",
+   "Assets_026",
+   "Assets_029",
+   "Cube.010",
+   "Cube.011",
+   "Cube.390",
+   "LB_Rock.002",
+   "LB_Rock.003",
+   "LogDebarked.002",
+   "M3_windmill",
+   "M3_windmill.001",
+   "M4_qc_3",
+   "M5_asset",
+   "M5_asset.001",
+   "M5_asset.002",
+   "M5_asset.004",
+   "M5_asset.005",
+   "M5_asset.007",
+   "M5_container",
+   "M5_container.001",
+   "M5_container.002",
+   "Plane.002",
+   "Plane.004"
+  ],
+  "m4_road_text": [
+   "Text.001"
+  ],
+  "m7_bld_gas": [
+   "Cube.248",
+   "polySurface317"
+  ],
+  "m7_bld_repair0": [
+   "Cube.182"
+  ],
+  "m7_decor2": [
+   "M2_Asset.004",
+   "M2_Asset.005",
+   "M2_Asset.006",
+   "M2_Asset.007"
+  ],
+  "m7_road": [
+   "BezierCurve.002",
+   "BezierCurve.012",
+   "BezierCurve.013",
+   "BezierCurve.014",
+   "BezierCurve.016",
+   "Plane.001",
+   "Plane.007",
+   "Plane.008",
+   "Plane.009",
+   "Plane.010",
+   "Plane.011",
+   "Plane.013",
+   "Plane.014",
+   "Plane.015",
+   "Plane.016",
+   "Plane.017",
+   "Plane.018",
+   "Plane.019",
+   "Plane.020",
+   "Plane.021",
+   "Plane.022",
+   "Plane.023",
+   "Plane.024",
+   "Plane.025",
+   "Plane.026",
+   "Plane.027",
+   "Plane.028",
+   "Plane.032",
+   "Plane.033",
+   "Plane.034",
+   "Plane.035",
+   "Plane.036",
+   "Plane.037",
+   "rock_model.001",
+   "rock_model.002",
+   "rock_model.003",
+   "rock_model.004",
+   "rock_model.005",
+   "rock_model.006",
+   "rock_model.007",
+   "rock_model.008",
+   "rock_model.009",
+   "rock_model.010",
+   "rock_model.011",
+   "rock_model.012",
+   "rock_model.013",
+   "rock_model.014",
+   "rock_model.015"
+  ],
+  "m4_pack": [
+   "BreakSlotnew_002",
+   "BreakSlotnew_003",
+   "Cube.380",
+   "Cube.381",
+   "Cube.382",
+   "Cylinder.114",
+   "Gas_Can",
+   "Plane.032",
+   "Plane.033",
+   "breakslot_4",
+   "rock_1",
+   "rock_2",
+   "rock_3",
+   "rock_4",
+   "trash_1",
+   "trash_2",
+   "trash_3"
+  ],
+  "m7_bld_gas0_break": [
+   "Cube.039",
+   "Cylinder.001",
+   "NurbsPath.006"
+  ],
+  "m4_slot": [
+   "Plane.002"
+  ],
+  "worker": [
+   "MC_Worker1_2k3"
+  ],
+  "m4_road": [
+   "arrow_2",
+   "line_2"
+  ],
+  "scissor_up": [
+   "Scissor_11",
+   "Scissor_12",
+   "Scissor_13",
+   "Scissor_15",
+   "Scissor_2",
+   "Scissor_5"
+  ],
+  "m7_tool": [
+   "Tool.001_asset",
+   "Tool_asset"
+  ],
+  "m7_goat": [
+   "Assets_027"
+  ],
+  "m7_decor3": [
+   "M3_Asset_Billboard_3"
+  ],
+  "m7_bld_paint": [
+   "polySurface15.001"
+  ],
+  "m7x_pack": [
+   "Cube.125",
+   "Cylinder.052"
+  ],
+  "m7_bld_repair": [
+   "asdasd"
+  ],
+  "plane_01": [
+   "fan",
+   "plane_01"
+  ]
+ },
+ "stats": {
+  "nodes": 908,
+  "renderers": 572,
+  "visibleRenderers": 450,
+  "rendererNodes": 601,
+  "rendererExceptions": 3,
+  "meshMatrices": 119,
+  "meshMatrixMaxRotDeg": 12.53199,
+  "meshMatrixWorst": "scissor_up|Scissor_12",
+  "fbxIds": {
+   "total": 1281,
+   "resolved": 1277,
+   "stale": 4,
+   "unresolved": 0
+  },
+  "fbxSources": [
+   "Assets/_Game/Art/Mesh/Asset_Slot.fbx: artifact",
+   "Assets/_Game/Animations/MC_Worker/MC_Worker.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Cargo_Box.fbx: artifact",
+   "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Road_M6.fbx: artifact",
+   "Assets/Art/3d/Building_Aircraft Wash_M2_Break.fbx: artifact",
+   "Assets/_Game/Animations/Goat/Goat.fbx: artifact",
+   "Assets/Linh tinh/car-lowpoly/source/pedro.fbx: artifact",
+   "Assets/Linh tinh/free-retro-france-car-cartoon-low-poly/source/OldCar/OldCar.fbx: artifact",
+   "Assets/Art/3d/BackGround.fbx: artifact",
+   "Assets/_Game/Art/Model/Mesh/Helicopter.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_PaintShop_M6.fbx: artifact",
+   "Assets/Map3/TestMap3_5.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Building_RepairShop_M6.fbx: artifact",
+   "Assets/Map3/Gas2.fbx: artifact",
+   "Assets/Art/3d/Station.fbx: artifact",
+   "Assets/Map3/Building_M3.fbx: artifact"
+  ],
+  "sprites": 32,
+  "visibleSprites": 29,
+  "layers": {
+   "props": 613,
+   "gameplay": 4,
+   "ground": 13,
+   "trees": 278
+  },
+  "entities": 0,
+  "expand": {
+   "staleMods": 48,
+   "bugMods": 0,
+   "staleRefs": 8,
+   "bugRefs": 0,
+   "staleStripped": 8,
+   "bugStripped": 0,
+   "fbxInternalStripped": 12,
+   "fbxInternalRefs": 12
+  }
+ },
+ "fbxRefs": {
+  "total": 1281,
+  "resolved": 1277,
+  "stale": [
+   "Assets/Scenes/Map7.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map7.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/_Game/Prefabs/Worker.prefab -> Assets/_Game/Animations/MC_Worker/MC_Worker.fbx -41492948485395478 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/_FrameWork/Prefabs/helicopter.prefab -> Assets/_Game/Art/Model/Mesh/Helicopter.fbx -45090533996886627 (absent from Unity's own import: stale, ignored by Unity)"
+  ],
+  "unresolved": [],
+  "staleByKind": {
+   "Map7.unity -> Asset_Map_3.fbx ?": 2,
+   "Worker.prefab -> MC_Worker.fbx target m_Materials": 1,
+   "helicopter.prefab -> Helicopter.fbx target m_Materials": 1
+  }
+ },
+ "luna": null,
+ "entityCheck": [],
+ "exceptions": [
+  {
+   "id": "/2308833910041441819#5929418504735682258",
+   "path": "Map 7/Helicopter 1/Text (TMP)",
+   "issue": "no mesh",
+   "visibleInUnity": false
+  },
+  {
+   "id": "/2308833910041441819/9221078553066651375/3711633922420899163#fbx:4413977288056121556",
+   "path": "Map 7/Helicopter 1/helicopter/Body/Helicopter/Helicopter.001",
+   "issue": "FBX not converted: Assets/_Game/Art/Model/Mesh/Helicopter.fbx",
+   "visibleInUnity": false
+  },
+  {
+   "id": "/2308833910041441819/9221078553066651375/3711633922420899163#fbx:7799121100186202282",
+   "path": "Map 7/Helicopter 1/helicopter/Body/Helicopter/fan",
+   "issue": "FBX not converted: Assets/_Game/Art/Model/Mesh/Helicopter.fbx",
+   "visibleInUnity": false
+  }
+ ]
+}

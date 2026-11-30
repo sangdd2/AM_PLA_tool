@@ -85,7 +85,7 @@ const embeddedPlugin = (runtimeJs, bootJs, runtimes) => ({
         ...[['env', 'data/env.json'], ['audio', 'data/audio/embedded.json'], ['ui', 'data/ui/embedded.json']].map(([n, f]) =>
           (fs.existsSync(path.join(ROOT, f)) ? `import ${n} from './${f}';` : `const ${n} = null;`)),
         // MAP tab: data/maps/<id>/<id>.json (docs/MAP_TAB.md); a missing file = button disabled
-        ...['map2', 'map3'].filter((id) => fs.existsSync(path.join(ROOT, `data/maps/${id}/${id}.json`))).flatMap((id) =>
+        ...['map2', 'map3', 'map4'].filter((id) => fs.existsSync(path.join(ROOT, `data/maps/${id}/${id}.json`))).flatMap((id) =>
           [`import { registerMapBundle as reg_${id} } from './src/shared/maps.js';`, `import ${id} from './data/maps/${id}/${id}.json';`, `reg_${id}('${id}', ${id});`]),
         'export const EMBEDDED_PACK = pack;',
         'export const EMBEDDED_ENV = env;',

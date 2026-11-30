@@ -1,0 +1,364 @@
+{
+ "materials": [
+  {
+   "name": "M_Color 3 shadowonly",
+   "unity": "Assets/_Game/Art/Material/M_Color 3 shadowonly.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseShadowOnly.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m7_bld_repair0|Cube.182"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/Diffuse Shadow Only",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Color 5_Tree",
+   "unity": "Assets/_Game/Art/Material/M_Color 5_Tree.mat",
+   "shader": "Assets/_Game/Art/Shader/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#cbf9ff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     2.02
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 16,
+    "meshes": [
+     "m7_decor|Cube.010"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline (hehe)",
+    "color": "#cbf9ff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Color 6",
+   "unity": "Assets/_Game/Art/Material/M_Color 6.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseFog.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 40,
+    "instances": 41,
+    "meshes": [
+     "builtin:Plane|null",
+     "m7_road|rock_model.001",
+     "m7_road|Plane.028",
+     "m7_road|rock_model.015",
+     "m7_road|Plane.034",
+     "m7_road|Plane.025",
+     "m7_road|Plane.035",
+     "m7_road|rock_model.002"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/MobileDiffuseHeightFog",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Color 6_Tree",
+   "unity": "Assets/_Game/Art/Material/M_Color 6_Tree.mat",
+   "shader": "Assets/_Game/Art/Shader/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#bde9f3",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     2.02
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 11,
+    "meshes": [
+     "m7_decor|Cube.011"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline (hehe)",
+    "color": "#bde9f3",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Roadline 1",
+   "unity": "Assets/_Game/Art/Material/M_Roadline 1.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#b4a337",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m7_road|BezierCurve.016"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#b4a337",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Roadline 7",
+   "unity": "Assets/_Game/Art/Material/M_Roadline 7.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#d9cea3",
+   "alpha": 1,
+   "texture": null,
+   "usedBy": {
+    "renderers": 2,
+    "instances": 2,
+    "meshes": [
+     "m7_road|BezierCurve.013",
+     "m7_road|BezierCurve.014"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#d9cea3",
+    "map": false,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Terrain_7",
+   "unity": "Assets/_Game/Art/Material/M_Terrain_7.mat",
+   "shader": "Assets/Art/Shader/Terrain4details.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#85ac5f",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/Map (1)_New_Material_BaseColor.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_terrain_lumber1_baked_map4.webp",
+    "baked": "terrain colour layers lerped by _Mask in linear space",
+    "srcFile": "data/textures/t_terrain_lumber1_baked.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m7_road|Plane.001"
+    ]
+   },
+   "shading": {
+    "shader": "Horus/Terrain with 4 detail layers",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_ground_5",
+   "unity": "Assets/_Game/Art/Material/M_ground_5.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_ground_5.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_ground_5.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 4,
+    "meshes": [
+     "m4_pack|breakslot_4"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_road_7",
+   "unity": "Assets/_Game/Art/Material/M_road_7.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/road_2.png",
+    "tiling": [
+     2,
+     2
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/road_2.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m7_road|BezierCurve.012"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Helicopter",
+   "unity": "Assets/_Game/Art/Model/Material/M_Helicopter.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Helicopter.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_helicopter.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  }
+ ],
+ "glbMaterialMap": {
+  "m7_road": {
+   "*": "M_Color 6"
+  },
+  "m7_decor2": {
+   "*": "M_Color 3"
+  },
+  "m7_decor3": {
+   "*": "M_Color 3"
+  },
+  "m7_decor": {
+   "*": "M_Color 3"
+  },
+  "m7_goat": {
+   "*": "M_Color 3"
+  },
+  "m7x_pack": {
+   "*": "M_Color 3"
+  },
+  "m7_bld_repair0": {
+   "*": "M_Color 3"
+  },
+  "m7_bld_repair": {
+   "*": "M_Color 3"
+  },
+  "m7_tool": {
+   "*": "M_Color 3"
+  },
+  "m7_bld_paint": {
+   "*": "M_Color 3"
+  },
+  "m7_bld_gas": {
+   "*": "M_Color 3"
+  },
+  "m7_bld_gas0_break": {
+   "*": "M_Color 3"
+  }
+ }
+}

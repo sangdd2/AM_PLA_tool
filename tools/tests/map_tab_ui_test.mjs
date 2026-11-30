@@ -34,6 +34,19 @@ try {
     ok(r3.id === 'map3' && r3.nodes === n3, `real Map_03: ${n3} nodes`, r3);
     await page.evaluate(() => window.__studio.undo());
   }
+  // Map_04: button exists; when data/maps/map4/map4.json is embedded it is enabled and switching loads its graph
+  const m4file = new URL('../../data/maps/map4/map4.json', import.meta.url);
+  const has4 = fs.existsSync(m4file);
+  ok(await page.evaluate(() => { const b = document.querySelector('[data-map="map4"]'); return !!b && b.textContent === 'Map_04'; }), 'Map_04 button present');
+  ok(await page.evaluate(() => document.querySelector('[data-map="map4"]').disabled) === !has4, `Map_04 enabled iff bundle embedded (${has4})`);
+  if (has4) {
+    const n4 = JSON.parse(fs.readFileSync(m4file, 'utf8')).sceneGraph.nodes.length;
+    await page.click('[data-map="map4"]');
+    await page.waitForTimeout(1500);
+    const r4 = await page.evaluate(() => { const g = window.__vp.env.graph; return { id: window.__studio.mapId, nodes: Object.keys(g.nodes || {}).length || (g.n && g.n.length) || 0 }; });
+    ok(r4.id === 'map4' && r4.nodes === n4, `real Map_04: ${n4} nodes`, r4);
+    await page.evaluate(() => window.__studio.undo());
+  }
   const r = await page.evaluate(() => {
     const M = window.__studio;
     const lo = structuredClone(M.level.layout);

@@ -11,7 +11,7 @@ import { normalizeLevel } from '../../src/shared/index.js';
 const { loadGameplay } = await import('../../src/games/loader.js');
 await loadGameplay('airport');
 const { applyMergePatch, projectFromLevel, normalizeProject } = await import('../../src/app/v2.js'); // after register()
-assert.deepEqual(MAPS.map((m) => [m.id, m.label]), [['map1', 'Map_01'], ['map2', 'Map_02'], ['map3', 'Map_03']]);
+assert.deepEqual(MAPS.map((m) => [m.id, m.label]), [['map1', 'Map_01'], ['map2', 'Map_02'], ['map3', 'Map_03'], ['map4', 'Map_04']]);
 assert.equal(getMap('map1').load().sceneGraph, null);
 assert.equal(mapIdOf({}), 'map1', 'missing field = Map_01');
 assert.equal(mapIdOf(null), 'map1');
@@ -50,6 +50,14 @@ const b3 = mapBaseLevel(lv, 'map3', applyMergePatch);
 assert.equal(b3.name, 'Map_03');
 assert.deepEqual(b3.layout.entryTrunk, layout2.entryTrunk, 'Map_03 level uses its layout');
 registerMapBundle('map3', null);
+// Map_04: absent unless registered; a fake bundle behaves like Map_02 (same contract)
+assert.throws(() => mapEnv({}, 'map4'), /not available/, 'Map_04 absent unless registered');
+registerMapBundle('map4', { schema: 'thomoc.map/1', id: 'map4', label: 'Map_04', sceneGraph: g, models: [], materials: [], layout: layout2 });
+assert.equal(mapIdOf({ map: 'map4' }), 'map4');
+const b4 = mapBaseLevel(lv, 'map4', applyMergePatch);
+assert.equal(b4.name, 'Map_04');
+assert.deepEqual(b4.layout.entryTrunk, layout2.entryTrunk, 'Map_04 level uses its layout');
+registerMapBundle('map4', null);
 assert.deepEqual(mapBaseLevel(lv, 'map1', applyMergePatch), lv, 'Map_01 base level = template base');
 assert.deepEqual(normalizeLevel(b2).layout.entryTrunk, layout2.entryTrunk, 'normalize keeps the map layout');
 

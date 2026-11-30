@@ -104,3 +104,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: `pipeline/scene/build_map6.mjs` -> `data/maps/map3/map3.json` (2175 node, models +18, materials +4, layout 4 ô đỗ/4 gate, config = Map_02), GLB `data/models/m6*`, `docs/MAP3.md`. Dữ liệu Map_01/02 không đổi byte (đã kiểm sha256).
 - Đang mở: chưa đăng ký map3 trong Studio; camera Map6 vẫn như Map5 (gate có thể sát mép khung); chưa chụp ảnh/sim bot.
 - Bước tiếp theo: đăng ký map3, mở Studio kiểm camera/gate, chạy sim.
+
+## Map_04 dữ liệu + đăng ký từ Map7.unity (2026-11-30)
+- Đã làm: `build_map7.mjs` -> `data/maps/map4/map4.json` (908 node, models +12, materials +10), GLB `m7_*`, `docs/MAP4.md`, đăng ký `maps.js` + `build.mjs` (không có export-cli list, `map_panel.jsx` lấy từ MAPS), test map_tab/map_tab_ui thêm Map_04 (pass), `tools/map4_qa_shot.mjs`, `map4_route_shot.mjs`. Camera levelPatch (pos -167.1,317.8,-168.5; ortho 80): 4 ô + 4 gate trong khung dọc theo phép chiếu.
+- Đang mở: chưa xem ảnh thật (headless không có WebGL); chưa chơi tap/export; shader nước/thác (`world.js`, `coastal_water.js`) cho `m7_road` Plane.033/037 do agent khác.
+- Bước tiếp theo: mở Studio trên máy có GPU kiểm camera/đường; chơi bot tới CTA; hiệu ứng nước + thác.

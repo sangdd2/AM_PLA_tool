@@ -114,3 +114,8 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Map_03 nước phẳng (2026-11-30 14:20)
 - Hiện tượng: biển Map_03 một màu. Nguyên nhân: shader nước ở runtime (`coastal_water.js`) chỉ áp cho node `Water` của model `m4_ground`; `m6_ground` bị bỏ qua. Cách xử lý: mở regex `^m[46]_ground$`; không cần bake. `bake_water_map*.mjs` là rác LumberCity cũ.
 - Mẹo: export Map_03 bằng `node build/export-cli.mjs <project> --network applovin --map data/maps/map3/map3.json -o samples/thomoc_map1_map3.applovin.html`; `make_samples` luôn xuất Map_01 (EMBEDDED_ENV null) kể cả khi project.map=map3.
+
+## Map_04 từ Map7.unity (2026-11-30)
+- Hiện tượng: không chụp được cảnh bằng headless Chrome (khung Camera game đen, cả Map_03). Nguyên nhân: box không có WebGL cho headless. Cách xử lý: kiểm bằng chiếu toạ độ ô/gate qua `vp.gameCam` (`tools/map4_qa_shot.mjs`); cần máy có GPU để xem ảnh.
+- Mẹo: chạy `graph` trước `convert` cho ra danh sách "FBX not converted" trong `scene_graph.json.unresolved` = đúng JOBS cần; sau convert + graph lần nữa phải về 0 unresolved.
+- Mẹo: Map7 không có mesh "thác nước" riêng; nước là material `Warter` trên Plane.033/Plane.037 của `m7_road`.
