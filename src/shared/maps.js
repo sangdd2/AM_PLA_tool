@@ -9,6 +9,7 @@ export const registerMapBundle = (id, bundle) => { bundles[id] = bundle; };
 export const MAPS = [
   { id: 'map1', label: 'Map_01', load: () => ({ id: 'map1', label: 'Map_01', sceneGraph: null, layout: null, models: [], materials: [] }) },
   { id: 'map2', label: 'Map_02', load: () => bundles.map2 || null },
+  { id: 'map3', label: 'Map_03', load: () => bundles.map3 || null }, // Map6.unity = data/maps/map3/map3.json
 ];
 export const getMap = (id) => MAPS.find((m) => m.id === id) || null;
 export const availableMaps = () => MAPS.filter((m) => m.load());
@@ -44,7 +45,8 @@ function quatToEuler([x, y, z, w]) {
  */
 export function mapBaseLevel(baseLevel, id, applyMerge) {
   const b = getMap(id)?.load();
-  const lv = structuredClone(baseLevel);
+  // levelDefault = the author's saved Map_02 setup (Map_5.lcproj): the default instead of the Map_01 template; the layout still comes from the scene
+  const lv = structuredClone(b?.levelDefault || baseLevel);
   if (!b || !b.layout) return lv;
   lv.layout = structuredClone(b.layout);
   lv.name = b.label || lv.name;

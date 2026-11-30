@@ -1,7 +1,8 @@
-# MAP_TAB: Inspector tab "Map" (Map_01 / Map_02)
+# MAP_TAB: Inspector tab "Map" (Map_01 / Map_02 / Map_03)
 
 - Registry `src/shared/maps.js` (`MAPS = [{id,label,load()}]`). `map1` = "Map_01" = Map4.unity = current data (`data/env.json` + `data/airport_layout.json` + template level), default.
   `map2` = "Map_02" = Map5.unity = `data/maps/map2/map2.json`, embedded + registered by `build/build.mjs` only when the file exists (else the Map_02 button is disabled; the build never fails).
+  `map3` = "Map_03" = Map6.unity = `data/maps/map3/map3.json`, same contract and same rule (build.mjs loops over `['map2','map3']`; export-cli loads `data/maps/<id>/<id>.json` from `project.map`). Map_03 uses the default level (mapBaseLevel, no levelDefault unless the bundle has one).
 - Bundle contract (`thomoc.map/1`, produced by the PIPE agent):
   `{schema, id:"map2", label:"Map_02", sceneGraph:<compact graph like env.json v2 graph>, models:[{id}], materials:["name"], layout:<thomoc.airport_layout/1>, sourceScene}`.
   `layout` carries routes/waypoints, slots/gates/worker points and `camera` (gameplay pos/rot quaternion/fov).

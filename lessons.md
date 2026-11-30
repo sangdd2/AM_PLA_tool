@@ -97,3 +97,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Map_03 (Map6.unity): tên script và FBX tái dùng (2026-11-30)
 - Hiện tượng: `build_map3.mjs` đã tồn tại (rác LumberCity). Cách xử lý: driver Map_03 tên `build_map6.mjs` (id vẫn `map3`). Map6 dùng tòa nhà bản M5 + `GasStation_M0`, không dùng các FBX m5_* của Map_02 (Cart/Penguin...), nên GLB mới đều `m6_*` thay vì tái dùng `m5_*` (keep-list theo từng map, tái dùng sẽ thiếu node). Danh sách JOBS lấy từ "FBX not converted" trong `scene_graph_report.json` sau lượt graph đầu.
+
+## Map_03 đăng ký (2026-11-30)
+- build.mjs lặp qua [map2,map3] (file thiếu = nút disabled); thêm map mới = thêm id vào MAPS + mảng đó. Export applovin thomoc_map1 giữ sha 2cc569c5 trước/sau.

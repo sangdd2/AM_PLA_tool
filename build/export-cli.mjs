@@ -25,7 +25,7 @@ import { ROOT } from './pack.mjs';
 import { loadGameplay } from '../src/games/loader.js';
 await loadGameplay('airport'); // registers the airport gameplay + its view (the Studio loader does this lazily)
 
-const USAGE = 'usage: node build/export-cli.mjs <project.json|level.json> [--variant <id>] [--network <id>|--all] [-o out] [--store-ios url] [--store-android url] [--store-default url] [--force] [--no-audio] [--env env.json] [--map data/maps/map2/map2.json] | [--all-variants] [--zip] [--preflight]';
+const USAGE = 'usage: node build/export-cli.mjs <project.json|level.json> [--variant <id>] [--network <id>|--all] [-o out] [--store-ios url] [--store-android url] [--store-default url] [--force] [--no-audio] [--env env.json] [--map data/maps/<id>/<id>.json] | [--all-variants] [--zip] [--preflight]';
 
 function parseArgs(argv) {
   const o = { network: null, force: false, out: null, input: null, env: null, map: null, variant: null, allVariants: false, all: false,

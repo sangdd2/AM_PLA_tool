@@ -21,6 +21,19 @@ try {
   ok(real.id === 'map2' && real.nodes === EXPECT_NODES && Math.abs(real.cam[0] + 155.6) < 0.1, `real Map_02: ${EXPECT_NODES} nodes + Map5 camera`, real);
   await page.evaluate(() => window.__studio.undo());
   ok(await page.evaluate(() => window.__studio.mapId === 'map1'), 'undo back to Map_01 (real)');
+  // Map_03: button exists; when data/maps/map3/map3.json is embedded it is enabled and switching loads its graph
+  const m3file = new URL('../../data/maps/map3/map3.json', import.meta.url);
+  const has3 = fs.existsSync(m3file);
+  ok(await page.evaluate(() => { const b = document.querySelector('[data-map="map3"]'); return !!b && b.textContent === 'Map_03'; }), 'Map_03 button present');
+  ok(await page.evaluate(() => document.querySelector('[data-map="map3"]').disabled) === !has3, `Map_03 enabled iff bundle embedded (${has3})`);
+  if (has3) {
+    const n3 = JSON.parse(fs.readFileSync(m3file, 'utf8')).sceneGraph.nodes.length;
+    await page.click('[data-map="map3"]');
+    await page.waitForTimeout(1500);
+    const r3 = await page.evaluate(() => { const g = window.__vp.env.graph; return { id: window.__studio.mapId, nodes: Object.keys(g.nodes || {}).length || (g.n && g.n.length) || 0 }; });
+    ok(r3.id === 'map3' && r3.nodes === n3, `real Map_03: ${n3} nodes`, r3);
+    await page.evaluate(() => window.__studio.undo());
+  }
   const r = await page.evaluate(() => {
     const M = window.__studio;
     const lo = structuredClone(M.level.layout);
