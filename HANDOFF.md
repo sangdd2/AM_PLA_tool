@@ -98,3 +98,8 @@ Cập nhật: 2026-11-26 (Map_02 end-to-end). Commit mới nhất tại thời �
 ## Map_02 resync từ Map5.unity 2026-11-27 15:49 + select.js (2026-11-27)
 - Đã làm: chạy lại `build_map2.mjs --step graph|layout|bundle`. Đổi: serviceTrunk 8 -> 9 (thêm Service_Centre (2)), points 45 -> 41, slot join/gate branch dùng Service_Centre (2); gate0/1/3 mất điểm Gate_*_Out, gate2 và gate1 cùng Gate_0_In (cảnh tác giả bỏ điểm). Giữ nguyên: entryTrunk 7, spawn/exit, thứ tự slot P_Slot_3,2,0,1 + reverseOut, camera outro [-126.9,361.8,-110.5]. Id node đổi toàn bộ (TestMap5 không còn là instance FBX). `select.js` chỉ còn diff 3 dòng (bản kia đổi CRLF->LF toàn file).
 - Đang mở: sim bot map2 chạy hết (4 máy bay) nhưng route gate2/gate1 trùng điểm vào chưa xem bằng mắt.
+
+## Map_03 dữ liệu từ Map6.unity (2026-11-30)
+- Đã làm: `pipeline/scene/build_map6.mjs` -> `data/maps/map3/map3.json` (2175 node, models +18, materials +4, layout 4 ô đỗ/4 gate, config = Map_02), GLB `data/models/m6*`, `docs/MAP3.md`. Dữ liệu Map_01/02 không đổi byte (đã kiểm sha256).
+- Đang mở: chưa đăng ký map3 trong Studio; camera Map6 vẫn như Map5 (gate có thể sát mép khung); chưa chụp ảnh/sim bot.
+- Bước tiếp theo: đăng ký map3, mở Studio kiểm camera/gate, chạy sim.

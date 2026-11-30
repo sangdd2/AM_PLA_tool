@@ -94,3 +94,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## Id node Map_02 đổi mỗi khi cảnh đổi cấu trúc (2026-11-27)
 - Hiện tượng: test cứng id `#h9d54de14bb` hỏng sau khi sinh lại. Nguyên nhân: id băm từ unityKey, đổi khi tác giả đổi instance/prefab. Cách xử lý: test đọc id từ `layout.camera.outro.showOnReveal.node`. Cũng: sửa file có CRLF lẫn LF bằng editor chuẩn hóa EOL tạo diff cả file; dùng `git diff --ignore-cr-at-eol` để kiểm.
+
+## Map_03 (Map6.unity): tên script và FBX tái dùng (2026-11-30)
+- Hiện tượng: `build_map3.mjs` đã tồn tại (rác LumberCity). Cách xử lý: driver Map_03 tên `build_map6.mjs` (id vẫn `map3`). Map6 dùng tòa nhà bản M5 + `GasStation_M0`, không dùng các FBX m5_* của Map_02 (Cart/Penguin...), nên GLB mới đều `m6_*` thay vì tái dùng `m5_*` (keep-list theo từng map, tái dùng sẽ thiếu node). Danh sách JOBS lấy từ "FBX not converted" trong `scene_graph_report.json` sau lượt graph đầu.

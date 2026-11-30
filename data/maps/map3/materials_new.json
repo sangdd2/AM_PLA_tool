@@ -1,0 +1,224 @@
+{
+ "materials": [
+  {
+   "name": "M_Worker",
+   "unity": "Assets/_Game/Animations/MC_Worker/M_Worker.mat",
+   "shader": "builtin:10752",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_MC_Worker_2k.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_mc_worker_2k.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "worker|MC_Worker1_2k3"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10752",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "skip"
+   }
+  },
+  {
+   "name": "M_Grass_Wind",
+   "unity": "Assets/_Game/Art/Material/M_Grass_Wind.mat",
+   "shader": "Assets/_Game/Art/Shader/S_Grass_Wind.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_color_palettes_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_color_palettes_3.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 12,
+    "meshes": [
+     "m6_decor3|M3_Asset_Grass_2"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/S_Grass_Wind",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Roadline_6",
+   "unity": "Assets/_Game/Art/Material/M_Roadline_6.mat",
+   "shader": "Assets/_Game/Art/Shader/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#e9bc90",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/side.tga",
+    "tiling": [
+     0.75,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/side.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 1,
+    "meshes": [
+     "m6_ground|BezierCurve.003"
+    ]
+   },
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#e9bc90",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_ground_5",
+   "unity": "Assets/_Game/Art/Material/M_ground_5.mat",
+   "shader": "builtin:10703",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Texture/T_ground_5.png",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_ground_5.webp"
+   },
+   "usedBy": {
+    "renderers": 1,
+    "instances": 8,
+    "meshes": [
+     "m4_pack|breakslot_4"
+    ]
+   },
+   "shading": {
+    "shader": "builtin:10703",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
+  },
+  {
+   "name": "M_Helicopter",
+   "unity": "Assets/_Game/Art/Model/Material/M_Helicopter.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Helicopter.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_helicopter.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  }
+ ],
+ "glbMaterialMap": {
+  "m6_ground": {
+   "*": "M_Color 3"
+  },
+  "m6_decor": {
+   "*": "M_Color 3"
+  },
+  "m6_decor5": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_cargo": {
+   "*": "M_Color 3"
+  },
+  "m6_decor2": {
+   "*": "M_Color 3"
+  },
+  "m6_decor3": {
+   "*": "M_Grass_Wind"
+  },
+  "m6x_pack": {
+   "*": "M_ground_1"
+  },
+  "m6_bld_repair": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_wash": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_gas0_break": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_souvenir": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_gas_break": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_paint": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_gas": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_decal": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_food": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_gas0": {
+   "*": "M_Color 3"
+  },
+  "m6_bld_paint_break": {
+   "*": "M_Color 3"
+  }
+ }
+}

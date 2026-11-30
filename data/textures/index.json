@@ -375,5 +375,18 @@
   "height": 1024,
   "bytes": 11328,
   "alpha": false
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Helicopter.tga",
+  "file": "data/textures/t_helicopter.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 49704,
+  "alpha": true
  }
 ]
