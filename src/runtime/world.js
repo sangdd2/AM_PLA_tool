@@ -13,6 +13,7 @@
 //   setLevel, pickables(), anchorOf(id), truckAnchor(id), dispose, setNodeTransform(id, trs, {space}),
 //   getNodeObject(id), nodeIds(), nodeInfo(id), lighting }
 import { createCoastalWater } from './coastal_water.js';
+import { createMap4Water } from './waterfall.js';
 import * as THREE from 'three';
 import { createLighting } from './lighting.js';
 
@@ -302,12 +303,12 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     return h.obj;
   }
 
-  let sea = null;
-  function update(time) { if (Number.isFinite(time)) sea?.update(time); }
+  let sea = null, falls = null;
+  function update(time) { if (Number.isFinite(time)) { sea?.update(time); falls?.update(time); } }
 
   function buildAll(lv) {
     for (const c of [...actorGroup.children]) actorGroup.remove(c);
-    sea?.dispose();
+    sea?.dispose(); falls?.dispose(); falls = null;
     build(lv);
     if (!graph) { // no scene graph in env (old env.json): entity markers only
       for (const [kind, list] of [['tree', lv?.trees], ['forklift', lv?.forklifts], ['truckSlot', lv?.truckSlots]]) {
@@ -320,6 +321,7 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     sceneRoot.updateMatrixWorld(true);
     const oceanMeshes = [...N.values()].filter(h => /^m[46]_ground$/.test(h.def.model) && h.def.node === 'Water').flatMap(h => h.meshes);
     sea = createCoastalWater(sceneRoot, oceanMeshes, N);
+    falls = createMap4Water(sceneRoot, N);
   }
   buildAll(level);
 
@@ -329,7 +331,8 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     lighting,
     update,
     setLevel(next) { level = next; buildAll(next); },
-    refreshWaterline() { sea?.refresh(); },
+    fallTiers: () => falls?.tiers() || [],
+    refreshWaterline() { sea?.refresh(); falls?.refresh(); },
     pickables: () => pickables.slice(),
     anchorOf(id) {
       const g = pickables.find((p) => p.userData.entity.id === id) || E(id)?.obj;
@@ -367,7 +370,7 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
         entity: h.def.entity || null, world: toUnityTRS(h.obj.matrixWorld), local: toUnityTRS(h.obj.matrix), visible: h.obj.visible };
     },
     dispose() {
-      sea?.dispose();
+      sea?.dispose(); falls?.dispose();
       root.removeFromParent();
       for (const c of [...actorGroup.children]) actorGroup.remove(c);
     },

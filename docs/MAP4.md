@@ -27,3 +27,11 @@ Camera Map7 trong scene vẫn là PA_CameraGameplayPoint (-155.6,317.8,-213.4) (
 - `npm run build` ok; `map_tab` + `map_tab_ui` pass (có "real Map_04: 908 nodes").
 - `tools/map4_qa_shot.mjs <outDir>`: Map_04 mở, 908 node, 0 lỗi console; chiếu vào khung dọc 444x789 (x 28..472, y 359..1149): ô đỗ (256,781) (360,877) (135,858) (234,952), gate (366,681) (321,640) (277,598) (233,557): cả 8 trong khung. `tools/map4_route_shot.mjs` chụp route top-down.
 - Gap: headless Chrome của box này không vẽ WebGL (khung game đen cả với Map_03) nên KHÔNG có ảnh; chưa nhìn bằng mắt cảnh, đường đi, nước/thác; chưa chơi tap thật/export; chưa kiểm khoảng trống HUD với orthoSize 80. Goat chỉ có mesh tĩnh.
+
+## Nước + thác nước (runtime, `src/runtime/waterfall.js`)
+- Nhận diện: node `m7_*` có material `Warter` (`Plane.033` = biển/hồ phẳng, `Plane.037` = sông + 2 bậc thác trong CÙNG một mesh). Không có mesh thác riêng, cũng không phải vách `Plane.025/014`: thác = các tam giác dốc (|n.y|<0.6) của Plane.037, gom thành cụm bằng union-find; mỗi cụm (tối đa 4) là một bậc, chân bậc (12% thấp nhất) = điểm tác động (x,y,z,độ rộng).
+- Shader (1 ShaderMaterial, 2 instance: biển dùng texture đường bờ của `coastal_water.js`, sông không): mặt dốc = tấm nước vệt cuộn xuống + bọt ở mép/chân; mặt phẳng = nước trong (xanh ngọc nhạt, alpha 0.3-0.64 theo độ nông, thấy đáy) + gợn nhẹ + vòng sóng lan từ chân thác (tắt dần theo khoảng cách, theo `time`) + dải bọt + bong bóng.
+- Hạt: một `THREE.Points` (1 draw call) chạy hoàn toàn trong vertex shader: khói/sương bốc lên, giọt văng, bong bóng nổi ra ngoài; mỗi chân ~146 điểm. Không render target, không request ngoài: chạy y nguyên trong export.
+- Map_01/02/03 không đổi (regex cũ `m[46]_ground` trong world.js giữ nguyên; `waterline`/`shoreTexture` chỉ thêm `export`). `world.fallTiers()` trả các bậc để test/chụp.
+- Chụp: `node tools/lane.mjs -- node tools/map4_water_shot.mjs` -> `data/_shots/map4/map4_{wide,fall0..3,fall*_side}.png`.
+- Chưa làm: độ sâu thật (không có depth texture, độ trong chỉ theo khoảng cách bờ), hướng sương theo gió, tinh chỉnh bằng UI.

@@ -119,3 +119,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Hiện tượng: không chụp được cảnh bằng headless Chrome (khung Camera game đen, cả Map_03). Nguyên nhân: box không có WebGL cho headless. Cách xử lý: kiểm bằng chiếu toạ độ ô/gate qua `vp.gameCam` (`tools/map4_qa_shot.mjs`); cần máy có GPU để xem ảnh.
 - Mẹo: chạy `graph` trước `convert` cho ra danh sách "FBX not converted" trong `scene_graph.json.unresolved` = đúng JOBS cần; sau convert + graph lần nữa phải về 0 unresolved.
 - Mẹo: Map7 không có mesh "thác nước" riêng; nước là material `Warter` trên Plane.033/Plane.037 của `m7_road`.
+
+## Nước + thác Map_04 (2026-11-30)
+- Hiện tượng: chân thác Map7 tìm không ra mesh "thác". Nguyên nhân: sông và 2 bậc thác là một mesh phẳng+dốc (`Plane.037`, material `Warter`). Cách xử lý: tìm bậc thác bằng tam giác dốc + union-find ở runtime (`waterfall.js`), không cần dữ liệu thêm.
+- Mẹo: Chrome headless ở box này CÓ WebGL (ảnh `data/_shots/map4/` ra đúng); toạ độ `fallTiers()` đã ở không gian three (z đã đảo), đặt thẳng vào `vp.target`.

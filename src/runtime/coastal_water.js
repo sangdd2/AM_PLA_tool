@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 const REACH = 16;
-function waterline(root, water, height) {
+export function waterline(root, water, height) {
   const segments = [];
   const box = new THREE.Box3();
   const corners = Array.from({ length: 3 }, () => new THREE.Vector3());
@@ -29,7 +29,7 @@ function waterline(root, water, height) {
   return segments;
 }
 
-function shoreTexture(segments) {
+export function shoreTexture(segments) {
   const bounds = new THREE.Box2(), p = new THREE.Vector2();
   for (const [x,z,xx,zz] of segments) {
     bounds.expandByPoint(p.set(x,z));

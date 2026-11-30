@@ -109,3 +109,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: `build_map7.mjs` -> `data/maps/map4/map4.json` (908 node, models +12, materials +10), GLB `m7_*`, `docs/MAP4.md`, đăng ký `maps.js` + `build.mjs` (không có export-cli list, `map_panel.jsx` lấy từ MAPS), test map_tab/map_tab_ui thêm Map_04 (pass), `tools/map4_qa_shot.mjs`, `map4_route_shot.mjs`. Camera levelPatch (pos -167.1,317.8,-168.5; ortho 80): 4 ô + 4 gate trong khung dọc theo phép chiếu.
 - Đang mở: chưa xem ảnh thật (headless không có WebGL); chưa chơi tap/export; shader nước/thác (`world.js`, `coastal_water.js`) cho `m7_road` Plane.033/037 do agent khác.
 - Bước tiếp theo: mở Studio trên máy có GPU kiểm camera/đường; chơi bot tới CTA; hiệu ứng nước + thác.
+
+## Nước + thác nước Map_04 (2026-11-30)
+- Xong: `src/runtime/waterfall.js` (shader nước trong, thác cuộn, sóng vòng, bọt, 1 draw call sương/bọt khí), nối vào `world.js`, ảnh `data/_shots/map4/`, mục trong `docs/MAP4.md`.
+- Đang mở: chưa đo kích thước export Map_01 (chỉ tăng code runtime); chưa thử trên mobile thật.
+- Tiếp theo: tinh chỉnh màu/độ đậm sương theo ảnh tham chiếu khi có máy GPU.
