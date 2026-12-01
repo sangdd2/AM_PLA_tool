@@ -6,6 +6,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: `build_map9.mjs` -> `data/maps/map3/map3.json` (2196 node, Gate PaintShop có `paint`), GLB `m9_*`, regex nước `m[469]_ground`, `docs/MAP3.md`; sha Map_01/02/04 giữ nguyên; build + map_tab tests ok.
 - Đang mở: chưa chơi tap thật/export applovin cho Map9; ảnh 3D headless đen nên camera chỉ kiểm bằng số; GLB `m6_*` cũ còn trên đĩa (dư).
 - Sửa 12-01: thêm job `m9x_pack3` (Assets/Map3/Assets_pack.fbx) nên `breakslot_4` hiện đủ ở 4 Slot_Paint; report còn 'FBX not converted' hiển thị: Fishing.fbx (worker) thôi.
+- Sửa 12-01 (Lock/Done): `build_map9.mjs` ẩn Done (hoặc Lock nếu mở sẵn) ở dữ liệu; `src/export/select.js` giữ Lock/Done của layout khi prune. Đã kiểm export Map_03: mở khóa gate0 -> Lock ẩn, Done hiện. Chưa kiểm ô đỗ (slot) bằng script (cùng mã), chưa chạy airport_view_test (treo trong lane).
 - Bước tiếp theo: chơi thử Map_03 trong Studio, kiểm animation paint.
 
 ## Đã hoàn thành (chi tiết: `docs/BAO_CAO_THOMOCSTUDIO.md`)

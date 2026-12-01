@@ -23,6 +23,9 @@ function levelNodeRefs(level) {
   // PAOutroCamera lists: the outro un-hides these (Unity-inactive) nodes, so their subtree must reach the export
   const co = level && level.layout && level.layout.camera && level.layout.camera.outro;
   for (const l of [co && co.hideOnReveal, co && co.showOnReveal]) for (const x of Array.isArray(l) ? l : [l]) if (x && typeof x.node === 'string') keep.add(x.node);
+  // slot / gate Lock + Done: the sim toggles them in play, so a Unity-inactive one (Map_03 starts Done hidden) must not be pruned
+  const lo = (level && level.layout) || {};
+  for (const x of [...(lo.slots || []), ...(lo.gates || [])]) for (const id of [x.lockedVisual, x.unlockedVisual]) if (typeof id === 'string') keep.add(id);
   return keep;
 }
 

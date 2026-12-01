@@ -146,3 +146,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 
 ## breakslot_4 thiếu ở Slot_Paint (1)/(2) (2026-12-01)
 - Hiện tượng: rubble `breakslot_4` mất ở 2 trong 4 Slot_Paint. Nguyên nhân: mesh của 2 node trỏ guid của `Assets/Map3/Assets_pack.fbx` (bản FBX cũ, khác `_Game/Art/Mesh/Assets_pack.fbx`), pipeline không có model -> "FBX not converted". Cách xử lý: thêm job độc lập `m9x_pack3` (không `supplementOf`, vì supplement chỉ khớp theo guid của FBX chính) trong `build_map9.mjs`. Mẹo: sau mỗi lần dựng, grep "FBX not converted" có `visibleInUnity: true` trong `scene_graph_report.json` (hiện chỉ còn Fishing.fbx, của worker).
+
+## Map_03 Lock/Done (2026-12-01)
+- Hiện tượng: Studio hiện cả Lock lẫn Done; sau khi ẩn Done trong dữ liệu (`a:0`) thì bản export không bao giờ hiện Done khi mở khóa. Nguyên nhân: Unity cho cả hai active, sim chỉ bật/tắt khi chơi; `src/export/select.js` `pruneEnv` cắt node Unity-inactive không được level tham chiếu, nên Done bị cắt khỏi export (`nodeObject` trả null). Cách xử lý: `build_map9.mjs` đặt `a:0` cho Done (ô/gate mở sẵn thì Lock) và `levelNodeRefs` giữ `layout.slots/gates[].lockedVisual/unlockedVisual`. Đã kiểm trong export Map_03: gate0 mở khóa -> Lock ẩn, Done hiện, gate khác không đổi.
+- Mẹo: `stats().locked` chỉ phản ánh `lockState`, không phải `.visible` thật; kiểm bằng `game.view.nodeObject(id).visible` (kèm cha).

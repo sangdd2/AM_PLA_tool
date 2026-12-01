@@ -136,6 +136,10 @@ function bundle() { // data/maps/map3/map3.json = thomoc.map/1
   for (const s of lay.slots) { chk(s.node, 'slot ' + s.id); chk(s.lockedVisual, 'slot.locked ' + s.id); chk(s.unlockedVisual, 'slot.unlocked ' + s.id); }
   for (const g of lay.gates) { chk(g.fuelWorker?.node, 'gate.worker ' + g.id); chk(g.lockedVisual, 'gate.locked ' + g.id); chk(g.unlockedVisual, 'gate.unlocked ' + g.id); }
   chk(lay.planes?.template?.node, 'plane template');
+  // Unity scene has Lock and Done both active; the sim toggles them only in play. Start the editor/first frame in the initial state:
+  // unlockedByDefault -> Lock hidden, else Done hidden (graph `a:0`; the object still exists, view.js flips .visible)
+  const byId = new Map(env2.graph.nodes.map((n) => [n.i, n]));
+  for (const x of [...lay.slots, ...lay.gates]) { const n = byId.get(x.unlockedByDefault ? x.lockedVisual : x.unlockedVisual); if (n) n.a = 0; }
   const bundleObj = {
     schema: 'thomoc.map/1', id: 'map3', label: 'Map_03',
     sceneGraph: env2.graph,
