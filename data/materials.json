@@ -615,6 +615,34 @@
     "color": "#ffffff",
     "map": true
    }
+  },
+  {
+   "name": "M_Plane_05b",
+   "unity": "Assets/Material/M_Plane_05.mat",
+   "shader": "Assets/Map3/MobileDiffuseColor.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/Art/Texture/T_Plane_05.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05b.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/Mobile/ColorDiffuse",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "lambert"
+   }
   }
  ],
  "glbMaterialMap": {
@@ -695,7 +723,7 @@
    "*": "M_Plane_05"
   },
   "plane_05b": {
-   "*": "M_Plane_05"
+   "*": "M_Plane_05b"
   }
  },
  "glbFlatNodes": []

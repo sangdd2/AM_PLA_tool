@@ -860,7 +860,7 @@
    "guid": "fde4f8b6052d67a25a5c79f9ff0524ae",
    "note": "Bot_3 plane model (reworked 2026-12-01, Bot_3.prefab)",
    "file": "data/models/plane_05b.glb",
-   "bytes": 69036,
+   "bytes": 68048,
    "meshCount": 1,
    "verts": 1794,
    "tris": 2140,
