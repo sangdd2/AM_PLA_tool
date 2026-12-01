@@ -119,3 +119,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: `pipeline/scene/build_map8.mjs` (copy build_map7, GLB `m8_*`), `airport_layout.mjs` thêm `paint` (+ `LAYOUT_MANAGED_GATES`), `waterfall.js` nhận `m[78]_`, `data/maps/map4/*` sinh lại (936 node, materials +16 gồm 6 material sơn `M_Plane_*_2/3` + texture), camera levelPatch tính lại (focus 28.1,19.9, ortho 86), `docs/MAP4.md` mục PaintShop (hợp đồng `layout.gates[i].paint`). map_tab/map_tab_ui pass; Map_01/02/03 sha256 giữ nguyên.
 - Đang mở: agent PAINT dùng `paint` trong sim/view (lift, khói tại `paint.smoke[].pos`, đổi material); chưa xem ảnh thật; 4 GasStation cũ vẫn trong scene.
 - Bước tiếp: PAINT nối runtime; kiểm khoảng trống HUD với ortho 86.
+
+## Map_04 = Map8.unity + PaintShop (2026-12-01)
+- Đã làm: data Map8 (`build_map8.mjs`, commit d10d52b, 936 node, `layout.gates[i].paint`), runtime PaintShop (sim.js, view.js, view_paint.js, world_props.js; commit ba90e32). `paint_sim_test` (map4 thật) và `airport_sim_test` (22) pass; Map_01..03 data sha không đổi.
+- Đang mở: `airport_view_test` (trình duyệt) treo trên máy này nên view (bệ nâng, khói, đổi Material) chưa kiểm bằng mắt/trình duyệt; `smokeNodes` rỗng (khói đặt theo `paint.smoke[].pos`); GasStation cũ còn trong graph Map8; HUD ở orthoSize 86 chưa kiểm; chưa chơi tap thật/export.
+- Bước tiếp theo: chạy lại `airport_view_test` khi máy rảnh, xem Preview Map_04 trong Studio, export thử (lượt có phép).
