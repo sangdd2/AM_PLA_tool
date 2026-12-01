@@ -66,11 +66,24 @@ const SHELL_CSS = [
   '#app{position:fixed;inset:0}',
   '#pl-boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#aab5cc;font:14px system-ui,sans-serif;z-index:2}',
   '#pl-boot button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #2a3550;background:#131925;color:#e9eef8}',
-  '.pl-spin{width:36px;height:36px;border-radius:50%;border:3px solid #2a3550;border-top-color:#46e6ff;animation:pl-spin 1s linear infinite}',
-  '@keyframes pl-spin{to{transform:rotate(360deg)}}',
+  '#pl-boot.pl-splash{background:#000;gap:0;color:#fff}',
+  '.pl-icon{width:min(34vmin,260px);height:min(34vmin,260px);border-radius:22%;object-fit:cover}',
+  '.pl-name{margin:5vmin 0 4.5vmin;font:700 clamp(22px,6vmin,44px) Arial,Helvetica,sans-serif;text-align:center;padding:0 16px}',
+  '.pl-bar{width:min(46vmin,330px);height:clamp(14px,3.4vmin,26px);box-sizing:border-box;border:max(3px,.7vmin) solid #fff;border-radius:99px;padding:max(2px,.5vmin);overflow:hidden}',
+  '.pl-fill{height:100%;width:0;border-radius:99px;background:#fff;animation:pl-fill 6s cubic-bezier(.1,.6,.3,1) forwards}',
+  '@keyframes pl-fill{to{width:94%}}',
   '#pl-tap{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12%;cursor:pointer;z-index:3;font:700 18px system-ui,sans-serif;color:#e9eef8;letter-spacing:.08em;background:rgba(7,9,16,.25)}',
 ].join('');
 export const VIEWPORT_META = '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">';
+
+// Loading screen: game icon, name and a progress bar (CSS only: fills toward 94% while the runtime loads; #pl-boot is removed when ready).
+// level.loading = { name, icon (data URL) } overrides the defaults (data/ui/icon_game.webp, "Air Manager").
+function splashHtml(level) {
+  const l = level.loading || {};
+  const icon = l.icon || builtinUIAssets().image('icon_game');
+  return `<div id="pl-boot" class="pl-splash">${icon ? `<img class="pl-icon" alt="" src="${escHtml(icon)}">` : ''}` +
+    `<div class="pl-name">${escHtml(l.name || 'Air Manager')}</div><div class="pl-bar"><div class="pl-fill"></div></div></div>`;
+}
 
 /** The project, variant and resolved level an export input stands for. */
 export function resolveInput(input, variantId = null) {
@@ -215,7 +228,7 @@ export function exportPlayable(input, opts = {}) {
     `<style>${SHELL_CSS}</style>`,
     '</head>',
     '<body>',
-    '<div id="pl-boot"><div class="pl-spin"></div></div>',
+    splashHtml(level),
     '<div id="app"></div>',
   ];
   const tail = ['</body>', '</html>', ''];
