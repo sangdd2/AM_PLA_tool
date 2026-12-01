@@ -5,6 +5,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 ## Map_03 dựng lại từ Map9.unity (2026-12-01)
 - Đã làm: `build_map9.mjs` -> `data/maps/map3/map3.json` (2196 node, Gate PaintShop có `paint`), GLB `m9_*`, regex nước `m[469]_ground`, `docs/MAP3.md`; sha Map_01/02/04 giữ nguyên; build + map_tab tests ok.
 - Đang mở: chưa chơi tap thật/export applovin cho Map9; ảnh 3D headless đen nên camera chỉ kiểm bằng số; GLB `m6_*` cũ còn trên đĩa (dư).
+- Sửa 12-01: thêm job `m9x_pack3` (Assets/Map3/Assets_pack.fbx) nên `breakslot_4` hiện đủ ở 4 Slot_Paint; report còn 'FBX not converted' hiển thị: Fishing.fbx (worker) thôi.
 - Bước tiếp theo: chơi thử Map_03 trong Studio, kiểm animation paint.
 
 ## Đã hoàn thành (chi tiết: `docs/BAO_CAO_THOMOCSTUDIO.md`)

@@ -313,6 +313,9 @@
   "m9_bld_gas0": [
    "Cube.138"
   ],
+  "m9x_pack3": [
+   "breakslot_3"
+  ],
   "scissor_up": [
    "Scissor_11",
    "Scissor_12",
@@ -487,12 +490,12 @@
   ]
  },
  "stats": {
-  "nodes": 2196,
+  "nodes": 2198,
   "renderers": 1740,
   "visibleRenderers": 1436,
-  "rendererNodes": 1800,
-  "rendererExceptions": 8,
-  "meshMatrices": 417,
+  "rendererNodes": 1802,
+  "rendererExceptions": 6,
+  "meshMatrices": 418,
   "meshMatrixMaxRotDeg": 12.53199,
   "meshMatrixWorst": "scissor_up|Scissor_12",
   "fbxIds": {
@@ -529,7 +532,7 @@
   "sprites": 68,
   "visibleSprites": 56,
   "layers": {
-   "props": 2191,
+   "props": 2193,
    "gameplay": 4,
    "ground": 1
   },
@@ -575,18 +578,6 @@
    "path": "Map_6/Asset/Cube.007",
    "issue": "no mesh",
    "visibleInUnity": false
-  },
-  {
-   "id": "/631569509#8423680648523567777",
-   "path": "Map_6/Zone_Map5/BuildingManager 1/B1 - PaintShop/body/Slot/Slot_Paint (2)/Asset_Slot/visual/Lock/LockVisual/breakslot_4",
-   "issue": "FBX not converted: Assets/Map3/Assets_pack.fbx",
-   "visibleInUnity": true
-  },
-  {
-   "id": "/1685669493#8423680648523567777",
-   "path": "Map_6/Zone_Map5/BuildingManager 1/B1 - PaintShop/body/Slot/Slot_Paint (1)/Asset_Slot/visual/Lock/LockVisual/breakslot_4",
-   "issue": "FBX not converted: Assets/Map3/Assets_pack.fbx",
-   "visibleInUnity": true
   },
   {
    "id": "/1648400975852353150#5929418504735682258",

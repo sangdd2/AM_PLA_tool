@@ -769,6 +769,38 @@
   "supplementOf": "m4_pack"
  },
  {
+  "id": "m9x_pack3",
+  "cat": "map3",
+  "unity": "Assets/Map3/Assets_pack.fbx",
+  "guid": "8d6215e645e23564880df7ac70dd06c7",
+  "note": "MAP3: Assets_pack (older Assets/Map3 copy, other guid): breakslot_4 rubble of Slot_Paint (1)/(2)",
+  "file": "data/models/m9x_pack3.glb",
+  "bytes": 3384,
+  "meshCount": 90,
+  "verts": 13,
+  "tris": 11,
+  "bounds": {
+   "min": [
+    -81.2911,
+    -0.183,
+    -30.8326
+   ],
+   "max": [
+    67.0295,
+    6.739,
+    17.8827
+   ],
+   "size": [
+    148.3206,
+    6.922,
+    48.7153
+   ]
+  },
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "clips": []
+ },
+ {
   "id": "m9x_slot",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Asset_Slot.fbx",

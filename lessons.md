@@ -143,3 +143,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Hiện tượng: sed đổi `Map6`->`Map9` làm sai tên FBX (`TestMap9.fbx`). Cách xử lý: tên FBX nguồn vẫn là Map6; chỉ đổi SCENE/tiền tố.
 - Mẹo: shader nước coastal khớp theo tên model (`m[469]_ground`); đổi tiền tố GLB phải cập nhật regex ở `coastal_water.js` và `world.js`.
 - Mẹo: ảnh QA headless không render 3D (khung đen); chỉ tin số chiếu từ `map4_qa_shot`.
+
+## breakslot_4 thiếu ở Slot_Paint (1)/(2) (2026-12-01)
+- Hiện tượng: rubble `breakslot_4` mất ở 2 trong 4 Slot_Paint. Nguyên nhân: mesh của 2 node trỏ guid của `Assets/Map3/Assets_pack.fbx` (bản FBX cũ, khác `_Game/Art/Mesh/Assets_pack.fbx`), pipeline không có model -> "FBX not converted". Cách xử lý: thêm job độc lập `m9x_pack3` (không `supplementOf`, vì supplement chỉ khớp theo guid của FBX chính) trong `build_map9.mjs`. Mẹo: sau mỗi lần dựng, grep "FBX not converted" có `visibleInUnity: true` trong `scene_graph_report.json` (hiện chỉ còn Fishing.fbx, của worker).

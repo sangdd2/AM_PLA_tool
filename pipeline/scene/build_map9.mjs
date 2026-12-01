@@ -38,6 +38,7 @@ const JOBS = [
     .flatMap(([k, n]) => [[`m9_bld_${k}`, `_Game/Art/Mesh/Building_${n}.fbx`, 'building', n],
       [`m9_bld_${k}_break`, `_Game/Art/Mesh/Building_${n}_Break.fbx`, 'building', `${n} break`]]),
   ['m9x_pack', '_Game/Art/Mesh/Assets_pack.fbx', 'props', 'Assets_pack, Map9 keep-list', 'm4_pack'],
+  ['m9x_pack3', 'Map3/Assets_pack.fbx', 'props', 'Assets_pack (older Assets/Map3 copy, other guid): breakslot_4 rubble of Slot_Paint (1)/(2)'],
   ['m9x_slot', '_Game/Art/Mesh/Asset_Slot.fbx', 'gameplay', 'Asset_Slot, Map9 keep-list (break slot visuals)', 'm4_slot'],
 ];
 const IDS = JOBS.map((j) => j[0]);
