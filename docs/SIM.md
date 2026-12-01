@@ -169,3 +169,13 @@ Leg times on the sampled routes (`estimateAirportEconomy`): spawn->slot 0 3.46 s
 - R4 (SCENE agent): `routesSampled.bypass` ends with an extra leg Lane_5 -> BypassExit (finalExitPoint). Unity's bypass
   ends at the entry trunk's last point (PAPlaneManager.BypassExitPoint: finalExitPoint only when the trunk is empty), so
   that leg flies the plane from y 98.5 back down to the apron. The sim cuts it; please drop it at the source.
+
+## PaintShop (Map_04, Map8.unity)
+
+A gate with `layout.gates[i].paint = { liftNode, liftPos:[x,y,z], liftRise (m), liftDuration (s, default params.paintLiftTime 1.5), smoke:[{pos,scale}] (smokeNodes may be empty), materials:[[matA,matB] x3], paintDuration (s) }` paints instead of refuelling; gates without `paint` are unchanged (snapshots and digests identical). `fuelPoint` = Scissor_Up.
+
+Flow: plane parks -> worker walks to `fuelPoint` -> `lift_up`, `liftT` 0..1 over `params.paintLiftTime` (default 1.5 s), worker y = pos.y + `liftRise*liftT` -> at the top `paint_start` (`refueling`/`timer` reused for the progress ring, `paintDuration` default `refuelDuration`, worker anim Idle, no hose) -> `paint_done {gate, plane, material}`: plane gets `paintMat` (type = `(plane.id-1) % 3`, alternating `materials[type][0|1]` per gate and type), `fuelDone`, ReadyToLeave/cash as before, lift lowers, then the worker walks to idle. A plane released from a gate while the worker is on the lift lowers it first, then the worker walks back; a new plane arriving while the worker is still on the lift reuses it. `paintMat` is cleared when the plane returns to the pool.
+
+Snapshot (paint gates only): `gates[i].liftT`, `gates[i].painting`, `worker.state 'painting'`; planes: `paintMat` (material name, only when painted). Events: `lift_up`, `paint_start`, `paint_done`.
+
+View: `view_paint.js` moves `liftNode` by `liftRise*liftT`, toggles `smokeNodes` and shows 6 sprite puffs per `smoke[]` entry (else above the lift) while painting, swaps plane mesh materials by name (`bank.unityMaterial`), restoring the originals when `paintMat` is gone. The idle scissor loop of `world_props.js` skips paint lift nodes. Tests: `tools/tests/paint_sim_test.mjs`, `paint_view_test.mjs`.

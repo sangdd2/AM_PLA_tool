@@ -4,6 +4,7 @@
 // -> spawn timer. Input = sim.cmd.* applied at once between steps (Unity reads the tap in Update before Tick).
 // Rules and numbers: docs/RULES.md, docs/ECONOMY.md. API, events, layout schema: docs/SIM.md.
 import { routeSpeedOf } from './routes.js';
+import { PLANE_MODELS } from './plane_models.js';
 import { normalizeAirportLevel, pickCost, routeToSlot, routeSlotToGate, routeGateToExit, bypassRoute, yawOfQuat } from './level.js';
 
 export const DT = 0.02;
@@ -97,7 +98,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
   const slots = LO.slots.map((d, i) => ({ i, d, unlocked: P.slotUnlockedByDefault?.[i] ?? i === 0, plane: null }));
   if (!slots.some((s) => s.unlocked)) slots[0].unlocked = true; // PAPlaneManager.ResetPlanes: slot 0 opens when none is
   const gates = LO.gates.map((d, i) => ({
-    i, d, unlocked: !!P.gateUnlockedByDefault?.[i], reserved: 0, plane: null, fuelDone: false, refueling: false, timer: 0, ready: false,
+    i, d, unlocked: !!P.gateUnlockedByDefault?.[i], reserved: 0, plane: null, fuelDone: false, refueling: false, timer: 0, ready: false, liftT: 0, liftDir: 0, retWorker: false, paintCnt: [0, 0, 0, 0, 0, 0],
     worker: d.hasWorker === false ? null : { pos: [...(d.station || d.idle || d.pos)], yaw: stationYaw(d), moving: false, curSpeed: 0, token: 0, at: 'station' },
   }));
   const fuelPoint = (g) => g.d.fuelPoint || g.d.pos;
@@ -121,15 +122,33 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     g.worker.pos = [...(g.d.station || idlePoint(g))]; g.worker.yaw = stationYaw(g.d); g.worker.moving = false; g.worker.token++;
     if (g.unlocked) walkWorker(g, idlePoint(g), 'idle', null);
   };
+  // PaintShop (docs/SIM.md): a gate with layout paint = {liftNode, liftPos, liftRise, smokeNodes, materials, paintDuration}. The worker rides the
+  // lift up (liftT 0..1 over PAINT_LIFT_TIME), paints (refueling flag + timer reused as the progress ring), the plane gets a material, the lift lowers, then the worker walks back.
+  const liftTime = (g) => g.d.paint?.liftDuration > 0 ? g.d.paint.liftDuration : P.paintLiftTime > 0 ? P.paintLiftTime : 1.5;
+  const durOf = (g) => g.d.paint?.paintDuration ?? P.refuelDuration;
+  const typeOf = (p) => (p.id - 1) % PLANE_MODELS.length;
   const startRefuel = (g) => {
     if (!g.plane || g.fuelDone) return;
     g.refueling = true; g.timer = 0;
-    emit('fuel_start', { gate: g.i, plane: g.plane.id });
+    emit(g.d.paint ? 'paint_start' : 'fuel_start', { gate: g.i, plane: g.plane.id });
   };
+  const lowerLift = (g) => { g.liftDir = -1; g.retWorker = true; };
+  const tickLift = (g, dt) => {
+    if (!g.d.paint || !g.liftDir) return;
+    g.liftT = Math.min(1, Math.max(0, g.liftT + g.liftDir * dt / liftTime(g)));
+    if (g.liftDir > 0 && g.liftT >= 1) { g.liftDir = 0; startRefuel(g); }
+    else if (g.liftDir < 0 && g.liftT <= 0) {
+      g.liftDir = 0;
+      if (g.retWorker && g.worker) { g.retWorker = false; walkWorker(g, idlePoint(g), 'idle', null); }
+    }
+  };
+  const startLift = (g) => { if (!g.plane || g.fuelDone) return; g.liftDir = 1; g.retWorker = false; emit('lift_up', { gate: g.i, plane: g.plane.id }); };
+  const onLift = (g) => !!(g.d.paint && g.worker && g.worker.at === 'fuel' && !g.worker.moving);
   const beginService = (g, plane) => {
     Object.assign(g, { plane, fuelDone: false, refueling: false, timer: 0, ready: false });
     emit('board_start', { gate: g.i, plane: plane.id });
     if (!g.worker) { g.fuelDone = true; return; }
+    if (g.d.paint) { if (onLift(g)) startLift(g); else walkWorker(g, fuelPoint(g), 'fuel', () => startLift(g)); return; }
     walkWorker(g, fuelPoint(g), 'fuel', () => startRefuel(g));
   };
   const clearService = (g) => Object.assign(g, { plane: null, fuelDone: false, refueling: false, timer: 0, ready: false });
@@ -139,19 +158,28 @@ export function createSim(levelIn, { seed = 1 } = {}) {
     if (!was) return;
     const busy = !g.fuelDone;
     clearService(g);
-    if (busy && g.worker) walkWorker(g, idlePoint(g), 'idle', null);
+    if (onLift(g)) { if (g.liftT > 0 || busy) lowerLift(g); }
+    else if (busy && g.worker) walkWorker(g, idlePoint(g), 'idle', null);
   };
   const gateAvailable = (g) => g.unlocked && !(g.reserved > 0 || g.plane);
   const tickGate = (g, dt) => {
     if (!g.unlocked) return;
     if (g.worker) tickMover(g.worker, dt);
+    tickLift(g, dt);
     if (!g.plane) return;
     if (g.refueling) {
       g.timer += dt;
-      if (g.timer >= P.refuelDuration - EPS) {
+      if (g.timer >= durOf(g) - EPS) {
         g.refueling = false; g.fuelDone = true;
-        emit('fuel_done', { gate: g.i, plane: g.plane.id });
-        walkWorker(g, idlePoint(g), 'idle', null);
+        if (g.d.paint) {
+          const t = typeOf(g.plane), mats = g.d.paint.materials?.[t] || [], n = g.paintCnt[t]++;
+          g.plane.paintMat = mats.length ? mats[n % mats.length] : null;
+          emit('paint_done', { gate: g.i, plane: g.plane.id, material: g.plane.paintMat });
+          lowerLift(g);
+        } else {
+          emit('fuel_done', { gate: g.i, plane: g.plane.id });
+          walkWorker(g, idlePoint(g), 'idle', null);
+        }
       }
     }
     if (!g.ready && g.fuelDone) {
@@ -181,7 +209,7 @@ export function createSim(levelIn, { seed = 1 } = {}) {
       else if (['Servicing', 'ReadyToLeave', 'Leaving'].includes(p.state)) releasePlane(p.gate, p.id);
     }
     emit('plane_gone', { plane: p.id, seq: p.seq });
-    Object.assign(p, { state: 'Inactive', slot: null, gate: null, moving: false });
+    Object.assign(p, { state: 'Inactive', slot: null, gate: null, moving: false, paintMat: null });
     const k = active.indexOf(p); if (k >= 0) active.splice(k, 1);
   };
   const activate = (p) => Object.assign(p, { seq: ++seq, pos: [...LO.entryTrunk[0] || LO.finalExit], yaw: LO.spawnYaw ?? 0, slot: null, gate: null, leg: null, gateReleased: false, aligning: null, emojiT: 0, timeout: P.moveTimeout, moving: false });
@@ -447,7 +475,8 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
   const planeView = (p) => {
     const ind = p.state === 'Waiting' ? (gates.some(gateAvailable) ? 'ready' : 'busy') : p.state === 'ReadyToLeave' ? 'collect' : null;
     return { id: p.id, seq: p.seq, state: p.state, pos: v3(p.pos), yaw: r4(p.yaw), speed: r4(p.moving ? p.curSpeed || 0 : 0), reversing: !!(p.moving && p.wp < p.reverseUntil), slot: p.slot ? p.slot.i : null, gate: p.gate ? p.gate.i : null,
-      indicator: ind, tappable: ind != null, emoji: p.state === 'ShowingEmoji', progress: p.state === 'Servicing' && p.gate?.refueling ? r4(Math.min(1, p.gate.timer / Math.max(EPS, P.refuelDuration))) : null };
+      indicator: ind, tappable: ind != null, emoji: p.state === 'ShowingEmoji', progress: p.state === 'Servicing' && p.gate?.refueling ? r4(Math.min(1, p.gate.timer / Math.max(EPS, durOf(p.gate)))) : null,
+      ...(p.paintMat ? { paintMat: p.paintMat } : {}) };
   };
 
   const sim = {
@@ -503,9 +532,10 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
         gates: gates.map((g) => ({
           index: g.i, id: g.d.id, pos: v3(g.d.pos), yaw: g.d.yaw ?? 0, unlocked: g.unlocked, cost: costOf('gate', g.i), canUnlock: canUnlock('gate', g.i),
           busy: !!(g.reserved || g.plane), plane: g.plane ? g.plane.id : null, refueling: g.refueling, fuelDone: g.fuelDone,
-          progress: g.plane ? (g.fuelDone ? 1 : r4(Math.min(1, g.timer / Math.max(EPS, P.refuelDuration)))) : 0,
-          worker: g.worker && g.unlocked ? { pos: v3(g.worker.pos), yaw: r4(g.worker.yaw), speed: r4(g.worker.moving ? g.worker.curSpeed || 0 : 0), moving: g.worker.moving,
-            state: g.refueling ? 'refueling' : g.worker.moving ? 'walking' : 'idle', anim: g.refueling ? 'Refueling' : g.worker.moving ? 'Walking' : 'Idle', at: g.worker.at, hose: g.refueling } : null,
+          progress: g.plane ? (g.fuelDone ? 1 : r4(Math.min(1, g.timer / Math.max(EPS, durOf(g))))) : 0,
+          ...(g.d.paint ? { liftT: r4(g.liftT), painting: g.refueling } : {}),
+          worker: g.worker && g.unlocked ? { pos: v3(onLift(g) ? [g.worker.pos[0], g.worker.pos[1] + g.d.paint.liftRise * g.liftT, g.worker.pos[2]] : g.worker.pos), yaw: r4(g.worker.yaw), speed: r4(g.worker.moving ? g.worker.curSpeed || 0 : 0), moving: g.worker.moving,
+            state: g.refueling ? (g.d.paint ? 'painting' : 'refueling') : g.worker.moving ? 'walking' : 'idle', anim: g.refueling && !g.d.paint ? 'Refueling' : g.worker.moving ? 'Walking' : 'Idle', at: g.worker.at, hose: g.refueling && !g.d.paint } : null,
         })),
         ...(TB ? { taskBar: tbSnap() } : {}),
         tutorial: { step: TUT[tut.step], target: S.phase === 'play' && !(S.t < introEnd - EPS) ? tgt : null, done: tut.step >= 3 },

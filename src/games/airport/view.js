@@ -21,6 +21,7 @@ import { createWingTrails } from './wing_trails.js';
 import { worldPose, placeholder } from './world.js';
 import { createWorkerView } from './view_worker.js';
 import { createProps } from './world_props.js';
+import { createPaintShop } from './view_paint.js';
 import { attachAirportFx } from '../../runtime/fx_airport/attach.js'; // FXAUDIO
 import { docOf, docOn } from '../../playable/ui/airport_doc.js'; // level.ui.doc (UI tab edits) or the Map4 default
 
@@ -127,7 +128,8 @@ export function createAirportView(level, ctx) {
   const camera = airportCamera(level, 1);
   const renderCamera = camera.clone();
   const world = createWorld({ scene, level, bank, mode: 'play', env });
-  const props = createProps(world, scene);
+  const paintNodes = new Set((level.layout?.gates || []).map((g) => g.paint?.liftNode).filter(Boolean));
+  const props = createProps(world, scene, paintNodes); // the idle scissor loop skips the paint lifts (the sim drives them)
   const actors = new THREE.Group();
   actors.name = 'airport-actors';
   scene.add(actors);
@@ -159,6 +161,7 @@ export function createAirportView(level, ctx) {
   const workers = new Map(); // gate index -> worker view | placeholder
   const anchors = new Map(); // ui world anchors (three Vector3) by id
   const tmpQ = new THREE.Quaternion(), tmpM = new THREE.Matrix4(), tmpE = new THREE.Euler(0, 0, 0, 'YXZ'), tmpS = new THREE.Matrix4();
+  const paintShop = createPaintShop({ layout: level.layout || {}, world, bank, scene, THREE, liftPlane });
   let last = null, lastT = 0, endAt = null, clock = 0;
 
   const fxHost = {
@@ -221,6 +224,7 @@ export function createAirportView(level, ctx) {
         planes.set(key, P);
       }
       P.id = p.id; P.o.userData.plane = p.id;
+      paintShop.paintPlane(P.o, p.paintMat || null);
       posePlane(P, p, dt);
       P.trails ??= createWingTrails(actors, P.o);
       P.trails.update(camera, t, dt);
@@ -255,6 +259,7 @@ export function createAirportView(level, ctx) {
         }
       }
     }
+    paintShop.update(snap.gates || [], clock);
     for (const [kind, list] of [['slot', snap.slots || []], ['gate', snap.gates || []]]) {
       for (const x of list) {
         const id = `${kind}${x.index}`;
@@ -466,6 +471,7 @@ export function createAirportView(level, ctx) {
       wd && wd.destroy();
       fx && fx.dispose && fx.dispose();
       for (const p of planes.values()) p.trails.dispose();
+      paintShop.dispose();
       for (const w of workers.values()) w.dispose && w.dispose();
       world.dispose();
       renderer.dispose();

@@ -17,7 +17,8 @@ export function skyTexture(top = '#5fb7ff', mid = '#bfe6ff', bottom = '#e9f7ff')
   return t;
 }
 
-export function createProps(world, scene) {
+export function createProps(world, scene, skip = new Set()) {
+  const skipped = (id) => { for (let i = 0; id && i < 32; i++) { if (skip.has(id)) return true; id = world.nodeInfo(id)?.parentId; } return false; };
   const sky = skyTexture();
   if (sky) scene.background = sky;
   const lifts = new Map(); // x key -> [{obj, home, h}]
@@ -26,7 +27,7 @@ export function createProps(world, scene) {
     const info = world.nodeInfo(id);
     if (!info) continue;
     const obj = world.getNodeObject(id);
-    if (info.model === SCISSOR) {
+    if (info.model === SCISSOR && !skipped(id)) {
       const k = Math.round(info.world.pos[0]);
       if (!lifts.has(k)) lifts.set(k, []);
       lifts.get(k).push({ obj, home: obj.matrix.clone(), y: info.world.pos[1] });
