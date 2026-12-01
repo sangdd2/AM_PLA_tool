@@ -128,3 +128,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 ## Worker sơn: clip Painting + lọ Spray_color (2026-12-01)
 - Đã làm: clip `Painting` (MC_Worker_Color.anim) đã bake sẵn trong `data/models/worker.glb`; sim phát `worker.anim='Painting'` + `hose:true` khi sơn (`sim.js` snapshot), `view.js` gắn node `Spray_color` (Worker prefab, nhánh GeneratedRightHandEquipment, = `layout.gates[i].fuelHose`) vào xương Wrist_R như Gas_Can. `paint_sim_test` + `airport_sim_test` pass.
 - Đang mở: chưa kiểm bằng trình duyệt (gascan_hand_test chỉ chạy gate Map_01; vị trí lọ trong tay chưa xem ảnh).
+
+## Bot_3 mới + khói sơn (2026-12-01)
+- Đã hoàn thành: `plane_05b.glb` (Bot_3 từ `Plane_05 1.fbx`), PLANE_MODELS/wing_trails/tests đổi; khói sơn view_paint theo VFX_Smoke_Washing; layout Map_04 sinh lại không đổi; build + map_tab/paint_sim/paint_view pass.
+- Đang mở: texture Bot_3 và 2 bản sơn không khớp UV mới (cần texture mới từ tác giả); chưa nhìn Map8 bằng mắt có khói.
+- Bước tiếp theo: khi có texture mới, convert lại `t_plane_05*` và `embed_textures.mjs plane_05b`.

@@ -1,5 +1,5 @@
 // PaintShop view (docs/SIM.md PaintShop): lift node rises liftRise*liftT, smoke while painting, plane material swap. Reads snapshots only.
-// Smoke = a few shared-texture sprites per painting gate (1 draw call each, no particle system); smokeNodes of the layout are toggled too.
+// Smoke = 8 shared-texture sprites per spot, built when a gate first paints (1 draw call each, no particle system); smokeNodes of the layout are toggled too.
 export function createPaintShop({ layout, world, bank, scene, THREE, liftPlane }) {
   const gates = (layout.gates || []).map((g) => {
     const p = g.paint;
@@ -22,9 +22,13 @@ export function createPaintShop({ layout, world, bank, scene, THREE, liftPlane }
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     return (tex = new THREE.CanvasTexture(c));
   };
+  // VFX_Smoke_Washing.prefab (scale 3): "VFX_Smoke_Washing" = pink-white mist (life 1-2 s, rate 2-3/s, size 4-6 x scale growing 0.5->1,
+  // alpha 0 -> 0.6 -> 0, rise 0.2-0.5 x scale), "Ball" = white puffs (life 1-3 s, rate 1-3/s, size 1-2.5 x scale, speed 1-3, gravity -0.2).
+  const KINDS = [{ n: 5, color: 0xfbcadc, life: [1, 2], size: [4, 6], g0: 0.5, rise: 0.35, a: 0.6 }, { n: 3, color: 0xffffff, life: [1, 3], size: [1, 2.5], g0: 1, rise: 2, a: 0.4 }];
+  const hash = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
   const mk = (G) => {
     const map = puffTex();
-    G.puffs = G.spots.flatMap((sp) => Array.from({ length: 6 }, (_, i) => ({ sp, i }))).map(({ sp, i }) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, color: 0xdddddd })); s.userData = { sp, i }; s.visible = false; scene.add(s); return s; });
+    G.puffs = G.spots.flatMap((sp) => KINDS.flatMap((K, ki) => Array.from({ length: K.n }, (_, i) => ({ sp, K, i, r: hash(ki * 31 + i + 1), r2: hash(ki * 17 + i * 3 + 7) })))).map((u) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, color: u.K.color })); s.userData = u; s.visible = false; scene.add(s); return s; });
   };
   const T = new THREE.Matrix4();
   const mats = new Map(); // name -> lifted material clone shared by all planes
@@ -59,11 +63,13 @@ export function createPaintShop({ layout, world, bank, scene, THREE, liftPlane }
         if (G.on && !G.puffs) mk(G);
         if (!G.puffs) continue;
         G.puffs.forEach((s) => {
-          const { sp, i } = s.userData, [x, y, z] = sp.pos;
-          const u = (t * 0.6 + i / 6) % 1; // 0..1 life, staggered
+          const { sp, K, i, r, r2 } = s.userData, [x, y, z] = sp.pos, k = sp.k * 3;
+          const life = K.life[0] + r * (K.life[1] - K.life[0]), u = (t / life + i / K.n) % 1; // staggered loop
+          const ang = r2 * 6.283, rad = 0.6 * k * Math.sqrt(r);
           s.visible = G.on;
-          s.position.set(x + Math.sin(i * 2.1) * 1.2 * sp.k, y + u * 4 * sp.k, -z + Math.cos(i * 2.1) * 1.2 * sp.k);
-          s.scale.setScalar((2 + u * 4) * sp.k); s.material.opacity = 0.7 * (1 - u);
+          s.position.set(x + Math.cos(ang) * rad, y + u * life * K.rise * k, -z + Math.sin(ang) * rad);
+          s.scale.setScalar((K.size[0] + r2 * (K.size[1] - K.size[0])) * k * 0.5 * (K.g0 + (1 - K.g0) * u));
+          s.material.opacity = K.a * Math.min(u / 0.3, 1) * (1 - Math.max((u - 0.6) / 0.4, 0)); // 0 -> a -> 0
         });
       }
     },

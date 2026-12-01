@@ -41,6 +41,7 @@ const JOBS = [
   { id: 'plane_01', src: 'Art/3d/Plane_01.fbx', cat: 'gameplay', note: 'Plane (Bot_1.prefab = PAPlaneManager.planePrefabs[0]); nodes plane_01 + fan' },
   { id: 'plane_02', src: 'Art/3d/Plane_02.fbx', cat: 'gameplay', note: 'Bot_2 plane model; body and propeller' },
   { id: 'plane_05', src: 'Art/3d/Plane_05.fbx', cat: 'gameplay', note: 'Bot_3 plane model' },
+  { id: 'plane_05b', src: 'Art/3d/Plane_05 1.fbx', cat: 'gameplay', note: 'Bot_3 plane model (reworked 2026-12-01, Bot_3.prefab)' },
   { id: 'worker', src: '_Game/Animations/MC_Worker/MC_Worker.fbx', cat: 'character', note: 'Fuel attendant (Worker.prefab, skinned); clips baked by worker_clips.mjs' },
   { id: 'scissor_up', src: '_Game/Animations/MC_Worker/Scissor_Up.fbx', cat: 'gameplay', note: 'Scissor lift / fuel truck at the gas slots' },
   { id: 'flag_fish', src: '_Game/Animations/FlagFish/FlagFishWind.fbx', cat: 'decor', note: 'Fish wind-sock flag' },

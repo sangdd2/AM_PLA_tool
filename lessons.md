@@ -129,3 +129,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 - Hiện tượng: scene Map8 còn `paintColors` (field đã bỏ khỏi script) ở gate GasStation; chỉ PaintShop có `paintByPlane`. Cách xử lý: đọc `paintByPlane` của gate có `scissorLift`, bỏ qua `paintColors`.
 - Mẹo: GLB `scissor_up` không có anim; độ nâng lấy từ FBX `Scissor_Up.fbx` (`fbx_parse.mjs`, Lcl Translation Y, cm) = 2.7955 m từ frame 0. VFX_Smoke_* là GameObject particle nên không có trong scene graph (chỉ vị trí).
 - Mẹo: sed `Map7->Map8` khi copy build script làm hỏng tên FBX (`Assets_Map7.fbx` vẫn là tên thật); kiểm lại JOBS.
+
+## Bot_3 FBX mới (2026-12-01)
+- Hiện tượng: model Plane_05 mới lên GLB bị lốm đốm. Nguyên nhân: FBX mới (AI) có UV riêng, material Unity `M_Plane_05` còn texture của mesh cũ. Cách xử lý: ghi nhận gap, cần texture theo UV mới; đặt id mới `plane_05b` thay vì ghi đè.
+- Mẹo: `convert_info.json`/`index.json` bounds model cũ có thể lệch GLB thật (nodes scale); so bằng cách đọc POSITION x scale node, không tin index.

@@ -693,6 +693,9 @@
   },
   "plane_05": {
    "*": "M_Plane_05"
+  },
+  "plane_05b": {
+   "*": "M_Plane_05"
   }
  },
  "glbFlatNodes": []

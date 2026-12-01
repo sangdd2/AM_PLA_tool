@@ -35,7 +35,7 @@ try {
   const { page, errors } = await openPage(browser, `http://127.0.0.1:${server.address().port}/`, { width: 400, height: 400 });
   await page.evaluate(() => window.__ready);
   const tag = process.argv[2] || 'after';
-  for (const id of ['plane_01', 'plane_02', 'plane_05', 'worker']) {
+  for (const id of ['plane_01', 'plane_02', 'plane_05b', 'worker']) {
     const data = await page.evaluate((i) => window.__shot(i), id);
     fs.writeFileSync(path.join(SHOTS, `planes_${tag}_${id}.png`), Buffer.from(data.split(',')[1], 'base64'));
   }

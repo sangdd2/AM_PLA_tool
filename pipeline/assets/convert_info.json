@@ -26704,5 +26704,55 @@
   "note": "MAP4: Asset_Slot, Map8 keep-list (break slot visuals)",
   "mode": "glb",
   "outBytes": 4700
+ },
+ "plane_05b": {
+  "url": "http://127.0.0.1:43733/src/Art/3d/Plane_05%201.fbx",
+  "unitScaleFactor": 100,
+  "appliedScale": 1,
+  "bounds": {
+   "min": [
+    -4.781,
+    0.0148,
+    -3.4007
+   ],
+   "max": [
+    4.781,
+    3.332,
+    5.4086
+   ],
+   "size": [
+    9.5621,
+    3.3172,
+    8.8094
+   ]
+  },
+  "meshes": [
+   {
+    "name": "Plane_05",
+    "skinned": false,
+    "verts": 6420,
+    "tris": 2140,
+    "hasColor": false,
+    "hasUV": true,
+    "materials": [
+     "3"
+    ],
+    "groups": 0
+   }
+  ],
+  "nodeCount": 3,
+  "nodeNames": [
+   "plane_05b",
+   "(unnamed)",
+   "Plane_05"
+  ],
+  "animations": [],
+  "glbBytes": 258660,
+  "id": "plane_05b",
+  "src": "Art/3d/Plane_05 1.fbx",
+  "cat": "gameplay",
+  "note": "Bot_3 plane model (reworked 2026-12-01, Bot_3.prefab)",
+  "mode": "glb",
+  "outBytes": 258660
  }
 }

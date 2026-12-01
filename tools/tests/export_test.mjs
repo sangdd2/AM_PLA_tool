@@ -73,7 +73,7 @@ for (const v of [null, 'nhanh', 'bold']) {
   // Every airport variant needs all three pooled plane prefabs and the worker.
   ok(out.bold.report.models.includes('bld_cargo'), 'added node model bld_cargo not shipped');
   for (const variant of Object.values(out)) {
-    ok(['plane_01', 'plane_02', 'plane_05', 'worker'].every((m) => variant.report.models.includes(m)), 'airport actor models not shipped');
+    ok(['plane_01', 'plane_02', 'plane_05b', 'worker'].every((m) => variant.report.models.includes(m)), 'airport actor models not shipped');
   }
 }
 

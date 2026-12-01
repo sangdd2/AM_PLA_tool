@@ -18,7 +18,7 @@ const RATIO = JSON.parse(process.env.RATIO || '{}'); // ThoMoc: per-model triang
 // Meshes of other FBX nodes are dropped (a whole-FBX export carries every prop of the pack). Models absent from usedNodes stay whole.
 const REPORT = process.env.USED_REPORT ? path.resolve(process.env.USED_REPORT) : path.resolve(HERE, '../scene/scene_graph_report.json'); // map2: USED_REPORT=data/maps/map2/scene_graph_report.json
 const USED = fs.existsSync(REPORT) ? JSON.parse(fs.readFileSync(REPORT, 'utf8')).usedNodes || {} : {};
-const KEEP_WHOLE = new Set(['worker', 'plane_01', 'plane_02', 'plane_05']); // spawned / rigged: keep every part
+const KEEP_WHOLE = new Set(['worker', 'plane_01', 'plane_02', 'plane_05', 'plane_05b']); // spawned / rigged: keep every part
 
 // Runtime needs three's MeshoptDecoder (GLTFLoader.setMeshoptDecoder) and KHR_mesh_quantization.
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);

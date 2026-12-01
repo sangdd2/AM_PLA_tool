@@ -852,6 +852,39 @@
    "appliedScale": 0.013999999999999999,
    "clips": [],
    "embeddedTexture": true
+  },
+  {
+   "id": "plane_05b",
+   "cat": "gameplay",
+   "unity": "Assets/Art/3d/Plane_05 1.fbx",
+   "guid": "fde4f8b6052d67a25a5c79f9ff0524ae",
+   "note": "Bot_3 plane model (reworked 2026-12-01, Bot_3.prefab)",
+   "file": "data/models/plane_05b.glb",
+   "bytes": 69036,
+   "meshCount": 1,
+   "verts": 1794,
+   "tris": 2140,
+   "bounds": {
+    "min": [
+     -4.781,
+     0.0148,
+     -3.4007
+    ],
+    "max": [
+     4.781,
+     3.332,
+     5.4086
+    ],
+    "size": [
+     9.5621,
+     3.3172,
+     8.8094
+    ]
+   },
+   "unitScaleFactor": 100,
+   "appliedScale": 1,
+   "clips": [],
+   "embeddedTexture": true
   }
  ],
  "clipOnly": []
