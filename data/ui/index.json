@@ -420,6 +420,23 @@
   "label": "Icon game (thumb-Iconn)"
  },
  {
+  "id": "icon_am",
+  "unity": "Desktop/Icon_AM.png",
+  "file": "data/ui/icon_am.webp",
+  "width": 512,
+  "height": 512,
+  "srcSize": [
+   1024,
+   1024
+  ],
+  "bytes": 41568,
+  "slice": null,
+  "sliceSource": null,
+  "alpha": true,
+  "use": "game app icon (Airplane Manager, loading screen 512x512)",
+  "label": "Icon game (Icon_AM)"
+ },
+ {
   "id": "button_playnow",
   "unity": "Assets/Linh tinh/playnow.png",
   "file": "data/ui/button_playnow.webp",

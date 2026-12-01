@@ -77,10 +77,10 @@ const SHELL_CSS = [
 export const VIEWPORT_META = '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">';
 
 // Loading screen: game icon, name and a progress bar (CSS only: fills toward 94% while the runtime loads; #pl-boot is removed when ready).
-// Name = level.loading.name, else the export field config.ad.endCard.name, else "Air Manager"; icon = level.loading.icon or data/ui/icon_game.webp.
+// Name = level.loading.name, else the export field config.ad.endCard.name, else "Air Manager"; icon = level.loading.icon or data/ui/icon_am.webp (UI library id icon_am).
 function splashHtml(level) {
   const l = level.loading || {};
-  const icon = l.icon || builtinUIAssets().image('icon_game');
+  const icon = l.icon || builtinUIAssets().image('icon_am') || builtinUIAssets().image('icon_game');
   const name = l.name || level.config?.ad?.endCard?.name || 'Air Manager';
   const fs = `min(44px,6vmin,calc(92vw/${(name.length * 0.6).toFixed(1)}))`; // one line: ~0.6 em per bold char, never wider than 92% of the screen
   return `<div id="pl-boot" class="pl-splash">${icon ? `<img class="pl-icon" alt="" src="${escHtml(icon)}">` : ''}` +
