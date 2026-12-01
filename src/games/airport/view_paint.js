@@ -68,7 +68,7 @@ export function createPaintShop({ layout, world, bank, scene, THREE, liftPlane }
           const ang = r2 * 6.283, rad = 0.6 * k * Math.sqrt(r);
           s.visible = G.on;
           s.position.set(x + Math.cos(ang) * rad, y + u * life * K.rise * k, -z + Math.sin(ang) * rad);
-          s.scale.setScalar((K.size[0] + r2 * (K.size[1] - K.size[0])) * k * 0.5 * (K.g0 + (1 - K.g0) * u));
+          s.scale.setScalar((K.size[0] + r2 * (K.size[1] - K.size[0])) * k * 1.25 * (K.g0 + (1 - K.g0) * u));
           s.material.opacity = K.a * Math.min(u / 0.3, 1) * (1 - Math.max((u - 0.6) / 0.4, 0)); // 0 -> a -> 0
         });
       }
