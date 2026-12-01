@@ -58,7 +58,7 @@
     "renderers": 1,
     "instances": 12,
     "meshes": [
-     "m6_decor3|M3_Asset_Grass_2"
+     "m9_decor3|M3_Asset_Grass_2"
     ]
    },
    "shading": {
@@ -92,7 +92,7 @@
     "renderers": 1,
     "instances": 1,
     "meshes": [
-     "m6_ground|BezierCurve.003"
+     "m9_ground|BezierCurve.003"
     ]
    },
    "shading": {
@@ -163,61 +163,228 @@
     "map": true,
     "kind": "toon"
    }
+  },
+  {
+   "name": "M_Plane_01_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_01_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_01_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_01_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_02_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_02_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_02_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_02_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_05_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05_2_map3.webp",
+    "srcFile": "data/textures/t_plane_05_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_05_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05_3_map3.webp",
+    "srcFile": "data/textures/t_plane_05_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
   }
  ],
  "glbMaterialMap": {
-  "m6_ground": {
+  "m9_ground": {
    "*": "M_Color 3"
   },
-  "m6_decor": {
+  "m9_decor": {
    "*": "M_Color 3"
   },
-  "m6_decor5": {
+  "m9_decor5": {
    "*": "M_Color 3"
   },
-  "m6_bld_cargo": {
+  "m9_bld_cargo": {
    "*": "M_Color 3"
   },
-  "m6_decor2": {
+  "m9_decor2": {
    "*": "M_Color 3"
   },
-  "m6_decor3": {
+  "m9_decor3": {
    "*": "M_Grass_Wind"
   },
-  "m6x_pack": {
+  "m9x_pack": {
    "*": "M_ground_1"
   },
-  "m6_bld_repair": {
+  "m9_bld_repair": {
    "*": "M_Color 3"
   },
-  "m6_bld_wash": {
+  "m9_bld_wash": {
    "*": "M_Color 3"
   },
-  "m6_bld_gas0_break": {
+  "m9_bld_gas0_break": {
    "*": "M_Color 3"
   },
-  "m6_bld_souvenir": {
+  "m9_bld_souvenir": {
    "*": "M_Color 3"
   },
-  "m6_bld_gas_break": {
+  "m9_bld_gas_break": {
    "*": "M_Color 3"
   },
-  "m6_bld_paint": {
+  "m9_bld_gas": {
    "*": "M_Color 3"
   },
-  "m6_bld_gas": {
+  "m9_bld_decal": {
    "*": "M_Color 3"
   },
-  "m6_bld_decal": {
+  "m9_bld_paint": {
    "*": "M_Color 3"
   },
-  "m6_bld_food": {
+  "m9_bld_food": {
    "*": "M_Color 3"
   },
-  "m6_bld_gas0": {
-   "*": "M_Color 3"
-  },
-  "m6_bld_paint_break": {
+  "m9_bld_gas0": {
    "*": "M_Color 3"
   }
  }

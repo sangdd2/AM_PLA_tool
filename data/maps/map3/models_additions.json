@@ -1,11 +1,11 @@
 [
  {
-  "id": "m6_ground",
+  "id": "m9_ground",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/TestMap6.fbx",
   "guid": "e12d912d4bd3b054f9940ae03bf35345",
-  "note": "MAP3: Map6 ground (Map_6/Asset, TestMap6)",
-  "file": "data/models/m6_ground.glb",
+  "note": "MAP3: Map9 ground (Map_6/Asset, TestMap9)",
+  "file": "data/models/m9_ground.glb",
   "bytes": 123136,
   "meshCount": 12,
   "verts": 13204,
@@ -32,12 +32,12 @@
   "clips": []
  },
  {
-  "id": "m6_decor",
+  "id": "m9_decor",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Assets_Map6.fbx",
   "guid": "a1f9d41bcff82c84c893bbff59f617e5",
   "note": "MAP3: M6_* decor prefabs",
-  "file": "data/models/m6_decor.glb",
+  "file": "data/models/m9_decor.glb",
   "bytes": 192212,
   "meshCount": 20,
   "verts": 18173,
@@ -64,12 +64,12 @@
   "clips": []
  },
  {
-  "id": "m6_decor5",
+  "id": "m9_decor5",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Assets_Map5.fbx",
   "guid": "b9add906253f13d4fab0456599b093c8",
-  "note": "MAP3: M5_* decor reused in Map6",
-  "file": "data/models/m6_decor5.glb",
+  "note": "MAP3: M5_* decor reused in Map9",
+  "file": "data/models/m9_decor5.glb",
   "bytes": 10748,
   "meshCount": 49,
   "verts": 594,
@@ -96,12 +96,12 @@
   "clips": []
  },
  {
-  "id": "m6_decor3",
+  "id": "m9_decor3",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Asset_Map_3.fbx",
   "guid": "340f7e2e2b3284147aaeddb694df7f2a",
   "note": "MAP3: Asset_Map_3 props",
-  "file": "data/models/m6_decor3.glb",
+  "file": "data/models/m9_decor3.glb",
   "bytes": 16624,
   "meshCount": 21,
   "verts": 1356,
@@ -128,12 +128,12 @@
   "clips": []
  },
  {
-  "id": "m6_decor2",
+  "id": "m9_decor2",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
   "guid": "beb03dad6959eac4d8d9a538b9c00202",
   "note": "MAP3: Assets_Map_2 props",
-  "file": "data/models/m6_decor2.glb",
+  "file": "data/models/m9_decor2.glb",
   "bytes": 7528,
   "meshCount": 26,
   "verts": 378,
@@ -160,12 +160,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_gas",
+  "id": "m9_bld_gas",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M5.fbx",
   "guid": "74e8ae7eca1f47b419bfa103ecbb9ec4",
   "note": "MAP3: GasStation_M5",
-  "file": "data/models/m6_bld_gas.glb",
+  "file": "data/models/m9_bld_gas.glb",
   "bytes": 247876,
   "meshCount": 81,
   "verts": 10750,
@@ -192,12 +192,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_gas_break",
+  "id": "m9_bld_gas_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M5_Break.fbx",
   "guid": "fb0cb9bc133392343beac045fdf89d0b",
   "note": "MAP3: GasStation_M5 break",
-  "file": "data/models/m6_bld_gas_break.glb",
+  "file": "data/models/m9_bld_gas_break.glb",
   "bytes": 40124,
   "meshCount": 3,
   "verts": 3562,
@@ -224,12 +224,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_wash",
+  "id": "m9_bld_wash",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M5.fbx",
   "guid": "e52f5438c0914734f98964d5a955deb9",
   "note": "MAP3: AircraftWash_M5",
-  "file": "data/models/m6_bld_wash.glb",
+  "file": "data/models/m9_bld_wash.glb",
   "bytes": 137736,
   "meshCount": 53,
   "verts": 7368,
@@ -256,12 +256,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_wash_break",
+  "id": "m9_bld_wash_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_AircraftWash_M5_Break.fbx",
   "guid": "b02d7d9f0553f5a4bae75e625d0fe216",
   "note": "MAP3: AircraftWash_M5 break",
-  "file": "data/models/m6_bld_wash_break.glb",
+  "file": "data/models/m9_bld_wash_break.glb",
   "bytes": 26552,
   "meshCount": 1,
   "verts": 2549,
@@ -288,12 +288,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_paint",
+  "id": "m9_bld_paint",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M5.fbx",
   "guid": "a848dce231349d84095f00cd507b1371",
   "note": "MAP3: PaintShop_M5",
-  "file": "data/models/m6_bld_paint.glb",
+  "file": "data/models/m9_bld_paint.glb",
   "bytes": 154560,
   "meshCount": 44,
   "verts": 8995,
@@ -320,16 +320,16 @@
   "clips": []
  },
  {
-  "id": "m6_bld_paint_break",
+  "id": "m9_bld_paint_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M5_Break.fbx",
   "guid": "7f2432624a3f5a94188a8ac2e9e2be94",
   "note": "MAP3: PaintShop_M5 break",
-  "file": "data/models/m6_bld_paint_break.glb",
-  "bytes": 4968,
+  "file": "data/models/m9_bld_paint_break.glb",
+  "bytes": 35408,
   "meshCount": 2,
-  "verts": 198,
-  "tris": 160,
+  "verts": 3639,
+  "tris": 2869,
   "bounds": {
    "min": [
     -29.9377,
@@ -352,12 +352,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_food",
+  "id": "m9_bld_food",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M5.fbx",
   "guid": "5db97080fb99bac4280bdfd19311f6e2",
   "note": "MAP3: FoodStore_M5",
-  "file": "data/models/m6_bld_food.glb",
+  "file": "data/models/m9_bld_food.glb",
   "bytes": 80440,
   "meshCount": 2,
   "verts": 8323,
@@ -384,12 +384,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_food_break",
+  "id": "m9_bld_food_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_FoodStore_M5_Break.fbx",
   "guid": "94e32ba3e77ae34439054d7abcf57b82",
   "note": "MAP3: FoodStore_M5 break",
-  "file": "data/models/m6_bld_food_break.glb",
+  "file": "data/models/m9_bld_food_break.glb",
   "bytes": 33392,
   "meshCount": 2,
   "verts": 3117,
@@ -416,12 +416,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_cargo",
+  "id": "m9_bld_cargo",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M5.fbx",
   "guid": "22177d42bf32d2d42ab5816736b5ae43",
   "note": "MAP3: CargoTerminal_M5",
-  "file": "data/models/m6_bld_cargo.glb",
+  "file": "data/models/m9_bld_cargo.glb",
   "bytes": 120464,
   "meshCount": 47,
   "verts": 6960,
@@ -448,12 +448,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_cargo_break",
+  "id": "m9_bld_cargo_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_CargoTerminal_M5_Break.fbx",
   "guid": "f31611b5e268e4644a9db7a1035ff587",
   "note": "MAP3: CargoTerminal_M5 break",
-  "file": "data/models/m6_bld_cargo_break.glb",
+  "file": "data/models/m9_bld_cargo_break.glb",
   "bytes": 37748,
   "meshCount": 1,
   "verts": 4244,
@@ -480,12 +480,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_repair",
+  "id": "m9_bld_repair",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M5.fbx",
   "guid": "3a0d8bf45e101b846aef340592fb9879",
   "note": "MAP3: RepairShop_M5",
-  "file": "data/models/m6_bld_repair.glb",
+  "file": "data/models/m9_bld_repair.glb",
   "bytes": 129644,
   "meshCount": 25,
   "verts": 9329,
@@ -512,12 +512,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_repair_break",
+  "id": "m9_bld_repair_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M5_Break.fbx",
   "guid": "04127d4322543f249b7dc7da3de96088",
   "note": "MAP3: RepairShop_M5 break",
-  "file": "data/models/m6_bld_repair_break.glb",
+  "file": "data/models/m9_bld_repair_break.glb",
   "bytes": 31544,
   "meshCount": 1,
   "verts": 3153,
@@ -544,12 +544,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_souvenir",
+  "id": "m9_bld_souvenir",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_SouvenirStore_M5.fbx",
   "guid": "238dc9fcf80637a4f9e548e47ae78e2a",
   "note": "MAP3: SouvenirStore_M5",
-  "file": "data/models/m6_bld_souvenir.glb",
+  "file": "data/models/m9_bld_souvenir.glb",
   "bytes": 150092,
   "meshCount": 23,
   "verts": 11322,
@@ -576,12 +576,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_souvenir_break",
+  "id": "m9_bld_souvenir_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_SouvenirStore_M5_Break.fbx",
   "guid": "344ab31135bbf7d41a1ec42592dd22d2",
   "note": "MAP3: SouvenirStore_M5 break",
-  "file": "data/models/m6_bld_souvenir_break.glb",
+  "file": "data/models/m9_bld_souvenir_break.glb",
   "bytes": 34036,
   "meshCount": 1,
   "verts": 3263,
@@ -608,12 +608,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_decal",
+  "id": "m9_bld_decal",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_DecalPrinter_M5.fbx",
   "guid": "8f66933058323b447a3fea3944f455f9",
   "note": "MAP3: DecalPrinter_M5",
-  "file": "data/models/m6_bld_decal.glb",
+  "file": "data/models/m9_bld_decal.glb",
   "bytes": 156508,
   "meshCount": 39,
   "verts": 8551,
@@ -640,12 +640,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_decal_break",
+  "id": "m9_bld_decal_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_DecalPrinter_M5_Break.fbx",
   "guid": "6ab4e4c5a91c9e14eb63df27bf555e11",
   "note": "MAP3: DecalPrinter_M5 break",
-  "file": "data/models/m6_bld_decal_break.glb",
+  "file": "data/models/m9_bld_decal_break.glb",
   "bytes": 38988,
   "meshCount": 2,
   "verts": 3803,
@@ -672,12 +672,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_gas0",
+  "id": "m9_bld_gas0",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M0.fbx",
   "guid": "63a0fb19c0f2ebf498b160c3006bd77b",
   "note": "MAP3: GasStation_M0",
-  "file": "data/models/m6_bld_gas0.glb",
+  "file": "data/models/m9_bld_gas0.glb",
   "bytes": 13604,
   "meshCount": 2,
   "verts": 981,
@@ -704,12 +704,12 @@
   "clips": []
  },
  {
-  "id": "m6_bld_gas0_break",
+  "id": "m9_bld_gas0_break",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M0_Break.fbx",
   "guid": "2ef830683469a5242af9f9087645555c",
   "note": "MAP3: GasStation_M0 break",
-  "file": "data/models/m6_bld_gas0_break.glb",
+  "file": "data/models/m9_bld_gas0_break.glb",
   "bytes": 17164,
   "meshCount": 5,
   "verts": 893,
@@ -736,16 +736,16 @@
   "clips": []
  },
  {
-  "id": "m6x_pack",
+  "id": "m9x_pack",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Assets_pack.fbx",
   "guid": "037d74a70fb4c5144ae459cce57ce03b",
-  "note": "MAP3: Assets_pack, Map6 keep-list",
-  "file": "data/models/m6x_pack.glb",
-  "bytes": 10024,
+  "note": "MAP3: Assets_pack, Map9 keep-list",
+  "file": "data/models/m9x_pack.glb",
+  "bytes": 12660,
   "meshCount": 93,
-  "verts": 60,
-  "tris": 52,
+  "verts": 293,
+  "tris": 317,
   "bounds": {
    "min": [
     -81.2911,
@@ -769,12 +769,12 @@
   "supplementOf": "m4_pack"
  },
  {
-  "id": "m6x_slot",
+  "id": "m9x_slot",
   "cat": "map3",
   "unity": "Assets/_Game/Art/Mesh/Asset_Slot.fbx",
   "guid": "eea97bb1c3c09f74baaafdffc34a3eeb",
-  "note": "MAP3: Asset_Slot, Map6 keep-list (break slot visuals)",
-  "file": "data/models/m6x_slot.glb",
+  "note": "MAP3: Asset_Slot, Map9 keep-list (break slot visuals)",
+  "file": "data/models/m9x_slot.glb",
   "bytes": 3296,
   "meshCount": 1,
   "verts": 28,

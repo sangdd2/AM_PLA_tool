@@ -137,3 +137,9 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Khói sơn emitter (2026-12-01)
 - Hiện tượng: burst sub-emitter không bao giờ hiện. Nguyên nhân: vòng liệt kê hạt chỉ lấy hạt còn sống (age < life) nên hạt Ball đã chết (lúc phát burst) không được duyệt. Cách xử lý: `each(..., tail)` duyệt thêm tail = lifetime lớn nhất của burst.
 - Mẹo: hạt hàm-thuần của (t0, t) thay vì mô phỏng theo dt thì seek preview không cần xử lý riêng; chụp ảnh emitter bằng harness esbuild ngoài repo (nodePaths = node_modules của Studio).
+
+## Map_03 chuyển sang Map9.unity (2026-12-01)
+- Hiện tượng: `materials` crash ENOENT `Assets/Art/3d/Plane_05.fbx.meta`. Nguyên nhân: `data/models/index.json` còn mục Plane_05.fbx nhưng Unity đã đổi tên thành `Plane_05 1.fbx`. Cách xử lý: `build_map9.mjs` lọc mục FBX thiếu file trong bản scratch của index.
+- Hiện tượng: sed đổi `Map6`->`Map9` làm sai tên FBX (`TestMap9.fbx`). Cách xử lý: tên FBX nguồn vẫn là Map6; chỉ đổi SCENE/tiền tố.
+- Mẹo: shader nước coastal khớp theo tên model (`m[469]_ground`); đổi tiền tố GLB phải cập nhật regex ở `coastal_water.js` và `world.js`.
+- Mẹo: ảnh QA headless không render 3D (khung đen); chỉ tin số chiếu từ `map4_qa_shot`.

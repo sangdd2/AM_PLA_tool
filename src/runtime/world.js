@@ -319,7 +319,7 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
       }
     }
     sceneRoot.updateMatrixWorld(true);
-    const oceanMeshes = [...N.values()].filter(h => /^m[46]_ground$/.test(h.def.model) && h.def.node === 'Water').flatMap(h => h.meshes);
+    const oceanMeshes = [...N.values()].filter(h => /^m[469]_ground$/.test(h.def.model) && h.def.node === 'Water').flatMap(h => h.meshes);
     sea = createCoastalWater(sceneRoot, oceanMeshes, N);
     falls = createMap4Water(sceneRoot, N);
   }

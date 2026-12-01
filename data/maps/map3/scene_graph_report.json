@@ -16,99 +16,7 @@
   "Assets/_Game/Art/Model/Material/M_Helicopter.mat"
  ],
  "usedNodes": {
-  "m6_ground": [
-   "BezierCurve.001",
-   "BezierCurve.002",
-   "BezierCurve.003",
-   "Cube.009",
-   "Cylinder",
-   "Plane.004",
-   "Terrain_011.005",
-   "Terrain_011.013",
-   "Water",
-   "Water.001",
-   "luoi"
-  ],
-  "m6_bld_paint_break": [
-   "dasd"
-  ],
-  "m6_bld_food": [
-   "Building_FoodStore_M5",
-   "Building_FoodStore_M5.001"
-  ],
-  "m6_bld_decal": [
-   "Cube.016",
-   "Cube.042",
-   "Cube.043",
-   "Cube.066",
-   "Cube.068",
-   "Cube.077",
-   "Cube.078",
-   "Cube.079",
-   "Cube.081",
-   "Cube.082",
-   "Cube.083",
-   "Cube.084",
-   "Cube.085",
-   "Cube.086",
-   "Cube.087",
-   "Cube.088",
-   "Cube.089",
-   "Cube.090",
-   "Cube.091",
-   "Cube.092",
-   "Cube.093",
-   "Cube.094",
-   "Cube.095",
-   "Cube.096",
-   "Cylinder.001",
-   "Cylinder.012",
-   "Cylinder.013",
-   "Cylinder.020",
-   "Cylinder.021",
-   "Cylinder.022",
-   "Cylinder.023",
-   "Cylinder.024",
-   "Cylinder.025",
-   "Plane.011",
-   "Plane.013",
-   "Plane.014",
-   "Plane.015",
-   "Plane.016",
-   "Text.002"
-  ],
-  "m6_bld_repair": [
-   "Cube.209",
-   "Cube.643",
-   "Package.002",
-   "Plane.037",
-   "pCube6",
-   "pCylinder1",
-   "pCylinder3",
-   "polySurface1278",
-   "polySurface1340",
-   "polySurface1374",
-   "polySurface1609",
-   "polySurface1610",
-   "polySurface1611",
-   "polySurface1612",
-   "polySurface1631",
-   "polySurface1638",
-   "polySurface1640",
-   "polySurface1641",
-   "polySurface1642",
-   "polySurface1652",
-   "polySurface1671",
-   "polySurface1678",
-   "polySurface1706"
-  ],
-  "m6x_pack": [
-   "BreakSlotnew_001",
-   "breakslot_1",
-   "breakslot_2",
-   "breakslot_3"
-  ],
-  "m6_bld_paint": [
+  "m9_bld_paint": [
    "Building_PaintShop_M5_2",
    "pCube14",
    "pCube24",
@@ -154,7 +62,115 @@
    "polySurface49",
    "polySurface62"
   ],
-  "m6_bld_cargo": [
+  "m9_ground": [
+   "BezierCurve.001",
+   "BezierCurve.002",
+   "BezierCurve.003",
+   "Cube.009",
+   "Cylinder",
+   "Plane.004",
+   "Terrain_011.005",
+   "Terrain_011.013",
+   "Water",
+   "Water.001",
+   "luoi"
+  ],
+  "m9_bld_food": [
+   "Building_FoodStore_M5",
+   "Building_FoodStore_M5.001"
+  ],
+  "m4_pack": [
+   "BreakSlotnew_002",
+   "BreakSlotnew_003",
+   "Cube.380",
+   "Cube.381",
+   "Cube.382",
+   "Cylinder.114",
+   "Gas_Can",
+   "Plane.032",
+   "Plane.033",
+   "breakslot_4",
+   "rock_1",
+   "rock_2",
+   "rock_3",
+   "rock_4",
+   "trash_1",
+   "trash_2",
+   "trash_3"
+  ],
+  "m9_bld_decal": [
+   "Cube.016",
+   "Cube.042",
+   "Cube.043",
+   "Cube.066",
+   "Cube.068",
+   "Cube.077",
+   "Cube.078",
+   "Cube.079",
+   "Cube.081",
+   "Cube.082",
+   "Cube.083",
+   "Cube.084",
+   "Cube.085",
+   "Cube.086",
+   "Cube.087",
+   "Cube.088",
+   "Cube.089",
+   "Cube.090",
+   "Cube.091",
+   "Cube.092",
+   "Cube.093",
+   "Cube.094",
+   "Cube.095",
+   "Cube.096",
+   "Cylinder.001",
+   "Cylinder.012",
+   "Cylinder.013",
+   "Cylinder.020",
+   "Cylinder.021",
+   "Cylinder.022",
+   "Cylinder.023",
+   "Cylinder.024",
+   "Cylinder.025",
+   "Plane.011",
+   "Plane.013",
+   "Plane.014",
+   "Plane.015",
+   "Plane.016",
+   "Text.002"
+  ],
+  "m9_bld_repair": [
+   "Cube.209",
+   "Cube.643",
+   "Package.002",
+   "Plane.037",
+   "pCube6",
+   "pCylinder1",
+   "pCylinder3",
+   "polySurface1278",
+   "polySurface1340",
+   "polySurface1374",
+   "polySurface1609",
+   "polySurface1610",
+   "polySurface1611",
+   "polySurface1612",
+   "polySurface1631",
+   "polySurface1638",
+   "polySurface1640",
+   "polySurface1641",
+   "polySurface1642",
+   "polySurface1652",
+   "polySurface1671",
+   "polySurface1678",
+   "polySurface1706"
+  ],
+  "m9x_pack": [
+   "BreakSlotnew_001",
+   "Spray_color",
+   "breakslot_1",
+   "breakslot_2"
+  ],
+  "m9_bld_cargo": [
    "Can cau",
    "Cube.009",
    "Cube.137",
@@ -203,7 +219,7 @@
    "Cube.298",
    "Cube.299"
   ],
-  "m6_bld_gas": [
+  "m9_bld_gas": [
    "BézierCurve.001",
    "BézierCurve.012",
    "Cube",
@@ -286,41 +302,30 @@
    "Pump.007",
    "Sphere"
   ],
-  "m4_road_text": [
-   "Text.001"
-  ],
-  "m4_pack": [
-   "BreakSlotnew_002",
-   "BreakSlotnew_003",
-   "Cube.380",
-   "Cube.381",
-   "Cube.382",
-   "Cylinder.114",
-   "Gas_Can",
-   "Plane.032",
-   "Plane.033",
-   "breakslot_4",
-   "rock_1",
-   "rock_2",
-   "rock_3",
-   "rock_4",
-   "trash_1",
-   "trash_2",
-   "trash_3"
-  ],
-  "m6_bld_gas0_break": [
+  "m9_bld_gas0_break": [
    "Cube.039",
    "Cylinder.001",
    "NurbsPath.006"
   ],
-  "m6_bld_gas0": [
+  "m4_road_text": [
+   "Text.001"
+  ],
+  "m9_bld_gas0": [
    "Cube.138"
   ],
-  "m4_slot": [
-   "Plane.002"
+  "scissor_up": [
+   "Scissor_11",
+   "Scissor_12",
+   "Scissor_13",
+   "Scissor_15",
+   "Scissor_2",
+   "Scissor_5"
   ],
   "worker": [
    "MC_Worker1_2k3"
+  ],
+  "m4_slot": [
+   "Plane.002"
   ],
   "m4_decor": [
    "M4_BBQ.001",
@@ -356,7 +361,7 @@
    "M4_woolplus_2",
    "M4_woolplus_3"
   ],
-  "m6_decor": [
+  "m9_decor": [
    "Cube.011",
    "Cube.016",
    "Cube.017",
@@ -375,23 +380,23 @@
    "_gltfNode_0.003",
    "bbq_open001_mat_summerpack_01_0.001"
   ],
-  "m6_decor3": [
+  "m9_decor3": [
    "M3_Asset_Billboard_3",
    "M3_Asset_Billboard_4",
    "M3_Asset_Grass_2"
   ],
-  "m6_decor5": [
+  "m9_decor5": [
    "M5_Heat_2",
    "M5_Heat_3"
   ],
-  "m6_decor2": [
+  "m9_decor2": [
    "M2_Asset.001",
    "M2_Asset.007"
   ],
   "flag_fish": [
    "M4_FlagFish"
   ],
-  "m6_bld_souvenir": [
+  "m9_bld_souvenir": [
    "Cube.097",
    "Cube.098",
    "Cube.099",
@@ -416,24 +421,16 @@
    "tripo_node_ce98a32e.017",
    "tripo_node_ce98a32e.018"
   ],
-  "scissor_up": [
-   "Scissor_11",
-   "Scissor_12",
-   "Scissor_13",
-   "Scissor_15",
-   "Scissor_2",
-   "Scissor_5"
-  ],
   "plane_01": [
    "fan",
    "plane_01"
   ],
-  "m6_bld_gas_break": [
+  "m9_bld_gas_break": [
    "Cube.101",
    "Cube.115",
    "Plane.017"
   ],
-  "m6_bld_wash": [
+  "m9_bld_wash": [
    "Cube.030dasdd.001",
    "Cube.030dasdd.006",
    "Cube.037",
@@ -490,24 +487,25 @@
   ]
  },
  "stats": {
-  "nodes": 2175,
-  "renderers": 1737,
-  "visibleRenderers": 1438,
-  "rendererNodes": 1795,
-  "rendererExceptions": 6,
-  "meshMatrices": 418,
+  "nodes": 2196,
+  "renderers": 1740,
+  "visibleRenderers": 1436,
+  "rendererNodes": 1800,
+  "rendererExceptions": 8,
+  "meshMatrices": 417,
   "meshMatrixMaxRotDeg": 12.53199,
   "meshMatrixWorst": "scissor_up|Scissor_12",
   "fbxIds": {
-   "total": 2405,
-   "resolved": 2401,
+   "total": 2465,
+   "resolved": 2461,
    "stale": 4,
    "unresolved": 0
   },
   "fbxSources": [
-   "Assets/_Game/Art/Mesh/Asset_Slot.fbx: artifact",
+   "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx: artifact",
    "Assets/_Game/Animations/MC_Worker/MC_Worker.fbx: artifact",
    "Assets/_Game/Art/Mesh/Cargo_Box.fbx: artifact",
+   "Assets/_Game/Art/Mesh/Asset_Slot.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_DecalPrinter_M5.fbx: artifact",
    "Assets/Art/3d/Building_Aircraft Wash_M2_Break.fbx: artifact",
    "Assets/_Game/Art/Model/Mesh/Helicopter.fbx: artifact",
@@ -519,7 +517,6 @@
    "Assets/_Game/Art/Mesh/Building_PaintShop_M5.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_SouvenirStore_M5.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_RepairShop_M5.fbx: artifact",
-   "Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx: artifact",
    "Assets/Map3/TestMap3_5.fbx: artifact",
    "Assets/_Game/Art/Mesh/Building_GasStation_M5.fbx: artifact",
    "Assets/Map3/Gas2.fbx: artifact",
@@ -529,37 +526,37 @@
    "Assets/Art/3d/Station.fbx: artifact",
    "Assets/Map3/Building_M3.fbx: artifact"
   ],
-  "sprites": 64,
+  "sprites": 68,
   "visibleSprites": 56,
   "layers": {
-   "props": 2170,
+   "props": 2191,
    "gameplay": 4,
    "ground": 1
   },
   "entities": 0,
   "expand": {
-   "staleMods": 100,
-   "bugMods": 0,
-   "staleRefs": 0,
+   "staleMods": 156,
+   "bugMods": 35,
+   "staleRefs": 28,
    "bugRefs": 0,
-   "staleStripped": 0,
+   "staleStripped": 28,
    "bugStripped": 0,
-   "fbxInternalStripped": 32,
-   "fbxInternalRefs": 32
+   "fbxInternalStripped": 36,
+   "fbxInternalRefs": 36
   }
  },
  "fbxRefs": {
-  "total": 2405,
-  "resolved": 2401,
+  "total": 2465,
+  "resolved": 2461,
   "stale": [
-   "Assets/Scenes/Map6.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
-   "Assets/Scenes/Map6.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map9.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map9.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
    "Assets/_Game/Prefabs/Worker.prefab -> Assets/_Game/Animations/MC_Worker/MC_Worker.fbx -41492948485395478 (absent from Unity's own import: stale, ignored by Unity)",
    "Assets/_FrameWork/Prefabs/helicopter.prefab -> Assets/_Game/Art/Model/Mesh/Helicopter.fbx -45090533996886627 (absent from Unity's own import: stale, ignored by Unity)"
   ],
   "unresolved": [],
   "staleByKind": {
-   "Map6.unity -> Asset_Map_3.fbx ?": 2,
+   "Map9.unity -> Asset_Map_3.fbx ?": 2,
    "Worker.prefab -> MC_Worker.fbx target m_Materials": 1,
    "helicopter.prefab -> Helicopter.fbx target m_Materials": 1
   }
@@ -578,6 +575,18 @@
    "path": "Map_6/Asset/Cube.007",
    "issue": "no mesh",
    "visibleInUnity": false
+  },
+  {
+   "id": "/631569509#8423680648523567777",
+   "path": "Map_6/Zone_Map5/BuildingManager 1/B1 - PaintShop/body/Slot/Slot_Paint (2)/Asset_Slot/visual/Lock/LockVisual/breakslot_4",
+   "issue": "FBX not converted: Assets/Map3/Assets_pack.fbx",
+   "visibleInUnity": true
+  },
+  {
+   "id": "/1685669493#8423680648523567777",
+   "path": "Map_6/Zone_Map5/BuildingManager 1/B1 - PaintShop/body/Slot/Slot_Paint (1)/Asset_Slot/visual/Lock/LockVisual/breakslot_4",
+   "issue": "FBX not converted: Assets/Map3/Assets_pack.fbx",
+   "visibleInUnity": true
   },
   {
    "id": "/1648400975852353150#5929418504735682258",

@@ -1,4 +1,7 @@
-# MAP3 - Map_03 = Assets/Scenes/Map6.unity (scene tên "Map_6")
+# MAP3 - Map_03 = Assets/Scenes/Map9.unity (Gate = PaintShop)
+
+Nguồn hiện tại (từ 2026-12-01): `Map9.unity`, pipeline `pipeline/scene/build_map9.mjs` (copy `build_map6.mjs` + phần PaintShop của `build_map8.mjs`: `LAYOUT_MANAGED_GATES=1`, `paintMats`/`paintNames`). Logic/HUD/UI giống Map_03 cũ; 4 Gate là PaintShop (Scissor_Up, khói sơn, đổi Material, `layout.gates[i].paint`), spec `../../paintshop.md` và `docs/MAP4.md`. FBX nguồn giống Map6 (TestMap6, Assets_Map6, ... ), GLB đổi tiền tố `m9_`/`m9x_`; regex nước coastal nhận `m[469]_ground`. Camera `LEVEL_PATCH` giữ của Map6 (pos (-146,317.8,-139), ortho 110): chiếu 4 ô + 4 gate nằm trong khung 9:16 (xem `tools/map4_qa_shot.mjs` đổi map3). Chưa kiểm bằng mắt vì ảnh headless không render 3D. Nếu cần cũ: history Map6 ở các phần dưới (số liệu node/model bên dưới là của Map6).
+
 
 Map_01/Map_02 không đổi: sha256 `data/env.json`, `data/scene_graph.json`, `data/airport_layout.json`, `data/maps/map2/map2.json`, `data/materials.json`, `data/models/index.json` giữ nguyên; `data/textures/index.json` và `pipeline/assets/convert_info.json` chỉ thêm mục. Map_03 nằm gọn trong `data/maps/map3/`.
 
