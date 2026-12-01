@@ -68,7 +68,7 @@ const SHELL_CSS = [
   '#pl-boot button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #2a3550;background:#131925;color:#e9eef8}',
   '#pl-boot.pl-splash{background:#000;gap:0;color:#fff}',
   '.pl-icon{width:min(34vmin,260px);height:min(34vmin,260px);border-radius:22%;object-fit:cover}',
-  '.pl-name{margin:5vmin 0 4.5vmin;font:700 clamp(22px,6vmin,44px) Arial,Helvetica,sans-serif;text-align:center;padding:0 16px}',
+  '.pl-name{margin:5vmin 0 4.5vmin;font:700 44px Arial,Helvetica,sans-serif;text-align:center;white-space:nowrap}',
   '.pl-bar{width:min(46vmin,330px);height:clamp(14px,3.4vmin,26px);box-sizing:border-box;border:max(3px,.7vmin) solid #fff;border-radius:99px;padding:max(2px,.5vmin);overflow:hidden}',
   '.pl-fill{height:100%;width:0;border-radius:99px;background:#fff;animation:pl-fill 6s cubic-bezier(.1,.6,.3,1) forwards}',
   '@keyframes pl-fill{to{width:94%}}',
@@ -81,8 +81,10 @@ export const VIEWPORT_META = '<meta name="viewport" content="width=device-width,
 function splashHtml(level) {
   const l = level.loading || {};
   const icon = l.icon || builtinUIAssets().image('icon_game');
+  const name = l.name || level.config?.ad?.endCard?.name || 'Air Manager';
+  const fs = `min(44px,6vmin,calc(92vw/${(name.length * 0.6).toFixed(1)}))`; // one line: ~0.6 em per bold char, never wider than 92% of the screen
   return `<div id="pl-boot" class="pl-splash">${icon ? `<img class="pl-icon" alt="" src="${escHtml(icon)}">` : ''}` +
-    `<div class="pl-name">${escHtml(l.name || level.config?.ad?.endCard?.name || 'Air Manager')}</div><div class="pl-bar"><div class="pl-fill"></div></div></div>`;
+    `<div class="pl-name" style="font-size:${fs}">${escHtml(name)}</div><div class="pl-bar"><div class="pl-fill"></div></div></div>`;
 }
 
 /** The project, variant and resolved level an export input stands for. */
