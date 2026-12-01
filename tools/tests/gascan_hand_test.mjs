@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const SHOTS = path.join(ROOT, 'data', '_shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-gascan-'));
-execFileSync('node', [path.join(ROOT, 'build/export-cli.mjs'), path.join(ROOT, 'data/templates/thomoc_map1.project.json'), '--network', 'generic', '-o', dir], { stdio: 'pipe' });
+execFileSync('node', [path.join(ROOT, 'build/export-cli.mjs'), process.argv[2] || path.join(ROOT, 'data/templates/thomoc_map1.project.json'), '--network', 'generic', '-o', dir], { stdio: 'pipe' });
 const html = fs.readdirSync(dir).find((f) => f.endsWith('.html'));
 const browser = await launchBrowser();
 let res, shots = [];

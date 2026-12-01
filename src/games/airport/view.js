@@ -142,7 +142,7 @@ export function createAirportView(level, ctx) {
   const lockState = new Map();
   // the scene's static attendants' gas cans: shown on the animated attendant only while refueling (fuelHose path)
   const gasCans = (layout.gates || []).map((g) => {
-    if (!g.fuelHose) return null;
+    // no `g.fuelHose` guard: Map_02/03 layouts have fuelHose null (gate has no hose ref) but the scene still has the can under the worker
     for (const id of world.nodeIds()) { const i = world.nodeInfo(id); if (i && (i.name === 'Gas_Can' || i.name === 'Spray_color') && g.fuelWorker && i.parentId && world.nodeInfo(i.parentId)?.parentId === world.nodeInfo(g.fuelWorker.node)?.parentId) { const o = world.getNodeObject(id); o.userData.unityLocal = i.local; return o; } }
     return null;
   });
