@@ -123,3 +123,9 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Nước + thác Map_04 (2026-11-30)
 - Hiện tượng: chân thác Map7 tìm không ra mesh "thác". Nguyên nhân: sông và 2 bậc thác là một mesh phẳng+dốc (`Plane.037`, material `Warter`). Cách xử lý: tìm bậc thác bằng tam giác dốc + union-find ở runtime (`waterfall.js`), không cần dữ liệu thêm.
 - Mẹo: Chrome headless ở box này CÓ WebGL (ảnh `data/_shots/map4/` ra đúng); toạ độ `fallTiers()` đã ở không gian three (z đã đảo), đặt thẳng vào `vp.target`.
+
+## Map_04 từ Map8.unity (2026-12-01)
+- Hiện tượng: `airport_layout.mjs` fail "gates 0,0,1,1,2,2,3,3". Nguyên nhân: Map8 giữ 4 GasStation cũ cạnh 4 PaintShop; chỉ 4 PaintShop nằm trong `PAGateController.gates`. Cách xử lý: env `LAYOUT_MANAGED_GATES=1` lọc gate theo danh sách của controller (Map_01..03 không bật).
+- Hiện tượng: scene Map8 còn `paintColors` (field đã bỏ khỏi script) ở gate GasStation; chỉ PaintShop có `paintByPlane`. Cách xử lý: đọc `paintByPlane` của gate có `scissorLift`, bỏ qua `paintColors`.
+- Mẹo: GLB `scissor_up` không có anim; độ nâng lấy từ FBX `Scissor_Up.fbx` (`fbx_parse.mjs`, Lcl Translation Y, cm) = 2.7955 m từ frame 0. VFX_Smoke_* là GameObject particle nên không có trong scene graph (chỉ vị trí).
+- Mẹo: sed `Map7->Map8` khi copy build script làm hỏng tên FBX (`Assets_Map7.fbx` vẫn là tên thật); kiểm lại JOBS.

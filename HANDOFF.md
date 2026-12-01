@@ -114,3 +114,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Xong: `src/runtime/waterfall.js` (shader nước trong, thác cuộn, sóng vòng, bọt, 1 draw call sương/bọt khí), nối vào `world.js`, ảnh `data/_shots/map4/`, mục trong `docs/MAP4.md`.
 - Đang mở: chưa đo kích thước export Map_01 (chỉ tăng code runtime); chưa thử trên mobile thật.
 - Tiếp theo: tinh chỉnh màu/độ đậm sương theo ảnh tham chiếu khi có máy GPU.
+
+## Map_04 đổi nguồn sang Map8.unity (2026-12-01)
+- Đã làm: `pipeline/scene/build_map8.mjs` (copy build_map7, GLB `m8_*`), `airport_layout.mjs` thêm `paint` (+ `LAYOUT_MANAGED_GATES`), `waterfall.js` nhận `m[78]_`, `data/maps/map4/*` sinh lại (936 node, materials +16 gồm 6 material sơn `M_Plane_*_2/3` + texture), camera levelPatch tính lại (focus 28.1,19.9, ortho 86), `docs/MAP4.md` mục PaintShop (hợp đồng `layout.gates[i].paint`). map_tab/map_tab_ui pass; Map_01/02/03 sha256 giữ nguyên.
+- Đang mở: agent PAINT dùng `paint` trong sim/view (lift, khói tại `paint.smoke[].pos`, đổi material); chưa xem ảnh thật; 4 GasStation cũ vẫn trong scene.
+- Bước tiếp: PAINT nối runtime; kiểm khoảng trống HUD với ortho 86.

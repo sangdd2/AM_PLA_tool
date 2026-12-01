@@ -1,4 +1,4 @@
-// QA Map_04 (Map7.unity): opens the map, Game view (portrait frame), projects the 4 slots + 4 gates into the frame, 0 console errors.
+// QA Map_04 (Map8.unity): opens the map, Game view (portrait frame), projects the 4 slots + 4 gates into the frame, 0 console errors.
 // usage: node tools/lane.mjs -- node tools/map4_qa_shot.mjs <outDir>
 import { launchBrowser } from './browser.mjs';
 import { openStudio } from './tests/scene_util.mjs';

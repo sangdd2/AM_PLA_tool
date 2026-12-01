@@ -20,7 +20,7 @@
   "Assets/_Game/Art/Model/Material/M_Helicopter.mat"
  ],
  "usedNodes": {
-  "m7_decor": [
+  "m8_decor": [
    "Assets_015",
    "Assets_017",
    "Assets_023",
@@ -50,20 +50,20 @@
   "m4_road_text": [
    "Text.001"
   ],
-  "m7_bld_gas": [
+  "m8_bld_gas": [
    "Cube.248",
    "polySurface317"
   ],
-  "m7_bld_repair0": [
+  "m8_bld_repair0": [
    "Cube.182"
   ],
-  "m7_decor2": [
+  "m8_decor2": [
    "M2_Asset.004",
    "M2_Asset.005",
    "M2_Asset.006",
    "M2_Asset.007"
   ],
-  "m7_road": [
+  "m8_road": [
    "BezierCurve.002",
    "BezierCurve.012",
    "BezierCurve.013",
@@ -132,7 +132,7 @@
    "trash_2",
    "trash_3"
   ],
-  "m7_bld_gas0_break": [
+  "m8_bld_gas0_break": [
    "Cube.039",
    "Cylinder.001",
    "NurbsPath.006"
@@ -143,10 +143,6 @@
   "worker": [
    "MC_Worker1_2k3"
   ],
-  "m4_road": [
-   "arrow_2",
-   "line_2"
-  ],
   "scissor_up": [
    "Scissor_11",
    "Scissor_12",
@@ -155,24 +151,29 @@
    "Scissor_2",
    "Scissor_5"
   ],
-  "m7_tool": [
+  "m8x_pack": [
+   "Cube.125",
+   "Cylinder.052",
+   "Spray_color"
+  ],
+  "m4_road": [
+   "arrow_2",
+   "line_2"
+  ],
+  "m8_tool": [
    "Tool.001_asset",
    "Tool_asset"
   ],
-  "m7_goat": [
+  "m8_goat": [
    "Assets_027"
   ],
-  "m7_decor3": [
+  "m8_decor3": [
    "M3_Asset_Billboard_3"
   ],
-  "m7_bld_paint": [
+  "m8_bld_paint": [
    "polySurface15.001"
   ],
-  "m7x_pack": [
-   "Cube.125",
-   "Cylinder.052"
-  ],
-  "m7_bld_repair": [
+  "m8_bld_repair": [
    "asdasd"
   ],
   "plane_01": [
@@ -181,17 +182,17 @@
   ]
  },
  "stats": {
-  "nodes": 908,
-  "renderers": 572,
-  "visibleRenderers": 450,
-  "rendererNodes": 601,
+  "nodes": 936,
+  "renderers": 580,
+  "visibleRenderers": 454,
+  "rendererNodes": 613,
   "rendererExceptions": 3,
-  "meshMatrices": 119,
+  "meshMatrices": 120,
   "meshMatrixMaxRotDeg": 12.53199,
   "meshMatrixWorst": "scissor_up|Scissor_12",
   "fbxIds": {
-   "total": 1281,
-   "resolved": 1277,
+   "total": 1246,
+   "resolved": 1242,
    "stale": 4,
    "unresolved": 0
   },
@@ -214,38 +215,38 @@
    "Assets/Art/3d/Station.fbx: artifact",
    "Assets/Map3/Building_M3.fbx: artifact"
   ],
-  "sprites": 32,
-  "visibleSprites": 29,
+  "sprites": 36,
+  "visibleSprites": 33,
   "layers": {
-   "props": 613,
+   "props": 641,
    "gameplay": 4,
    "ground": 13,
    "trees": 278
   },
   "entities": 0,
   "expand": {
-   "staleMods": 48,
+   "staleMods": 44,
    "bugMods": 0,
-   "staleRefs": 8,
+   "staleRefs": 4,
    "bugRefs": 0,
-   "staleStripped": 8,
+   "staleStripped": 4,
    "bugStripped": 0,
    "fbxInternalStripped": 12,
    "fbxInternalRefs": 12
   }
  },
  "fbxRefs": {
-  "total": 1281,
-  "resolved": 1277,
+  "total": 1246,
+  "resolved": 1242,
   "stale": [
-   "Assets/Scenes/Map7.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
-   "Assets/Scenes/Map7.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map8.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
+   "Assets/Scenes/Map8.unity -> Assets/Map3/Asset_Map_3.fbx 4874126678125670354 (absent from Unity's own import: stale, ignored by Unity)",
    "Assets/_Game/Prefabs/Worker.prefab -> Assets/_Game/Animations/MC_Worker/MC_Worker.fbx -41492948485395478 (absent from Unity's own import: stale, ignored by Unity)",
    "Assets/_FrameWork/Prefabs/helicopter.prefab -> Assets/_Game/Art/Model/Mesh/Helicopter.fbx -45090533996886627 (absent from Unity's own import: stale, ignored by Unity)"
   ],
   "unresolved": [],
   "staleByKind": {
-   "Map7.unity -> Asset_Map_3.fbx ?": 2,
+   "Map8.unity -> Asset_Map_3.fbx ?": 2,
    "Worker.prefab -> MC_Worker.fbx target m_Materials": 1,
    "helicopter.prefab -> Helicopter.fbx target m_Materials": 1
   }

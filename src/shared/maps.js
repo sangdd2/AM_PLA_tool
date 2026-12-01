@@ -10,7 +10,7 @@ export const MAPS = [
   { id: 'map1', label: 'Map_01', load: () => ({ id: 'map1', label: 'Map_01', sceneGraph: null, layout: null, models: [], materials: [] }) },
   { id: 'map2', label: 'Map_02', load: () => bundles.map2 || null },
   { id: 'map3', label: 'Map_03', load: () => bundles.map3 || null }, // Map6.unity = data/maps/map3/map3.json
-  { id: 'map4', label: 'Map_04', load: () => bundles.map4 || null }, // Map7.unity = data/maps/map4/map4.json
+  { id: 'map4', label: 'Map_04', load: () => bundles.map4 || null }, // Map8.unity = data/maps/map4/map4.json
 ];
 export const getMap = (id) => MAPS.find((m) => m.id === id) || null;
 export const availableMaps = () => MAPS.filter((m) => m.load());

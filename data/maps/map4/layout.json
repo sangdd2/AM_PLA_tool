@@ -1,7 +1,7 @@
 {
  "schema": "thomoc.airport_layout/1",
  "generated": "pipeline/scene/airport_layout.mjs",
- "source": "Assets/Scenes/Map7.unity",
+ "source": "Assets/Scenes/Map8.unity",
  "space": "Unity world (left-handed, metres, y up); quaternions [x,y,z,w]; yaw deg 0 = +z, 90 = +x; three = (x, y, -z), q = (-x, -y, z, w)",
  "entryTrunk": [
   [
@@ -466,27 +466,27 @@
  "gates": [
   {
    "id": "gate0",
-   "name": "Slot (3)",
+   "name": "Slot_Paint (3)",
    "pos": [
-    51.5233,
-    0.35,
-    16.8934
+    56.1107,
+    0.84,
+    17.744
    ],
-   "yaw": -84.4282,
+   "yaw": -84.7845,
    "fuelPoint": [
-    48.0681,
-    0.35,
-    13.7141
+    65.0734,
+    1.34,
+    16.9258
    ],
    "station": [
-    59.8127,
-    0.35,
-    11.1309
+    64.436,
+    0.84,
+    12.0335
    ],
    "idle": [
-    59.8127,
-    0.35,
-    11.1309
+    64.436,
+    0.84,
+    12.0335
    ],
    "hasWorker": true,
    "branch": {
@@ -510,26 +510,26 @@
     ]
    },
    "index": 0,
-   "serializedGateIndex": 0,
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)",
-   "unlockedByDefault": true,
+   "serializedGateIndex": 1,
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)",
+   "unlockedByDefault": false,
    "unlockCost": 0,
-   "servicePoint": "Slot (3)/Service_Point",
+   "servicePoint": "Slot_Paint (3)/Service_Point",
    "serviceIsGateTransform": false,
    "fuelPointIsServicePoint": false,
    "fuelWorker": {
-    "node": "#hbe8523f1a2",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Worker/MC_Worker",
+    "node": "#h4c45274547",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Worker/MC_Worker",
     "pos": [
-     60.1174,
-     0.35,
-     10.2371
+     64.3971,
+     0.84,
+     12.0471
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ],
     "model": "worker",
     "clips": [
@@ -542,93 +542,151 @@
    "fuelWorkerStation": {
     "name": "Worker_HomePosition",
     "pos": [
-     59.8127,
-     0.35,
-     11.1309
+     64.436,
+     0.84,
+     12.0335
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
    "fuelWorkerIdle": {
     "name": "Worker_HomePosition",
     "pos": [
-     59.8127,
-     0.35,
-     11.1309
+     64.436,
+     0.84,
+     12.0335
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
-   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Worker/GeneratedRightHandEquipment/Gas_Can",
-   "lockedVisual": "#h65e6521eb7",
-   "unlockedVisual": "#h7ec5ade11c",
-   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Asset_Slot/visual/Lock",
-   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Asset_Slot/visual/Done",
+   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Worker/GeneratedRightHandEquipment/Spray_color",
+   "paint": {
+    "liftNode": "#h5c8f39b135",
+    "liftPos": [
+     65.1731,
+     0.25,
+     16.9167
+    ],
+    "liftRise": 2.7955,
+    "liftRiseFromGlbBind": 1.8115,
+    "liftDuration": 1.25,
+    "liftTopNode": "Scissor_Jnt4",
+    "smokeNodes": [],
+    "smoke": [
+     {
+      "name": "VFX_Smoke_Washing",
+      "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Working_Vfx/VFX_Smoke_Washing",
+      "pos": [
+       52.0277,
+       5.49,
+       18.1167
+      ],
+      "scale": [
+       3,
+       3,
+       3
+      ]
+     }
+    ],
+    "materials": [
+     [
+      "M_Plane_01_3",
+      "M_Plane_01_2"
+     ],
+     [
+      "M_Plane_02_2",
+      "M_Plane_02_3"
+     ],
+     [
+      "M_Plane_05_2",
+      "M_Plane_05_3"
+     ]
+    ],
+    "materialPaths": [
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat"
+     ]
+    ],
+    "paintDuration": 3
+   },
+   "lockedVisual": "#h6e1e7efa98",
+   "unlockedVisual": "#h173d83a9c4",
+   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Asset_Slot/visual/Lock",
+   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Asset_Slot/visual/Done",
    "unlockButton": {
     "name": "BuyP (2)",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Canvas (2)/BuyP (2)",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Canvas (3)/BuyP (2)",
     "pos": [
-     50.3788,
-     0.35,
-     17.0052
+     52.1273,
+     0.84,
+     18.1076
     ],
     "active": true
    },
    "showUnlockButton": {
     "name": "SlotG_UP",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Canvas (2)/SlotG_UP",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Canvas (3)/SlotG_UP",
     "pos": [
-     50.4596,
-     0.35,
-     18.0821
+     52.2081,
+     0.84,
+     19.1846
     ],
     "active": true
    },
    "unlockVfx": null,
-   "fuelPointName": "Slot (3)/Worker_WorkingPosition",
+   "fuelPointName": "Slot_Paint (3)/LiftPos",
    "gatePos": [
-    51.5233,
-    0.35,
-    16.8934
+    56.1107,
+    0.84,
+    17.744
    ],
    "gateRot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ]
   },
   {
    "id": "gate1",
-   "name": "Slot (2)",
+   "name": "Slot_Paint (2)",
    "pos": [
-    52.9125,
-    0.35,
-    31.1258
+    57.4017,
+    0.84,
+    31.8852
    ],
-   "yaw": -84.4282,
+   "yaw": -84.7845,
    "fuelPoint": [
-    49.4573,
-    0.35,
-    27.9464
+    66.3644,
+    1.34,
+    31.067
    ],
    "station": [
-    61.2019,
-    0.35,
-    25.3633
+    65.727,
+    0.84,
+    26.1747
    ],
    "idle": [
-    61.2019,
-    0.35,
-    25.3633
+    65.727,
+    0.84,
+    26.1747
    ],
    "hasWorker": true,
    "branch": {
@@ -653,25 +711,25 @@
    },
    "index": 1,
    "serializedGateIndex": 1,
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)",
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)",
    "unlockedByDefault": false,
    "unlockCost": 15,
-   "servicePoint": "Slot (2)/Service_Point",
+   "servicePoint": "Slot_Paint (2)/Service_Point",
    "serviceIsGateTransform": false,
    "fuelPointIsServicePoint": false,
    "fuelWorker": {
-    "node": "#h952cfa3737",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Worker/MC_Worker",
+    "node": "#hf576e6b837",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Worker/MC_Worker",
     "pos": [
-     61.5065,
-     0.35,
-     24.4695
+     65.6881,
+     0.84,
+     26.1883
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ],
     "model": "worker",
     "clips": [
@@ -684,93 +742,151 @@
    "fuelWorkerStation": {
     "name": "Worker_HomePosition",
     "pos": [
-     61.2019,
-     0.35,
-     25.3633
+     65.727,
+     0.84,
+     26.1747
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
    "fuelWorkerIdle": {
     "name": "Worker_HomePosition",
     "pos": [
-     61.2019,
-     0.35,
-     25.3633
+     65.727,
+     0.84,
+     26.1747
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
-   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Worker/GeneratedRightHandEquipment/Gas_Can",
-   "lockedVisual": "#h3bb197143a",
-   "unlockedVisual": "#ha333523cc6",
-   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Asset_Slot/visual/Lock",
-   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Asset_Slot/visual/Done",
+   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Worker/GeneratedRightHandEquipment/Spray_color",
+   "paint": {
+    "liftNode": "#h9593ec2557",
+    "liftPos": [
+     66.464,
+     0.25,
+     31.0579
+    ],
+    "liftRise": 2.7955,
+    "liftRiseFromGlbBind": 1.8115,
+    "liftDuration": 1.25,
+    "liftTopNode": "Scissor_Jnt4",
+    "smokeNodes": [],
+    "smoke": [
+     {
+      "name": "VFX_Smoke_Washing",
+      "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Working_Vfx/VFX_Smoke_Washing",
+      "pos": [
+       53.3187,
+       5.49,
+       32.2579
+      ],
+      "scale": [
+       3,
+       3,
+       3
+      ]
+     }
+    ],
+    "materials": [
+     [
+      "M_Plane_01_3",
+      "M_Plane_01_2"
+     ],
+     [
+      "M_Plane_02_2",
+      "M_Plane_02_3"
+     ],
+     [
+      "M_Plane_05_2",
+      "M_Plane_05_3"
+     ]
+    ],
+    "materialPaths": [
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat"
+     ]
+    ],
+    "paintDuration": 3
+   },
+   "lockedVisual": "#h55f0a56efc",
+   "unlockedVisual": "#h996bc60a89",
+   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Asset_Slot/visual/Lock",
+   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Asset_Slot/visual/Done",
    "unlockButton": {
     "name": "BuyP (2)",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Canvas (2)/BuyP (2)",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Canvas (3)/BuyP (2)",
     "pos": [
-     51.7679,
-     0.35,
-     31.2375
+     53.4182,
+     0.84,
+     32.2488
     ],
     "active": true
    },
    "showUnlockButton": {
     "name": "SlotG_UP",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Canvas (2)/SlotG_UP",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Canvas (3)/SlotG_UP",
     "pos": [
-     51.8487,
-     0.35,
-     32.3145
+     53.499,
+     0.84,
+     33.3258
     ],
     "active": true
    },
    "unlockVfx": null,
-   "fuelPointName": "Slot (2)/Worker_WorkingPosition",
+   "fuelPointName": "Slot_Paint (2)/LiftPos",
    "gatePos": [
-    52.9125,
-    0.35,
-    31.1258
+    57.4017,
+    0.84,
+    31.8852
    ],
    "gateRot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ]
   },
   {
    "id": "gate2",
-   "name": "Slot (1)",
+   "name": "Slot_Paint (1)",
    "pos": [
-    54.2919,
-    0.35,
-    45.2587
+    58.6881,
+    0.84,
+    45.9766
    ],
-   "yaw": -84.4282,
+   "yaw": -84.7845,
    "fuelPoint": [
-    50.8367,
-    0.35,
-    42.0793
+    67.6508,
+    1.34,
+    45.1584
    ],
    "station": [
-    62.5813,
-    0.35,
-    39.4961
+    67.0134,
+    0.84,
+    40.2661
    ],
    "idle": [
-    62.5813,
-    0.35,
-    39.4961
+    67.0134,
+    0.84,
+    40.2661
    ],
    "hasWorker": true,
    "branch": {
@@ -794,26 +910,26 @@
     "pointNames": []
    },
    "index": 2,
-   "serializedGateIndex": 2,
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)",
+   "serializedGateIndex": 1,
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)",
    "unlockedByDefault": false,
    "unlockCost": 200,
-   "servicePoint": "Slot (1)/Service_Point",
+   "servicePoint": "Slot_Paint (1)/Service_Point",
    "serviceIsGateTransform": false,
    "fuelPointIsServicePoint": false,
    "fuelWorker": {
-    "node": "#hb2afbe8680",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Worker/MC_Worker",
+    "node": "#hf4c9b71f28",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Worker/MC_Worker",
     "pos": [
-     62.8859,
-     0.35,
-     38.6023
+     66.9745,
+     0.84,
+     40.2797
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ],
     "model": "worker",
     "clips": [
@@ -826,93 +942,151 @@
    "fuelWorkerStation": {
     "name": "Worker_HomePosition",
     "pos": [
-     62.5813,
-     0.35,
-     39.4961
+     67.0134,
+     0.84,
+     40.2661
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
    "fuelWorkerIdle": {
     "name": "Worker_HomePosition",
     "pos": [
-     62.5813,
-     0.35,
-     39.4961
+     67.0134,
+     0.84,
+     40.2661
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
-   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Worker/GeneratedRightHandEquipment/Gas_Can",
-   "lockedVisual": "#ha18b2063f2",
-   "unlockedVisual": "#h146bee23d5",
-   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Asset_Slot/visual/Lock",
-   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Asset_Slot/visual/Done",
+   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Worker/GeneratedRightHandEquipment/Spray_color",
+   "paint": {
+    "liftNode": "#h27a9cd57ad",
+    "liftPos": [
+     67.7504,
+     0.25,
+     45.1493
+    ],
+    "liftRise": 2.7955,
+    "liftRiseFromGlbBind": 1.8115,
+    "liftDuration": 1.25,
+    "liftTopNode": "Scissor_Jnt4",
+    "smokeNodes": [],
+    "smoke": [
+     {
+      "name": "VFX_Smoke_Washing",
+      "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Working_Vfx/VFX_Smoke_Washing",
+      "pos": [
+       54.6051,
+       5.49,
+       46.3493
+      ],
+      "scale": [
+       3,
+       3,
+       3
+      ]
+     }
+    ],
+    "materials": [
+     [
+      "M_Plane_01_3",
+      "M_Plane_01_2"
+     ],
+     [
+      "M_Plane_02_2",
+      "M_Plane_02_3"
+     ],
+     [
+      "M_Plane_05_2",
+      "M_Plane_05_3"
+     ]
+    ],
+    "materialPaths": [
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat"
+     ]
+    ],
+    "paintDuration": 3
+   },
+   "lockedVisual": "#h20a57e88af",
+   "unlockedVisual": "#h102c93d1d1",
+   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Asset_Slot/visual/Lock",
+   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Asset_Slot/visual/Done",
    "unlockButton": {
     "name": "BuyP (2)",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Canvas (2)/BuyP (2)",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Canvas (3)/BuyP (2)",
     "pos": [
-     53.1474,
-     0.35,
-     45.3704
+     54.7047,
+     0.84,
+     46.3402
     ],
     "active": true
    },
    "showUnlockButton": {
     "name": "SlotG_UP",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Canvas (2)/SlotG_UP",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Canvas (3)/SlotG_UP",
     "pos": [
-     53.2282,
-     0.35,
-     46.4473
+     54.7855,
+     0.84,
+     47.4172
     ],
     "active": true
    },
    "unlockVfx": null,
-   "fuelPointName": "Slot (1)/Worker_WorkingPosition",
+   "fuelPointName": "Slot_Paint (1)/LiftPos",
    "gatePos": [
-    54.2919,
-    0.35,
-    45.2587
+    58.6881,
+    0.84,
+    45.9766
    ],
    "gateRot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ]
   },
   {
    "id": "gate3",
-   "name": "Slot",
+   "name": "Slot_Paint",
    "pos": [
-    55.6655,
-    0.35,
-    59.3318
+    59.9745,
+    0.84,
+    60.068
    ],
-   "yaw": -84.4282,
+   "yaw": -84.7845,
    "fuelPoint": [
-    52.2103,
-    0.35,
-    56.1524
+    68.9372,
+    1.34,
+    59.2498
    ],
    "station": [
-    63.9549,
-    0.35,
-    53.5693
+    68.2998,
+    0.84,
+    54.3575
    ],
    "idle": [
-    63.9549,
-    0.35,
-    53.5693
+    68.2998,
+    0.84,
+    54.3575
    ],
    "hasWorker": true,
    "branch": {
@@ -944,26 +1118,26 @@
     ]
    },
    "index": 3,
-   "serializedGateIndex": 3,
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot",
+   "serializedGateIndex": 1,
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint",
    "unlockedByDefault": false,
    "unlockCost": 250,
-   "servicePoint": "Slot/Service_Point",
+   "servicePoint": "Slot_Paint/Service_Point",
    "serviceIsGateTransform": false,
    "fuelPointIsServicePoint": false,
    "fuelWorker": {
-    "node": "#hae2ef3186d",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Worker/MC_Worker",
+    "node": "#h2fdc86a0f1",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Worker/MC_Worker",
     "pos": [
-     64.2595,
-     0.35,
-     52.6754
+     68.2609,
+     0.84,
+     54.3711
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ],
     "model": "worker",
     "clips": [
@@ -976,68 +1150,126 @@
    "fuelWorkerStation": {
     "name": "Worker_HomePosition",
     "pos": [
-     63.9549,
-     0.35,
-     53.5693
+     68.2998,
+     0.84,
+     54.3575
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
    "fuelWorkerIdle": {
     "name": "Worker_HomePosition",
     "pos": [
-     63.9549,
-     0.35,
-     53.5693
+     68.2998,
+     0.84,
+     54.3575
     ],
     "rot": [
      0,
-     -0.6719,
+     -0.6742,
      0,
-     0.7407
+     0.7386
     ]
    },
-   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Worker/GeneratedRightHandEquipment/Gas_Can",
-   "lockedVisual": "#hf1d2b1b531",
-   "unlockedVisual": "#h14c14c27f4",
-   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Asset_Slot/visual/Lock",
-   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Asset_Slot/visual/Done",
+   "fuelHose": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Worker/GeneratedRightHandEquipment/Spray_color",
+   "paint": {
+    "liftNode": "#h35b9ad3693",
+    "liftPos": [
+     69.0368,
+     0.25,
+     59.2407
+    ],
+    "liftRise": 2.7955,
+    "liftRiseFromGlbBind": 1.8115,
+    "liftDuration": 1.25,
+    "liftTopNode": "Scissor_Jnt4",
+    "smokeNodes": [],
+    "smoke": [
+     {
+      "name": "VFX_Smoke_Washing",
+      "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Working_Vfx/VFX_Smoke_Washing",
+      "pos": [
+       55.8915,
+       5.49,
+       60.4407
+      ],
+      "scale": [
+       3,
+       3,
+       3
+      ]
+     }
+    ],
+    "materials": [
+     [
+      "M_Plane_01_3",
+      "M_Plane_01_2"
+     ],
+     [
+      "M_Plane_02_2",
+      "M_Plane_02_3"
+     ],
+     [
+      "M_Plane_05_2",
+      "M_Plane_05_3"
+     ]
+    ],
+    "materialPaths": [
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat"
+     ],
+     [
+      "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+      "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat"
+     ]
+    ],
+    "paintDuration": 3
+   },
+   "lockedVisual": "#hedaf06d7f2",
+   "unlockedVisual": "#hfe560ea4ed",
+   "lockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Asset_Slot/visual/Lock",
+   "unlockedVisualPath": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Asset_Slot/visual/Done",
    "unlockButton": {
     "name": "BuyP (2)",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Canvas (2)/BuyP (2)",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Canvas (3)/BuyP (2)",
     "pos": [
-     54.521,
-     0.35,
-     59.4435
+     55.9911,
+     0.84,
+     60.4316
     ],
     "active": true
    },
    "showUnlockButton": {
     "name": "SlotG_UP",
-    "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Canvas (2)/SlotG_UP",
+    "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Canvas (3)/SlotG_UP",
     "pos": [
-     54.6018,
-     0.35,
-     60.5205
+     56.0719,
+     0.84,
+     61.5086
     ],
     "active": true
    },
    "unlockVfx": null,
-   "fuelPointName": "Slot/Worker_WorkingPosition",
+   "fuelPointName": "Slot_Paint/LiftPos",
    "gatePos": [
-    55.6655,
-    0.35,
-    59.3318
+    59.9745,
+    0.84,
+    60.068
    ],
    "gateRot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ]
   }
  ],
@@ -2543,209 +2775,209 @@
     ]
    }
   },
-  "Slot (3)/Service_Point": {
+  "Slot_Paint (2)/Service_Point": {
    "pos": [
-    51.5233,
-    0.35,
-    16.8934
+    57.4017,
+    0.84,
+    31.8852
    ],
    "rot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Service_Point",
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/Service_Point",
    "curve": {
     "strength": 1,
     "incomingHandle": [
      0,
      0,
-     2.9285
+     3.5224
     ],
     "outgoingHandle": [
      0,
      0,
-     6.9537
+     6.3795
     ],
     "inControl": [
-     48.6087,
-     0.35,
-     17.1779
+     53.8939,
+     0.84,
+     32.2054
     ],
     "outControl": [
-     44.6025,
-     0.35,
-     17.5689
+     51.0486,
+     0.84,
+     32.4652
     ]
    }
   },
-  "Slot (3)/Worker_WorkingPosition": {
+  "Slot_Paint (2)/LiftPos": {
    "pos": [
-    48.0681,
-    0.35,
-    13.7141
+    66.3644,
+    1.34,
+    31.067
    ],
    "rot": [
     0,
-    0.0394,
+    -0.6742,
     0,
-    0.9992
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (3)/Worker_WorkingPosition"
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (2)/LiftPos"
   },
-  "Slot (2)/Service_Point": {
+  "Slot_Paint (1)/Service_Point": {
    "pos": [
-    52.9125,
-    0.35,
-    31.1258
+    58.6881,
+    0.84,
+    45.9766
    ],
    "rot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Service_Point",
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/Service_Point",
    "curve": {
     "strength": 1,
     "incomingHandle": [
      0,
      0,
-     2.9285
+     3.5224
     ],
     "outgoingHandle": [
      0,
      0,
-     6.9537
+     6.3795
     ],
     "inControl": [
-     49.9979,
-     0.35,
-     31.4103
+     55.1803,
+     0.84,
+     46.2968
     ],
     "outControl": [
-     45.9917,
-     0.35,
-     31.8013
+     52.335,
+     0.84,
+     46.5566
     ]
    }
   },
-  "Slot (2)/Worker_WorkingPosition": {
+  "Slot_Paint (1)/LiftPos": {
    "pos": [
-    49.4573,
-    0.35,
-    27.9464
+    67.6508,
+    1.34,
+    45.1584
    ],
    "rot": [
     0,
-    0.0394,
+    -0.6742,
     0,
-    0.9992
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (2)/Worker_WorkingPosition"
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (1)/LiftPos"
   },
-  "Slot (1)/Service_Point": {
+  "Slot_Paint (3)/Service_Point": {
    "pos": [
-    54.2919,
-    0.35,
-    45.2587
+    56.1107,
+    0.84,
+    17.744
    ],
    "rot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Service_Point",
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/Service_Point",
    "curve": {
     "strength": 1,
     "incomingHandle": [
      0,
      0,
-     2.9285
+     3.5224
     ],
     "outgoingHandle": [
      0,
      0,
-     6.9537
+     6.3795
     ],
     "inControl": [
-     51.3773,
-     0.35,
-     45.5432
+     52.6029,
+     0.84,
+     18.0642
     ],
     "outControl": [
-     47.3711,
-     0.35,
-     45.9342
+     49.7576,
+     0.84,
+     18.324
     ]
    }
   },
-  "Slot (1)/Worker_WorkingPosition": {
+  "Slot_Paint (3)/LiftPos": {
    "pos": [
-    50.8367,
-    0.35,
-    42.0793
+    65.0734,
+    1.34,
+    16.9258
    ],
    "rot": [
     0,
-    0.0394,
+    -0.6742,
     0,
-    0.9992
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot (1)/Worker_WorkingPosition"
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint (3)/LiftPos"
   },
-  "Slot/Service_Point": {
+  "Slot_Paint/Service_Point": {
    "pos": [
-    55.6655,
-    0.35,
-    59.3318
+    59.9745,
+    0.84,
+    60.068
    ],
    "rot": [
     0,
-    -0.6719,
+    -0.6742,
     0,
-    0.7407
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Service_Point",
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/Service_Point",
    "curve": {
     "strength": 1,
     "incomingHandle": [
      0,
      0,
-     2.9285
+     3.5224
     ],
     "outgoingHandle": [
      0,
      0,
-     6.9537
+     6.3795
     ],
     "inControl": [
-     52.7509,
-     0.35,
-     59.6163
+     56.4667,
+     0.84,
+     60.3882
     ],
     "outControl": [
-     48.7447,
-     0.35,
-     60.0073
+     53.6214,
+     0.84,
+     60.648
     ]
    }
   },
-  "Slot/Worker_WorkingPosition": {
+  "Slot_Paint/LiftPos": {
    "pos": [
-    52.2103,
-    0.35,
-    56.1524
+    68.9372,
+    1.34,
+    59.2498
    ],
    "rot": [
     0,
-    0.0394,
+    -0.6742,
     0,
-    0.9992
+    0.7386
    ],
-   "path": "Map 7/Zone_Zone 1/BuildingManager 1/GasStation/body/Slot/Slot/Worker_WorkingPosition"
+   "path": "Map 7/Zone_Zone 1/BuildingManager 1/PaintShop/body/Slot_Paint/Slot_Paint/LiftPos"
   },
   "BypassExit": {
    "pos": [
@@ -7552,244 +7784,244 @@
      15.3949
     ],
     [
-     36.1576,
-     0.4998,
-     15.6173
+     36.1627,
+     0.5004,
+     15.6184
     ],
     [
-     36.2232,
-     0.4992,
-     15.8256
+     36.2435,
+     0.5017,
+     15.8301
     ],
     [
-     36.3174,
-     0.4983,
-     16.0201
+     36.3624,
+     0.5038,
+     16.0301
     ],
     [
-     36.439,
-     0.497,
-     16.2014
+     36.5179,
+     0.5067,
+     16.2188
     ],
     [
-     36.5867,
-     0.4955,
-     16.3697
+     36.7084,
+     0.5103,
+     16.3965
     ],
     [
-     36.7595,
-     0.4936,
-     16.5255
+     36.9323,
+     0.5146,
+     16.5635
     ],
     [
-     36.9563,
-     0.4914,
-     16.6691
+     37.1882,
+     0.5196,
+     16.7201
     ],
     [
-     37.1758,
-     0.4889,
-     16.801
+     37.4744,
+     0.5252,
+     16.8665
     ],
     [
-     37.417,
-     0.4862,
-     16.9215
+     37.7895,
+     0.5314,
+     17.0031
     ],
     [
-     37.6786,
-     0.4832,
-     17.031
+     38.1319,
+     0.5381,
+     17.13
     ],
     [
-     37.9597,
-     0.48,
-     17.1299
+     38.5,
+     0.5454,
+     17.2478
     ],
     [
-     38.2589,
-     0.4766,
-     17.2186
+     38.8923,
+     0.5531,
+     17.3565
     ],
     [
-     38.5752,
-     0.473,
-     17.2975
+     39.3072,
+     0.5613,
+     17.4566
     ],
     [
-     38.9074,
-     0.4692,
-     17.3669
+     39.7433,
+     0.5699,
+     17.5482
     ],
     [
-     39.2545,
-     0.4652,
-     17.4273
+     40.199,
+     0.5789,
+     17.6318
     ],
     [
-     39.6151,
-     0.4611,
-     17.4791
+     40.6726,
+     0.5881,
+     17.7075
     ],
     [
-     39.9883,
-     0.4569,
-     17.5226
+     41.1628,
+     0.5977,
+     17.7757
     ],
     [
-     40.3728,
-     0.4525,
-     17.5582
+     41.6679,
+     0.6076,
+     17.8367
     ],
     [
-     40.7676,
-     0.4481,
-     17.5863
+     42.1864,
+     0.6176,
+     17.8907
     ],
     [
-     41.1714,
-     0.4436,
-     17.6073
+     42.7167,
+     0.6279,
+     17.9381
     ],
     [
-     41.5831,
-     0.439,
-     17.6216
+     43.2574,
+     0.6383,
+     17.9791
     ],
     [
-     42.0017,
-     0.4344,
-     17.6296
+     43.8068,
+     0.6488,
+     18.0141
     ],
     [
-     42.4258,
-     0.4297,
-     17.6317
+     44.3635,
+     0.6594,
+     18.0432
     ],
     [
-     42.8545,
-     0.425,
-     17.6282
+     44.9258,
+     0.67,
+     18.0669
     ],
     [
-     43.2866,
-     0.4203,
-     17.6196
+     45.4922,
+     0.6806,
+     18.0854
     ],
     [
-     43.7208,
-     0.4156,
-     17.6062
+     46.0613,
+     0.6912,
+     18.0989
     ],
     [
-     44.1562,
-     0.411,
-     17.5884
+     46.6313,
+     0.7017,
+     18.1079
     ],
     [
-     44.5914,
-     0.4064,
-     17.5667
+     47.2009,
+     0.7121,
+     18.1125
     ],
     [
-     45.0255,
-     0.4019,
-     17.5413
+     47.7685,
+     0.7224,
+     18.1131
     ],
     [
-     45.4572,
-     0.3975,
-     17.5128
+     48.3324,
+     0.7324,
+     18.1099
     ],
     [
-     45.8854,
-     0.3931,
-     17.4814
+     48.8913,
+     0.7423,
+     18.1033
     ],
     [
-     46.309,
-     0.3889,
-     17.4476
+     49.4434,
+     0.7519,
+     18.0935
     ],
     [
-     46.7268,
-     0.3848,
-     17.4117
+     49.9874,
+     0.7611,
+     18.0809
     ],
     [
-     47.1377,
-     0.3808,
-     17.3742
+     50.5215,
+     0.7701,
+     18.0656
     ],
     [
-     47.5405,
-     0.377,
-     17.3354
+     51.0444,
+     0.7787,
+     18.0481
     ],
     [
-     47.9341,
-     0.3734,
-     17.2958
+     51.5544,
+     0.7869,
+     18.0286
     ],
     [
-     48.3173,
-     0.37,
-     17.2557
+     52.0501,
+     0.7946,
+     18.0073
     ],
     [
-     48.6891,
-     0.3668,
-     17.2154
+     52.5298,
+     0.8019,
+     17.9847
     ],
     [
-     49.0482,
-     0.3638,
-     17.1755
+     52.992,
+     0.8086,
+     17.9609
     ],
     [
-     49.3936,
-     0.3611,
-     17.1363
+     53.4352,
+     0.8148,
+     17.9362
     ],
     [
-     49.724,
-     0.3586,
-     17.0981
+     53.8578,
+     0.8204,
+     17.9111
     ],
     [
-     50.0384,
-     0.3564,
-     17.0613
+     54.2583,
+     0.8254,
+     17.8856
     ],
     [
-     50.3355,
-     0.3545,
-     17.0265
+     54.6352,
+     0.8297,
+     17.8603
     ],
     [
-     50.6144,
-     0.353,
-     16.9938
+     54.9869,
+     0.8333,
+     17.8352
     ],
     [
-     50.8737,
-     0.3517,
-     16.9638
+     55.3118,
+     0.8362,
+     17.8107
     ],
     [
-     51.1124,
-     0.3508,
-     16.9368
+     55.6084,
+     0.8383,
+     17.7872
     ],
     [
-     51.3293,
-     0.3502,
-     16.9132
+     55.8753,
+     0.8396,
+     17.7649
     ],
     [
-     51.5233,
-     0.35,
-     16.8934
+     56.1107,
+     0.84,
+     17.744
     ]
    ],
    "0>1": [
@@ -8279,244 +8511,244 @@
      27.505
     ],
     [
-     37.2647,
-     0.4998,
-     27.8053
+     37.2697,
+     0.5004,
+     27.8063
     ],
     [
-     37.3377,
-     0.4992,
-     28.0905
+     37.3575,
+     0.5017,
+     28.0945
     ],
     [
-     37.4394,
-     0.4983,
-     28.3609
+     37.4833,
+     0.5038,
+     28.3698
     ],
     [
-     37.5685,
-     0.497,
-     28.6169
+     37.6455,
+     0.5067,
+     28.6325
     ],
     [
-     37.724,
-     0.4955,
-     28.8588
+     37.8427,
+     0.5103,
+     28.8828
     ],
     [
-     37.9046,
-     0.4936,
-     29.0871
+     38.0732,
+     0.5146,
+     29.1212
     ],
     [
-     38.1092,
-     0.4914,
-     29.302
+     38.3355,
+     0.5196,
+     29.3477
     ],
     [
-     38.3367,
-     0.4889,
-     29.504
+     38.6281,
+     0.5252,
+     29.5627
     ],
     [
-     38.5859,
-     0.4862,
-     29.6934
+     38.9494,
+     0.5314,
+     29.7665
     ],
     [
-     38.8556,
-     0.4832,
-     29.8706
+     39.2978,
+     0.5381,
+     29.9594
     ],
     [
-     39.1448,
-     0.48,
-     30.0359
+     39.6719,
+     0.5454,
+     30.1416
     ],
     [
-     39.4521,
-     0.4766,
-     30.1897
+     40.0701,
+     0.5531,
+     30.3134
     ],
     [
-     39.7765,
-     0.473,
-     30.3323
+     40.4908,
+     0.5613,
+     30.475
     ],
     [
-     40.1169,
-     0.4692,
-     30.4642
+     40.9325,
+     0.5699,
+     30.6268
     ],
     [
-     40.472,
-     0.4652,
-     30.5857
+     41.3937,
+     0.5789,
+     30.769
     ],
     [
-     40.8407,
-     0.4611,
-     30.6971
+     41.8728,
+     0.5881,
+     30.9019
     ],
     [
-     41.2219,
-     0.4569,
-     30.7988
+     42.3682,
+     0.5977,
+     31.0258
     ],
     [
-     41.6144,
-     0.4525,
-     30.8912
+     42.8784,
+     0.6076,
+     31.1409
     ],
     [
-     42.017,
-     0.4481,
-     30.9746
+     43.4018,
+     0.6176,
+     31.2475
     ],
     [
-     42.4286,
-     0.4436,
-     31.0495
+     43.937,
+     0.6279,
+     31.346
     ],
     [
-     42.848,
-     0.439,
-     31.116
+     44.4824,
+     0.6383,
+     31.4365
     ],
     [
-     43.2742,
-     0.4344,
-     31.1748
+     45.0363,
+     0.6488,
+     31.5193
     ],
     [
-     43.7058,
-     0.4297,
-     31.226
+     45.5974,
+     0.6594,
+     31.5948
     ],
     [
-     44.1418,
-     0.425,
-     31.27
+     46.164,
+     0.67,
+     31.6631
     ],
     [
-     44.5811,
-     0.4203,
-     31.3073
+     46.7345,
+     0.6806,
+     31.7246
     ],
     [
-     45.0223,
-     0.4156,
-     31.3381
+     47.3075,
+     0.6912,
+     31.7796
     ],
     [
-     45.4645,
-     0.411,
-     31.3629
+     47.8814,
+     0.7017,
+     31.8282
     ],
     [
-     45.9064,
-     0.4064,
-     31.382
+     48.4547,
+     0.7121,
+     31.8709
     ],
     [
-     46.347,
-     0.4019,
-     31.3957
+     49.0257,
+     0.7224,
+     31.9078
     ],
     [
-     46.7849,
-     0.3975,
-     31.4045
+     49.593,
+     0.7324,
+     31.9393
     ],
     [
-     47.2192,
-     0.3931,
-     31.4087
+     50.155,
+     0.7423,
+     31.9656
     ],
     [
-     47.6485,
-     0.3889,
-     31.4086
+     50.7102,
+     0.7519,
+     31.987
     ],
     [
-     48.0719,
-     0.3848,
-     31.4046
+     51.257,
+     0.7611,
+     32.0037
     ],
     [
-     48.488,
-     0.3808,
-     31.3971
+     51.7939,
+     0.7701,
+     32.0161
     ],
     [
-     48.8958,
-     0.377,
-     31.3865
+     52.3193,
+     0.7787,
+     32.0244
     ],
     [
-     49.2941,
-     0.3734,
-     31.373
+     52.8316,
+     0.7869,
+     32.0289
     ],
     [
-     49.6818,
-     0.37,
-     31.3572
+     53.3294,
+     0.7946,
+     32.0298
     ],
     [
-     50.0576,
-     0.3668,
-     31.3392
+     53.8111,
+     0.8019,
+     32.0275
     ],
     [
-     50.4205,
-     0.3638,
-     31.3196
+     54.2751,
+     0.8086,
+     32.0222
     ],
     [
-     50.7693,
-     0.3611,
-     31.2986
+     54.72,
+     0.8148,
+     32.0141
     ],
     [
-     51.1028,
-     0.3586,
-     31.2766
+     55.144,
+     0.8204,
+     32.0037
     ],
     [
-     51.4198,
-     0.3564,
-     31.254
+     55.5458,
+     0.8254,
+     31.991
     ],
     [
-     51.7193,
-     0.3545,
-     31.2312
+     55.9238,
+     0.8297,
+     31.9765
     ],
     [
-     52,
-     0.353,
-     31.2084
+     56.2763,
+     0.8333,
+     31.9604
     ],
     [
-     52.2609,
-     0.3517,
-     31.1862
+     56.6019,
+     0.8362,
+     31.9429
     ],
     [
-     52.5007,
-     0.3508,
-     31.1647
+     56.8991,
+     0.8383,
+     31.9244
     ],
     [
-     52.7183,
-     0.3502,
-     31.1445
+     57.1662,
+     0.8396,
+     31.905
     ],
     [
-     52.9125,
-     0.35,
-     31.1258
+     57.4017,
+     0.84,
+     31.8852
     ]
    ],
    "0>2": [
@@ -9006,244 +9238,244 @@
      43.0013
     ],
     [
-     38.675,
-     0.4998,
-     43.3319
+     38.6799,
+     0.5004,
+     43.3328
     ],
     [
-     38.7506,
-     0.4992,
-     43.6412
+     38.7699,
+     0.5017,
+     43.645
     ],
     [
-     38.8545,
-     0.4983,
-     43.9299
+     38.8974,
+     0.5038,
+     43.9384
     ],
     [
-     38.9856,
-     0.497,
-     44.1986
+     39.0608,
+     0.5067,
+     44.2134
     ],
     [
-     39.1428,
-     0.4955,
-     44.4478
+     39.2586,
+     0.5103,
+     44.4706
     ],
     [
-     39.3248,
-     0.4936,
-     44.6782
+     39.4894,
+     0.5146,
+     44.7106
     ],
     [
-     39.5306,
-     0.4914,
-     44.8904
+     39.7515,
+     0.5196,
+     44.9337
     ],
     [
-     39.759,
-     0.4889,
-     45.0849
+     40.0434,
+     0.5252,
+     45.1406
     ],
     [
-     40.0088,
-     0.4862,
-     45.2624
+     40.3637,
+     0.5314,
+     45.3317
     ],
     [
-     40.279,
-     0.4832,
-     45.4234
+     40.7108,
+     0.5381,
+     45.5075
     ],
     [
-     40.5683,
-     0.48,
-     45.5685
+     41.0831,
+     0.5454,
+     45.6687
     ],
     [
-     40.8757,
-     0.4766,
-     45.6984
+     41.4792,
+     0.5531,
+     45.8156
     ],
     [
-     41.1999,
-     0.473,
-     45.8137
+     41.8975,
+     0.5613,
+     45.9489
     ],
     [
-     41.5399,
-     0.4692,
-     45.9149
+     42.3364,
+     0.5699,
+     46.0689
     ],
     [
-     41.8945,
-     0.4652,
-     46.0026
+     42.7946,
+     0.5789,
+     46.1763
     ],
     [
-     42.2625,
-     0.4611,
-     46.0775
+     43.2704,
+     0.5881,
+     46.2715
     ],
     [
-     42.6428,
-     0.4569,
-     46.1401
+     43.7623,
+     0.5977,
+     46.3551
     ],
     [
-     43.0343,
-     0.4525,
-     46.191
+     44.2689,
+     0.6076,
+     46.4276
     ],
     [
-     43.4358,
-     0.4481,
-     46.2309
+     44.7885,
+     0.6176,
+     46.4894
     ],
     [
-     43.8462,
-     0.4436,
-     46.2602
+     45.3196,
+     0.6279,
+     46.5411
     ],
     [
-     44.2643,
-     0.439,
-     46.2798
+     45.8608,
+     0.6383,
+     46.5833
     ],
     [
-     44.6889,
-     0.4344,
-     46.29
+     46.4104,
+     0.6488,
+     46.6164
     ],
     [
-     45.1191,
-     0.4297,
-     46.2916
+     46.967,
+     0.6594,
+     46.6409
     ],
     [
-     45.5535,
-     0.425,
-     46.2851
+     47.5291,
+     0.67,
+     46.6574
     ],
     [
-     45.991,
-     0.4203,
-     46.271
+     48.0951,
+     0.6806,
+     46.6663
     ],
     [
-     46.4306,
-     0.4156,
-     46.2502
+     48.6635,
+     0.6912,
+     46.6683
     ],
     [
-     46.871,
-     0.411,
-     46.223
+     49.2328,
+     0.7017,
+     46.6637
     ],
     [
-     47.3112,
-     0.4064,
-     46.1901
+     49.8014,
+     0.7121,
+     46.6532
     ],
     [
-     47.7499,
-     0.4019,
-     46.1522
+     50.3678,
+     0.7224,
+     46.6371
     ],
     [
-     48.186,
-     0.3975,
-     46.1097
+     50.9305,
+     0.7324,
+     46.6162
     ],
     [
-     48.6184,
-     0.3931,
-     46.0634
+     51.488,
+     0.7423,
+     46.5907
     ],
     [
-     49.046,
-     0.3889,
-     46.0137
+     52.0388,
+     0.7519,
+     46.5614
     ],
     [
-     49.4675,
-     0.3848,
-     45.9614
+     52.5813,
+     0.7611,
+     46.5286
     ],
     [
-     49.8819,
-     0.3808,
-     45.9069
+     53.1139,
+     0.7701,
+     46.4929
     ],
     [
-     50.2881,
-     0.377,
-     45.851
+     53.6353,
+     0.7787,
+     46.4549
     ],
     [
-     50.6847,
-     0.3734,
-     45.7941
+     54.1438,
+     0.7869,
+     46.4149
     ],
     [
-     51.0708,
-     0.37,
-     45.737
+     54.6379,
+     0.7946,
+     46.3736
     ],
     [
-     51.4452,
-     0.3668,
-     45.6801
+     55.1161,
+     0.8019,
+     46.3315
     ],
     [
-     51.8066,
-     0.3638,
-     45.6241
+     55.5769,
+     0.8086,
+     46.289
     ],
     [
-     52.1541,
-     0.3611,
-     45.5696
+     56.0187,
+     0.8148,
+     46.2467
     ],
     [
-     52.4864,
-     0.3586,
-     45.5172
+     56.4401,
+     0.8204,
+     46.2051
     ],
     [
-     52.8024,
-     0.3564,
-     45.4674
+     56.8394,
+     0.8254,
+     46.1647
     ],
     [
-     53.101,
-     0.3545,
-     45.421
+     57.2152,
+     0.8297,
+     46.1261
     ],
     [
-     53.3809,
-     0.353,
-     45.3784
+     57.566,
+     0.8333,
+     46.0896
     ],
     [
-     53.6411,
-     0.3517,
-     45.3402
+     57.8902,
+     0.8362,
+     46.056
     ],
     [
-     53.8805,
-     0.3508,
-     45.3072
+     58.1863,
+     0.8383,
+     46.0256
     ],
     [
-     54.0978,
-     0.3502,
-     45.2798
+     58.4528,
+     0.8396,
+     45.9989
     ],
     [
-     54.2919,
-     0.35,
-     45.2587
+     58.6881,
+     0.84,
+     45.9766
     ]
    ],
    "0>3": [
@@ -9733,244 +9965,244 @@
      53.8864
     ],
     [
-     39.6736,
-     0.4998,
-     54.3239
+     39.6783,
+     0.5004,
+     54.3249
     ],
     [
-     39.7592,
-     0.4992,
-     54.7395
+     39.778,
+     0.5017,
+     54.7434
     ],
     [
-     39.8733,
-     0.4983,
-     55.1337
+     39.9151,
+     0.5038,
+     55.1423
     ],
     [
-     40.0147,
-     0.497,
-     55.507
+     40.0881,
+     0.5067,
+     55.5221
     ],
     [
-     40.1822,
-     0.4955,
-     55.8599
+     40.2955,
+     0.5103,
+     55.8833
     ],
     [
-     40.3748,
-     0.4936,
-     56.1931
+     40.5356,
+     0.5146,
+     56.2262
     ],
     [
-     40.5912,
-     0.4914,
-     56.5069
+     40.8071,
+     0.5196,
+     56.5513
     ],
     [
-     40.8303,
-     0.4889,
-     56.8021
+     41.1083,
+     0.5252,
+     56.8591
     ],
     [
-     41.0909,
-     0.4862,
-     57.079
+     41.4378,
+     0.5314,
+     57.15
     ],
     [
-     41.3719,
-     0.4832,
-     57.3382
+     41.7939,
+     0.5381,
+     57.4244
     ],
     [
-     41.6721,
-     0.48,
-     57.5802
+     42.1752,
+     0.5454,
+     57.6828
     ],
     [
-     41.9903,
-     0.4766,
-     57.8057
+     42.5801,
+     0.5531,
+     57.9257
     ],
     [
-     42.3254,
-     0.473,
-     58.015
+     43.0072,
+     0.5613,
+     58.1535
     ],
     [
-     42.6762,
-     0.4692,
-     58.2088
+     43.4548,
+     0.5699,
+     58.3666
     ],
     [
-     43.0415,
-     0.4652,
-     58.3876
+     43.9214,
+     0.5789,
+     58.5655
     ],
     [
-     43.4203,
-     0.4611,
-     58.5518
+     44.4056,
+     0.5881,
+     58.7506
     ],
     [
-     43.8112,
-     0.4569,
-     58.7021
+     44.9057,
+     0.5977,
+     58.9224
     ],
     [
-     44.2133,
-     0.4525,
-     58.839
+     45.4203,
+     0.6076,
+     59.0813
     ],
     [
-     44.6252,
-     0.4481,
-     58.9629
+     45.9477,
+     0.6176,
+     59.2278
     ],
     [
-     45.046,
-     0.4436,
-     59.0745
+     46.4866,
+     0.6279,
+     59.3623
     ],
     [
-     45.4742,
-     0.439,
-     59.1743
+     47.0353,
+     0.6383,
+     59.4852
     ],
     [
-     45.909,
-     0.4344,
-     59.2627
+     47.5923,
+     0.6488,
+     59.5971
     ],
     [
-     46.349,
-     0.4297,
-     59.3403
+     48.1561,
+     0.6594,
+     59.6982
     ],
     [
-     46.7931,
-     0.425,
-     59.4077
+     48.7251,
+     0.67,
+     59.7892
     ],
     [
-     47.2401,
-     0.4203,
-     59.4654
+     49.2979,
+     0.6806,
+     59.8704
     ],
     [
-     47.689,
-     0.4156,
-     59.5139
+     49.8728,
+     0.6912,
+     59.9423
     ],
     [
-     48.1384,
-     0.411,
-     59.5537
+     50.4484,
+     0.7017,
+     60.0053
     ],
     [
-     48.5873,
-     0.4064,
-     59.5855
+     51.0232,
+     0.7121,
+     60.0599
     ],
     [
-     49.0346,
-     0.4019,
-     59.6096
+     51.5955,
+     0.7224,
+     60.1065
     ],
     [
-     49.4789,
-     0.3975,
-     59.6266
+     52.1639,
+     0.7324,
+     60.1456
     ],
     [
-     49.9193,
-     0.3931,
-     59.6372
+     52.7268,
+     0.7423,
+     60.1776
     ],
     [
-     50.3544,
-     0.3889,
-     59.6417
+     53.2827,
+     0.7519,
+     60.2029
     ],
     [
-     50.7833,
-     0.3848,
-     59.6408
+     53.83,
+     0.7611,
+     60.222
     ],
     [
-     51.2046,
-     0.3808,
-     59.6349
+     54.3673,
+     0.7701,
+     60.2354
     ],
     [
-     51.6173,
-     0.377,
-     59.6246
+     54.893,
+     0.7787,
+     60.2435
     ],
     [
-     52.0201,
-     0.3734,
-     59.6105
+     55.4056,
+     0.7869,
+     60.2467
     ],
     [
-     52.412,
-     0.37,
-     59.593
+     55.9035,
+     0.7946,
+     60.2455
     ],
     [
-     52.7917,
-     0.3668,
-     59.5727
+     56.3852,
+     0.8019,
+     60.2403
     ],
     [
-     53.1581,
-     0.3638,
-     59.5501
+     56.8492,
+     0.8086,
+     60.2316
     ],
     [
-     53.51,
-     0.3611,
-     59.5257
+     57.2939,
+     0.8148,
+     60.2198
     ],
     [
-     53.8463,
-     0.3586,
-     59.5002
+     57.7178,
+     0.8204,
+     60.2054
     ],
     [
-     54.1659,
-     0.3564,
-     59.4739
+     58.1194,
+     0.8254,
+     60.1887
     ],
     [
-     54.4675,
-     0.3545,
-     59.4475
+     58.4972,
+     0.8297,
+     60.1704
     ],
     [
-     54.7499,
-     0.353,
-     59.4215
+     58.8495,
+     0.8333,
+     60.1507
     ],
     [
-     55.0121,
-     0.3517,
-     59.3964
+     59.175,
+     0.8362,
+     60.1302
     ],
     [
-     55.2529,
-     0.3508,
-     59.3727
+     59.472,
+     0.8383,
+     60.1093
     ],
     [
-     55.4711,
-     0.3502,
-     59.351
+     59.739,
+     0.8396,
+     60.0884
     ],
     [
-     55.6655,
-     0.35,
-     59.3318
+     59.9745,
+     0.84,
+     60.068
     ]
    ],
    "1>0": [
@@ -10460,244 +10692,244 @@
      15.3949
     ],
     [
-     36.1576,
-     0.4998,
-     15.6173
+     36.1627,
+     0.5004,
+     15.6184
     ],
     [
-     36.2232,
-     0.4992,
-     15.8256
+     36.2435,
+     0.5017,
+     15.8301
     ],
     [
-     36.3174,
-     0.4983,
-     16.0201
+     36.3624,
+     0.5038,
+     16.0301
     ],
     [
-     36.439,
-     0.497,
-     16.2014
+     36.5179,
+     0.5067,
+     16.2188
     ],
     [
-     36.5867,
-     0.4955,
-     16.3697
+     36.7084,
+     0.5103,
+     16.3965
     ],
     [
-     36.7595,
-     0.4936,
-     16.5255
+     36.9323,
+     0.5146,
+     16.5635
     ],
     [
-     36.9563,
-     0.4914,
-     16.6691
+     37.1882,
+     0.5196,
+     16.7201
     ],
     [
-     37.1758,
-     0.4889,
-     16.801
+     37.4744,
+     0.5252,
+     16.8665
     ],
     [
-     37.417,
-     0.4862,
-     16.9215
+     37.7895,
+     0.5314,
+     17.0031
     ],
     [
-     37.6786,
-     0.4832,
-     17.031
+     38.1319,
+     0.5381,
+     17.13
     ],
     [
-     37.9597,
-     0.48,
-     17.1299
+     38.5,
+     0.5454,
+     17.2478
     ],
     [
-     38.2589,
-     0.4766,
-     17.2186
+     38.8923,
+     0.5531,
+     17.3565
     ],
     [
-     38.5752,
-     0.473,
-     17.2975
+     39.3072,
+     0.5613,
+     17.4566
     ],
     [
-     38.9074,
-     0.4692,
-     17.3669
+     39.7433,
+     0.5699,
+     17.5482
     ],
     [
-     39.2545,
-     0.4652,
-     17.4273
+     40.199,
+     0.5789,
+     17.6318
     ],
     [
-     39.6151,
-     0.4611,
-     17.4791
+     40.6726,
+     0.5881,
+     17.7075
     ],
     [
-     39.9883,
-     0.4569,
-     17.5226
+     41.1628,
+     0.5977,
+     17.7757
     ],
     [
-     40.3728,
-     0.4525,
-     17.5582
+     41.6679,
+     0.6076,
+     17.8367
     ],
     [
-     40.7676,
-     0.4481,
-     17.5863
+     42.1864,
+     0.6176,
+     17.8907
     ],
     [
-     41.1714,
-     0.4436,
-     17.6073
+     42.7167,
+     0.6279,
+     17.9381
     ],
     [
-     41.5831,
-     0.439,
-     17.6216
+     43.2574,
+     0.6383,
+     17.9791
     ],
     [
-     42.0017,
-     0.4344,
-     17.6296
+     43.8068,
+     0.6488,
+     18.0141
     ],
     [
-     42.4258,
-     0.4297,
-     17.6317
+     44.3635,
+     0.6594,
+     18.0432
     ],
     [
-     42.8545,
-     0.425,
-     17.6282
+     44.9258,
+     0.67,
+     18.0669
     ],
     [
-     43.2866,
-     0.4203,
-     17.6196
+     45.4922,
+     0.6806,
+     18.0854
     ],
     [
-     43.7208,
-     0.4156,
-     17.6062
+     46.0613,
+     0.6912,
+     18.0989
     ],
     [
-     44.1562,
-     0.411,
-     17.5884
+     46.6313,
+     0.7017,
+     18.1079
     ],
     [
-     44.5914,
-     0.4064,
-     17.5667
+     47.2009,
+     0.7121,
+     18.1125
     ],
     [
-     45.0255,
-     0.4019,
-     17.5413
+     47.7685,
+     0.7224,
+     18.1131
     ],
     [
-     45.4572,
-     0.3975,
-     17.5128
+     48.3324,
+     0.7324,
+     18.1099
     ],
     [
-     45.8854,
-     0.3931,
-     17.4814
+     48.8913,
+     0.7423,
+     18.1033
     ],
     [
-     46.309,
-     0.3889,
-     17.4476
+     49.4434,
+     0.7519,
+     18.0935
     ],
     [
-     46.7268,
-     0.3848,
-     17.4117
+     49.9874,
+     0.7611,
+     18.0809
     ],
     [
-     47.1377,
-     0.3808,
-     17.3742
+     50.5215,
+     0.7701,
+     18.0656
     ],
     [
-     47.5405,
-     0.377,
-     17.3354
+     51.0444,
+     0.7787,
+     18.0481
     ],
     [
-     47.9341,
-     0.3734,
-     17.2958
+     51.5544,
+     0.7869,
+     18.0286
     ],
     [
-     48.3173,
-     0.37,
-     17.2557
+     52.0501,
+     0.7946,
+     18.0073
     ],
     [
-     48.6891,
-     0.3668,
-     17.2154
+     52.5298,
+     0.8019,
+     17.9847
     ],
     [
-     49.0482,
-     0.3638,
-     17.1755
+     52.992,
+     0.8086,
+     17.9609
     ],
     [
-     49.3936,
-     0.3611,
-     17.1363
+     53.4352,
+     0.8148,
+     17.9362
     ],
     [
-     49.724,
-     0.3586,
-     17.0981
+     53.8578,
+     0.8204,
+     17.9111
     ],
     [
-     50.0384,
-     0.3564,
-     17.0613
+     54.2583,
+     0.8254,
+     17.8856
     ],
     [
-     50.3355,
-     0.3545,
-     17.0265
+     54.6352,
+     0.8297,
+     17.8603
     ],
     [
-     50.6144,
-     0.353,
-     16.9938
+     54.9869,
+     0.8333,
+     17.8352
     ],
     [
-     50.8737,
-     0.3517,
-     16.9638
+     55.3118,
+     0.8362,
+     17.8107
     ],
     [
-     51.1124,
-     0.3508,
-     16.9368
+     55.6084,
+     0.8383,
+     17.7872
     ],
     [
-     51.3293,
-     0.3502,
-     16.9132
+     55.8753,
+     0.8396,
+     17.7649
     ],
     [
-     51.5233,
-     0.35,
-     16.8934
+     56.1107,
+     0.84,
+     17.744
     ]
    ],
    "1>1": [
@@ -11427,244 +11659,244 @@
      27.505
     ],
     [
-     37.2647,
-     0.4998,
-     27.8053
+     37.2697,
+     0.5004,
+     27.8063
     ],
     [
-     37.3377,
-     0.4992,
-     28.0905
+     37.3575,
+     0.5017,
+     28.0945
     ],
     [
-     37.4394,
-     0.4983,
-     28.3609
+     37.4833,
+     0.5038,
+     28.3698
     ],
     [
-     37.5685,
-     0.497,
-     28.6169
+     37.6455,
+     0.5067,
+     28.6325
     ],
     [
-     37.724,
-     0.4955,
-     28.8588
+     37.8427,
+     0.5103,
+     28.8828
     ],
     [
-     37.9046,
-     0.4936,
-     29.0871
+     38.0732,
+     0.5146,
+     29.1212
     ],
     [
-     38.1092,
-     0.4914,
-     29.302
+     38.3355,
+     0.5196,
+     29.3477
     ],
     [
-     38.3367,
-     0.4889,
-     29.504
+     38.6281,
+     0.5252,
+     29.5627
     ],
     [
-     38.5859,
-     0.4862,
-     29.6934
+     38.9494,
+     0.5314,
+     29.7665
     ],
     [
-     38.8556,
-     0.4832,
-     29.8706
+     39.2978,
+     0.5381,
+     29.9594
     ],
     [
-     39.1448,
-     0.48,
-     30.0359
+     39.6719,
+     0.5454,
+     30.1416
     ],
     [
-     39.4521,
-     0.4766,
-     30.1897
+     40.0701,
+     0.5531,
+     30.3134
     ],
     [
-     39.7765,
-     0.473,
-     30.3323
+     40.4908,
+     0.5613,
+     30.475
     ],
     [
-     40.1169,
-     0.4692,
-     30.4642
+     40.9325,
+     0.5699,
+     30.6268
     ],
     [
-     40.472,
-     0.4652,
-     30.5857
+     41.3937,
+     0.5789,
+     30.769
     ],
     [
-     40.8407,
-     0.4611,
-     30.6971
+     41.8728,
+     0.5881,
+     30.9019
     ],
     [
-     41.2219,
-     0.4569,
-     30.7988
+     42.3682,
+     0.5977,
+     31.0258
     ],
     [
-     41.6144,
-     0.4525,
-     30.8912
+     42.8784,
+     0.6076,
+     31.1409
     ],
     [
-     42.017,
-     0.4481,
-     30.9746
+     43.4018,
+     0.6176,
+     31.2475
     ],
     [
-     42.4286,
-     0.4436,
-     31.0495
+     43.937,
+     0.6279,
+     31.346
     ],
     [
-     42.848,
-     0.439,
-     31.116
+     44.4824,
+     0.6383,
+     31.4365
     ],
     [
-     43.2742,
-     0.4344,
-     31.1748
+     45.0363,
+     0.6488,
+     31.5193
     ],
     [
-     43.7058,
-     0.4297,
-     31.226
+     45.5974,
+     0.6594,
+     31.5948
     ],
     [
-     44.1418,
-     0.425,
-     31.27
+     46.164,
+     0.67,
+     31.6631
     ],
     [
-     44.5811,
-     0.4203,
-     31.3073
+     46.7345,
+     0.6806,
+     31.7246
     ],
     [
-     45.0223,
-     0.4156,
-     31.3381
+     47.3075,
+     0.6912,
+     31.7796
     ],
     [
-     45.4645,
-     0.411,
-     31.3629
+     47.8814,
+     0.7017,
+     31.8282
     ],
     [
-     45.9064,
-     0.4064,
-     31.382
+     48.4547,
+     0.7121,
+     31.8709
     ],
     [
-     46.347,
-     0.4019,
-     31.3957
+     49.0257,
+     0.7224,
+     31.9078
     ],
     [
-     46.7849,
-     0.3975,
-     31.4045
+     49.593,
+     0.7324,
+     31.9393
     ],
     [
-     47.2192,
-     0.3931,
-     31.4087
+     50.155,
+     0.7423,
+     31.9656
     ],
     [
-     47.6485,
-     0.3889,
-     31.4086
+     50.7102,
+     0.7519,
+     31.987
     ],
     [
-     48.0719,
-     0.3848,
-     31.4046
+     51.257,
+     0.7611,
+     32.0037
     ],
     [
-     48.488,
-     0.3808,
-     31.3971
+     51.7939,
+     0.7701,
+     32.0161
     ],
     [
-     48.8958,
-     0.377,
-     31.3865
+     52.3193,
+     0.7787,
+     32.0244
     ],
     [
-     49.2941,
-     0.3734,
-     31.373
+     52.8316,
+     0.7869,
+     32.0289
     ],
     [
-     49.6818,
-     0.37,
-     31.3572
+     53.3294,
+     0.7946,
+     32.0298
     ],
     [
-     50.0576,
-     0.3668,
-     31.3392
+     53.8111,
+     0.8019,
+     32.0275
     ],
     [
-     50.4205,
-     0.3638,
-     31.3196
+     54.2751,
+     0.8086,
+     32.0222
     ],
     [
-     50.7693,
-     0.3611,
-     31.2986
+     54.72,
+     0.8148,
+     32.0141
     ],
     [
-     51.1028,
-     0.3586,
-     31.2766
+     55.144,
+     0.8204,
+     32.0037
     ],
     [
-     51.4198,
-     0.3564,
-     31.254
+     55.5458,
+     0.8254,
+     31.991
     ],
     [
-     51.7193,
-     0.3545,
-     31.2312
+     55.9238,
+     0.8297,
+     31.9765
     ],
     [
-     52,
-     0.353,
-     31.2084
+     56.2763,
+     0.8333,
+     31.9604
     ],
     [
-     52.2609,
-     0.3517,
-     31.1862
+     56.6019,
+     0.8362,
+     31.9429
     ],
     [
-     52.5007,
-     0.3508,
-     31.1647
+     56.8991,
+     0.8383,
+     31.9244
     ],
     [
-     52.7183,
-     0.3502,
-     31.1445
+     57.1662,
+     0.8396,
+     31.905
     ],
     [
-     52.9125,
-     0.35,
-     31.1258
+     57.4017,
+     0.84,
+     31.8852
     ]
    ],
    "1>2": [
@@ -12394,244 +12626,244 @@
      43.0013
     ],
     [
-     38.675,
-     0.4998,
-     43.3319
+     38.6799,
+     0.5004,
+     43.3328
     ],
     [
-     38.7506,
-     0.4992,
-     43.6412
+     38.7699,
+     0.5017,
+     43.645
     ],
     [
-     38.8545,
-     0.4983,
-     43.9299
+     38.8974,
+     0.5038,
+     43.9384
     ],
     [
-     38.9856,
-     0.497,
-     44.1986
+     39.0608,
+     0.5067,
+     44.2134
     ],
     [
-     39.1428,
-     0.4955,
-     44.4478
+     39.2586,
+     0.5103,
+     44.4706
     ],
     [
-     39.3248,
-     0.4936,
-     44.6782
+     39.4894,
+     0.5146,
+     44.7106
     ],
     [
-     39.5306,
-     0.4914,
-     44.8904
+     39.7515,
+     0.5196,
+     44.9337
     ],
     [
-     39.759,
-     0.4889,
-     45.0849
+     40.0434,
+     0.5252,
+     45.1406
     ],
     [
-     40.0088,
-     0.4862,
-     45.2624
+     40.3637,
+     0.5314,
+     45.3317
     ],
     [
-     40.279,
-     0.4832,
-     45.4234
+     40.7108,
+     0.5381,
+     45.5075
     ],
     [
-     40.5683,
-     0.48,
-     45.5685
+     41.0831,
+     0.5454,
+     45.6687
     ],
     [
-     40.8757,
-     0.4766,
-     45.6984
+     41.4792,
+     0.5531,
+     45.8156
     ],
     [
-     41.1999,
-     0.473,
-     45.8137
+     41.8975,
+     0.5613,
+     45.9489
     ],
     [
-     41.5399,
-     0.4692,
-     45.9149
+     42.3364,
+     0.5699,
+     46.0689
     ],
     [
-     41.8945,
-     0.4652,
-     46.0026
+     42.7946,
+     0.5789,
+     46.1763
     ],
     [
-     42.2625,
-     0.4611,
-     46.0775
+     43.2704,
+     0.5881,
+     46.2715
     ],
     [
-     42.6428,
-     0.4569,
-     46.1401
+     43.7623,
+     0.5977,
+     46.3551
     ],
     [
-     43.0343,
-     0.4525,
-     46.191
+     44.2689,
+     0.6076,
+     46.4276
     ],
     [
-     43.4358,
-     0.4481,
-     46.2309
+     44.7885,
+     0.6176,
+     46.4894
     ],
     [
-     43.8462,
-     0.4436,
-     46.2602
+     45.3196,
+     0.6279,
+     46.5411
     ],
     [
-     44.2643,
-     0.439,
-     46.2798
+     45.8608,
+     0.6383,
+     46.5833
     ],
     [
-     44.6889,
-     0.4344,
-     46.29
+     46.4104,
+     0.6488,
+     46.6164
     ],
     [
-     45.1191,
-     0.4297,
-     46.2916
+     46.967,
+     0.6594,
+     46.6409
     ],
     [
-     45.5535,
-     0.425,
-     46.2851
+     47.5291,
+     0.67,
+     46.6574
     ],
     [
-     45.991,
-     0.4203,
-     46.271
+     48.0951,
+     0.6806,
+     46.6663
     ],
     [
-     46.4306,
-     0.4156,
-     46.2502
+     48.6635,
+     0.6912,
+     46.6683
     ],
     [
-     46.871,
-     0.411,
-     46.223
+     49.2328,
+     0.7017,
+     46.6637
     ],
     [
-     47.3112,
-     0.4064,
-     46.1901
+     49.8014,
+     0.7121,
+     46.6532
     ],
     [
-     47.7499,
-     0.4019,
-     46.1522
+     50.3678,
+     0.7224,
+     46.6371
     ],
     [
-     48.186,
-     0.3975,
-     46.1097
+     50.9305,
+     0.7324,
+     46.6162
     ],
     [
-     48.6184,
-     0.3931,
-     46.0634
+     51.488,
+     0.7423,
+     46.5907
     ],
     [
-     49.046,
-     0.3889,
-     46.0137
+     52.0388,
+     0.7519,
+     46.5614
     ],
     [
-     49.4675,
-     0.3848,
-     45.9614
+     52.5813,
+     0.7611,
+     46.5286
     ],
     [
-     49.8819,
-     0.3808,
-     45.9069
+     53.1139,
+     0.7701,
+     46.4929
     ],
     [
-     50.2881,
-     0.377,
-     45.851
+     53.6353,
+     0.7787,
+     46.4549
     ],
     [
-     50.6847,
-     0.3734,
-     45.7941
+     54.1438,
+     0.7869,
+     46.4149
     ],
     [
-     51.0708,
-     0.37,
-     45.737
+     54.6379,
+     0.7946,
+     46.3736
     ],
     [
-     51.4452,
-     0.3668,
-     45.6801
+     55.1161,
+     0.8019,
+     46.3315
     ],
     [
-     51.8066,
-     0.3638,
-     45.6241
+     55.5769,
+     0.8086,
+     46.289
     ],
     [
-     52.1541,
-     0.3611,
-     45.5696
+     56.0187,
+     0.8148,
+     46.2467
     ],
     [
-     52.4864,
-     0.3586,
-     45.5172
+     56.4401,
+     0.8204,
+     46.2051
     ],
     [
-     52.8024,
-     0.3564,
-     45.4674
+     56.8394,
+     0.8254,
+     46.1647
     ],
     [
-     53.101,
-     0.3545,
-     45.421
+     57.2152,
+     0.8297,
+     46.1261
     ],
     [
-     53.3809,
-     0.353,
-     45.3784
+     57.566,
+     0.8333,
+     46.0896
     ],
     [
-     53.6411,
-     0.3517,
-     45.3402
+     57.8902,
+     0.8362,
+     46.056
     ],
     [
-     53.8805,
-     0.3508,
-     45.3072
+     58.1863,
+     0.8383,
+     46.0256
     ],
     [
-     54.0978,
-     0.3502,
-     45.2798
+     58.4528,
+     0.8396,
+     45.9989
     ],
     [
-     54.2919,
-     0.35,
-     45.2587
+     58.6881,
+     0.84,
+     45.9766
     ]
    ],
    "1>3": [
@@ -13361,244 +13593,244 @@
      53.8864
     ],
     [
-     39.6736,
-     0.4998,
-     54.3239
+     39.6783,
+     0.5004,
+     54.3249
     ],
     [
-     39.7592,
-     0.4992,
-     54.7395
+     39.778,
+     0.5017,
+     54.7434
     ],
     [
-     39.8733,
-     0.4983,
-     55.1337
+     39.9151,
+     0.5038,
+     55.1423
     ],
     [
-     40.0147,
-     0.497,
-     55.507
+     40.0881,
+     0.5067,
+     55.5221
     ],
     [
-     40.1822,
-     0.4955,
-     55.8599
+     40.2955,
+     0.5103,
+     55.8833
     ],
     [
-     40.3748,
-     0.4936,
-     56.1931
+     40.5356,
+     0.5146,
+     56.2262
     ],
     [
-     40.5912,
-     0.4914,
-     56.5069
+     40.8071,
+     0.5196,
+     56.5513
     ],
     [
-     40.8303,
-     0.4889,
-     56.8021
+     41.1083,
+     0.5252,
+     56.8591
     ],
     [
-     41.0909,
-     0.4862,
-     57.079
+     41.4378,
+     0.5314,
+     57.15
     ],
     [
-     41.3719,
-     0.4832,
-     57.3382
+     41.7939,
+     0.5381,
+     57.4244
     ],
     [
-     41.6721,
-     0.48,
-     57.5802
+     42.1752,
+     0.5454,
+     57.6828
     ],
     [
-     41.9903,
-     0.4766,
-     57.8057
+     42.5801,
+     0.5531,
+     57.9257
     ],
     [
-     42.3254,
-     0.473,
-     58.015
+     43.0072,
+     0.5613,
+     58.1535
     ],
     [
-     42.6762,
-     0.4692,
-     58.2088
+     43.4548,
+     0.5699,
+     58.3666
     ],
     [
-     43.0415,
-     0.4652,
-     58.3876
+     43.9214,
+     0.5789,
+     58.5655
     ],
     [
-     43.4203,
-     0.4611,
-     58.5518
+     44.4056,
+     0.5881,
+     58.7506
     ],
     [
-     43.8112,
-     0.4569,
-     58.7021
+     44.9057,
+     0.5977,
+     58.9224
     ],
     [
-     44.2133,
-     0.4525,
-     58.839
+     45.4203,
+     0.6076,
+     59.0813
     ],
     [
-     44.6252,
-     0.4481,
-     58.9629
+     45.9477,
+     0.6176,
+     59.2278
     ],
     [
-     45.046,
-     0.4436,
-     59.0745
+     46.4866,
+     0.6279,
+     59.3623
     ],
     [
-     45.4742,
-     0.439,
-     59.1743
+     47.0353,
+     0.6383,
+     59.4852
     ],
     [
-     45.909,
-     0.4344,
-     59.2627
+     47.5923,
+     0.6488,
+     59.5971
     ],
     [
-     46.349,
-     0.4297,
-     59.3403
+     48.1561,
+     0.6594,
+     59.6982
     ],
     [
-     46.7931,
-     0.425,
-     59.4077
+     48.7251,
+     0.67,
+     59.7892
     ],
     [
-     47.2401,
-     0.4203,
-     59.4654
+     49.2979,
+     0.6806,
+     59.8704
     ],
     [
-     47.689,
-     0.4156,
-     59.5139
+     49.8728,
+     0.6912,
+     59.9423
     ],
     [
-     48.1384,
-     0.411,
-     59.5537
+     50.4484,
+     0.7017,
+     60.0053
     ],
     [
-     48.5873,
-     0.4064,
-     59.5855
+     51.0232,
+     0.7121,
+     60.0599
     ],
     [
-     49.0346,
-     0.4019,
-     59.6096
+     51.5955,
+     0.7224,
+     60.1065
     ],
     [
-     49.4789,
-     0.3975,
-     59.6266
+     52.1639,
+     0.7324,
+     60.1456
     ],
     [
-     49.9193,
-     0.3931,
-     59.6372
+     52.7268,
+     0.7423,
+     60.1776
     ],
     [
-     50.3544,
-     0.3889,
-     59.6417
+     53.2827,
+     0.7519,
+     60.2029
     ],
     [
-     50.7833,
-     0.3848,
-     59.6408
+     53.83,
+     0.7611,
+     60.222
     ],
     [
-     51.2046,
-     0.3808,
-     59.6349
+     54.3673,
+     0.7701,
+     60.2354
     ],
     [
-     51.6173,
-     0.377,
-     59.6246
+     54.893,
+     0.7787,
+     60.2435
     ],
     [
-     52.0201,
-     0.3734,
-     59.6105
+     55.4056,
+     0.7869,
+     60.2467
     ],
     [
-     52.412,
-     0.37,
-     59.593
+     55.9035,
+     0.7946,
+     60.2455
     ],
     [
-     52.7917,
-     0.3668,
-     59.5727
+     56.3852,
+     0.8019,
+     60.2403
     ],
     [
-     53.1581,
-     0.3638,
-     59.5501
+     56.8492,
+     0.8086,
+     60.2316
     ],
     [
-     53.51,
-     0.3611,
-     59.5257
+     57.2939,
+     0.8148,
+     60.2198
     ],
     [
-     53.8463,
-     0.3586,
-     59.5002
+     57.7178,
+     0.8204,
+     60.2054
     ],
     [
-     54.1659,
-     0.3564,
-     59.4739
+     58.1194,
+     0.8254,
+     60.1887
     ],
     [
-     54.4675,
-     0.3545,
-     59.4475
+     58.4972,
+     0.8297,
+     60.1704
     ],
     [
-     54.7499,
-     0.353,
-     59.4215
+     58.8495,
+     0.8333,
+     60.1507
     ],
     [
-     55.0121,
-     0.3517,
-     59.3964
+     59.175,
+     0.8362,
+     60.1302
     ],
     [
-     55.2529,
-     0.3508,
-     59.3727
+     59.472,
+     0.8383,
+     60.1093
     ],
     [
-     55.4711,
-     0.3502,
-     59.351
+     59.739,
+     0.8396,
+     60.0884
     ],
     [
-     55.6655,
-     0.35,
-     59.3318
+     59.9745,
+     0.84,
+     60.068
     ]
    ],
    "2>0": [
@@ -14568,244 +14800,244 @@
      15.3949
     ],
     [
-     36.1576,
-     0.4998,
-     15.6173
+     36.1627,
+     0.5004,
+     15.6184
     ],
     [
-     36.2232,
-     0.4992,
-     15.8256
+     36.2435,
+     0.5017,
+     15.8301
     ],
     [
-     36.3174,
-     0.4983,
-     16.0201
+     36.3624,
+     0.5038,
+     16.0301
     ],
     [
-     36.439,
-     0.497,
-     16.2014
+     36.5179,
+     0.5067,
+     16.2188
     ],
     [
-     36.5867,
-     0.4955,
-     16.3697
+     36.7084,
+     0.5103,
+     16.3965
     ],
     [
-     36.7595,
-     0.4936,
-     16.5255
+     36.9323,
+     0.5146,
+     16.5635
     ],
     [
-     36.9563,
-     0.4914,
-     16.6691
+     37.1882,
+     0.5196,
+     16.7201
     ],
     [
-     37.1758,
-     0.4889,
-     16.801
+     37.4744,
+     0.5252,
+     16.8665
     ],
     [
-     37.417,
-     0.4862,
-     16.9215
+     37.7895,
+     0.5314,
+     17.0031
     ],
     [
-     37.6786,
-     0.4832,
-     17.031
+     38.1319,
+     0.5381,
+     17.13
     ],
     [
-     37.9597,
-     0.48,
-     17.1299
+     38.5,
+     0.5454,
+     17.2478
     ],
     [
-     38.2589,
-     0.4766,
-     17.2186
+     38.8923,
+     0.5531,
+     17.3565
     ],
     [
-     38.5752,
-     0.473,
-     17.2975
+     39.3072,
+     0.5613,
+     17.4566
     ],
     [
-     38.9074,
-     0.4692,
-     17.3669
+     39.7433,
+     0.5699,
+     17.5482
     ],
     [
-     39.2545,
-     0.4652,
-     17.4273
+     40.199,
+     0.5789,
+     17.6318
     ],
     [
-     39.6151,
-     0.4611,
-     17.4791
+     40.6726,
+     0.5881,
+     17.7075
     ],
     [
-     39.9883,
-     0.4569,
-     17.5226
+     41.1628,
+     0.5977,
+     17.7757
     ],
     [
-     40.3728,
-     0.4525,
-     17.5582
+     41.6679,
+     0.6076,
+     17.8367
     ],
     [
-     40.7676,
-     0.4481,
-     17.5863
+     42.1864,
+     0.6176,
+     17.8907
     ],
     [
-     41.1714,
-     0.4436,
-     17.6073
+     42.7167,
+     0.6279,
+     17.9381
     ],
     [
-     41.5831,
-     0.439,
-     17.6216
+     43.2574,
+     0.6383,
+     17.9791
     ],
     [
-     42.0017,
-     0.4344,
-     17.6296
+     43.8068,
+     0.6488,
+     18.0141
     ],
     [
-     42.4258,
-     0.4297,
-     17.6317
+     44.3635,
+     0.6594,
+     18.0432
     ],
     [
-     42.8545,
-     0.425,
-     17.6282
+     44.9258,
+     0.67,
+     18.0669
     ],
     [
-     43.2866,
-     0.4203,
-     17.6196
+     45.4922,
+     0.6806,
+     18.0854
     ],
     [
-     43.7208,
-     0.4156,
-     17.6062
+     46.0613,
+     0.6912,
+     18.0989
     ],
     [
-     44.1562,
-     0.411,
-     17.5884
+     46.6313,
+     0.7017,
+     18.1079
     ],
     [
-     44.5914,
-     0.4064,
-     17.5667
+     47.2009,
+     0.7121,
+     18.1125
     ],
     [
-     45.0255,
-     0.4019,
-     17.5413
+     47.7685,
+     0.7224,
+     18.1131
     ],
     [
-     45.4572,
-     0.3975,
-     17.5128
+     48.3324,
+     0.7324,
+     18.1099
     ],
     [
-     45.8854,
-     0.3931,
-     17.4814
+     48.8913,
+     0.7423,
+     18.1033
     ],
     [
-     46.309,
-     0.3889,
-     17.4476
+     49.4434,
+     0.7519,
+     18.0935
     ],
     [
-     46.7268,
-     0.3848,
-     17.4117
+     49.9874,
+     0.7611,
+     18.0809
     ],
     [
-     47.1377,
-     0.3808,
-     17.3742
+     50.5215,
+     0.7701,
+     18.0656
     ],
     [
-     47.5405,
-     0.377,
-     17.3354
+     51.0444,
+     0.7787,
+     18.0481
     ],
     [
-     47.9341,
-     0.3734,
-     17.2958
+     51.5544,
+     0.7869,
+     18.0286
     ],
     [
-     48.3173,
-     0.37,
-     17.2557
+     52.0501,
+     0.7946,
+     18.0073
     ],
     [
-     48.6891,
-     0.3668,
-     17.2154
+     52.5298,
+     0.8019,
+     17.9847
     ],
     [
-     49.0482,
-     0.3638,
-     17.1755
+     52.992,
+     0.8086,
+     17.9609
     ],
     [
-     49.3936,
-     0.3611,
-     17.1363
+     53.4352,
+     0.8148,
+     17.9362
     ],
     [
-     49.724,
-     0.3586,
-     17.0981
+     53.8578,
+     0.8204,
+     17.9111
     ],
     [
-     50.0384,
-     0.3564,
-     17.0613
+     54.2583,
+     0.8254,
+     17.8856
     ],
     [
-     50.3355,
-     0.3545,
-     17.0265
+     54.6352,
+     0.8297,
+     17.8603
     ],
     [
-     50.6144,
-     0.353,
-     16.9938
+     54.9869,
+     0.8333,
+     17.8352
     ],
     [
-     50.8737,
-     0.3517,
-     16.9638
+     55.3118,
+     0.8362,
+     17.8107
     ],
     [
-     51.1124,
-     0.3508,
-     16.9368
+     55.6084,
+     0.8383,
+     17.7872
     ],
     [
-     51.3293,
-     0.3502,
-     16.9132
+     55.8753,
+     0.8396,
+     17.7649
     ],
     [
-     51.5233,
-     0.35,
-     16.8934
+     56.1107,
+     0.84,
+     17.744
     ]
    ],
    "2>1": [
@@ -16015,244 +16247,244 @@
      27.505
     ],
     [
-     37.2647,
-     0.4998,
-     27.8053
+     37.2697,
+     0.5004,
+     27.8063
     ],
     [
-     37.3377,
-     0.4992,
-     28.0905
+     37.3575,
+     0.5017,
+     28.0945
     ],
     [
-     37.4394,
-     0.4983,
-     28.3609
+     37.4833,
+     0.5038,
+     28.3698
     ],
     [
-     37.5685,
-     0.497,
-     28.6169
+     37.6455,
+     0.5067,
+     28.6325
     ],
     [
-     37.724,
-     0.4955,
-     28.8588
+     37.8427,
+     0.5103,
+     28.8828
     ],
     [
-     37.9046,
-     0.4936,
-     29.0871
+     38.0732,
+     0.5146,
+     29.1212
     ],
     [
-     38.1092,
-     0.4914,
-     29.302
+     38.3355,
+     0.5196,
+     29.3477
     ],
     [
-     38.3367,
-     0.4889,
-     29.504
+     38.6281,
+     0.5252,
+     29.5627
     ],
     [
-     38.5859,
-     0.4862,
-     29.6934
+     38.9494,
+     0.5314,
+     29.7665
     ],
     [
-     38.8556,
-     0.4832,
-     29.8706
+     39.2978,
+     0.5381,
+     29.9594
     ],
     [
-     39.1448,
-     0.48,
-     30.0359
+     39.6719,
+     0.5454,
+     30.1416
     ],
     [
-     39.4521,
-     0.4766,
-     30.1897
+     40.0701,
+     0.5531,
+     30.3134
     ],
     [
-     39.7765,
-     0.473,
-     30.3323
+     40.4908,
+     0.5613,
+     30.475
     ],
     [
-     40.1169,
-     0.4692,
-     30.4642
+     40.9325,
+     0.5699,
+     30.6268
     ],
     [
-     40.472,
-     0.4652,
-     30.5857
+     41.3937,
+     0.5789,
+     30.769
     ],
     [
-     40.8407,
-     0.4611,
-     30.6971
+     41.8728,
+     0.5881,
+     30.9019
     ],
     [
-     41.2219,
-     0.4569,
-     30.7988
+     42.3682,
+     0.5977,
+     31.0258
     ],
     [
-     41.6144,
-     0.4525,
-     30.8912
+     42.8784,
+     0.6076,
+     31.1409
     ],
     [
-     42.017,
-     0.4481,
-     30.9746
+     43.4018,
+     0.6176,
+     31.2475
     ],
     [
-     42.4286,
-     0.4436,
-     31.0495
+     43.937,
+     0.6279,
+     31.346
     ],
     [
-     42.848,
-     0.439,
-     31.116
+     44.4824,
+     0.6383,
+     31.4365
     ],
     [
-     43.2742,
-     0.4344,
-     31.1748
+     45.0363,
+     0.6488,
+     31.5193
     ],
     [
-     43.7058,
-     0.4297,
-     31.226
+     45.5974,
+     0.6594,
+     31.5948
     ],
     [
-     44.1418,
-     0.425,
-     31.27
+     46.164,
+     0.67,
+     31.6631
     ],
     [
-     44.5811,
-     0.4203,
-     31.3073
+     46.7345,
+     0.6806,
+     31.7246
     ],
     [
-     45.0223,
-     0.4156,
-     31.3381
+     47.3075,
+     0.6912,
+     31.7796
     ],
     [
-     45.4645,
-     0.411,
-     31.3629
+     47.8814,
+     0.7017,
+     31.8282
     ],
     [
-     45.9064,
-     0.4064,
-     31.382
+     48.4547,
+     0.7121,
+     31.8709
     ],
     [
-     46.347,
-     0.4019,
-     31.3957
+     49.0257,
+     0.7224,
+     31.9078
     ],
     [
-     46.7849,
-     0.3975,
-     31.4045
+     49.593,
+     0.7324,
+     31.9393
     ],
     [
-     47.2192,
-     0.3931,
-     31.4087
+     50.155,
+     0.7423,
+     31.9656
     ],
     [
-     47.6485,
-     0.3889,
-     31.4086
+     50.7102,
+     0.7519,
+     31.987
     ],
     [
-     48.0719,
-     0.3848,
-     31.4046
+     51.257,
+     0.7611,
+     32.0037
     ],
     [
-     48.488,
-     0.3808,
-     31.3971
+     51.7939,
+     0.7701,
+     32.0161
     ],
     [
-     48.8958,
-     0.377,
-     31.3865
+     52.3193,
+     0.7787,
+     32.0244
     ],
     [
-     49.2941,
-     0.3734,
-     31.373
+     52.8316,
+     0.7869,
+     32.0289
     ],
     [
-     49.6818,
-     0.37,
-     31.3572
+     53.3294,
+     0.7946,
+     32.0298
     ],
     [
-     50.0576,
-     0.3668,
-     31.3392
+     53.8111,
+     0.8019,
+     32.0275
     ],
     [
-     50.4205,
-     0.3638,
-     31.3196
+     54.2751,
+     0.8086,
+     32.0222
     ],
     [
-     50.7693,
-     0.3611,
-     31.2986
+     54.72,
+     0.8148,
+     32.0141
     ],
     [
-     51.1028,
-     0.3586,
-     31.2766
+     55.144,
+     0.8204,
+     32.0037
     ],
     [
-     51.4198,
-     0.3564,
-     31.254
+     55.5458,
+     0.8254,
+     31.991
     ],
     [
-     51.7193,
-     0.3545,
-     31.2312
+     55.9238,
+     0.8297,
+     31.9765
     ],
     [
-     52,
-     0.353,
-     31.2084
+     56.2763,
+     0.8333,
+     31.9604
     ],
     [
-     52.2609,
-     0.3517,
-     31.1862
+     56.6019,
+     0.8362,
+     31.9429
     ],
     [
-     52.5007,
-     0.3508,
-     31.1647
+     56.8991,
+     0.8383,
+     31.9244
     ],
     [
-     52.7183,
-     0.3502,
-     31.1445
+     57.1662,
+     0.8396,
+     31.905
     ],
     [
-     52.9125,
-     0.35,
-     31.1258
+     57.4017,
+     0.84,
+     31.8852
     ]
    ],
    "2>2": [
@@ -17462,244 +17694,244 @@
      43.0013
     ],
     [
-     38.675,
-     0.4998,
-     43.3319
+     38.6799,
+     0.5004,
+     43.3328
     ],
     [
-     38.7506,
-     0.4992,
-     43.6412
+     38.7699,
+     0.5017,
+     43.645
     ],
     [
-     38.8545,
-     0.4983,
-     43.9299
+     38.8974,
+     0.5038,
+     43.9384
     ],
     [
-     38.9856,
-     0.497,
-     44.1986
+     39.0608,
+     0.5067,
+     44.2134
     ],
     [
-     39.1428,
-     0.4955,
-     44.4478
+     39.2586,
+     0.5103,
+     44.4706
     ],
     [
-     39.3248,
-     0.4936,
-     44.6782
+     39.4894,
+     0.5146,
+     44.7106
     ],
     [
-     39.5306,
-     0.4914,
-     44.8904
+     39.7515,
+     0.5196,
+     44.9337
     ],
     [
-     39.759,
-     0.4889,
-     45.0849
+     40.0434,
+     0.5252,
+     45.1406
     ],
     [
-     40.0088,
-     0.4862,
-     45.2624
+     40.3637,
+     0.5314,
+     45.3317
     ],
     [
-     40.279,
-     0.4832,
-     45.4234
+     40.7108,
+     0.5381,
+     45.5075
     ],
     [
-     40.5683,
-     0.48,
-     45.5685
+     41.0831,
+     0.5454,
+     45.6687
     ],
     [
-     40.8757,
-     0.4766,
-     45.6984
+     41.4792,
+     0.5531,
+     45.8156
     ],
     [
-     41.1999,
-     0.473,
-     45.8137
+     41.8975,
+     0.5613,
+     45.9489
     ],
     [
-     41.5399,
-     0.4692,
-     45.9149
+     42.3364,
+     0.5699,
+     46.0689
     ],
     [
-     41.8945,
-     0.4652,
-     46.0026
+     42.7946,
+     0.5789,
+     46.1763
     ],
     [
-     42.2625,
-     0.4611,
-     46.0775
+     43.2704,
+     0.5881,
+     46.2715
     ],
     [
-     42.6428,
-     0.4569,
-     46.1401
+     43.7623,
+     0.5977,
+     46.3551
     ],
     [
-     43.0343,
-     0.4525,
-     46.191
+     44.2689,
+     0.6076,
+     46.4276
     ],
     [
-     43.4358,
-     0.4481,
-     46.2309
+     44.7885,
+     0.6176,
+     46.4894
     ],
     [
-     43.8462,
-     0.4436,
-     46.2602
+     45.3196,
+     0.6279,
+     46.5411
     ],
     [
-     44.2643,
-     0.439,
-     46.2798
+     45.8608,
+     0.6383,
+     46.5833
     ],
     [
-     44.6889,
-     0.4344,
-     46.29
+     46.4104,
+     0.6488,
+     46.6164
     ],
     [
-     45.1191,
-     0.4297,
-     46.2916
+     46.967,
+     0.6594,
+     46.6409
     ],
     [
-     45.5535,
-     0.425,
-     46.2851
+     47.5291,
+     0.67,
+     46.6574
     ],
     [
-     45.991,
-     0.4203,
-     46.271
+     48.0951,
+     0.6806,
+     46.6663
     ],
     [
-     46.4306,
-     0.4156,
-     46.2502
+     48.6635,
+     0.6912,
+     46.6683
     ],
     [
-     46.871,
-     0.411,
-     46.223
+     49.2328,
+     0.7017,
+     46.6637
     ],
     [
-     47.3112,
-     0.4064,
-     46.1901
+     49.8014,
+     0.7121,
+     46.6532
     ],
     [
-     47.7499,
-     0.4019,
-     46.1522
+     50.3678,
+     0.7224,
+     46.6371
     ],
     [
-     48.186,
-     0.3975,
-     46.1097
+     50.9305,
+     0.7324,
+     46.6162
     ],
     [
-     48.6184,
-     0.3931,
-     46.0634
+     51.488,
+     0.7423,
+     46.5907
     ],
     [
-     49.046,
-     0.3889,
-     46.0137
+     52.0388,
+     0.7519,
+     46.5614
     ],
     [
-     49.4675,
-     0.3848,
-     45.9614
+     52.5813,
+     0.7611,
+     46.5286
     ],
     [
-     49.8819,
-     0.3808,
-     45.9069
+     53.1139,
+     0.7701,
+     46.4929
     ],
     [
-     50.2881,
-     0.377,
-     45.851
+     53.6353,
+     0.7787,
+     46.4549
     ],
     [
-     50.6847,
-     0.3734,
-     45.7941
+     54.1438,
+     0.7869,
+     46.4149
     ],
     [
-     51.0708,
-     0.37,
-     45.737
+     54.6379,
+     0.7946,
+     46.3736
     ],
     [
-     51.4452,
-     0.3668,
-     45.6801
+     55.1161,
+     0.8019,
+     46.3315
     ],
     [
-     51.8066,
-     0.3638,
-     45.6241
+     55.5769,
+     0.8086,
+     46.289
     ],
     [
-     52.1541,
-     0.3611,
-     45.5696
+     56.0187,
+     0.8148,
+     46.2467
     ],
     [
-     52.4864,
-     0.3586,
-     45.5172
+     56.4401,
+     0.8204,
+     46.2051
     ],
     [
-     52.8024,
-     0.3564,
-     45.4674
+     56.8394,
+     0.8254,
+     46.1647
     ],
     [
-     53.101,
-     0.3545,
-     45.421
+     57.2152,
+     0.8297,
+     46.1261
     ],
     [
-     53.3809,
-     0.353,
-     45.3784
+     57.566,
+     0.8333,
+     46.0896
     ],
     [
-     53.6411,
-     0.3517,
-     45.3402
+     57.8902,
+     0.8362,
+     46.056
     ],
     [
-     53.8805,
-     0.3508,
-     45.3072
+     58.1863,
+     0.8383,
+     46.0256
     ],
     [
-     54.0978,
-     0.3502,
-     45.2798
+     58.4528,
+     0.8396,
+     45.9989
     ],
     [
-     54.2919,
-     0.35,
-     45.2587
+     58.6881,
+     0.84,
+     45.9766
     ]
    ],
    "2>3": [
@@ -18909,244 +19141,244 @@
      53.8864
     ],
     [
-     39.6736,
-     0.4998,
-     54.3239
+     39.6783,
+     0.5004,
+     54.3249
     ],
     [
-     39.7592,
-     0.4992,
-     54.7395
+     39.778,
+     0.5017,
+     54.7434
     ],
     [
-     39.8733,
-     0.4983,
-     55.1337
+     39.9151,
+     0.5038,
+     55.1423
     ],
     [
-     40.0147,
-     0.497,
-     55.507
+     40.0881,
+     0.5067,
+     55.5221
     ],
     [
-     40.1822,
-     0.4955,
-     55.8599
+     40.2955,
+     0.5103,
+     55.8833
     ],
     [
-     40.3748,
-     0.4936,
-     56.1931
+     40.5356,
+     0.5146,
+     56.2262
     ],
     [
-     40.5912,
-     0.4914,
-     56.5069
+     40.8071,
+     0.5196,
+     56.5513
     ],
     [
-     40.8303,
-     0.4889,
-     56.8021
+     41.1083,
+     0.5252,
+     56.8591
     ],
     [
-     41.0909,
-     0.4862,
-     57.079
+     41.4378,
+     0.5314,
+     57.15
     ],
     [
-     41.3719,
-     0.4832,
-     57.3382
+     41.7939,
+     0.5381,
+     57.4244
     ],
     [
-     41.6721,
-     0.48,
-     57.5802
+     42.1752,
+     0.5454,
+     57.6828
     ],
     [
-     41.9903,
-     0.4766,
-     57.8057
+     42.5801,
+     0.5531,
+     57.9257
     ],
     [
-     42.3254,
-     0.473,
-     58.015
+     43.0072,
+     0.5613,
+     58.1535
     ],
     [
-     42.6762,
-     0.4692,
-     58.2088
+     43.4548,
+     0.5699,
+     58.3666
     ],
     [
-     43.0415,
-     0.4652,
-     58.3876
+     43.9214,
+     0.5789,
+     58.5655
     ],
     [
-     43.4203,
-     0.4611,
-     58.5518
+     44.4056,
+     0.5881,
+     58.7506
     ],
     [
-     43.8112,
-     0.4569,
-     58.7021
+     44.9057,
+     0.5977,
+     58.9224
     ],
     [
-     44.2133,
-     0.4525,
-     58.839
+     45.4203,
+     0.6076,
+     59.0813
     ],
     [
-     44.6252,
-     0.4481,
-     58.9629
+     45.9477,
+     0.6176,
+     59.2278
     ],
     [
-     45.046,
-     0.4436,
-     59.0745
+     46.4866,
+     0.6279,
+     59.3623
     ],
     [
-     45.4742,
-     0.439,
-     59.1743
+     47.0353,
+     0.6383,
+     59.4852
     ],
     [
-     45.909,
-     0.4344,
-     59.2627
+     47.5923,
+     0.6488,
+     59.5971
     ],
     [
-     46.349,
-     0.4297,
-     59.3403
+     48.1561,
+     0.6594,
+     59.6982
     ],
     [
-     46.7931,
-     0.425,
-     59.4077
+     48.7251,
+     0.67,
+     59.7892
     ],
     [
-     47.2401,
-     0.4203,
-     59.4654
+     49.2979,
+     0.6806,
+     59.8704
     ],
     [
-     47.689,
-     0.4156,
-     59.5139
+     49.8728,
+     0.6912,
+     59.9423
     ],
     [
-     48.1384,
-     0.411,
-     59.5537
+     50.4484,
+     0.7017,
+     60.0053
     ],
     [
-     48.5873,
-     0.4064,
-     59.5855
+     51.0232,
+     0.7121,
+     60.0599
     ],
     [
-     49.0346,
-     0.4019,
-     59.6096
+     51.5955,
+     0.7224,
+     60.1065
     ],
     [
-     49.4789,
-     0.3975,
-     59.6266
+     52.1639,
+     0.7324,
+     60.1456
     ],
     [
-     49.9193,
-     0.3931,
-     59.6372
+     52.7268,
+     0.7423,
+     60.1776
     ],
     [
-     50.3544,
-     0.3889,
-     59.6417
+     53.2827,
+     0.7519,
+     60.2029
     ],
     [
-     50.7833,
-     0.3848,
-     59.6408
+     53.83,
+     0.7611,
+     60.222
     ],
     [
-     51.2046,
-     0.3808,
-     59.6349
+     54.3673,
+     0.7701,
+     60.2354
     ],
     [
-     51.6173,
-     0.377,
-     59.6246
+     54.893,
+     0.7787,
+     60.2435
     ],
     [
-     52.0201,
-     0.3734,
-     59.6105
+     55.4056,
+     0.7869,
+     60.2467
     ],
     [
-     52.412,
-     0.37,
-     59.593
+     55.9035,
+     0.7946,
+     60.2455
     ],
     [
-     52.7917,
-     0.3668,
-     59.5727
+     56.3852,
+     0.8019,
+     60.2403
     ],
     [
-     53.1581,
-     0.3638,
-     59.5501
+     56.8492,
+     0.8086,
+     60.2316
     ],
     [
-     53.51,
-     0.3611,
-     59.5257
+     57.2939,
+     0.8148,
+     60.2198
     ],
     [
-     53.8463,
-     0.3586,
-     59.5002
+     57.7178,
+     0.8204,
+     60.2054
     ],
     [
-     54.1659,
-     0.3564,
-     59.4739
+     58.1194,
+     0.8254,
+     60.1887
     ],
     [
-     54.4675,
-     0.3545,
-     59.4475
+     58.4972,
+     0.8297,
+     60.1704
     ],
     [
-     54.7499,
-     0.353,
-     59.4215
+     58.8495,
+     0.8333,
+     60.1507
     ],
     [
-     55.0121,
-     0.3517,
-     59.3964
+     59.175,
+     0.8362,
+     60.1302
     ],
     [
-     55.2529,
-     0.3508,
-     59.3727
+     59.472,
+     0.8383,
+     60.1093
     ],
     [
-     55.4711,
-     0.3502,
-     59.351
+     59.739,
+     0.8396,
+     60.0884
     ],
     [
-     55.6655,
-     0.35,
-     59.3318
+     59.9745,
+     0.84,
+     60.068
     ]
    ],
    "3>0": [
@@ -20116,244 +20348,244 @@
      15.3949
     ],
     [
-     36.1576,
-     0.4998,
-     15.6173
+     36.1627,
+     0.5004,
+     15.6184
     ],
     [
-     36.2232,
-     0.4992,
-     15.8256
+     36.2435,
+     0.5017,
+     15.8301
     ],
     [
-     36.3174,
-     0.4983,
-     16.0201
+     36.3624,
+     0.5038,
+     16.0301
     ],
     [
-     36.439,
-     0.497,
-     16.2014
+     36.5179,
+     0.5067,
+     16.2188
     ],
     [
-     36.5867,
-     0.4955,
-     16.3697
+     36.7084,
+     0.5103,
+     16.3965
     ],
     [
-     36.7595,
-     0.4936,
-     16.5255
+     36.9323,
+     0.5146,
+     16.5635
     ],
     [
-     36.9563,
-     0.4914,
-     16.6691
+     37.1882,
+     0.5196,
+     16.7201
     ],
     [
-     37.1758,
-     0.4889,
-     16.801
+     37.4744,
+     0.5252,
+     16.8665
     ],
     [
-     37.417,
-     0.4862,
-     16.9215
+     37.7895,
+     0.5314,
+     17.0031
     ],
     [
-     37.6786,
-     0.4832,
-     17.031
+     38.1319,
+     0.5381,
+     17.13
     ],
     [
-     37.9597,
-     0.48,
-     17.1299
+     38.5,
+     0.5454,
+     17.2478
     ],
     [
-     38.2589,
-     0.4766,
-     17.2186
+     38.8923,
+     0.5531,
+     17.3565
     ],
     [
-     38.5752,
-     0.473,
-     17.2975
+     39.3072,
+     0.5613,
+     17.4566
     ],
     [
-     38.9074,
-     0.4692,
-     17.3669
+     39.7433,
+     0.5699,
+     17.5482
     ],
     [
-     39.2545,
-     0.4652,
-     17.4273
+     40.199,
+     0.5789,
+     17.6318
     ],
     [
-     39.6151,
-     0.4611,
-     17.4791
+     40.6726,
+     0.5881,
+     17.7075
     ],
     [
-     39.9883,
-     0.4569,
-     17.5226
+     41.1628,
+     0.5977,
+     17.7757
     ],
     [
-     40.3728,
-     0.4525,
-     17.5582
+     41.6679,
+     0.6076,
+     17.8367
     ],
     [
-     40.7676,
-     0.4481,
-     17.5863
+     42.1864,
+     0.6176,
+     17.8907
     ],
     [
-     41.1714,
-     0.4436,
-     17.6073
+     42.7167,
+     0.6279,
+     17.9381
     ],
     [
-     41.5831,
-     0.439,
-     17.6216
+     43.2574,
+     0.6383,
+     17.9791
     ],
     [
-     42.0017,
-     0.4344,
-     17.6296
+     43.8068,
+     0.6488,
+     18.0141
     ],
     [
-     42.4258,
-     0.4297,
-     17.6317
+     44.3635,
+     0.6594,
+     18.0432
     ],
     [
-     42.8545,
-     0.425,
-     17.6282
+     44.9258,
+     0.67,
+     18.0669
     ],
     [
-     43.2866,
-     0.4203,
-     17.6196
+     45.4922,
+     0.6806,
+     18.0854
     ],
     [
-     43.7208,
-     0.4156,
-     17.6062
+     46.0613,
+     0.6912,
+     18.0989
     ],
     [
-     44.1562,
-     0.411,
-     17.5884
+     46.6313,
+     0.7017,
+     18.1079
     ],
     [
-     44.5914,
-     0.4064,
-     17.5667
+     47.2009,
+     0.7121,
+     18.1125
     ],
     [
-     45.0255,
-     0.4019,
-     17.5413
+     47.7685,
+     0.7224,
+     18.1131
     ],
     [
-     45.4572,
-     0.3975,
-     17.5128
+     48.3324,
+     0.7324,
+     18.1099
     ],
     [
-     45.8854,
-     0.3931,
-     17.4814
+     48.8913,
+     0.7423,
+     18.1033
     ],
     [
-     46.309,
-     0.3889,
-     17.4476
+     49.4434,
+     0.7519,
+     18.0935
     ],
     [
-     46.7268,
-     0.3848,
-     17.4117
+     49.9874,
+     0.7611,
+     18.0809
     ],
     [
-     47.1377,
-     0.3808,
-     17.3742
+     50.5215,
+     0.7701,
+     18.0656
     ],
     [
-     47.5405,
-     0.377,
-     17.3354
+     51.0444,
+     0.7787,
+     18.0481
     ],
     [
-     47.9341,
-     0.3734,
-     17.2958
+     51.5544,
+     0.7869,
+     18.0286
     ],
     [
-     48.3173,
-     0.37,
-     17.2557
+     52.0501,
+     0.7946,
+     18.0073
     ],
     [
-     48.6891,
-     0.3668,
-     17.2154
+     52.5298,
+     0.8019,
+     17.9847
     ],
     [
-     49.0482,
-     0.3638,
-     17.1755
+     52.992,
+     0.8086,
+     17.9609
     ],
     [
-     49.3936,
-     0.3611,
-     17.1363
+     53.4352,
+     0.8148,
+     17.9362
     ],
     [
-     49.724,
-     0.3586,
-     17.0981
+     53.8578,
+     0.8204,
+     17.9111
     ],
     [
-     50.0384,
-     0.3564,
-     17.0613
+     54.2583,
+     0.8254,
+     17.8856
     ],
     [
-     50.3355,
-     0.3545,
-     17.0265
+     54.6352,
+     0.8297,
+     17.8603
     ],
     [
-     50.6144,
-     0.353,
-     16.9938
+     54.9869,
+     0.8333,
+     17.8352
     ],
     [
-     50.8737,
-     0.3517,
-     16.9638
+     55.3118,
+     0.8362,
+     17.8107
     ],
     [
-     51.1124,
-     0.3508,
-     16.9368
+     55.6084,
+     0.8383,
+     17.7872
     ],
     [
-     51.3293,
-     0.3502,
-     16.9132
+     55.8753,
+     0.8396,
+     17.7649
     ],
     [
-     51.5233,
-     0.35,
-     16.8934
+     56.1107,
+     0.84,
+     17.744
     ]
    ],
    "3>1": [
@@ -21563,244 +21795,244 @@
      27.505
     ],
     [
-     37.2647,
-     0.4998,
-     27.8053
+     37.2697,
+     0.5004,
+     27.8063
     ],
     [
-     37.3377,
-     0.4992,
-     28.0905
+     37.3575,
+     0.5017,
+     28.0945
     ],
     [
-     37.4394,
-     0.4983,
-     28.3609
+     37.4833,
+     0.5038,
+     28.3698
     ],
     [
-     37.5685,
-     0.497,
-     28.6169
+     37.6455,
+     0.5067,
+     28.6325
     ],
     [
-     37.724,
-     0.4955,
-     28.8588
+     37.8427,
+     0.5103,
+     28.8828
     ],
     [
-     37.9046,
-     0.4936,
-     29.0871
+     38.0732,
+     0.5146,
+     29.1212
     ],
     [
-     38.1092,
-     0.4914,
-     29.302
+     38.3355,
+     0.5196,
+     29.3477
     ],
     [
-     38.3367,
-     0.4889,
-     29.504
+     38.6281,
+     0.5252,
+     29.5627
     ],
     [
-     38.5859,
-     0.4862,
-     29.6934
+     38.9494,
+     0.5314,
+     29.7665
     ],
     [
-     38.8556,
-     0.4832,
-     29.8706
+     39.2978,
+     0.5381,
+     29.9594
     ],
     [
-     39.1448,
-     0.48,
-     30.0359
+     39.6719,
+     0.5454,
+     30.1416
     ],
     [
-     39.4521,
-     0.4766,
-     30.1897
+     40.0701,
+     0.5531,
+     30.3134
     ],
     [
-     39.7765,
-     0.473,
-     30.3323
+     40.4908,
+     0.5613,
+     30.475
     ],
     [
-     40.1169,
-     0.4692,
-     30.4642
+     40.9325,
+     0.5699,
+     30.6268
     ],
     [
-     40.472,
-     0.4652,
-     30.5857
+     41.3937,
+     0.5789,
+     30.769
     ],
     [
-     40.8407,
-     0.4611,
-     30.6971
+     41.8728,
+     0.5881,
+     30.9019
     ],
     [
-     41.2219,
-     0.4569,
-     30.7988
+     42.3682,
+     0.5977,
+     31.0258
     ],
     [
-     41.6144,
-     0.4525,
-     30.8912
+     42.8784,
+     0.6076,
+     31.1409
     ],
     [
-     42.017,
-     0.4481,
-     30.9746
+     43.4018,
+     0.6176,
+     31.2475
     ],
     [
-     42.4286,
-     0.4436,
-     31.0495
+     43.937,
+     0.6279,
+     31.346
     ],
     [
-     42.848,
-     0.439,
-     31.116
+     44.4824,
+     0.6383,
+     31.4365
     ],
     [
-     43.2742,
-     0.4344,
-     31.1748
+     45.0363,
+     0.6488,
+     31.5193
     ],
     [
-     43.7058,
-     0.4297,
-     31.226
+     45.5974,
+     0.6594,
+     31.5948
     ],
     [
-     44.1418,
-     0.425,
-     31.27
+     46.164,
+     0.67,
+     31.6631
     ],
     [
-     44.5811,
-     0.4203,
-     31.3073
+     46.7345,
+     0.6806,
+     31.7246
     ],
     [
-     45.0223,
-     0.4156,
-     31.3381
+     47.3075,
+     0.6912,
+     31.7796
     ],
     [
-     45.4645,
-     0.411,
-     31.3629
+     47.8814,
+     0.7017,
+     31.8282
     ],
     [
-     45.9064,
-     0.4064,
-     31.382
+     48.4547,
+     0.7121,
+     31.8709
     ],
     [
-     46.347,
-     0.4019,
-     31.3957
+     49.0257,
+     0.7224,
+     31.9078
     ],
     [
-     46.7849,
-     0.3975,
-     31.4045
+     49.593,
+     0.7324,
+     31.9393
     ],
     [
-     47.2192,
-     0.3931,
-     31.4087
+     50.155,
+     0.7423,
+     31.9656
     ],
     [
-     47.6485,
-     0.3889,
-     31.4086
+     50.7102,
+     0.7519,
+     31.987
     ],
     [
-     48.0719,
-     0.3848,
-     31.4046
+     51.257,
+     0.7611,
+     32.0037
     ],
     [
-     48.488,
-     0.3808,
-     31.3971
+     51.7939,
+     0.7701,
+     32.0161
     ],
     [
-     48.8958,
-     0.377,
-     31.3865
+     52.3193,
+     0.7787,
+     32.0244
     ],
     [
-     49.2941,
-     0.3734,
-     31.373
+     52.8316,
+     0.7869,
+     32.0289
     ],
     [
-     49.6818,
-     0.37,
-     31.3572
+     53.3294,
+     0.7946,
+     32.0298
     ],
     [
-     50.0576,
-     0.3668,
-     31.3392
+     53.8111,
+     0.8019,
+     32.0275
     ],
     [
-     50.4205,
-     0.3638,
-     31.3196
+     54.2751,
+     0.8086,
+     32.0222
     ],
     [
-     50.7693,
-     0.3611,
-     31.2986
+     54.72,
+     0.8148,
+     32.0141
     ],
     [
-     51.1028,
-     0.3586,
-     31.2766
+     55.144,
+     0.8204,
+     32.0037
     ],
     [
-     51.4198,
-     0.3564,
-     31.254
+     55.5458,
+     0.8254,
+     31.991
     ],
     [
-     51.7193,
-     0.3545,
-     31.2312
+     55.9238,
+     0.8297,
+     31.9765
     ],
     [
-     52,
-     0.353,
-     31.2084
+     56.2763,
+     0.8333,
+     31.9604
     ],
     [
-     52.2609,
-     0.3517,
-     31.1862
+     56.6019,
+     0.8362,
+     31.9429
     ],
     [
-     52.5007,
-     0.3508,
-     31.1647
+     56.8991,
+     0.8383,
+     31.9244
     ],
     [
-     52.7183,
-     0.3502,
-     31.1445
+     57.1662,
+     0.8396,
+     31.905
     ],
     [
-     52.9125,
-     0.35,
-     31.1258
+     57.4017,
+     0.84,
+     31.8852
     ]
    ],
    "3>2": [
@@ -23010,244 +23242,244 @@
      43.0013
     ],
     [
-     38.675,
-     0.4998,
-     43.3319
+     38.6799,
+     0.5004,
+     43.3328
     ],
     [
-     38.7506,
-     0.4992,
-     43.6412
+     38.7699,
+     0.5017,
+     43.645
     ],
     [
-     38.8545,
-     0.4983,
-     43.9299
+     38.8974,
+     0.5038,
+     43.9384
     ],
     [
-     38.9856,
-     0.497,
-     44.1986
+     39.0608,
+     0.5067,
+     44.2134
     ],
     [
-     39.1428,
-     0.4955,
-     44.4478
+     39.2586,
+     0.5103,
+     44.4706
     ],
     [
-     39.3248,
-     0.4936,
-     44.6782
+     39.4894,
+     0.5146,
+     44.7106
     ],
     [
-     39.5306,
-     0.4914,
-     44.8904
+     39.7515,
+     0.5196,
+     44.9337
     ],
     [
-     39.759,
-     0.4889,
-     45.0849
+     40.0434,
+     0.5252,
+     45.1406
     ],
     [
-     40.0088,
-     0.4862,
-     45.2624
+     40.3637,
+     0.5314,
+     45.3317
     ],
     [
-     40.279,
-     0.4832,
-     45.4234
+     40.7108,
+     0.5381,
+     45.5075
     ],
     [
-     40.5683,
-     0.48,
-     45.5685
+     41.0831,
+     0.5454,
+     45.6687
     ],
     [
-     40.8757,
-     0.4766,
-     45.6984
+     41.4792,
+     0.5531,
+     45.8156
     ],
     [
-     41.1999,
-     0.473,
-     45.8137
+     41.8975,
+     0.5613,
+     45.9489
     ],
     [
-     41.5399,
-     0.4692,
-     45.9149
+     42.3364,
+     0.5699,
+     46.0689
     ],
     [
-     41.8945,
-     0.4652,
-     46.0026
+     42.7946,
+     0.5789,
+     46.1763
     ],
     [
-     42.2625,
-     0.4611,
-     46.0775
+     43.2704,
+     0.5881,
+     46.2715
     ],
     [
-     42.6428,
-     0.4569,
-     46.1401
+     43.7623,
+     0.5977,
+     46.3551
     ],
     [
-     43.0343,
-     0.4525,
-     46.191
+     44.2689,
+     0.6076,
+     46.4276
     ],
     [
-     43.4358,
-     0.4481,
-     46.2309
+     44.7885,
+     0.6176,
+     46.4894
     ],
     [
-     43.8462,
-     0.4436,
-     46.2602
+     45.3196,
+     0.6279,
+     46.5411
     ],
     [
-     44.2643,
-     0.439,
-     46.2798
+     45.8608,
+     0.6383,
+     46.5833
     ],
     [
-     44.6889,
-     0.4344,
-     46.29
+     46.4104,
+     0.6488,
+     46.6164
     ],
     [
-     45.1191,
-     0.4297,
-     46.2916
+     46.967,
+     0.6594,
+     46.6409
     ],
     [
-     45.5535,
-     0.425,
-     46.2851
+     47.5291,
+     0.67,
+     46.6574
     ],
     [
-     45.991,
-     0.4203,
-     46.271
+     48.0951,
+     0.6806,
+     46.6663
     ],
     [
-     46.4306,
-     0.4156,
-     46.2502
+     48.6635,
+     0.6912,
+     46.6683
     ],
     [
-     46.871,
-     0.411,
-     46.223
+     49.2328,
+     0.7017,
+     46.6637
     ],
     [
-     47.3112,
-     0.4064,
-     46.1901
+     49.8014,
+     0.7121,
+     46.6532
     ],
     [
-     47.7499,
-     0.4019,
-     46.1522
+     50.3678,
+     0.7224,
+     46.6371
     ],
     [
-     48.186,
-     0.3975,
-     46.1097
+     50.9305,
+     0.7324,
+     46.6162
     ],
     [
-     48.6184,
-     0.3931,
-     46.0634
+     51.488,
+     0.7423,
+     46.5907
     ],
     [
-     49.046,
-     0.3889,
-     46.0137
+     52.0388,
+     0.7519,
+     46.5614
     ],
     [
-     49.4675,
-     0.3848,
-     45.9614
+     52.5813,
+     0.7611,
+     46.5286
     ],
     [
-     49.8819,
-     0.3808,
-     45.9069
+     53.1139,
+     0.7701,
+     46.4929
     ],
     [
-     50.2881,
-     0.377,
-     45.851
+     53.6353,
+     0.7787,
+     46.4549
     ],
     [
-     50.6847,
-     0.3734,
-     45.7941
+     54.1438,
+     0.7869,
+     46.4149
     ],
     [
-     51.0708,
-     0.37,
-     45.737
+     54.6379,
+     0.7946,
+     46.3736
     ],
     [
-     51.4452,
-     0.3668,
-     45.6801
+     55.1161,
+     0.8019,
+     46.3315
     ],
     [
-     51.8066,
-     0.3638,
-     45.6241
+     55.5769,
+     0.8086,
+     46.289
     ],
     [
-     52.1541,
-     0.3611,
-     45.5696
+     56.0187,
+     0.8148,
+     46.2467
     ],
     [
-     52.4864,
-     0.3586,
-     45.5172
+     56.4401,
+     0.8204,
+     46.2051
     ],
     [
-     52.8024,
-     0.3564,
-     45.4674
+     56.8394,
+     0.8254,
+     46.1647
     ],
     [
-     53.101,
-     0.3545,
-     45.421
+     57.2152,
+     0.8297,
+     46.1261
     ],
     [
-     53.3809,
-     0.353,
-     45.3784
+     57.566,
+     0.8333,
+     46.0896
     ],
     [
-     53.6411,
-     0.3517,
-     45.3402
+     57.8902,
+     0.8362,
+     46.056
     ],
     [
-     53.8805,
-     0.3508,
-     45.3072
+     58.1863,
+     0.8383,
+     46.0256
     ],
     [
-     54.0978,
-     0.3502,
-     45.2798
+     58.4528,
+     0.8396,
+     45.9989
     ],
     [
-     54.2919,
-     0.35,
-     45.2587
+     58.6881,
+     0.84,
+     45.9766
     ]
    ],
    "3>3": [
@@ -24457,488 +24689,488 @@
      53.8864
     ],
     [
-     39.6736,
-     0.4998,
-     54.3239
+     39.6783,
+     0.5004,
+     54.3249
     ],
     [
-     39.7592,
-     0.4992,
-     54.7395
+     39.778,
+     0.5017,
+     54.7434
     ],
     [
-     39.8733,
-     0.4983,
-     55.1337
+     39.9151,
+     0.5038,
+     55.1423
     ],
     [
-     40.0147,
-     0.497,
-     55.507
+     40.0881,
+     0.5067,
+     55.5221
     ],
     [
-     40.1822,
-     0.4955,
-     55.8599
+     40.2955,
+     0.5103,
+     55.8833
     ],
     [
-     40.3748,
-     0.4936,
-     56.1931
+     40.5356,
+     0.5146,
+     56.2262
     ],
     [
-     40.5912,
-     0.4914,
-     56.5069
+     40.8071,
+     0.5196,
+     56.5513
     ],
     [
-     40.8303,
-     0.4889,
-     56.8021
+     41.1083,
+     0.5252,
+     56.8591
     ],
     [
-     41.0909,
-     0.4862,
-     57.079
+     41.4378,
+     0.5314,
+     57.15
     ],
     [
-     41.3719,
-     0.4832,
-     57.3382
+     41.7939,
+     0.5381,
+     57.4244
     ],
     [
-     41.6721,
-     0.48,
-     57.5802
+     42.1752,
+     0.5454,
+     57.6828
     ],
     [
-     41.9903,
-     0.4766,
-     57.8057
+     42.5801,
+     0.5531,
+     57.9257
     ],
     [
-     42.3254,
-     0.473,
-     58.015
+     43.0072,
+     0.5613,
+     58.1535
     ],
     [
-     42.6762,
-     0.4692,
-     58.2088
+     43.4548,
+     0.5699,
+     58.3666
     ],
     [
-     43.0415,
-     0.4652,
-     58.3876
+     43.9214,
+     0.5789,
+     58.5655
     ],
     [
-     43.4203,
-     0.4611,
-     58.5518
+     44.4056,
+     0.5881,
+     58.7506
     ],
     [
-     43.8112,
-     0.4569,
-     58.7021
+     44.9057,
+     0.5977,
+     58.9224
     ],
     [
-     44.2133,
-     0.4525,
-     58.839
+     45.4203,
+     0.6076,
+     59.0813
     ],
     [
-     44.6252,
-     0.4481,
-     58.9629
+     45.9477,
+     0.6176,
+     59.2278
     ],
     [
-     45.046,
-     0.4436,
-     59.0745
+     46.4866,
+     0.6279,
+     59.3623
     ],
     [
-     45.4742,
-     0.439,
-     59.1743
+     47.0353,
+     0.6383,
+     59.4852
     ],
     [
-     45.909,
-     0.4344,
-     59.2627
+     47.5923,
+     0.6488,
+     59.5971
     ],
     [
-     46.349,
-     0.4297,
-     59.3403
+     48.1561,
+     0.6594,
+     59.6982
     ],
     [
-     46.7931,
-     0.425,
-     59.4077
+     48.7251,
+     0.67,
+     59.7892
     ],
     [
-     47.2401,
-     0.4203,
-     59.4654
+     49.2979,
+     0.6806,
+     59.8704
     ],
     [
-     47.689,
-     0.4156,
-     59.5139
+     49.8728,
+     0.6912,
+     59.9423
     ],
     [
-     48.1384,
-     0.411,
-     59.5537
+     50.4484,
+     0.7017,
+     60.0053
     ],
     [
-     48.5873,
-     0.4064,
-     59.5855
+     51.0232,
+     0.7121,
+     60.0599
     ],
     [
-     49.0346,
-     0.4019,
-     59.6096
+     51.5955,
+     0.7224,
+     60.1065
     ],
     [
-     49.4789,
-     0.3975,
-     59.6266
+     52.1639,
+     0.7324,
+     60.1456
     ],
     [
-     49.9193,
-     0.3931,
-     59.6372
+     52.7268,
+     0.7423,
+     60.1776
     ],
     [
-     50.3544,
-     0.3889,
-     59.6417
+     53.2827,
+     0.7519,
+     60.2029
     ],
     [
-     50.7833,
-     0.3848,
-     59.6408
+     53.83,
+     0.7611,
+     60.222
     ],
     [
-     51.2046,
-     0.3808,
-     59.6349
+     54.3673,
+     0.7701,
+     60.2354
     ],
     [
-     51.6173,
-     0.377,
-     59.6246
+     54.893,
+     0.7787,
+     60.2435
     ],
     [
-     52.0201,
-     0.3734,
-     59.6105
+     55.4056,
+     0.7869,
+     60.2467
     ],
     [
-     52.412,
-     0.37,
-     59.593
+     55.9035,
+     0.7946,
+     60.2455
     ],
     [
-     52.7917,
-     0.3668,
-     59.5727
+     56.3852,
+     0.8019,
+     60.2403
     ],
     [
-     53.1581,
-     0.3638,
-     59.5501
+     56.8492,
+     0.8086,
+     60.2316
     ],
     [
-     53.51,
-     0.3611,
-     59.5257
+     57.2939,
+     0.8148,
+     60.2198
     ],
     [
-     53.8463,
-     0.3586,
-     59.5002
+     57.7178,
+     0.8204,
+     60.2054
     ],
     [
-     54.1659,
-     0.3564,
-     59.4739
+     58.1194,
+     0.8254,
+     60.1887
     ],
     [
-     54.4675,
-     0.3545,
-     59.4475
+     58.4972,
+     0.8297,
+     60.1704
     ],
     [
-     54.7499,
-     0.353,
-     59.4215
+     58.8495,
+     0.8333,
+     60.1507
     ],
     [
-     55.0121,
-     0.3517,
-     59.3964
+     59.175,
+     0.8362,
+     60.1302
     ],
     [
-     55.2529,
-     0.3508,
-     59.3727
+     59.472,
+     0.8383,
+     60.1093
     ],
     [
-     55.4711,
-     0.3502,
-     59.351
+     59.739,
+     0.8396,
+     60.0884
     ],
     [
-     55.6655,
-     0.35,
-     59.3318
+     59.9745,
+     0.84,
+     60.068
     ]
    ]
   },
   "gateToExit": {
    "0": [
     [
-     51.5233,
-     0.35,
-     16.8934
+     56.1107,
+     0.84,
+     17.744
     ],
     [
-     51.0894,
-     0.3502,
-     16.9382
+     55.7049,
+     0.8396,
+     17.782
     ],
     [
-     50.6531,
-     0.3508,
-     16.9885
+     55.2824,
+     0.8383,
+     17.8238
     ],
     [
-     50.215,
-     0.3517,
-     17.0447
+     54.8444,
+     0.8362,
+     17.87
     ],
     [
-     49.7756,
-     0.353,
-     17.1071
+     54.392,
+     0.8333,
+     17.9209
     ],
     [
-     49.3355,
-     0.3545,
-     17.1762
+     53.9263,
+     0.8297,
+     17.9771
     ],
     [
-     48.8953,
-     0.3564,
-     17.2524
+     53.4486,
+     0.8254,
+     18.039
     ],
     [
-     48.4556,
-     0.3586,
-     17.336
+     52.96,
+     0.8204,
+     18.1072
     ],
     [
-     48.0169,
-     0.3611,
-     17.4276
+     52.4616,
+     0.8148,
+     18.182
     ],
     [
-     47.5797,
-     0.3638,
-     17.5274
+     51.9545,
+     0.8086,
+     18.2641
     ],
     [
-     47.1446,
-     0.3668,
-     17.636
+     51.44,
+     0.8019,
+     18.3538
     ],
     [
-     46.7122,
-     0.37,
-     17.7536
+     50.9192,
+     0.7946,
+     18.4517
     ],
     [
-     46.2831,
-     0.3734,
-     17.8807
+     50.3932,
+     0.7869,
+     18.5581
     ],
     [
-     45.8578,
-     0.377,
-     18.0178
+     49.8633,
+     0.7787,
+     18.6737
     ],
     [
-     45.4369,
-     0.3808,
-     18.1651
+     49.3304,
+     0.7701,
+     18.7989
     ],
     [
-     45.0209,
-     0.3848,
-     18.3232
+     48.7959,
+     0.7611,
+     18.9342
     ],
     [
-     44.6104,
-     0.3889,
-     18.4923
+     48.2608,
+     0.7519,
+     19.08
     ],
     [
-     44.206,
-     0.3931,
-     18.673
+     47.7263,
+     0.7423,
+     19.2368
     ],
     [
-     43.8082,
-     0.3975,
-     18.8656
+     47.1936,
+     0.7324,
+     19.4051
     ],
     [
-     43.4176,
-     0.4019,
-     19.0705
+     46.6638,
+     0.7224,
+     19.5854
     ],
     [
-     43.0347,
-     0.4064,
-     19.2882
+     46.138,
+     0.7121,
+     19.7782
     ],
     [
-     42.6602,
-     0.411,
-     19.519
+     45.6175,
+     0.7017,
+     19.9839
     ],
     [
-     42.2945,
-     0.4156,
-     19.7633
+     45.1033,
+     0.6912,
+     20.2031
     ],
     [
-     41.9383,
-     0.4203,
-     20.0215
+     44.5966,
+     0.6806,
+     20.4362
     ],
     [
-     41.5921,
-     0.425,
-     20.2941
+     44.0987,
+     0.67,
+     20.6836
     ],
     [
-     41.2564,
-     0.4297,
-     20.5814
+     43.6105,
+     0.6594,
+     20.9459
     ],
     [
-     40.9319,
-     0.4344,
-     20.8839
+     43.1333,
+     0.6488,
+     21.2236
     ],
     [
-     40.6191,
-     0.439,
-     21.2019
+     42.6683,
+     0.6383,
+     21.5171
     ],
     [
-     40.3185,
-     0.4436,
-     21.5359
+     42.2165,
+     0.6279,
+     21.8269
     ],
     [
-     40.0307,
-     0.4481,
-     21.8863
+     41.7792,
+     0.6176,
+     22.1535
     ],
     [
-     39.7563,
-     0.4525,
-     22.2534
+     41.3575,
+     0.6076,
+     22.4973
     ],
     [
-     39.4959,
-     0.4569,
-     22.6376
+     40.9525,
+     0.5977,
+     22.8589
     ],
     [
-     39.25,
-     0.4611,
-     23.0394
+     40.5654,
+     0.5881,
+     23.2387
     ],
     [
-     39.0191,
-     0.4652,
-     23.4592
+     40.1974,
+     0.5789,
+     23.6373
     ],
     [
-     38.8039,
-     0.4692,
-     23.8974
+     39.8496,
+     0.5699,
+     24.055
     ],
     [
-     38.6048,
-     0.473,
-     24.3543
+     39.5231,
+     0.5613,
+     24.4924
     ],
     [
-     38.4225,
-     0.4766,
-     24.8305
+     39.2192,
+     0.5531,
+     24.9499
     ],
     [
-     38.2576,
-     0.48,
-     25.3262
+     38.9389,
+     0.5454,
+     25.4281
     ],
     [
-     38.1105,
-     0.4832,
-     25.8419
+     38.6834,
+     0.5381,
+     25.9274
     ],
     [
-     37.9819,
-     0.4862,
-     26.3779
+     38.4539,
+     0.5314,
+     26.4482
     ],
     [
-     37.8722,
-     0.4889,
-     26.9348
+     38.2515,
+     0.5252,
+     26.9912
     ],
     [
-     37.7822,
-     0.4914,
-     27.5129
+     38.0773,
+     0.5196,
+     27.5567
     ],
     [
-     37.7123,
-     0.4936,
-     28.1125
+     37.9327,
+     0.5146,
+     28.1452
     ],
     [
-     37.663,
-     0.4955,
-     28.7342
+     37.8185,
+     0.5103,
+     28.7572
     ],
     [
-     37.635,
-     0.497,
-     29.3783
+     37.7362,
+     0.5067,
+     29.3932
     ],
     [
-     37.6289,
-     0.4983,
-     30.0452
+     37.6867,
+     0.5038,
+     30.0537
     ],
     [
-     37.6451,
-     0.4992,
-     30.7353
+     37.6712,
+     0.5017,
+     30.7391
     ],
     [
-     37.6843,
-     0.4998,
-     31.449
+     37.6909,
+     0.5004,
+     31.4499
     ],
     [
      37.747,
@@ -26868,244 +27100,244 @@
    ],
    "1": [
     [
-     52.9125,
-     0.35,
-     31.1258
+     57.4017,
+     0.84,
+     31.8852
     ],
     [
-     52.479,
-     0.3502,
-     31.1783
+     56.9965,
+     0.8396,
+     31.931
     ],
     [
-     52.0432,
-     0.3508,
-     31.2507
+     56.5749,
+     0.8383,
+     31.9953
     ],
     [
-     51.6046,
-     0.3517,
-     31.3424
+     56.137,
+     0.8362,
+     32.0775
     ],
     [
-     51.1626,
-     0.353,
-     31.4524
+     55.6827,
+     0.8333,
+     32.1767
     ],
     [
-     50.7165,
-     0.3545,
-     31.5799
+     55.2121,
+     0.8297,
+     32.2923
     ],
     [
-     50.2658,
-     0.3564,
-     31.7242
+     54.7251,
+     0.8254,
+     32.4235
     ],
     [
-     49.8099,
-     0.3586,
-     31.8844
+     54.2217,
+     0.8204,
+     32.5696
     ],
     [
-     49.3483,
-     0.3611,
-     32.0597
+     53.7021,
+     0.8148,
+     32.7297
     ],
     [
-     48.8803,
-     0.3638,
-     32.2494
+     53.166,
+     0.8086,
+     32.9032
     ],
     [
-     48.4054,
-     0.3668,
-     32.4525
+     52.6136,
+     0.8019,
+     33.0894
     ],
     [
-     47.923,
-     0.37,
-     32.6684
+     52.0448,
+     0.7946,
+     33.2874
     ],
     [
-     47.4324,
-     0.3734,
-     32.8961
+     51.4597,
+     0.7869,
+     33.4965
     ],
     [
-     46.9333,
-     0.377,
-     33.1349
+     50.8582,
+     0.7787,
+     33.7161
     ],
     [
-     46.4248,
-     0.3808,
-     33.384
+     50.2403,
+     0.7701,
+     33.9453
     ],
     [
-     45.9065,
-     0.3848,
-     33.6425
+     49.6061,
+     0.7611,
+     34.1834
     ],
     [
-     45.3778,
-     0.3889,
-     33.9097
+     48.9555,
+     0.7519,
+     34.4297
     ],
     [
-     44.8381,
-     0.3931,
-     34.1847
+     48.2885,
+     0.7423,
+     34.6834
     ],
     [
-     44.2868,
-     0.3975,
-     34.4667
+     47.6051,
+     0.7324,
+     34.9438
     ],
     [
-     43.7234,
-     0.4019,
-     34.7549
+     46.9053,
+     0.7224,
+     35.2102
     ],
     [
-     43.1472,
-     0.4064,
-     35.0486
+     46.1892,
+     0.7121,
+     35.4817
     ],
     [
-     42.5576,
-     0.411,
-     35.3469
+     45.4567,
+     0.7017,
+     35.7577
     ],
     [
-     41.9542,
-     0.4156,
-     35.6489
+     44.7078,
+     0.6912,
+     36.0374
     ],
     [
-     41.3363,
-     0.4203,
-     35.9539
+     43.9424,
+     0.6806,
+     36.3201
     ],
     [
-     40.7033,
-     0.425,
-     36.2612
+     43.1608,
+     0.67,
+     36.605
     ],
     [
-     40.0546,
-     0.4297,
-     36.5697
+     42.3627,
+     0.6594,
+     36.8914
     ],
     [
-     39.3897,
-     0.4344,
-     36.8788
+     41.5482,
+     0.6488,
+     37.1786
     ],
     [
-     38.708,
-     0.439,
-     37.1877
+     40.7173,
+     0.6383,
+     37.4657
     ],
     [
-     38.0089,
-     0.4436,
-     37.4955
+     39.87,
+     0.6279,
+     37.7521
     ],
     [
-     37.2917,
-     0.4481,
-     37.8014
+     39.0063,
+     0.6176,
+     38.037
     ],
     [
-     36.5561,
-     0.4525,
-     38.1046
+     38.1262,
+     0.6076,
+     38.3197
     ],
     [
-     35.8013,
-     0.4569,
-     38.4043
+     37.2297,
+     0.5977,
+     38.5994
     ],
     [
-     35.0267,
-     0.4611,
-     38.6997
+     36.3167,
+     0.5881,
+     38.8754
     ],
     [
-     34.2318,
-     0.4652,
-     38.9901
+     35.3874,
+     0.5789,
+     39.147
     ],
     [
-     33.4161,
-     0.4692,
-     39.2744
+     34.4416,
+     0.5699,
+     39.4133
     ],
     [
-     32.5789,
-     0.473,
-     39.5521
+     33.4795,
+     0.5613,
+     39.6737
     ],
     [
-     31.7196,
-     0.4766,
-     39.8222
+     32.5009,
+     0.5531,
+     39.9274
     ],
     [
-     30.8377,
-     0.48,
-     40.0839
+     31.5058,
+     0.5454,
+     40.1737
     ],
     [
-     29.9325,
-     0.4832,
-     40.3365
+     30.4944,
+     0.5381,
+     40.4118
     ],
     [
-     29.0036,
-     0.4862,
-     40.5791
+     29.4665,
+     0.5314,
+     40.641
     ],
     [
-     28.0503,
-     0.4889,
-     40.811
+     28.4222,
+     0.5252,
+     40.8606
     ],
     [
-     27.072,
-     0.4914,
-     41.0312
+     27.3615,
+     0.5196,
+     41.0698
     ],
     [
-     26.0682,
-     0.4936,
-     41.2391
+     26.2843,
+     0.5146,
+     41.2678
     ],
     [
-     25.0382,
-     0.4955,
-     41.4337
+     25.1907,
+     0.5103,
+     41.4539
     ],
     [
-     23.9815,
-     0.497,
-     41.6143
+     24.0807,
+     0.5067,
+     41.6274
     ],
     [
-     22.8976,
-     0.4983,
-     41.7801
+     22.9542,
+     0.5038,
+     41.7876
     ],
     [
-     21.7857,
-     0.4992,
-     41.9303
+     21.8113,
+     0.5017,
+     41.9336
     ],
     [
-     20.6454,
-     0.4998,
-     42.064
+     20.6519,
+     0.5004,
+     42.0648
     ],
     [
      19.4761,
@@ -28795,244 +29027,244 @@
    ],
    "2": [
     [
-     54.2919,
-     0.35,
-     45.2587
+     58.6881,
+     0.84,
+     45.9766
     ],
     [
-     53.8566,
-     0.3502,
-     45.293
+     58.2812,
+     0.8396,
+     46.0043
     ],
     [
-     53.4157,
-     0.3508,
-     45.3121
+     57.8548,
+     0.8383,
+     46.0154
     ],
     [
-     52.9685,
-     0.3517,
-     45.3165
+     57.4089,
+     0.8362,
+     46.0106
     ],
     [
-     52.5148,
-     0.353,
-     45.3072
+     56.9438,
+     0.8333,
+     45.9909
     ],
     [
-     52.0541,
-     0.3545,
-     45.2847
+     56.4595,
+     0.8297,
+     45.9569
     ],
     [
-     51.5859,
-     0.3564,
-     45.2498
+     55.9562,
+     0.8254,
+     45.9094
     ],
     [
-     51.1099,
-     0.3586,
-     45.2032
+     55.4341,
+     0.8204,
+     45.8493
     ],
     [
-     50.6255,
-     0.3611,
-     45.1457
+     54.8932,
+     0.8148,
+     45.7773
     ],
     [
-     50.1324,
-     0.3638,
-     45.078
+     54.3337,
+     0.8086,
+     45.6942
     ],
     [
-     49.6301,
-     0.3668,
-     45.0008
+     53.7558,
+     0.8019,
+     45.6008
     ],
     [
-     49.1182,
-     0.37,
-     44.9148
+     53.1595,
+     0.7946,
+     45.4978
     ],
     [
-     48.5963,
-     0.3734,
-     44.8207
+     52.5451,
+     0.7869,
+     45.3862
     ],
     [
-     48.0639,
-     0.377,
-     44.7193
+     51.9126,
+     0.7787,
+     45.2665
     ],
     [
-     47.5206,
-     0.3808,
-     44.6114
+     51.2623,
+     0.7701,
+     45.1397
     ],
     [
-     46.966,
-     0.3848,
-     44.4975
+     50.5941,
+     0.7611,
+     45.0066
     ],
     [
-     46.3996,
-     0.3889,
-     44.3785
+     49.9084,
+     0.7519,
+     44.8678
     ],
     [
-     45.821,
-     0.3931,
-     44.255
+     49.2051,
+     0.7423,
+     44.7242
     ],
     [
-     45.2298,
-     0.3975,
-     44.1279
+     48.4845,
+     0.7324,
+     44.5766
     ],
     [
-     44.6255,
-     0.4019,
-     43.9977
+     47.7466,
+     0.7224,
+     44.4258
     ],
     [
-     44.0077,
-     0.4064,
-     43.8653
+     46.9917,
+     0.7121,
+     44.2726
     ],
     [
-     43.376,
-     0.411,
-     43.7314
+     46.2198,
+     0.7017,
+     44.1176
     ],
     [
-     42.7299,
-     0.4156,
-     43.5966
+     45.4312,
+     0.6912,
+     43.9618
     ],
     [
-     42.0691,
-     0.4203,
-     43.4618
+     44.6258,
+     0.6806,
+     43.8059
     ],
     [
-     41.393,
-     0.425,
-     43.3276
+     43.8039,
+     0.67,
+     43.6507
     ],
     [
-     40.7012,
-     0.4297,
-     43.1948
+     42.9657,
+     0.6594,
+     43.497
     ],
     [
-     39.9934,
-     0.4344,
-     43.064
+     42.1111,
+     0.6488,
+     43.3456
     ],
     [
-     39.269,
-     0.439,
-     42.9361
+     41.2405,
+     0.6383,
+     43.1972
     ],
     [
-     38.5277,
-     0.4436,
-     42.8117
+     40.3539,
+     0.6279,
+     43.0527
     ],
     [
-     37.769,
-     0.4481,
-     42.6915
+     39.4514,
+     0.6176,
+     42.9128
     ],
     [
-     36.9925,
-     0.4525,
-     42.5763
+     38.5332,
+     0.6076,
+     42.7783
     ],
     [
-     36.1978,
-     0.4569,
-     42.4669
+     37.5994,
+     0.5977,
+     42.65
     ],
     [
-     35.3843,
-     0.4611,
-     42.3638
+     36.6502,
+     0.5881,
+     42.5287
     ],
     [
-     34.5518,
-     0.4652,
-     42.2679
+     35.6857,
+     0.5789,
+     42.4152
     ],
     [
-     33.6997,
-     0.4692,
-     42.1799
+     34.7061,
+     0.5699,
+     42.3103
     ],
     [
-     32.8276,
-     0.473,
-     42.1005
+     33.7114,
+     0.5613,
+     42.2147
     ],
     [
-     31.9351,
-     0.4766,
-     42.0305
+     32.7019,
+     0.5531,
+     42.1292
     ],
     [
-     31.0218,
-     0.48,
-     41.9704
+     31.6776,
+     0.5454,
+     42.0547
     ],
     [
-     30.0872,
-     0.4832,
-     41.9212
+     30.6386,
+     0.5381,
+     41.9918
     ],
     [
-     29.1309,
-     0.4862,
-     41.8834
+     29.5853,
+     0.5314,
+     41.9415
     ],
     [
-     28.1525,
-     0.4889,
-     41.8579
+     28.5175,
+     0.5252,
+     41.9044
     ],
     [
-     27.1514,
-     0.4914,
-     41.8453
+     27.4356,
+     0.5196,
+     41.8814
     ],
     [
-     26.1274,
-     0.4936,
-     41.8463
+     26.3396,
+     0.5146,
+     41.8733
     ],
     [
-     25.08,
-     0.4955,
-     41.8618
+     25.2297,
+     0.5103,
+     41.8808
     ],
     [
-     24.0087,
-     0.497,
-     41.8924
+     24.106,
+     0.5067,
+     41.9047
     ],
     [
-     22.9131,
-     0.4983,
-     41.9388
+     22.9687,
+     0.5038,
+     41.9458
     ],
     [
-     21.7927,
-     0.4992,
-     42.0018
+     21.8178,
+     0.5017,
+     42.005
     ],
     [
-     20.6472,
-     0.4998,
-     42.0821
+     20.6536,
+     0.5004,
+     42.0829
     ],
     [
      19.4761,
@@ -30722,244 +30954,244 @@
    ],
    "3": [
     [
-     55.6655,
-     0.35,
-     59.3318
+     59.9745,
+     0.84,
+     60.068
     ],
     [
-     55.2309,
-     0.3502,
-     59.3728
+     59.5683,
+     0.8396,
+     60.1023
     ],
     [
-     54.7924,
-     0.3508,
-     59.4111
+     59.1447,
+     0.8383,
+     60.1326
     ],
     [
-     54.3506,
-     0.3517,
-     59.4464
+     58.7048,
+     0.8362,
+     60.1586
     ],
     [
-     53.9061,
-     0.353,
-     59.4785
+     58.2495,
+     0.8333,
+     60.1801
     ],
     [
-     53.4592,
-     0.3545,
-     59.507
+     57.7801,
+     0.8297,
+     60.1969
     ],
     [
-     53.0107,
-     0.3564,
-     59.5316
+     57.2975,
+     0.8254,
+     60.2088
     ],
     [
-     52.561,
-     0.3586,
-     59.5521
+     56.803,
+     0.8204,
+     60.2154
     ],
     [
-     52.1105,
-     0.3611,
-     59.5682
+     56.2974,
+     0.8148,
+     60.2167
     ],
     [
-     51.6599,
-     0.3638,
-     59.5795
+     55.7821,
+     0.8086,
+     60.2123
     ],
     [
-     51.2097,
-     0.3668,
-     59.5858
+     55.2579,
+     0.8019,
+     60.2021
     ],
     [
-     50.7604,
-     0.37,
-     59.5868
+     54.7261,
+     0.7946,
+     60.1858
     ],
     [
-     50.3124,
-     0.3734,
-     59.5822
+     54.1877,
+     0.7869,
+     60.1631
     ],
     [
-     49.8665,
-     0.377,
-     59.5717
+     53.6437,
+     0.7787,
+     60.1339
     ],
     [
-     49.423,
-     0.3808,
-     59.555
+     53.0953,
+     0.7701,
+     60.0979
     ],
     [
-     48.9824,
-     0.3848,
-     59.5318
+     52.5436,
+     0.7611,
+     60.0549
     ],
     [
-     48.5454,
-     0.3889,
-     59.5018
+     51.9896,
+     0.7519,
+     60.0047
     ],
     [
-     48.1125,
-     0.3931,
-     59.4648
+     51.4344,
+     0.7423,
+     59.947
     ],
     [
-     47.6841,
-     0.3975,
-     59.4204
+     50.8791,
+     0.7324,
+     59.8817
     ],
     [
-     47.2607,
-     0.4019,
-     59.3683
+     50.3249,
+     0.7224,
+     59.8084
     ],
     [
-     46.843,
-     0.4064,
-     59.3083
+     49.7726,
+     0.7121,
+     59.7269
     ],
     [
-     46.4315,
-     0.411,
-     59.24
+     49.2236,
+     0.7017,
+     59.6371
     ],
     [
-     46.0266,
-     0.4156,
-     59.1632
+     48.6788,
+     0.6912,
+     59.5387
     ],
     [
-     45.6289,
-     0.4203,
-     59.0775
+     48.1393,
+     0.6806,
+     59.4314
     ],
     [
-     45.2389,
-     0.425,
-     58.9828
+     47.6062,
+     0.67,
+     59.3151
     ],
     [
-     44.8571,
-     0.4297,
-     58.8786
+     47.0807,
+     0.6594,
+     59.1894
     ],
     [
-     44.4841,
-     0.4344,
-     58.7647
+     46.5637,
+     0.6488,
+     59.0543
     ],
     [
-     44.1203,
-     0.439,
-     58.6408
+     46.0563,
+     0.6383,
+     58.9094
     ],
     [
-     43.7664,
-     0.4436,
-     58.5066
+     45.5598,
+     0.6279,
+     58.7545
     ],
     [
-     43.4229,
-     0.4481,
-     58.3618
+     45.075,
+     0.6176,
+     58.5894
     ],
     [
-     43.0901,
-     0.4525,
-     58.2061
+     44.6032,
+     0.6076,
+     58.4139
     ],
     [
-     42.7688,
-     0.4569,
-     58.0393
+     44.1454,
+     0.5977,
+     58.2277
     ],
     [
-     42.4594,
-     0.4611,
-     57.861
+     43.7027,
+     0.5881,
+     58.0306
     ],
     [
-     42.1624,
-     0.4652,
-     57.6709
+     43.2761,
+     0.5789,
+     57.8224
     ],
     [
-     41.8783,
-     0.4692,
-     57.4688
+     42.8668,
+     0.5699,
+     57.6028
     ],
     [
-     41.6078,
-     0.473,
-     57.2543
+     42.4759,
+     0.5613,
+     57.3717
     ],
     [
-     41.3512,
-     0.4766,
-     57.0272
+     42.1043,
+     0.5531,
+     57.1288
     ],
     [
-     41.1092,
-     0.48,
-     56.7871
+     41.7533,
+     0.5454,
+     56.8738
     ],
     [
-     40.8822,
-     0.4832,
-     56.5338
+     41.4239,
+     0.5381,
+     56.6065
     ],
     [
-     40.6709,
-     0.4862,
-     56.267
+     41.1172,
+     0.5314,
+     56.3268
     ],
     [
-     40.4756,
-     0.4889,
-     55.9864
+     40.8342,
+     0.5252,
+     56.0343
     ],
     [
-     40.2969,
-     0.4914,
-     55.6917
+     40.5761,
+     0.5196,
+     55.7289
     ],
     [
-     40.1354,
-     0.4936,
-     55.3826
+     40.3439,
+     0.5146,
+     55.4103
     ],
     [
-     39.9916,
-     0.4955,
-     55.0588
+     40.1387,
+     0.5103,
+     55.0783
     ],
     [
-     39.866,
-     0.497,
-     54.72
+     39.9616,
+     0.5067,
+     54.7327
     ],
     [
-     39.7591,
-     0.4983,
-     54.366
+     39.8138,
+     0.5038,
+     54.3732
     ],
     [
-     39.6715,
-     0.4992,
-     53.9963
+     39.6962,
+     0.5017,
+     53.9996
     ],
     [
-     39.6037,
-     0.4998,
-     53.6108
+     39.6099,
+     0.5004,
+     53.6117
     ],
     [
      39.5561,

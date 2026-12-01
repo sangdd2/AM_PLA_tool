@@ -1,11 +1,11 @@
 [
  {
-  "id": "m7_decor",
+  "id": "m8_decor",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Assets_Map7.fbx",
   "guid": "826a764b9e0023f4396c5bedeaf161e4",
   "note": "MAP4: Assets_Map7 (cliff island, water, waterfall, decor)",
-  "file": "data/models/m7_decor.glb",
+  "file": "data/models/m8_decor.glb",
   "bytes": 185364,
   "meshCount": 30,
   "verts": 13554,
@@ -32,12 +32,12 @@
   "clips": []
  },
  {
-  "id": "m7_road",
+  "id": "m8_road",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Road_M6.fbx",
   "guid": "aa6d565567054a54b9ffd8574f63e026",
   "note": "MAP4: Road_M6 road pieces",
-  "file": "data/models/m7_road.glb",
+  "file": "data/models/m8_road.glb",
   "bytes": 191760,
   "meshCount": 48,
   "verts": 12487,
@@ -64,12 +64,12 @@
   "clips": []
  },
  {
-  "id": "m7_decor3",
+  "id": "m8_decor3",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Asset_Map_3.fbx",
   "guid": "340f7e2e2b3284147aaeddb694df7f2a",
   "note": "MAP4: Asset_Map_3 props",
-  "file": "data/models/m7_decor3.glb",
+  "file": "data/models/m8_decor3.glb",
   "bytes": 3756,
   "meshCount": 21,
   "verts": 124,
@@ -96,12 +96,12 @@
   "clips": []
  },
  {
-  "id": "m7_decor2",
+  "id": "m8_decor2",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Assets_Map_2.fbx",
   "guid": "beb03dad6959eac4d8d9a538b9c00202",
   "note": "MAP4: Assets_Map_2 props",
-  "file": "data/models/m7_decor2.glb",
+  "file": "data/models/m8_decor2.glb",
   "bytes": 14952,
   "meshCount": 26,
   "verts": 890,
@@ -128,12 +128,12 @@
   "clips": []
  },
  {
-  "id": "m7_tool",
+  "id": "m8_tool",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Tool_asset.fbx",
   "guid": "6c171d5fdbefeef42bd3f50a3981154d",
   "note": "MAP4: Tool_asset",
-  "file": "data/models/m7_tool.glb",
+  "file": "data/models/m8_tool.glb",
   "bytes": 15508,
   "meshCount": 2,
   "verts": 1138,
@@ -160,12 +160,12 @@
   "clips": []
  },
  {
-  "id": "m7_goat",
+  "id": "m8_goat",
   "cat": "map4",
   "unity": "Assets/_Game/Animations/Goat/Goat.fbx",
   "guid": "7b1c0e5a93f24d6e8a2f5c4d1e9b3a60",
   "note": "MAP4: Goat",
-  "file": "data/models/m7_goat.glb",
+  "file": "data/models/m8_goat.glb",
   "bytes": 17784,
   "meshCount": 1,
   "verts": 271,
@@ -192,12 +192,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_gas",
+  "id": "m8_bld_gas",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M6.fbx",
   "guid": "37a4a6d3e3df48c2bce747236e9d3c14",
   "note": "MAP4: GasStation_M6",
-  "file": "data/models/m7_bld_gas.glb",
+  "file": "data/models/m8_bld_gas.glb",
   "bytes": 38612,
   "meshCount": 2,
   "verts": 3593,
@@ -224,12 +224,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_gas_break",
+  "id": "m8_bld_gas_break",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M6_Break.fbx",
   "guid": "64a28feeeafd4eebaf82079b54f0a2fe",
   "note": "MAP4: GasStation_M6 break",
-  "file": "data/models/m7_bld_gas_break.glb",
+  "file": "data/models/m8_bld_gas_break.glb",
   "bytes": 20660,
   "meshCount": 2,
   "verts": 1400,
@@ -256,12 +256,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_paint",
+  "id": "m8_bld_paint",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M6.fbx",
   "guid": "ca82ab0a8a0f49d486442e3e8fdbba6f",
   "note": "MAP4: PaintShop_M6",
-  "file": "data/models/m7_bld_paint.glb",
+  "file": "data/models/m8_bld_paint.glb",
   "bytes": 59532,
   "meshCount": 1,
   "verts": 6798,
@@ -288,12 +288,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_paint_break",
+  "id": "m8_bld_paint_break",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_PaintShop_M6_Break.fbx",
   "guid": "ab6213902a774ff9a200046fa69c10ba",
   "note": "MAP4: PaintShop_M6 break",
-  "file": "data/models/m7_bld_paint_break.glb",
+  "file": "data/models/m8_bld_paint_break.glb",
   "bytes": 21404,
   "meshCount": 1,
   "verts": 2039,
@@ -320,12 +320,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_repair",
+  "id": "m8_bld_repair",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M6.fbx",
   "guid": "5cdfba13a3db447eaa6bd16534c4557a",
   "note": "MAP4: RepairShop_M6",
-  "file": "data/models/m7_bld_repair.glb",
+  "file": "data/models/m8_bld_repair.glb",
   "bytes": 55320,
   "meshCount": 1,
   "verts": 6162,
@@ -352,12 +352,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_repair_break",
+  "id": "m8_bld_repair_break",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M6_Break.fbx",
   "guid": "4334d7c6ca8b4b3b99792d3670516850",
   "note": "MAP4: RepairShop_M6 break",
-  "file": "data/models/m7_bld_repair_break.glb",
+  "file": "data/models/m8_bld_repair_break.glb",
   "bytes": 25404,
   "meshCount": 2,
   "verts": 2201,
@@ -384,12 +384,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_repair0",
+  "id": "m8_bld_repair0",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M0.fbx",
   "guid": "2dd5a86a4058eea47b536cc089fe76e5",
   "note": "MAP4: RepairShop_M0",
-  "file": "data/models/m7_bld_repair0.glb",
+  "file": "data/models/m8_bld_repair0.glb",
   "bytes": 49204,
   "meshCount": 1,
   "verts": 5797,
@@ -416,12 +416,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_repair0_break",
+  "id": "m8_bld_repair0_break",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_RepairShop_M0_Break.fbx",
   "guid": "807b27772e530624c88baf8f9606674c",
   "note": "MAP4: RepairShop_M0 break",
-  "file": "data/models/m7_bld_repair0_break.glb",
+  "file": "data/models/m8_bld_repair0_break.glb",
   "bytes": 13680,
   "meshCount": 2,
   "verts": 956,
@@ -448,12 +448,12 @@
   "clips": []
  },
  {
-  "id": "m7_bld_gas0_break",
+  "id": "m8_bld_gas0_break",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Building_GasStation_M0_Break.fbx",
   "guid": "2ef830683469a5242af9f9087645555c",
   "note": "MAP4: GasStation_M0 break",
-  "file": "data/models/m7_bld_gas0_break.glb",
+  "file": "data/models/m8_bld_gas0_break.glb",
   "bytes": 17164,
   "meshCount": 5,
   "verts": 893,
@@ -480,16 +480,16 @@
   "clips": []
  },
  {
-  "id": "m7x_pack",
+  "id": "m8x_pack",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Assets_pack.fbx",
   "guid": "037d74a70fb4c5144ae459cce57ce03b",
-  "note": "MAP4: Assets_pack, Map7 keep-list",
-  "file": "data/models/m7x_pack.glb",
-  "bytes": 13208,
+  "note": "MAP4: Assets_pack, Map8 keep-list",
+  "file": "data/models/m8x_pack.glb",
+  "bytes": 17864,
   "meshCount": 93,
-  "verts": 665,
-  "tris": 702,
+  "verts": 911,
+  "tris": 978,
   "bounds": {
    "min": [
     -81.2911,
@@ -513,12 +513,12 @@
   "supplementOf": "m4_pack"
  },
  {
-  "id": "m7x_slot",
+  "id": "m8x_slot",
   "cat": "map4",
   "unity": "Assets/_Game/Art/Mesh/Asset_Slot.fbx",
   "guid": "eea97bb1c3c09f74baaafdffc34a3eeb",
-  "note": "MAP4: Asset_Slot, Map7 keep-list (break slot visuals)",
-  "file": "data/models/m7x_slot.glb",
+  "note": "MAP4: Asset_Slot, Map8 keep-list (break slot visuals)",
+  "file": "data/models/m8x_slot.glb",
   "bytes": 3296,
   "meshCount": 1,
   "verts": 28,

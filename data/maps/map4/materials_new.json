@@ -24,7 +24,7 @@
     "renderers": 1,
     "instances": 1,
     "meshes": [
-     "m7_bld_repair0|Cube.182"
+     "m8_bld_repair0|Cube.182"
     ]
    },
    "shading": {
@@ -58,7 +58,7 @@
     "renderers": 1,
     "instances": 16,
     "meshes": [
-     "m7_decor|Cube.010"
+     "m8_decor|Cube.010"
     ]
    },
    "shading": {
@@ -93,13 +93,13 @@
     "instances": 41,
     "meshes": [
      "builtin:Plane|null",
-     "m7_road|rock_model.001",
-     "m7_road|Plane.028",
-     "m7_road|rock_model.015",
-     "m7_road|Plane.034",
-     "m7_road|Plane.025",
-     "m7_road|Plane.035",
-     "m7_road|rock_model.002"
+     "m8_road|rock_model.001",
+     "m8_road|Plane.028",
+     "m8_road|rock_model.015",
+     "m8_road|Plane.034",
+     "m8_road|Plane.025",
+     "m8_road|Plane.035",
+     "m8_road|rock_model.002"
     ]
    },
    "shading": {
@@ -133,7 +133,7 @@
     "renderers": 1,
     "instances": 11,
     "meshes": [
-     "m7_decor|Cube.011"
+     "m8_decor|Cube.011"
     ]
    },
    "shading": {
@@ -156,7 +156,7 @@
     "renderers": 1,
     "instances": 1,
     "meshes": [
-     "m7_road|BezierCurve.016"
+     "m8_road|BezierCurve.016"
     ]
    },
    "shading": {
@@ -179,8 +179,8 @@
     "renderers": 2,
     "instances": 2,
     "meshes": [
-     "m7_road|BezierCurve.013",
-     "m7_road|BezierCurve.014"
+     "m8_road|BezierCurve.013",
+     "m8_road|BezierCurve.014"
     ]
    },
    "shading": {
@@ -216,7 +216,7 @@
     "renderers": 1,
     "instances": 1,
     "meshes": [
-     "m7_road|Plane.001"
+     "m8_road|Plane.001"
     ]
    },
    "shading": {
@@ -284,7 +284,7 @@
     "renderers": 1,
     "instances": 1,
     "meshes": [
-     "m7_road|BezierCurve.012"
+     "m8_road|BezierCurve.012"
     ]
    },
    "shading": {
@@ -321,43 +321,211 @@
     "map": true,
     "kind": "toon"
    }
+  },
+  {
+   "name": "M_Plane_01_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_01_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_01_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_01_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_01_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_01_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_02_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_02_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_02_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_02_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_02_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_02_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_05_2",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_05_2.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_2.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05_2.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
+  },
+  {
+   "name": "M_Plane_05_3",
+   "unity": "Assets/_Game/Art/Model/Material/M_Plane_05_3.mat",
+   "shader": "Assets/_Game/Art/Shader/UserMy TCP2 Shader.shader",
+   "shaderClass": "lit",
+   "renderMode": "opaque",
+   "color": "#ffffff",
+   "alpha": 1,
+   "texture": {
+    "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_3.tga",
+    "tiling": [
+     1,
+     1
+    ],
+    "offset": [
+     0,
+     0
+    ],
+    "file": "data/textures/t_plane_05_3.webp"
+   },
+   "usedBy": null,
+   "shading": {
+    "shader": "Custom/CleanToonShader_NoOutline",
+    "color": "#ffffff",
+    "map": true,
+    "kind": "toon"
+   }
   }
  ],
  "glbMaterialMap": {
-  "m7_road": {
+  "m8_road": {
    "*": "M_Color 6"
   },
-  "m7_decor2": {
+  "m8_decor2": {
    "*": "M_Color 3"
   },
-  "m7_decor3": {
+  "m8_decor3": {
    "*": "M_Color 3"
   },
-  "m7_decor": {
+  "m8_decor": {
    "*": "M_Color 3"
   },
-  "m7_goat": {
+  "m8_goat": {
    "*": "M_Color 3"
   },
-  "m7x_pack": {
+  "m8x_pack": {
    "*": "M_Color 3"
   },
-  "m7_bld_repair0": {
+  "m8_bld_repair0": {
    "*": "M_Color 3"
   },
-  "m7_bld_repair": {
+  "m8_bld_repair": {
    "*": "M_Color 3"
   },
-  "m7_tool": {
+  "m8_tool": {
    "*": "M_Color 3"
   },
-  "m7_bld_paint": {
+  "m8_bld_paint": {
    "*": "M_Color 3"
   },
-  "m7_bld_gas": {
+  "m8_bld_gas": {
    "*": "M_Color 3"
   },
-  "m7_bld_gas0_break": {
+  "m8_bld_gas0_break": {
    "*": "M_Color 3"
   }
  }

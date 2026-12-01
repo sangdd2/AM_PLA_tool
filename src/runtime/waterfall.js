@@ -1,4 +1,4 @@
-// Map_04 (Map7.unity) water + waterfall. Meshes with the Unity "Warter" material in an m7_* model:
+// Map_04 (Map8.unity; Map7 m7_* kept) water + waterfall. Meshes with the Unity "Warter" material in an m7_*/m8_* model:
 //  - flat sheet (pool / sea): clear pale-turquoise tint, shallow shelf from the waterline texture, ripples + rings from every fall foot;
 //  - the river mesh (flat channel + steep fall tiers in ONE mesh): steep faces (|n.y| small) get a scrolling streak sheet, flat faces the same
 //    clear water. Fall tiers = connected steep-triangle components; the foot of each tier is the ripple / foam / mist source.
@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { waterline, shoreTexture } from './coastal_water.js';
 
 const MAX = 4;
-const isWarter = (h) => /^m7_/.test(h.def.model || '') && h.def.materials?.some(m => m === 'Warter');
+const isWarter = (h) => /^m[78]_/.test(h.def.model || '') && h.def.materials?.some(m => m === 'Warter');
 
 // Steep triangles -> tiers {x,y,z,w,h} in world space (union-find over quantised vertex positions).
 function tiers(meshes) {

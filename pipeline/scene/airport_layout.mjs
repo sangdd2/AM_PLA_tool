@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
 import { buildProjectIndex } from './unity_yaml.mjs';
 import { createState, expandScene } from './expand.mjs';
+import { readFbxTree } from '../assets/fbx_parse.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -111,7 +112,8 @@ const gc = one('PAGateController').body;
 const rtSlot = (g, ser) => { const i = (pm.parkingSlots || []).findIndex((r) => goOf(r?.$key) === g); return i >= 0 ? i : ser; };
 const rtGate = (g, ser) => { const i = (gc.gates || []).findIndex((r) => goOf(r?.$key) === g); return i >= 0 ? i : ser; };
 const slotsMb = behaviours('PAPlaneParkingSlot');
-const gatesMb = behaviours('PABoardingGate');
+// LAYOUT_MANAGED_GATES=1 (Map_04/Map8): the scene keeps the old GasStation gates next to the PaintShop ones; only PAGateController.gates play
+const gatesMb = behaviours('PABoardingGate').filter((mb) => !process.env.LAYOUT_MANAGED_GATES || (gc.gates || []).some((r) => goOf(r?.$key) === mb.goKey));
 const slotIdxOf = (ref) => { const g = ref?.$key && goOf(ref.$key); const mb = slotsMb.find((s) => s.goKey === g); return mb ? rtSlot(mb.goKey, num(mb.body.slotIndex)) : null; };
 const gateIdxOf = (ref) => { const g = ref?.$key && goOf(ref.$key); const mb = gatesMb.find((s) => s.goKey === g); return mb ? rtGate(mb.goKey, num(mb.body.gateIndex)) : null; };
 const branch = (b, kind) => ({ [kind]: kind === 'slot' ? slotIdxOf(b.slot) : gateIdxOf(b.gate), junction: pointName(b.junction), points: names(b.points) });
@@ -135,6 +137,39 @@ const parkingSlots = slotsMb.map((mb) => {
     lockedVisualPath: pose(b.lockedVisual)?.path ?? null, unlockedVisualPath: pose(b.unlockedVisual)?.path ?? null,
     unlockButton: btn(b.unlockSlotButton), showUnlockButton: btn(b.showUnlockButton), unlockVfx: pose(b.unlockVfx)?.path ?? null };
 }).sort((a, b) => a.index - b.index);
+// PaintShop (docs/MAP4.md): Scissor_Up clip rise read from the FBX (cm, Lcl Translation Y of the highest-ending node, frame 0 -> last key)
+let liftClipCache;
+function liftClip() {
+  if (liftClipCache) return liftClipCache;
+  const t = readFbxTree(path.join(UNITY, 'Assets/_Game/Animations/MC_Worker/Scissor_Up.fbx'));
+  const objs = t.top.find((n) => n.name === 'Objects'), conns = t.top.find((n) => n.name === 'Connections');
+  const byId = new Map(objs.children.map((o) => [String(o.props[0]), o])), C = conns.children.map((c) => c.props.map(String));
+  let best = null;
+  for (const cn of objs.children.filter((o) => o.name === 'AnimationCurveNode')) {
+    const id = String(cn.props[0]), tg = C.find((c) => c[0] === 'OP' && c[1] === id);
+    const model = tg && byId.get(tg[2]);
+    if (!model || tg[3] !== 'Lcl Translation') continue;
+    const cy = C.filter((c) => c[0] === 'OP' && c[2] === id).find((c) => c[3] === 'd|Y'), cv = cy && byId.get(cy[1]);
+    const v = cv?.children.find((c) => c.name === 'KeyValueFloat')?.props[0], times = cv?.children.find((c) => c.name === 'KeyTime')?.props[0];
+    if (!v || v.length < 2 || (best && v[v.length - 1] <= best.end)) continue;
+    const bind = model.children.find((c) => c.name === 'Properties70')?.children.find((p) => p.name === 'P' && p.props[0] === 'Lcl Translation')?.props[5];
+    best = { node: String(model.props[1]).split('\0')[0], start: v[0], end: v[v.length - 1], bind, duration: Number(times[times.length - 1] - times[0]) / 46186158000 };
+  }
+  if (!best) throw new Error('Scissor_Up clip: no Lcl Translation Y curve');
+  return (liftClipCache = best);
+}
+const matName = (r) => (/m_Name:\s*(.*)/.exec(fs.readFileSync(path.join(UNITY, r.path), 'utf8')) || [])[1]?.trim();
+function paintOf(b, gateKey) {
+  const lift = b.scissorLift?.$key && pose(b.scissorLift);
+  if (!lift) return null;
+  const c = liftClip(), k = 0.01 * lift.scale[1]; // FBX centimetres -> world metres (Scissor_Up.fbx unit scale 0.01)
+  const sets = (b.paintByPlane || []).map((s) => (s.materials || []).filter((m) => m?.path));
+  return { liftNode: lift.node, liftPos: lift.pos, liftRise: r4((c.end - c.start) * k), liftRiseFromGlbBind: r4((c.end - c.bind) * k), liftDuration: r4(c.duration), liftTopNode: c.node,
+    // VFX_Smoke_* are particle-only GameObjects, which the scene graph does not keep -> smokeNodes is [] unless one is a graph node; smoke always carries world pos
+    smokeNodes: (b.paintVfx || []).map((r) => pose(r)?.node).filter(Boolean),
+    smoke: (b.paintVfx || []).map((r) => pose(r)).filter(Boolean).map((p) => ({ name: p.name, path: p.path, pos: p.pos, scale: p.scale })),
+    materials: sets.map((s) => s.map(matName)), materialPaths: sets.map((s) => s.map((m) => m.path)), paintDuration: num(gc.refuelDuration, 3) };
+}
 const gates = gatesMb.map((mb) => {
   const b = mb.body, i = rtGate(mb.goKey, num(b.gateIndex)), p = pose({ $key: mb.goKey });
   const w = pose(b.fuelWorker);
@@ -146,6 +181,7 @@ const gates = gatesMb.map((mb) => {
     fuelWorkerStation: pose(b.fuelWorkerStation) && { name: pose(b.fuelWorkerStation).name, pos: pose(b.fuelWorkerStation).pos, rot: pose(b.fuelWorkerStation).rot },
     fuelWorkerIdle: pose(b.fuelWorkerIdle) && { name: pose(b.fuelWorkerIdle).name, pos: pose(b.fuelWorkerIdle).pos, rot: pose(b.fuelWorkerIdle).rot },
     fuelHose: pose(b.fuelHose)?.path ?? null,
+    ...(b.scissorLift?.$key ? { paint: paintOf(b, mb.goKey) } : {}),
     lockedVisual: pose(b.lockedVisual)?.node ?? null, unlockedVisual: pose(b.unlockedVisual)?.node ?? null,
     lockedVisualPath: pose(b.lockedVisual)?.path ?? null, unlockedVisualPath: pose(b.unlockedVisual)?.path ?? null,
     unlockButton: btn(b.unlockButton), showUnlockButton: btn(b.showUnlockButton), unlockVfx: pose(b.unlockVfx)?.path ?? null };

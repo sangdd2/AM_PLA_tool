@@ -388,5 +388,83 @@
   "height": 1024,
   "bytes": 49704,
   "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_3.tga",
+  "file": "data/textures/t_plane_01_3.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 42362,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_01_2.tga",
+  "file": "data/textures/t_plane_01_2.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 42570,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_2.tga",
+  "file": "data/textures/t_plane_02_2.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 38108,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_02_3.tga",
+  "file": "data/textures/t_plane_02_3.webp",
+  "srcBytes": 12582956,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 38584,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_2.tga",
+  "file": "data/textures/t_plane_05_2.webp",
+  "srcBytes": 16777260,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 43516,
+  "alpha": true
+ },
+ {
+  "unity": "Assets/_Game/Art/Model/Texture/T_Plane_05_3.tga",
+  "file": "data/textures/t_plane_05_3.webp",
+  "srcBytes": 16777260,
+  "srcSize": [
+   2048,
+   2048
+  ],
+  "width": 1024,
+  "height": 1024,
+  "bytes": 43340,
+  "alpha": true
  }
 ]
