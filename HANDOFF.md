@@ -124,3 +124,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: data Map8 (`build_map8.mjs`, commit d10d52b, 936 node, `layout.gates[i].paint`), runtime PaintShop (sim.js, view.js, view_paint.js, world_props.js; commit ba90e32). `paint_sim_test` (map4 thật) và `airport_sim_test` (22) pass; Map_01..03 data sha không đổi.
 - Đang mở: `airport_view_test` (trình duyệt) treo trên máy này nên view (bệ nâng, khói, đổi Material) chưa kiểm bằng mắt/trình duyệt; `smokeNodes` rỗng (khói đặt theo `paint.smoke[].pos`); GasStation cũ còn trong graph Map8; HUD ở orthoSize 86 chưa kiểm; chưa chơi tap thật/export.
 - Bước tiếp theo: chạy lại `airport_view_test` khi máy rảnh, xem Preview Map_04 trong Studio, export thử (lượt có phép).
+
+## Worker sơn: clip Painting + lọ Spray_color (2026-12-01)
+- Đã làm: clip `Painting` (MC_Worker_Color.anim) đã bake sẵn trong `data/models/worker.glb`; sim phát `worker.anim='Painting'` + `hose:true` khi sơn (`sim.js` snapshot), `view.js` gắn node `Spray_color` (Worker prefab, nhánh GeneratedRightHandEquipment, = `layout.gates[i].fuelHose`) vào xương Wrist_R như Gas_Can. `paint_sim_test` + `airport_sim_test` pass.
+- Đang mở: chưa kiểm bằng trình duyệt (gascan_hand_test chỉ chạy gate Map_01; vị trí lọ trong tay chưa xem ảnh).

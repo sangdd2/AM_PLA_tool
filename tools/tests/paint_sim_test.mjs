@@ -29,6 +29,8 @@ for (const k of ['lift_up', 'paint_start', 'paint_done', 'board_done']) assert.o
 const g0 = snaps.map((s) => s.gates[0]);
 assert.ok(g0.some((g) => g.liftT === 1 && g.painting), 'painting at the top');
 assert.ok(g0.some((g) => g.liftT > 0 && g.liftT < 1), 'lift animates');
+assert.ok(g0.every((g) => !g.painting || (g.worker.anim === 'Painting' && g.worker.hose)), 'painting plays Painting and holds the spray jar');
+assert.ok(g0.every((g) => g.painting || !g.worker || g.worker.anim !== 'Painting'), 'Painting only while painting');
 assert.ok(g0.some((g) => g.worker && g.worker.pos[1] > g.pos[1] + 2.9), 'worker rides the lift');
 const done = ev.filter((e) => e.type === 'paint_done');
 assert.ok(done.every((e) => e.gate === 0 && /^m[123][ab]$/.test(e.material)));

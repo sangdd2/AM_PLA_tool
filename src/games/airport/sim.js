@@ -535,7 +535,7 @@ const onRoadAtSpawn = () => active.some((p) => (p.state === 'Entering' || p.stat
           progress: g.plane ? (g.fuelDone ? 1 : r4(Math.min(1, g.timer / Math.max(EPS, durOf(g))))) : 0,
           ...(g.d.paint ? { liftT: r4(g.liftT), painting: g.refueling } : {}),
           worker: g.worker && g.unlocked ? { pos: v3(onLift(g) ? [g.worker.pos[0], g.worker.pos[1] + g.d.paint.liftRise * g.liftT, g.worker.pos[2]] : g.worker.pos), yaw: r4(g.worker.yaw), speed: r4(g.worker.moving ? g.worker.curSpeed || 0 : 0), moving: g.worker.moving,
-            state: g.refueling ? (g.d.paint ? 'painting' : 'refueling') : g.worker.moving ? 'walking' : 'idle', anim: g.refueling && !g.d.paint ? 'Refueling' : g.worker.moving ? 'Walking' : 'Idle', at: g.worker.at, hose: g.refueling && !g.d.paint } : null,
+            state: g.refueling ? (g.d.paint ? 'painting' : 'refueling') : g.worker.moving ? 'walking' : 'idle', anim: g.refueling ? (g.d.paint ? 'Painting' : 'Refueling') : g.worker.moving ? 'Walking' : 'Idle', at: g.worker.at, hose: g.refueling } : null,
         })),
         ...(TB ? { taskBar: tbSnap() } : {}),
         tutorial: { step: TUT[tut.step], target: S.phase === 'play' && !(S.t < introEnd - EPS) ? tgt : null, done: tut.step >= 3 },
