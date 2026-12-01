@@ -133,3 +133,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã hoàn thành: `plane_05b.glb` (Bot_3 từ `Plane_05 1.fbx`), PLANE_MODELS/wing_trails/tests đổi; khói sơn view_paint theo VFX_Smoke_Washing; layout Map_04 sinh lại không đổi; build + map_tab/paint_sim/paint_view pass.
 - Đang mở: texture Bot_3 và 2 bản sơn không khớp UV mới (cần texture mới từ tác giả); chưa nhìn Map8 bằng mắt có khói.
 - Bước tiếp theo: khi có texture mới, convert lại `t_plane_05*` và `embed_textures.mjs plane_05b`.
+
+## Khói sơn VFX_Smoke_Washing (2026-12-01)
+- Đã hoàn thành: emitter CPU `src/games/airport/smoke_emitter.js` (3 system Unity: sương, Ball, explode; 3 draw call), texture nhúng `smoke_tex.js` + `data/textures/vfx_smoke_*.webp`, `view_paint.js` dùng phiên sơn theo `painting`, test `paint_view_test.mjs`, bảng thông số ở `docs/MAP4.md`.
+- Đang mở: chưa chụp trong scene Map8 thật (chỉ harness), không sort hạt theo độ sâu.
+- Bước tiếp theo: nhìn bằng mắt khói trong Preview Map_04 và chỉnh `SIZE_BOOST` nếu cần.

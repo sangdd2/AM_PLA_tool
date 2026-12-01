@@ -133,3 +133,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Bot_3 FBX mới (2026-12-01)
 - Hiện tượng: model Plane_05 mới lên GLB bị lốm đốm. Nguyên nhân: FBX mới (AI) có UV riêng, material Unity `M_Plane_05` còn texture của mesh cũ. Cách xử lý: ghi nhận gap, cần texture theo UV mới; đặt id mới `plane_05b` thay vì ghi đè.
 - Mẹo: `convert_info.json`/`index.json` bounds model cũ có thể lệch GLB thật (nodes scale); so bằng cách đọc POSITION x scale node, không tin index.
+
+## Khói sơn emitter (2026-12-01)
+- Hiện tượng: burst sub-emitter không bao giờ hiện. Nguyên nhân: vòng liệt kê hạt chỉ lấy hạt còn sống (age < life) nên hạt Ball đã chết (lúc phát burst) không được duyệt. Cách xử lý: `each(..., tail)` duyệt thêm tail = lifetime lớn nhất của burst.
+- Mẹo: hạt hàm-thuần của (t0, t) thay vì mô phỏng theo dt thì seek preview không cần xử lý riêng; chụp ảnh emitter bằng harness esbuild ngoài repo (nodePaths = node_modules của Studio).
