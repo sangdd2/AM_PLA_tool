@@ -115,7 +115,8 @@ function materials() {
   console.log('materials: new', add.map((m) => m.name).join(', '), '| textures added', newIdx.length);
 }
 
-const LEVEL_PATCH = {"view": {"camera": {"gameplay": {"pos": [-146.0, 317.8, -139.0]}, "drag": {"minX": -206.0, "maxX": -86.0, "minY": -199.0, "maxY": -79.0}}, "layouts": {"portrait": {"focus": [42.6, 49.7], "orthoSize": 110}}}};
+// user default from Map_6.lcproj.json (2026-11-30): camera/focus, taskBar offset, slots reverseOut off, pre_spawn nodes hidden
+const LEVEL_PATCH = {"view": {"camera": {"gameplay": {"pos": [-120, 317.8, -109]}, "drag": {"minX": -206, "maxX": -86, "minY": -199, "maxY": -79}}, "layouts": {"portrait": {"focus": [68.6, 79.7], "orthoSize": 110, "hud": {"taskBar": {"offset": [0, 0]}}}, "landscape": {"focus": [59.007, 5.265]}}}, "layout": {"slots": {"$by": "id", "items": {"slot0": {"reverseOut": false}, "slot1": {"reverseOut": false}, "slot2": {"reverseOut": false}, "slot3": {"reverseOut": false}}}}, "sceneOverrides": {"#h0c0577e6fc": {"hidden": true}, "#h2a14473294": {"hidden": true}, "#h7d216872bd": {"hidden": true}, "#had5139de4a": {"hidden": true}, "#hba256ea5cb": {"hidden": true}, "#hbd76cedfc2": {"hidden": true}, "#he00b322e63": {"hidden": true}, "#hfe7ff3ff70": {"hidden": true}}};
 function bundle() { // data/maps/map3/map3.json = thomoc.map/1
   node([path.join(ROOT, 'pipeline/runtime/build_env.mjs')], { GRAPH: rel(path.join(OUT, 'scene_graph.json')), OUT: rel(path.join(OUT, 'env.json')) });
   const env2 = readJ(path.join(OUT, 'env.json')), env1 = readJ(path.join(ROOT, 'data/env.json'));
