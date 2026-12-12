@@ -86,7 +86,7 @@ export function attachAirportFx(host, level = {}) {
     if (!a.width) return null;
     return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
   }
-  const kick = (amount) => { trauma = Math.min(1, trauma + amount * X().shake); };
+  const kick = () => {}; // camera shake removed on request (take-off, unlock, goal): the camera never moves from fx
   const fuelOf = (gate) => {
     if (!R.on.fuelStream || gate < 0 || gate >= MAX_GATES) return null;
     return M.fuel[gate] || (M.fuel[gate] = fuelStream.create(group, R.p.fuelStream));
@@ -129,7 +129,6 @@ export function attachAirportFx(host, level = {}) {
     if (M.unlock) M.unlock.play(local(w, new THREE.Vector3()));
     const x = X();
     if (M.juice && x.screenBurst) { const s = px(w); if (s.ok) M.juice.burst(s.x, s.y, { color: x.burstColor, size: 320 }); }
-    if (x.punch > 0) { punchT = 0; punchAt.copy(w); } // no screen shake on unlock (removed on request; take-off / goal keep theirs)
     if (ev.kind === 'gate') bounces.push({ kind: 'worker', id: ev.index, t: -0.15, amp: 0.6 });
   }
   function takeoff(ev) {
@@ -213,19 +212,7 @@ export function attachAirportFx(host, level = {}) {
     for (const f of M.fuel) if (f) f.update(dt, cam);
     if (M.cele) M.cele.update(dt);
     if (M.juice) M.juice.update(dt);
-    // camera: trauma shake (take-off, unlock, goal) + punch-in toward the unlocked spot
-    cameraOffset.set(0, 0, 0);
-    trauma = Math.max(0, trauma - dt * 1.4);
-    if (trauma > 0 && X().shake > 0) {
-      const a = trauma * trauma * camDist * 0.006;
-      right.set(1, 0, 0).applyQuaternion(cam.quaternion); upv.set(0, 1, 0).applyQuaternion(cam.quaternion);
-      cameraOffset.addScaledVector(right, Math.sin(time * 53) * a).addScaledVector(upv, Math.sin(time * 41 + 1.3) * a * 0.8);
-    }
-    punchT += dt;
-    if (punchT < 0.8 && X().punch > 0) {
-      const k = punchT / 0.8, e = k < 0.25 ? EASE.outBack(k / 0.25) : 1 - EASE.inQuad((k - 0.25) / 0.75);
-      cameraOffset.addScaledVector(v2.subVectors(punchAt, cam.position).normalize(), camDist * 0.06 * X().punch * e);
-    }
+    cameraOffset.set(0, 0, 0); // no shake and no punch-in: the fx never move the camera
   }
 
   // ---- studio: live params + "try" buttons (view only) ------------------------------------------------------------

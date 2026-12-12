@@ -37,7 +37,7 @@ export const FX_MODULES = [
 ];
 export const FX_MODULE = Object.fromEntries(FX_MODULES.map((m) => [m.id, m]));
 // keys not shown in the panel (the wiring sets them): takeoff's own camera nudge is replaced by extra.shake
-export const HIDDEN_KEYS = { takeoff: ['shake'], celebration: ['distance'] };
+export const HIDDEN_KEYS = { takeoff: ['shake'], celebration: ['distance'], extra: ['shake', 'punch'] }; // shake / punch no longer move the camera (attach.js)
 
 export const FX_PRESETS = {
   vui: {
