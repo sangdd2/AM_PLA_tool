@@ -9,6 +9,7 @@ export const NOEL_DEFAULTS = {
   trees: { enabled: true, star: true },
   buildings: { enabled: true },
   planes: { enabled: true },
+  workers: { enabled: true },
 };
 /** level.noel -> merged config, or null when Noel is off for this level. */
 export function noelConfig(level) {
@@ -77,6 +78,66 @@ function placeHat(parent, meshes, x, z, box, size) {
   hat.matrix.copy(new THREE.Matrix4().copy(parent.matrixWorld).invert().multiply(world));
   parent.add(hat);
   return hat;
+}
+
+// ---- building light strings ---------------------------------------------------------------------------------------
+function hull(pts) { // Andrew monotone chain on [x, z]
+  pts.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  lo.pop(); up.pop();
+  return lo.concat(up);
+}
+const hullArea = (h) => { let a = 0; for (let i = 0; i < h.length; i++) { const p = h[i], q = h[(i + 1) % h.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; };
+const wireMat = new THREE.LineBasicMaterial({ color: 0x1f9a4a });
+/** Blinking bulb string around the eaves of a building: the footprint hull of the widest slab in the upper part of its meshes. */
+function lightRing(parent, ms, box) {
+  const H = box.max.y - box.min.y, SL = 16, slabs = Array.from({ length: SL }, () => []);
+  const v = new THREE.Vector3();
+  for (const m of ms) {
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld);
+      const k = Math.floor(((v.y - box.min.y) / H) * SL);
+      if (k >= 0 && k < SL) slabs[k].push([v.x, v.z]);
+    }
+  }
+  let best = null, bestA = 0, by = 0;
+  for (let k = Math.ceil(SL * 0.3); k < Math.floor(SL * 0.9); k++) {
+    if (slabs[k].length < 8) continue;
+    const h = hull(slabs[k]), a = hullArea(h);
+    if (h.length >= 3 && a > bestA * 1.02) { best = h; bestA = a; by = box.min.y + ((k + 0.5) / SL) * H; }
+  }
+  if (!best) return;
+  const c = best.reduce((q, p) => [q[0] + p[0] / best.length, q[1] + p[1] / best.length], [0, 0]);
+  const ring = best.map((p) => { const dx = p[0] - c[0], dz = p[1] - c[1], l = Math.hypot(dx, dz) || 1; return [p[0] + (dx / l) * 0.4, p[1] + (dz / l) * 0.4]; });
+  let perim = 0;
+  for (let i = 0; i < ring.length; i++) { const q = ring[(i + 1) % ring.length]; perim += Math.hypot(q[0] - ring[i][0], q[1] - ring[i][1]); }
+  const step = Math.max(2.2, perim / 140), pos = [];
+  let carry = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], q = ring[(i + 1) % ring.length], len = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    for (let d = carry; d < len; d += step) pos.push([a[0] + ((q[0] - a[0]) * d) / len, a[1] + ((q[1] - a[1]) * d) / len]);
+    carry = ((carry - len) % step + step) % step;
+  }
+  parent.updateWorldMatrix(true, false);
+  const g = new THREE.Group();
+  g.matrixAutoUpdate = false;
+  g.matrix.copy(parent.matrixWorld).invert(); // children are written in world coordinates
+  const t = new THREE.Object3D(), by4 = [[], [], [], []];
+  pos.forEach((p, i) => by4[i % 4].push(p));
+  by4.forEach((list, c) => {
+    const im = new THREE.InstancedMesh(G.sphere, lightMats[c], list.length);
+    list.forEach((p, i) => { t.position.set(p[0], by, p[1]); t.scale.setScalar(0.5); t.updateMatrix(); im.setMatrixAt(i, t.matrix); });
+    im.frustumCulled = false;
+    g.add(im);
+  });
+  const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ring.map((p) => new THREE.Vector3(p[0], by, p[1]))), wireMat);
+  line.frustumCulled = false;
+  g.add(line);
+  parent.add(g);
 }
 
 // ---- planes ---------------------------------------------------------------------------------------------------------
@@ -220,6 +281,7 @@ export function buildNoel({ level, N, root }) {
       const box = boxOf(ms);
       const w = Math.min(box.max.x - box.min.x, box.max.z - box.min.z);
       placeHat(h.obj, ms, (box.min.x + box.max.x) / 2, (box.min.z + box.max.z) / 2, box, Math.min(10, Math.max(3, w * 0.35)));
+      lightRing(h.obj, ms, box);
     }
   }
   return {
@@ -231,19 +293,112 @@ export function buildNoel({ level, N, root }) {
 
 // ---- props (level.addedNodes with model `noel:*`) ----------------------------------------------------------------
 export const NOEL_PROPS = ['noel:gifts', 'noel:bigtree', 'noel:snowman'];
-const GIFT = [0xd8202a, 0x1f9a4a, 0x2a6fd8, 0xf0b020, 0xc83aa8].map((c) => lam(c, 0.25));
+const GIFT = [0xd8202a, 0x1f9a4a, 0x2a6fd8, 0xf0b020, 0xc83aa8, 0x20b8c8, 0xff7a1a, 0x8a3ad8].map((c) => lam(c, 0.3));
+const RIBBON = [M.gold, M.white, M.red];
+const G2 = {
+  cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 14),
+  ring: new THREE.TorusGeometry(0.5, 0.07, 6, 18),
+  disc: new THREE.CylinderGeometry(1, 1, 0.04, 28),
+  starShape: (() => {
+    const sh = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.42 : 1; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    return new THREE.ExtrudeGeometry(sh, { depth: 0.4, bevelEnabled: false }).translate(0, 0, -0.2);
+  })(),
+};
+G2.glowBall = new THREE.SphereGeometry(1, 20, 14);
+const glowMat = () => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false });
+
+/** One gift (box / tall box / round box / ornament ball) with ribbon and bow; s = size (world units), base on the ground. */
+function gift(holder, r, x, z, s) {
+  const mat = GIFT[Math.floor(r() * GIFT.length)], rib = RIBBON[Math.floor(r() * 2)];
+  const kind = Math.floor(r() * 4);
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.rotation.y = r() * 6.28;
+  holder.add(g);
+  let top;
+  if (kind === 2) { // round box
+    mesh(G2.cyl, mat, g, 0, s * 0.35, 0, s, s * 0.7, s);
+    mesh(G2.ring, rib, g, 0, s * 0.35, 0, s * 1.0, s * 1.0, s * 0.7).rotation.x = Math.PI / 2;
+    top = s * 0.7;
+  } else if (kind === 3) { // ornament ball
+    mesh(G.sphere, mat, g, 0, s * 0.5, 0, s * 0.5);
+    mesh(G2.cyl, M.gold, g, 0, s * 1.0, 0, s * 0.18, s * 0.14, s * 0.18);
+    top = s * 1.05;
+  } else {
+    const h = kind === 1 ? s * 1.3 : s * (0.6 + r() * 0.3), w = s * (0.8 + r() * 0.4);
+    mesh(G.box, mat, g, 0, h / 2, 0, w, h, w);
+    mesh(G.box, rib, g, 0, h / 2, 0, w * 1.04, h * 1.01, w * 0.16);
+    mesh(G.box, rib, g, 0, h / 2, 0, w * 0.16, h * 1.01, w * 1.04);
+    top = h;
+  }
+  if (kind !== 3) { // bow
+    mesh(G.sphere, rib, g, -s * 0.16, top + s * 0.07, 0, s * 0.17, s * 0.1, s * 0.1);
+    mesh(G.sphere, rib, g, s * 0.16, top + s * 0.07, 0, s * 0.17, s * 0.1, s * 0.1);
+    mesh(G.sphere, rib, g, 0, top + s * 0.06, 0, s * 0.08);
+  }
+}
+
+/** Big Christmas tree, height H: 6 snowy tiers, glowing bulb strings, tinsel, baubles, big glowing star, red skirt, gifts. */
+function bigTree(holder, r, H, giftCount) {
+  const tiers = 6, tierR = (i) => H * 0.34 * (1 - i * 0.13), tierY = (i) => H * (0.1 + i * 0.125), tierH = H * 0.3;
+  const env = (y) => { let m = 0; for (let i = 0; i < tiers; i++) { const t = (y - tierY(i)) / tierH; if (t >= 0 && t <= 1) m = Math.max(m, tierR(i) * (1 - t)); } return m; };
+  mesh(G2.cyl, M.brown, holder, 0, H * 0.06, 0, H * 0.09, H * 0.12, H * 0.09);
+  mesh(G2.disc, lam(0xc81e28, 0.45), holder, 0, H * 0.012, 0, H * 0.44, 1, H * 0.44); // tree skirt
+  const leaf = lam(0x1d9a44, 0.55);
+  for (let i = 0; i < tiers; i++) {
+    mesh(G.cone, leaf, holder, 0, tierY(i), 0, tierR(i) * 2, tierH, tierR(i) * 2);
+    mesh(G.cone, M.white, holder, 0, tierY(i) + tierH * 0.5, 0, tierR(i) * 2 * 0.52, tierH * 0.5 * 1.02, tierR(i) * 2 * 0.52); // snow on the upper half
+  }
+  const top = tierY(tiers - 1) + tierH;
+  // bulb strings (instanced, blinking via the shared materials) + additive halos
+  const per = 4, bulbs = lightMats.map((m) => ({ m, list: [] })), halo = [];
+  for (let st = 0; st < 3; st++) {
+    const n = 70;
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n, y = H * 0.13 + t * (top - H * 0.2 - H * 0.13), a = t * Math.PI * 2 * 5.5 + st * 2.094, rad = env(y) * 0.97 + H * 0.004;
+      const c = (k + st) % per;
+      bulbs[c].list.push([Math.cos(a) * rad, y, Math.sin(a) * rad]);
+      halo.push([Math.cos(a) * rad, y, Math.sin(a) * rad, c]);
+    }
+  }
+  const size = H * 0.011, hsize = size * 2.6, tmp = new THREE.Object3D();
+  for (const b of bulbs) {
+    const im = new THREE.InstancedMesh(G.sphere, b.m, b.list.length);
+    b.list.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(size); tmp.updateMatrix(); im.setMatrixAt(i, tmp.matrix); });
+    im.frustumCulled = false;
+    holder.add(im);
+  }
+  const hm = new THREE.InstancedMesh(G.sphere, glowMat(), halo.length);
+  halo.forEach((p, i) => { tmp.position.set(p[0], p[1], p[2]); tmp.scale.setScalar(hsize); tmp.updateMatrix(); hm.setMatrixAt(i, tmp.matrix); hm.setColorAt(i, new THREE.Color(LIGHT_COLORS[p[3]])); });
+  hm.frustumCulled = false;
+  holder.add(hm);
+  // tinsel: 2 gold helices hugging the tree
+  for (let st = 0; st < 2; st++) {
+    const pts = [];
+    for (let k = 0; k <= 160; k++) { const t = k / 160, y = H * 0.12 + t * (top - H * 0.2 - H * 0.12), a = t * Math.PI * 2 * 4 + st * Math.PI; pts.push(new THREE.Vector3(Math.cos(a) * (env(y) * 1.0 + H * 0.01), y, Math.sin(a) * (env(y) * 1.0 + H * 0.01))); }
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, H * 0.007, 5), st ? M.red : M.gold, holder);
+  }
+  // big baubles
+  const bm = [lam(0xe0202c, 0.5), new THREE.MeshBasicMaterial({ color: 0xffd23c }), lam(0x2a6fd8, 0.5), lam(0xe8e8f4, 0.7)];
+  for (let k = 0; k < 28; k++) {
+    const y = H * (0.14 + r() * 0.6), a = r() * 6.28, rad = env(y) * 0.92;
+    mesh(G.sphere, bm[k % 4], holder, Math.cos(a) * rad, y, Math.sin(a) * rad, H * 0.022);
+  }
+  // star + glow
+  const star = mesh(G2.starShape, M.gold, holder, 0, top + H * 0.03, 0, H * 0.075, H * 0.075, H * 0.075 * 1.2);
+  star.name = 'noel-star';
+  mesh(G2.glowBall, glowMat(), holder, 0, top + H * 0.03, 0, H * 0.13);
+  mesh(G2.glowBall, glowMat(), holder, 0, top + H * 0.03, 0, H * 0.085);
+  for (let i = 0; i < giftCount; i++) { const an = r() * 6.28, d = H * (0.2 + r() * 0.28); gift(holder, r, Math.cos(an) * d, Math.sin(an) * d, H * (0.04 + r() * 0.07)); }
+}
+
 /** Fill `holder` for an added node a ({model, count?, height?}); returns true when a is a noel prop. Random layout is seeded by a.id. */
 export function fillProp(a, holder) {
   if (!a || !NOEL_PROPS.includes(a.model)) return false;
   const r = rng([...String(a.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
-  const gift = (x, z, s) => {
-    const b = mesh(G.box, GIFT[Math.floor(r() * GIFT.length)], holder, x, s * 0.5, z, s, s * (0.7 + r() * 0.4), s * (0.8 + r() * 0.5));
-    b.rotation.y = r() * 3;
-    mesh(G.box, M.gold, b, 0, 0, 0, 1.04, 1.01, 0.16);
-    mesh(G.box, M.gold, b, 0, 0, 0, 0.16, 1.01, 1.04);
-  };
   if (a.model === 'noel:gifts') {
-    for (let i = 0, n = a.count || 6; i < n; i++) gift((r() - 0.5) * 8, (r() - 0.5) * 8, 2.2 + r() * 2.2);
+    for (let i = 0, n = a.count || 10; i < n; i++) gift(holder, r, (r() - 0.5) * 11, (r() - 0.5) * 11, 1.8 + r() * 3.2);
   } else if (a.model === 'noel:snowman') {
     const H = a.height || 7;
     mesh(G.sphere, M.white, holder, 0, H * 0.22, 0, H * 0.22);
@@ -254,18 +409,71 @@ export function fillProp(a, holder) {
     const hat = makeHat(); hat.position.set(0, H * 0.9, 0); hat.scale.set(H * 0.16, H * 0.16, H * 0.16); holder.add(hat);
     mesh(G.sphere, M.black, holder, -H * 0.04, H * 0.83, H * 0.105, H * 0.012);
     mesh(G.sphere, M.black, holder, H * 0.04, H * 0.83, H * 0.105, H * 0.012);
-  } else { // noel:bigtree
-    const H = a.height || 30;
-    mesh(G.box, M.brown, holder, 0, H * 0.05, 0, H * 0.08, H * 0.1, H * 0.08);
-    for (let i = 0; i < 5; i++) {
-      const rad = H * 0.3 * (1 - i * 0.17), y = H * (0.08 + i * 0.17);
-      mesh(G.cone, M.green, holder, 0, y, 0, rad * 2, H * 0.3, rad * 2);
-      mesh(G.cone, M.white, holder, 0, y + H * 0.12, 0, rad * 1.2, H * 0.18, rad * 1.2); // snow cap
-      for (let k = 0; k < 6; k++) { const an = (k / 6) * Math.PI * 2 + i; mesh(G.sphere, lightMats[(k + i) % 4], holder, Math.cos(an) * rad * 0.8, y + H * 0.06, Math.sin(an) * rad * 0.8, H * 0.018); }
-    }
-    mesh(G.star, M.gold, holder, 0, H * 1.0, 0, H * 0.045, H * 0.065, H * 0.045);
-    for (let i = 0; i < 12; i++) { const an = r() * 6.28, d = H * (0.3 + r() * 0.2); gift(Math.cos(an) * d, Math.sin(an) * d, H * (0.06 + r() * 0.05)); }
-  }
+  } else bigTree(holder, r, a.height || 30, a.count || 22); // noel:bigtree
   holder.traverse((o) => { if (o.isMesh) o.userData.node = a.id; });
   return true;
+}
+
+// ---- Santa workers --------------------------------------------------------------------------------------------------
+// The worker GLB has one 1024 texture (blue overalls + cap, orange shirt): recolour blue -> red and orange -> white at runtime
+// (once per source texture), then add a Santa hat and a white beard to the head bone.
+const santaMats = new WeakMap();
+function rgb2hsl(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, s, l];
+}
+function hsl2rgb(h, s, l) {
+  const f = (p, q, t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  if (!s) return [l, l, l];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  return [f(p, q, h + 1 / 3), f(p, q, h), f(p, q, h - 1 / 3)];
+}
+function santaTexture(src) {
+  const im = src.image, w = im.width, h = im.height;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, w, h), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    let [hh, ss, ll] = rgb2hsl(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
+    if (hh > 0.55 && hh < 0.72 && ss > 0.25) { hh = 0.995; ss = Math.min(1, ss * 1.1); ll = Math.min(0.6, ll * 1.05); } // blue -> Santa red
+    else if (hh > 0.04 && hh < 0.14 && ss > 0.8 && ll > 0.4 && ll < 0.75) { ss *= 0.1; ll = 0.9 + (ll - 0.5) * 0.15; } // orange -> white
+    else continue;
+    const o = hsl2rgb(hh, ss, ll);
+    px[i] = o[0] * 255; px[i + 1] = o[1] * 255; px[i + 2] = o[2] * 255;
+  }
+  x.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.flipY = src.flipY; t.colorSpace = src.colorSpace; t.wrapS = src.wrapS; t.wrapT = src.wrapT; t.channel = src.channel; t.anisotropy = src.anisotropy;
+  return t;
+}
+/** Santa costume for a worker rig (skinned GLB, bind pose): red/white clothes, Santa hat, beard. No-op unless cfg.workers. */
+export function santaWorker(rig, cfg) {
+  if (!cfg || !cfg.workers || !rig) return;
+  rig.traverse((o) => {
+    if (!o.isSkinnedMesh || !o.material.map || !o.material.map.image) return;
+    const m = o.material;
+    if (!santaMats.has(m)) { const c = m.clone(); c.map = santaTexture(m.map); santaMats.set(m, c); }
+    o.material = santaMats.get(m);
+  });
+  const head = rig.getObjectByName('Head_M');
+  if (!head) return;
+  rig.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(rig.matrixWorld).invert();
+  const c = new THREE.Vector3().setFromMatrixPosition(head.matrixWorld).applyMatrix4(inv);
+  const R = (1 - c.y) * 0.8; // head radius estimate in rig units (mesh height spans -1..1)
+  const g = new THREE.Group();
+  g.position.copy(c);
+  mesh(G.sphere, M.white, g, 0, -R * 0.55, R * 0.55, R * 0.8, R * 0.85, R * 0.5); // beard
+  mesh(G.sphere, M.white, g, 0, -R * 0.1, R * 0.85, R * 0.5, R * 0.18, R * 0.22); // moustache
+  const hat = makeHat();
+  hat.position.set(0, R * 0.55, 0);
+  hat.scale.set(R * 2.3, R * 2.0, R * 2.3);
+  g.add(hat);
+  rig.add(g);
+  head.attach(g); // keeps the world pose, then follows the head bone
 }

@@ -20,6 +20,10 @@ assert.equal(ln.noel.enabled, true); assert.equal(l2.noel, undefined);
 assert.deepEqual(ln.addedNodes.map((n) => n.id), NOEL_NODES.map((n) => n.id));
 assert.equal(new Set(ln.addedNodes.map((n) => n.id)).size, ln.addedNodes.length, 'unique ids');
 assert.ok(ln.addedNodes.every((n) => n.model.startsWith('noel:')));
+assert.equal(ln.sceneOverrides['#h9d7ee6d22d'].hidden, true, 'M5_tower (1) hidden');
+assert.ok(b2.sceneGraph.nodes.some((n) => n.i === '#h9d7ee6d22d' && n.n === 'M5_tower (1)'), 'tower id exists');
+assert.ok(ln.addedNodes.some((n) => n.id === 'noel_maintree'));
+assert.equal(ln.noel.workers.enabled, true);
 assert.equal(mapEnv({ models: [] }, NOEL_ID).graph, b2.sceneGraph);
 
 assert.equal(noelConfig(l2), null);

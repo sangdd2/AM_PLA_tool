@@ -150,3 +150,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã làm: map `map2noel` dẫn xuất từ bundle Map_02 (`src/shared/map2_noel.js`), trang trí view-only `src/runtime/noel.js` (tuyết 1 draw call, đèn+sao 111 cây nền, mũ trên nhà `Building_*`, mũ + đèn cánh trên máy bay, quà/cây thông lớn/người tuyết là `addedNodes` `noel:*`). `docs/MAP2_NOEL.md`; `map2_noel_test` + `map_tab_test` + `npm run check` pass; ảnh Scene/Preview đã xem (không lỗi console).
 - Đang mở: chưa có dây đèn bám tường, chưa trang trí `M5_House`, chưa có ô Inspector cho `count/height`, chưa chạy `npm test` đủ bộ và `npm run build` đầy đủ (mới `--fast`), chưa đo draw call máy yếu; Edit tab không hoạt họa tuyết (chỉ vẽ khi dirty).
 - Bước tiếp theo: tác giả xem Preview Map_02_Noel, dời `NOEL_NODES` trong Scene, rồi export thử.
+
+## Map_02_Noel vòng 2 (2026-12-12)
+- Đã làm: cây thông chính thay `M5_tower (1)` (ẩn qua `TOWER_HIDE`) + cây phụ làm lại (6 tầng phủ tuyết, 3 dây bóng + quầng sáng, dây kim tuyến, bóng lớn, sao 3D), 6 cụm quà nhiều kiểu, dây đèn quanh mái nhà, worker mặc đồ ông già Noel (đổi màu texture + mũ + râu).
+- Đang mở: râu/mũ worker chỉ xem ở ảnh nhỏ (chưa cận cảnh); dây đèn tính theo bao lồi nên nhà lõm có thể lệch; cây chính che tháp điều khiển cũ (tháp bị ẩn, ảnh hưởng gameplay: không).

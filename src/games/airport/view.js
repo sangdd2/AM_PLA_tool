@@ -10,7 +10,7 @@
 // intro / outro before update(): update() and resize() never re-apply the gameplay pose.
 import { planeModel, liftPlane } from './plane_models.js';
 import * as THREE from 'three';
-import { noelConfig, decoratePlane, blink } from '../../runtime/noel.js';
+import { noelConfig, decoratePlane, santaWorker, blink } from '../../runtime/noel.js';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
 import { createWorldDoc } from '../../ui/world_doc.js';
@@ -240,6 +240,7 @@ export function createAirportView(level, ctx) {
         if (!w) {
           w = createWorkerView(bank) || { obj: model('worker', [0.8, 1.8, 0.8], 0x2f7de1), update() {} };
           if (!w.obj.parent) actors.add(w.obj);
+          santaWorker(w.rig, noelCfg); // Map_02_Noel: Santa costume (no-op otherwise)
           workers.set(g.index, w);
         }
         w.obj.matrix.copy(worldPose(g.worker.pos, g.worker.yaw));

@@ -6,12 +6,21 @@ export const NOEL_ID = 'map2noel';
 // Props the author can select / move / scale / delete in the Scene tab (level.addedNodes, fake models `noel:*`). Unity coordinates.
 // Positions are estimates read from a top view: move them in the Scene tab.
 export const NOEL_NODES = [
-  { id: 'noel_bigtree_1', name: 'Noel_BigTree', model: 'noel:bigtree', parentId: null, pos: [92, 0, -30], rot: [0, 0, 0], scale: [1, 1, 1], height: 26 },
-  { id: 'noel_gifts_1', name: 'Noel_Gifts_1', model: 'noel:gifts', parentId: null, pos: [80, 0, -52], rot: [0, 0, 0], scale: [1, 1, 1], count: 6 },
-  { id: 'noel_gifts_2', name: 'Noel_Gifts_2', model: 'noel:gifts', parentId: null, pos: [98, 0, -12], rot: [0, 0, 0], scale: [1, 1, 1], count: 6 },
+  // main tree: replaces the tower `M5_tower (1)` (hidden by TOWER_HIDE) at its position
+  { id: 'noel_maintree', name: 'Noel_MainTree', model: 'noel:bigtree', parentId: null, pos: [-25.4, 2.2, -26.1], rot: [0, 0, 0], scale: [1, 1, 1], height: 46, count: 40 },
+  // secondary tree
+  { id: 'noel_bigtree_1', name: 'Noel_SubTree', model: 'noel:bigtree', parentId: null, pos: [92, 0, -30], rot: [0, 0, 0], scale: [1, 1, 1], height: 24, count: 18 },
+  { id: 'noel_gifts_1', name: 'Noel_Gifts_1', model: 'noel:gifts', parentId: null, pos: [80, 0, -52], rot: [0, 0, 0], scale: [1, 1, 1], count: 12 },
+  { id: 'noel_gifts_2', name: 'Noel_Gifts_2', model: 'noel:gifts', parentId: null, pos: [98, 0, -12], rot: [0, 0, 0], scale: [1, 1, 1], count: 12 },
+  { id: 'noel_gifts_3', name: 'Noel_Gifts_3', model: 'noel:gifts', parentId: null, pos: [68, 0, -66], rot: [0, 0, 0], scale: [1, 1, 1], count: 10 },
+  { id: 'noel_gifts_4', name: 'Noel_Gifts_4', model: 'noel:gifts', parentId: null, pos: [104, 0, -24], rot: [0, 0, 0], scale: [1, 1, 1], count: 10 },
+  { id: 'noel_gifts_5', name: 'Noel_Gifts_5', model: 'noel:gifts', parentId: null, pos: [86, 0, 30], rot: [0, 0, 0], scale: [1, 1, 1], count: 10 },
+  { id: 'noel_gifts_6', name: 'Noel_Gifts_6', model: 'noel:gifts', parentId: null, pos: [-45, 0, -12], rot: [0, 0, 0], scale: [1, 1, 1], count: 10 },
   { id: 'noel_snowman_1', name: 'Noel_Snowman_1', model: 'noel:snowman', parentId: null, pos: [92, 0, -18], rot: [0, 0, 0], scale: [1, 1, 1], height: 7 },
   { id: 'noel_snowman_2', name: 'Noel_Snowman_2', model: 'noel:snowman', parentId: null, pos: [74, 0, -60], rot: [0, 0, 0], scale: [1, 1, 1], height: 7 },
 ];
+// the tower node the main tree replaces
+export const TOWER_HIDE = { '#h9d7ee6d22d': { hidden: true } }; // M5_tower (1)
 
 export const NOEL_CONFIG = {
   enabled: true,
@@ -19,6 +28,7 @@ export const NOEL_CONFIG = {
   trees: { enabled: true, star: true },
   buildings: { enabled: true },
   planes: { enabled: true },
+  workers: { enabled: true },
 };
 
 /** Map_02 bundle -> Map_02_Noel bundle (shares sceneGraph/layout/models by reference; only the label, id and level patch differ). */
@@ -29,6 +39,6 @@ export function makeMap2Noel(b) {
     id: NOEL_ID,
     label: 'Map_02_Noel',
     // merge-patch over the Map_02 base level (arrays replace wholesale)
-    levelPatch: { ...(b.levelPatch || {}), name: 'Map_02_Noel', noel: structuredClone(NOEL_CONFIG), addedNodes: structuredClone(NOEL_NODES) },
+    levelPatch: { ...(b.levelPatch || {}), name: 'Map_02_Noel', noel: structuredClone(NOEL_CONFIG), addedNodes: structuredClone(NOEL_NODES), sceneOverrides: structuredClone(TOWER_HIDE) },
   };
 }

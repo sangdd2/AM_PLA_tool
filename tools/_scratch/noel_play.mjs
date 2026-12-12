@@ -10,7 +10,8 @@ try {
   await page.waitForTimeout(2500);
   await page.evaluate(() => window.__studio.setWorkspace('preview'));
   await page.waitForFunction(() => window.__playtest && window.__playtest.sim, null, { timeout: 60000 });
-  await page.waitForTimeout(14000);
+  await page.evaluate(() => { const t = [...document.querySelectorAll('label,button')].find((e) => /Bot tự chơi/.test(e.textContent)); t && t.click(); });
+  await page.waitForTimeout(30000);
   const urls = await page.evaluate(() => [...document.querySelectorAll('canvas')].map((c) => ({ w: c.width, h: c.height, cls: c.parentElement?.className, url: c.toDataURL('image/png') })));
   const fs = await import('node:fs');
   urls.forEach((u, i) => { console.log(i, u.w, u.h, u.cls); fs.writeFileSync(`${process.argv[2]}_${i}.png`, Buffer.from(u.url.split(',')[1], 'base64')); });
