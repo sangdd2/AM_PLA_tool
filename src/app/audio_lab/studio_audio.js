@@ -6,6 +6,7 @@ import { embeddedAudioLibrary } from '../../export/index.js';
 import catalogJson from '../../../data/audio/catalog.json';
 import { createAudio } from '../../runtime/audio.js';
 import { previewAssets, prepareAudio, onCacheChange, buildAudioAssets } from '../../runtime/audio_engine.js';
+import { uploadsOf } from '../../shared/audio_upload.js';
 import { effectiveAudio, usedClips } from '../../shared/audio.js';
 import { optimizeSources } from '../optimize/opt_core.js'; // OPTIMIZE: audio quality tier (level.optimize.audio)
 
@@ -14,9 +15,17 @@ export const CLIP_INFO = Object.fromEntries(catalog.clips.map((c) => [c.id, c]))
 export function library() { return embeddedAudioLibrary() || { sounds: {} }; }
 // the library a level plays / exports: its audio quality tier swapped in (docs/OPTIMIZE.md); Audio Lab edits apply on top
 export function libraryFor(level) { return optimizeSources({ audio: library() }, level).audio || library(); }
-export function clipIds() {
-  const ids = new Set([...catalog.clips.map((c) => c.id), ...Object.keys(library().sounds || {})]);
+export function clipIds(level) {
+  const ids = new Set([...catalog.clips.map((c) => c.id), ...Object.keys(library().sounds || {}), ...Object.keys(uploadsOf(level || M.level))]);
   return [...ids];
+}
+// catalog row of an embedded clip, or a catalog-shaped row built from an upload's meta
+export function clipMeta(id, level) {
+  if (CLIP_INFO[id]) return CLIP_INFO[id];
+  const u = uploadsOf(level || M.level)[id];
+  if (!u) return null;
+  const m = u.meta || {}, nm = m.name || id;
+  return { id, upload: true, name: { vi: nm, en: nm }, category: m.kind === 'music' ? 'music' : 'sfx', role: '', codec: m.codec || 'mp3', mime: u.mime, bytes: m.bytes, duration: m.duration, sampleRate: m.sampleRate, channels: m.channels, bitrate: m.kbps, source: null };
 }
 
 // ---- warmer: process edited clips of the base + every variant (debounced), notify listeners when done ----
@@ -34,7 +43,7 @@ function levels() {
 }
 export function warm() {
   const ls = levels();
-  const sig = JSON.stringify(ls.map((l) => [l && l.audio && l.audio.clips, usedClips(l).all, l && l.optimize && l.optimize.audio, l && l.optimize && l.optimize.preset]));
+  const sig = JSON.stringify(ls.map((l) => [l && l.audio && l.audio.clips, usedClips(l).all, l && l.optimize && l.optimize.audio, l && l.optimize && l.optimize.preset, l && l.audioUploads ? Object.keys(l.audioUploads) : 0]));
   if (sig === lastSig) return Promise.resolve(null);
   lastSig = sig;
   status.pending++;

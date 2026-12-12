@@ -154,3 +154,6 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Map_02_Noel: levelDefault bị xóa addedNodes (2026-12-12)
 - Hiện tượng: thêm `addedNodes` vào `levelDefault` của bundle thì mất. Nguyên nhân: `mapBaseLevel` đặt `lv.addedNodes = []` và `sceneOverrides = {}` sau khi clone `levelDefault`. Cách xử lý: đưa dữ liệu thêm vào `levelPatch` (merge-patch chạy sau cùng; mảng thay nguyên).
 - Mẹo: script scratch dùng `three` phải nằm trong thư mục project (`tools/_scratch/`), không chạy được từ `/tmp`. Chọn vị trí đặt vật theo camera gameplay: chiếu lưới điểm đất bằng camera layout (`tools/_scratch/noel_free.mjs`).
+
+## git stash trên cây làm việc lớn (2026-12-12)
+- Hiện tượng: gõ nhầm `git stash` giữa lúc nhiều file đang sửa. Cách xử lý: `git stash pop` ngay, kiểm `git stash list` rỗng và `git diff --stat`. Đừng chạy `git stash` để so với HEAD; dùng worktree riêng.

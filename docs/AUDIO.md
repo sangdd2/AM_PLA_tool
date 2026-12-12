@@ -95,3 +95,9 @@ Each event default: `{clip, volume, enabled, loop, cooldown, pitchJitter, delay}
 - R2 (done, §4b) (tests owner): `tools/tests/audio_catalog_test.mjs` still checks LumberCity events/clip ids; point it at `catalog.json.events`
   (`buildCatalog()` is still exported by `pipeline/audio/catalog.mjs`).
 - R3 (user / sound designer): a fuel-pour loop and a boarding "pop" clip would close the two gaps; drop them in Assets/SFX and add a row to `SOUNDS`.
+
+## 14. Tải âm thanh lên (port từ LumberCityStudio, 2026-12-12)
+- Audio Lab: nút "Tải lên" (thư viện), biểu tượng tải lên cạnh nhạc nền và cạnh từng sự kiện. Chọn file (wav/mp3/ogg/m4a/aac/flac/webm/opus, tối đa 10 MB, 180 s) -> hộp thoại giải mã, nén sang MP3 chuẩn Luna (SFX 128 kb/s, nhạc 64 kb/s, mono; có A/B nghe thử) -> "Áp dụng" lưu vào `level.audioUploads["up_<slug>"] = {mime, b64, meta}` (theo biến thể, một bước undo) và gán cho sự kiện/BGM nếu mở từ đó. Xoá clip: sự kiện dùng nó về clip mặc định.
+- Code: `src/shared/audio_upload.js` (id, `uploadsOf`, `stripUploads`, `LUNA_MP3`), `src/app/audio_lab/{convert.js (lamejs), upload.jsx}`, `edit.js` (`addUpload`/`removeUpload`), `studio_audio.js` (`clipMeta`, `clipIds(level)`), `audio_engine.js` (`withUploads`; `buildAudioAssets/prepareAudio/previewAssets` tự gộp clip tải lên). Export: `stripUploads` khỏi level nhúng, clip đi một lần trong audio bank; preflight cảnh báo `audio.upload_format` nếu không phải MP3 chuẩn Luna.
+- Phụ thuộc mới: `@breezystack/lamejs` (đã thêm vào `package.json`; `package-lock.json` chưa cập nhật, chạy `npm install` khi có mạng).
+- Test: `tools/tests/audio_upload_test.mjs` (node, 31 kiểm tra gồm export), `tools/_scratch/audio_up_smoke.mjs` (trình duyệt). `audio_upload_ui_test.mjs` được chép nguyên từ LumberCity, chưa chỉnh cho airport (dùng template/event của LumberCity).

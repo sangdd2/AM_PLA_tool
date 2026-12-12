@@ -154,3 +154,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 ## Map_02_Noel vòng 2 (2026-12-12)
 - Đã làm: cây thông chính thay `M5_tower (1)` (ẩn qua `TOWER_HIDE`) + cây phụ làm lại (6 tầng phủ tuyết, 3 dây bóng + quầng sáng, dây kim tuyến, bóng lớn, sao 3D), 6 cụm quà nhiều kiểu, dây đèn quanh mái nhà, worker mặc đồ ông già Noel (đổi màu texture + mũ + râu).
 - Đang mở: râu/mũ worker chỉ xem ở ảnh nhỏ (chưa cận cảnh); dây đèn tính theo bao lồi nên nhà lõm có thể lệch; cây chính che tháp điều khiển cũ (tháp bị ẩn, ảnh hưởng gameplay: không).
+
+## Tải âm thanh lên cho Audio Lab (2026-12-12)
+- Đã làm: port từ LumberCityStudio (xem `docs/AUDIO.md` §14): nút tải lên ở thư viện / nhạc nền / từng sự kiện, nén MP3 chuẩn Luna, lưu `level.audioUploads`, export một lần trong audio bank, preflight kiểm định dạng. `audio_upload_test` (31), `audio_engine_test`, `audio_catalog_test`, `audio_budget_test`, `audio_decode_test`, `check` pass; smoke trình duyệt tải WAV -> MP3 mono 48 kHz và gán cho `cash_collect` OK.
+- Đang mở: `preflight_test` fail ở mục "budget" (ngưỡng dung lượng, không liên quan âm thanh; chưa xác nhận có sẵn trên HEAD); `audio_upload_ui_test.mjs` chưa chỉnh cho airport; `package-lock.json` chưa có lamejs; chưa kiểm export thật phát clip tải lên trong trình duyệt.

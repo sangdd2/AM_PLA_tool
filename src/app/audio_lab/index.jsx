@@ -14,8 +14,11 @@ import { assets, loadAssetsOnce } from '../assets.js';
 import { createPlayable } from '../../runtime/index.js';
 import { AUDIO_EVENTS, AUDIO_EVENT, AUDIO_BUDGET_BYTES, SAMPLE_RATES, effectiveAudio, sanitizeClipPrefs, usedClips, audioEventOf } from '../../shared/audio.js';
 import { sourceInfo, needsProcessing, getProcessed, processClip, processError, isPending, previewAssets, browserDecode, b64ToBytes } from '../../runtime/audio_engine.js';
-import { catalog, CLIP_INFO, library, libraryFor, clipIds, startWarmer, onAudioChange, labAudio, exportAudioInfo, previewOptions, warmStatus } from './studio_audio.js';
-import { setAudio, patchAudio, resetAudio, sourceOf } from './edit.js';
+import { catalog, CLIP_INFO, clipMeta, library, libraryFor, clipIds, startWarmer, onAudioChange, labAudio, exportAudioInfo, previewOptions, warmStatus } from './studio_audio.js';
+import { setAudio, patchAudio, resetAudio, sourceOf, removeUpload } from './edit.js';
+import { UploadDialog, UPLOAD_ACCEPT } from './upload.jsx';
+import { uploadsOf } from '../../shared/audio_upload.js';
+import { withUploads } from '../../runtime/audio_engine.js';
 import './audio_lab.css';
 
 export { previewOptions };
@@ -29,7 +32,7 @@ const fmtB = (n) => (n == null ? '–' : nf().format(Math.round(n)) + ' B');
 const fmtS = (s, d = 3) => (s == null ? '–' : (+s).toFixed(d) + ' s');
 const fmtHz = (hz) => (hz ? (hz / 1000).toFixed(hz % 1000 ? 2 : 0) + ' kHz' : '–');
 const dB = (g) => (g > 0 ? 20 * Math.log10(g) : -Infinity);
-const clipName = (id) => { const c = CLIP_INFO[id]; return c ? (getLang() === 'en' ? c.name.en : c.name.vi) : id; };
+const clipName = (id) => { const c = clipMeta(id); return c ? (getLang() === 'en' ? c.name.en : c.name.vi) : id; };
 const evLabel = (e) => (getLang() === 'en' ? e.label.en : e.label.vi);
 
 function useAudioTick() {
@@ -51,7 +54,7 @@ function ResetBtn({ path, title }) {
 }
 
 // ---------------------------------------------------------------------------------------------------- mixer + size
-function Mixer({ pv, setPv }) {
+function Mixer({ pv, setPv, onUpload }) {
   const a = effectiveAudio(M.level);
   const info = exportAudioInfo(M.level);
   const pct = Math.min(100, (info.total / AUDIO_BUDGET_BYTES) * 100);
@@ -80,6 +83,7 @@ function Mixer({ pv, setPv }) {
         <input type="range" min="0" max="1" step="0.05" value={a.bgm.volume} data-bgm="volume" title={tx('Âm lượng nhạc nền', 'BGM volume')} onInput={(e) => setAudio(['bgm', 'volume'], +e.currentTarget.value, { label: tx('Nhạc nền', 'Music') })} />
         <b class="mono">{Math.round(a.bgm.volume * 100)}%</b>
         <label class="al-chk" title={tx('Lặp nhạc (giữ đoạn lặp đã biên tập)', 'Loop (keeps the authored loop)')}><input type="checkbox" data-bgm="loop" checked={a.bgm.loop} onChange={(e) => setAudio(['bgm', 'loop'], e.currentTarget.checked, { label: tx('Nhạc nền', 'Music') })} />{tx('Lặp', 'Loop')}</label>
+        <button class="al-ib" data-al="up-bgm" aria-label={tx('Tải nhạc nền lên', 'Upload music')} title={tx('Tải nhạc nền của bạn lên (tự nén sang MP3 chuẩn Luna)', 'Upload your own music (converted to Luna-standard MP3)')} onClick={() => onUpload({ type: 'bgm' })}><Icon name="upload" size={13} /></button>
         <Mark path={['bgm']} />
       </div>
       <button class={'btn' + (pv ? ' on' : '')} data-al="pv" onClick={() => setPv(!pv)}><Icon name="preview" size={14} />{pv ? tx('Ẩn xem thử', 'Hide preview') : tx('Xem thử + theo dõi', 'Preview + monitor')}</button>
@@ -99,12 +103,12 @@ function Mixer({ pv, setPv }) {
 }
 
 // ---------------------------------------------------------------------------------------------------- library
-function Library({ sel, setSel }) {
+function Library({ sel, setSel, onUpload }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('all');
   const used = usedClips(M.level);
   const ids = clipIds().filter((id) => {
-    const c = CLIP_INFO[id];
+    const c = clipMeta(id);
     if (cat !== 'all' && c && c.category !== cat) return false;
     const s = q.trim().toLowerCase();
     return !s || id.includes(s) || (c && (c.name.vi.toLowerCase().includes(s) || c.name.en.toLowerCase().includes(s) || (c.role || '').toLowerCase().includes(s)));
@@ -112,18 +116,21 @@ function Library({ sel, setSel }) {
   const prefs = effectiveAudio(M.level).clips || {};
   return (
     <aside class="al-lib">
-      <div class="search"><Icon name="search" size={14} /><input placeholder={tx('Tìm âm thanh…', 'Search sounds…')} value={q} onInput={(e) => setQ(e.currentTarget.value)} data-al="search" /></div>
+      <div class="al-lib-top">
+  <div class="search"><Icon name="search" size={14} /><input placeholder={tx('Tìm âm thanh…', 'Search sounds…')} value={q} onInput={(e) => setQ(e.currentTarget.value)} data-al="search" /></div>
+        <button class="btn" data-al="up-lib" title={tx('Thêm clip của bạn vào thư viện (tự nén sang MP3 chuẩn Luna)', 'Add your own clip to the library (converted to Luna-standard MP3)')} onClick={() => onUpload({ type: 'lib' })}><Icon name="upload" size={14} />{tx('Tải lên', 'Upload')}</button>
+      </div>
       <div class="seg full sm al-cat">
         {[['all', tx('Tất cả', 'All')], ['sfx', tx('Hiệu ứng', 'SFX')], ['music', tx('Nhạc', 'Music')]].map(([k, l]) => <button key={k} class={cat === k ? 'on' : ''} data-cat={k} onClick={() => setCat(k)}>{l}</button>)}
       </div>
       <div class="al-libl scroll">
         {ids.map((id) => {
-          const c = CLIP_INFO[id];
+          const c = clipMeta(id);
           const users = used.byClip[id] || [];
           const edited = prefs[id] && Object.keys(prefs[id]).length > 0;
           return (
             <button key={id} class={'al-clip' + (sel === id ? ' on' : '') + (users.length ? '' : ' unused')} data-clip={id} onClick={() => setSel(id)}>
-              <span class="al-clip-n">{clipName(id)}{edited && <span class="pill" style={{ '--vc': 'var(--warm)' }}>{tx('đã chỉnh', 'edited')}</span>}</span>
+              <span class="al-clip-n">{clipName(id)}{c && c.upload && <span class="pill" style={{ '--vc': 'var(--acc-2)' }}>{tx('tải lên', 'uploaded')}</span>}{edited && <span class="pill" style={{ '--vc': 'var(--warm)' }}>{tx('đã chỉnh', 'edited')}</span>}</span>
               <span class="al-clip-m mono">{id} · {c ? c.codec : '?'} · {c ? fmtS(c.duration, 2) : ''} · {c ? fmtB(c.bytes) : ''}</span>
               <span class="al-clip-u">{users.length ? users.map((u) => <i key={u}>{u}</i>) : <em>{tx('không dùng (không xuất)', 'unused (not exported)')}</em>}</span>
             </button>
@@ -131,7 +138,7 @@ function Library({ sel, setSel }) {
         })}
         {!ids.length && <p class="muted small">{tx('Không có kết quả', 'No match')}</p>}
       </div>
-      <p class="al-foot small muted">{tx('Thư viện', 'Library')}: {catalog.clips.length} {tx('clip', 'clips')}, {fmtB(catalog.totals.bytes)}</p>
+      <p class="al-foot small muted">{tx('Thư viện', 'Library')}: {catalog.clips.length} {tx('clip', 'clips')}, {fmtB(catalog.totals.bytes)}{Object.keys(uploadsOf(M.level)).length ? ` + ${Object.keys(uploadsOf(M.level)).length} ${tx('tải lên', 'uploaded')}` : ''}</p>
     </aside>
   );
 }
@@ -215,10 +222,11 @@ function Waveform({ id, src, trim, gain, onTrim, playhead }) {
 }
 
 // ---------------------------------------------------------------------------------------------------- clip editor
-function ClipEditor({ id }) {
-  const src = libraryFor(M.level).sounds[id]; // OPTIMIZE: the quality tier of this variant
+function ClipEditor({ id, onUpload }) {
+  const src = withUploads(M.level, libraryFor(M.level)).sounds[id]; // OPTIMIZE: the quality tier of this variant
   const info = src ? sourceInfo(src) : null;
-  const cat = CLIP_INFO[id];
+  const cat = clipMeta(id);
+  const up = !!(cat && cat.upload);
   const prefsRaw = (effectiveAudio(M.level).clips || {})[id] || {};
   const p = sanitizeClipPrefs(prefsRaw, info && info.duration);
   const needs = src ? needsProcessing(src, prefsRaw) : false;
@@ -269,10 +277,19 @@ function ClipEditor({ id }) {
         <span class="grow" />
         <button class={'btn' + (playing ? ' on' : '')} data-al="play" onClick={() => (playing ? stop() : play())}><Icon name={playing ? 'pause' : 'play'} size={14} />{playing ? tx('Dừng', 'Stop') : tx('Nghe', 'Play')}</button>
         <label class="al-chk"><input type="checkbox" data-al="loop" checked={loop} onChange={(e) => setLoop(e.currentTarget.checked)} />{tx('Lặp', 'Loop')}</label>
-        <button class="btn" data-al="reset-clip" disabled={!Object.keys(prefsRaw).length} onClick={() => { stop(); resetAudio(['clips', id], { detail: id }); }}><Icon name="reset" size={14} />{tx('Về bản gốc', 'Original')}</button>
+        {up && <button class="btn" data-al="up-replace" onClick={() => onUpload({ type: 'lib' })} title={tx('Tải clip khác lên (thêm mới vào thư viện)', 'Upload another clip (added to the library)')}><Icon name="upload" size={14} />{tx('Tải thêm', 'Upload more')}</button>}
+        {up && <button class="btn" data-al="up-del" onClick={() => { stop(); removeUpload(id); }} title={tx('Xoá clip đã tải (các sự kiện dùng nó về clip mặc định)', 'Delete the uploaded clip (events using it go back to their default clip)')}><Icon name="trash" size={14} />{tx('Xoá', 'Delete')}</button>}
+        {!up && <button class="btn" data-al="reset-clip" disabled={!Object.keys(prefsRaw).length} onClick={() => { stop(); resetAudio(['clips', id], { detail: id }); }}><Icon name="reset" size={14} />{tx('Về bản gốc', 'Original')}</button>}
       </div>
-      <Waveform id={id} src={src} trim={p.trim} gain={p.gain} playhead={ph} onTrim={(t) => set({ trim: t }, 'trim')} />
-      <div class="al-ed-f">
+      <Waveform id={id} src={src} trim={p.trim} gain={p.gain} playhead={ph} onTrim={(t) => { if (!up) set({ trim: t }, 'trim'); }} />
+      {up ? (
+        <div class="al-ba" data-al="up-info">
+          <div><span class="muted small">{tx('Đã tải lên (MP3 chuẩn Luna)', 'Uploaded (Luna-standard MP3)')}</span>
+            <b class="mono">MP3 · {fmtB(info.bytes)} · {fmtS(info.duration)} · {fmtHz(info.sampleRate)} · {info.channels === 1 ? 'mono' : info.channels + 'ch'} · {info.bitrate} kb/s</b></div>
+          {(() => { const m = (uploadsOf(M.level)[id] || {}).meta || {}; const s0 = m.src; return s0 ? <span class="small muted">{tx('gốc', 'source')}: {m.srcName || ''} {(s0.codec || '').toUpperCase()} {fmtB(s0.bytes)} → {Math.round(((info.bytes - s0.bytes) / s0.bytes) * 100)}%</span> : null; })()}
+        </div>
+      ) : null}
+      {!up && <div class="al-ed-f">
         <label>{tx('Cắt đầu', 'Start')}<input type="number" step="0.01" min="0" data-al="trim0" value={(p.trim ? p.trim[0] : 0).toFixed(3)} onChange={(e) => set({ trim: [Math.max(0, +e.currentTarget.value || 0), p.trim ? p.trim[1] ?? info.duration : info.duration] }, 'trim')} /><em>s</em></label>
         <label>{tx('Cắt cuối', 'End')}<input type="number" step="0.01" min="0" data-al="trim1" value={(p.trim ? p.trim[1] ?? info.duration : info.duration).toFixed(3)} onChange={(e) => set({ trim: [p.trim ? p.trim[0] : 0, +e.currentTarget.value || info.duration] }, 'trim')} /><em>s</em></label>
         <label class="wide">{tx('Gain', 'Gain')}<input type="range" min="-24" max="12" step="0.5" data-al="gain" value={Number.isFinite(gainDb) ? gainDb : -24} onInput={(e) => set({ gain: +Math.pow(10, +e.currentTarget.value / 20).toFixed(4) }, 'gain')} /><b class="mono">{Number.isFinite(gainDb) ? (gainDb > 0 ? '+' : '') + gainDb.toFixed(1) : '-∞'} dB</b></label>
@@ -285,8 +302,8 @@ function ClipEditor({ id }) {
         <label>{tx('Độ sâu', 'Bits')}<select data-al="bits" value={p.bitDepth} onChange={(e) => set({ bitDepth: +e.currentTarget.value === 8 ? 8 : undefined }, 'bits')}>
           <option value="16">16-bit</option><option value="8">8-bit</option>
         </select></label>
-      </div>
-      <div class="al-ba" data-al="before-after">
+      </div>}
+      {!up && <div class="al-ba" data-al="before-after">
         <div><span class="muted small">{tx('Trước', 'Before')}</span><b class="mono">{(info.codec || '?').toUpperCase()} · {fmtB(info.bytes)} · {fmtS(info.duration)} · {fmtHz(info.sampleRate)} · {info.channels === 1 ? 'mono' : info.channels + 'ch'}</b></div>
         <Icon name="chevron" size={14} class="al-ba-arrow" />
         <div data-al="after">
@@ -302,7 +319,7 @@ function ClipEditor({ id }) {
           )}
         </div>
         {res && <span class="small muted" data-al="peak">peak {res.processed.peak.toFixed(3)} · RMS {res.processed.rms.toFixed(3)}{res.processed.clipped ? <span class="bad"> · {tx('méo', 'clipped')} {res.processed.clipped}</span> : null}</span>}
-      </div>
+      </div>}
       {res && delta > 0 && <p class="small warmtx al-note">{tx('WAV PCM thường lớn hơn MP3/OGG gốc. Nếu chỉ cần to/nhỏ hơn, hãy dùng âm lượng sự kiện (không tốn thêm byte).', 'PCM WAV is usually larger than the MP3/OGG source. To change loudness only, use the event volume (no extra bytes).')}</p>}
     </section>
   );
@@ -315,7 +332,7 @@ function NumCell({ id, field, v, step, min = 0, max, unit }) {
       onChange={(e) => { const n = +e.currentTarget.value; if (Number.isFinite(n)) setAudio(['events', id, field], n, { label: tx('Sự kiện âm thanh', 'Sound event'), detail: id }); }} />{unit && <em>{unit}</em>}<Mark path={['events', id, field]} /></span></td>
   );
 }
-function EventTable() {
+function EventTable({ onUpload }) {
   const a = effectiveAudio(M.level);
   const ids = clipIds();
   const audition = (id) => { const x = labAudio(); x.trigger(id, { hold: 1.6 }); };
@@ -345,7 +362,7 @@ function EventTable() {
                   <td><span class="al-cl"><select data-ev-field="clip" value={c.clip || ''} onChange={(ev) => setAudio(['events', e.id, 'clip'], ev.currentTarget.value || null, { label: tx('Đổi clip', 'Change clip'), detail: e.id })}>
                     <option value="">{tx('(không)', '(none)')}</option>
                     {ids.map((id) => <option key={id} value={id}>{clipName(id)}</option>)}
-                  </select><Mark path={['events', e.id, 'clip']} /></span></td>
+                  </select><button class="al-ib" data-upload-ev={e.id} title={tx('Tải âm thanh của bạn cho sự kiện này', 'Upload your own sound for this event')} onClick={() => onUpload({ type: 'event', id: e.id })}><Icon name="upload" size={12} /></button><Mark path={['events', e.id, 'clip']} /></span></td>
                   <td class="al-vol"><span><input type="range" min="0" max="1.5" step="0.05" value={c.volume} data-ev-field="volume" onInput={(ev) => setAudio(['events', e.id, 'volume'], +ev.currentTarget.value, { label: tx('Âm lượng sự kiện', 'Event volume'), detail: e.id })} /><b class="mono">{c.volume.toFixed(2)}</b><Mark path={['events', e.id, 'volume']} /></span></td>
                   <td><input type="checkbox" data-ev-field="loop" checked={c.loop} onChange={(ev) => setAudio(['events', e.id, 'loop'], ev.currentTarget.checked, { label: tx('Sự kiện âm thanh', 'Sound event'), detail: e.id })} /></td>
                   <NumCell id={e.id} field="cooldown" v={c.cooldown} step="0.01" max="10" unit="s" />
@@ -412,7 +429,7 @@ function LivePreview() {
           clearTimeout(lvTimer);
           lvTimer = setTimeout(() => {
             const pl2 = g.current; if (!pl2) return;
-            const strip = (l) => JSON.stringify({ ...l, audio: null });
+            const strip = (l) => JSON.stringify({ ...l, audio: null, audioUploads: null });
             if (strip(prev) === strip(M.level)) pl2.audio.setLevel(M.level);
             else if (pl2.setLevel) { pl2.setLevel(M.level); rows.current = []; counts.current = {}; }
             else { setRebuild((k) => k + 1); rows.current = []; counts.current = {}; }
@@ -476,21 +493,27 @@ export function AudioLabWorkspace({ active }) {
   useStore();
   useAudioTick();
   const [sel, setSel] = useState('chop');
+  const [dlg, setDlg] = useState(null); // {file, target} while the upload dialog is open
+  const fileIn = useRef(null), want = useRef(null);
   const [pv, setPv] = useState(false);
   const w = warmStatus();
+  const onUpload = (target) => { want.current = target; if (fileIn.current) fileIn.current.click(); };
   if (!M.project) return null;
   return (
     <div class={'al' + (pv ? ' with-pv' : '')} data-audio-lab>
-      <Mixer pv={pv} setPv={setPv} />
+      <input type="file" hidden ref={fileIn} accept={UPLOAD_ACCEPT} data-al="up-file"
+        onChange={(e) => { const f = e.currentTarget.files && e.currentTarget.files[0]; e.currentTarget.value = ''; if (f && want.current) setDlg({ file: f, target: want.current }); }} />
+      <Mixer pv={pv} setPv={setPv} onUpload={onUpload} />
       <div class="al-body">
-        <Library sel={sel} setSel={setSel} />
+        <Library sel={sel} setSel={setSel} onUpload={onUpload} />
         <main class="al-main scroll">
-          <ClipEditor id={sel} key={sel} />
-          <EventTable />
+          <ClipEditor id={sel} key={sel} onUpload={onUpload} />
+          <EventTable onUpload={onUpload} />
           {w.errors && w.errors.length ? <p class="small bad">{tx('Lỗi xử lý', 'Processing errors')}: {w.errors.map((e) => `${e.clip || ''} ${e.error}`).join('; ')}</p> : null}
         </main>
         {pv && active ? <LivePreview /> : null}
       </div>
+      {dlg && <UploadDialog file={dlg.file} target={dlg.target} onClose={(id) => { setDlg(null); if (id) setSel(id); }} />}
     </div>
   );
 }

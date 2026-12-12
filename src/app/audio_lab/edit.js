@@ -77,3 +77,31 @@ export function resetAudio(path, { label = 'Âm thanh: đặt lại', detail = '
     return l;
   }, { detail });
 }
+
+// ---- uploaded clips (docs/AUDIO.md §14): level.audioUploads[id] = {mime, b64, meta}; one undo step each ----
+// assign: {event: id} -> that event plays the clip (and is switched on: an upload for an event means "play it"), {bgm:true} -> background music
+export function addUpload(id, entry, assign = {}, label = 'Tải âm thanh lên') {
+  return M.commit(label, (l) => {
+    l.audioUploads = { ...(l.audioUploads && typeof l.audioUploads === 'object' ? l.audioUploads : {}), [id]: clone(entry) };
+    if (assign.event || assign.bgm) {
+      ensure(l);
+      if (assign.event) { setIn(l.audio, ['events', assign.event, 'clip'], id); setIn(l.audio, ['events', assign.event, 'enabled'], true); }
+      if (assign.bgm) { setIn(l.audio, ['bgm', 'clip'], id); setIn(l.audio, ['bgm', 'enabled'], true); }
+      tidy(l);
+    }
+    return l;
+  }, { detail: id });
+}
+// delete an uploaded clip; events / bgm that used it go back to their default clip
+export function removeUpload(id) {
+  return M.commit('Xoá âm thanh đã tải', (l) => {
+    if (l.audioUploads) { const { [id]: _gone, ...rest } = l.audioUploads; if (Object.keys(rest).length) l.audioUploads = rest; else delete l.audioUploads; }
+    if (l.audio) {
+      for (const [e, c] of Object.entries(l.audio.events || {})) if (c && c.clip === id) delIn(l.audio, ['events', e, 'clip']);
+      if (l.audio.bgm && l.audio.bgm.clip === id) delIn(l.audio, ['bgm', 'clip']);
+      if (l.audio.clips && l.audio.clips[id]) delIn(l.audio, ['clips', id]);
+      tidy(l);
+    }
+    return l;
+  }, { detail: id });
+}

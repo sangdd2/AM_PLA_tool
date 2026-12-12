@@ -8,6 +8,7 @@
 // Clips without edits are never decoded or re-encoded: the export ships the source bytes (Original).
 // Processed results are cached by content hash of the source + sanitised prefs + ENGINE_VERSION (never by id alone);
 // the synchronous export path only reads that cache and reports a miss (never ships the unprocessed source instead).
+import { uploadsOf } from '../shared/audio_upload.js';
 import { sanitizeClipPrefs, clipNeedsProcessing, clipPrefsKey, usedClips, effectiveAudio } from '../shared/audio.js';
 
 export const ENGINE_VERSION = 1;
@@ -66,6 +67,7 @@ function probeMp3(b) {
     const n = mp3Frame(b, i + f.len);
     if (first < 0 && !n && i + f.len < b.length - 4) { i++; continue; } // false sync before the first real frame
     if (first < 0) first = i;
+    if (frames === 0 && first === i) { const t = i + 4 + (f.spf === 1152 ? (f.channels === 1 ? 17 : 32) : (f.channels === 1 ? 9 : 17)); const tg = String.fromCharCode(b[t], b[t + 1], b[t + 2], b[t + 3]); if (tg === 'Xing' || tg === 'Info') { i += f.len; first = -2; continue; } } // Xing/Info header frame carries no audio
     frames++; samples += f.spf; sr = f.sr; ch = Math.max(ch, f.channels);
     i += f.len;
   }
@@ -289,10 +291,26 @@ export function isPending(src, prefs) { return pending.has(processKey(src, prefs
 export function clearCache() { done.clear(); pending.clear(); errors.clear(); notify(); }
 
 // ---------------------------------------------------------------------------------------------------- export / preview
+// withUploads(level, library) -> library plus the level's uploaded clips (level.audioUploads, docs/AUDIO.md §14). Same object when the
+// level has none (untouched projects behave exactly as before). Entries are the stored objects themselves (hash / probe caches hit).
+const merged = new WeakMap(); // uploads map -> {lib, out}
+export function withUploads(level, library) {
+  const up = uploadsOf(level);
+  const ids = Object.keys(up);
+  if (!ids.length) return library;
+  const lib = library || { sounds: {} };
+  const hit = merged.get(level.audioUploads);
+  if (hit && hit.lib === lib) return hit.out;
+  const out = { ...lib, sounds: { ...(lib.sounds || {}), ...up } };
+  merged.set(level.audioUploads, { lib, out });
+  return out;
+}
 // buildAudioAssets(level, library {sounds:{id:{mime,b64}}}) -> sync, cache only:
 //   {audio:{schema, sounds:{id:{mime,b64,processed?}}}|null, ids, ogg, missing:[{clip, users}], notPrepared:[{clip, error}],
 //    processed:[ids], bytes (binary), sourceBytes (binary of the used sources)}
 export function buildAudioAssets(level, library) {
+  const uploaded = Object.keys(uploadsOf(level));
+  library = withUploads(level, library);
   const used = usedClips(level);
   const prefs = effectiveAudio(level).clips || {};
   const sounds = {}, missing = [], notPrepared = [], processed = [];
@@ -311,14 +329,14 @@ export function buildAudioAssets(level, library) {
   const ids = Object.keys(sounds).sort();
   return {
     audio: ids.length ? { schema: 'lumbercity.audio/2', sounds: Object.fromEntries(ids.map((id) => [id, sounds[id]])) } : null,
-    ids, ogg: ids.filter((id) => sounds[id].mime === 'audio/ogg'), missing, notPrepared, processed, bytes, sourceBytes, used,
+    ids, ogg: ids.filter((id) => sounds[id].mime === 'audio/ogg'), uploads: ids.filter((id) => uploaded.includes(id)), missing, notPrepared, processed, bytes, sourceBytes, used,
   };
 }
 // prepareAudio(levels[], library) -> Promise: processes every edited clip the levels use (export-time async preparation)
 export async function prepareAudio(levels, library) {
-  const lib = (library && library.sounds) || {};
   const jobs = [];
   for (const level of levels) {
+    const lib = (withUploads(level, library) || {}).sounds || {};
     const prefs = effectiveAudio(level).clips || {};
     for (const id of usedClips(level).all) {
       const src = lib[id];
@@ -331,6 +349,7 @@ export async function prepareAudio(levels, library) {
 // assets for a studio preview / audition: every library clip, edited ones replaced by their processed output when ready
 // (pending edits play the source and are listed in `unprocessed` so the UI can say so)
 export function previewAssets(level, library) {
+  library = withUploads(level, library);
   const prefs = effectiveAudio(level).clips || {};
   const sounds = {}, unprocessed = [];
   for (const [id, src] of Object.entries((library && library.sounds) || {})) {

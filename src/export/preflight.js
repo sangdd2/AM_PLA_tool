@@ -21,7 +21,8 @@
 import { exportPlayable, resolveInput, exportTheme, SIZE_BUDGET_BYTES, NETWORK_SIZE_CAP } from './index.js';
 import { isProject } from '../shared/project.js';
 import { pruneEnv, envModelIds } from './select.js';
-import { buildAudioAssets } from '../runtime/audio_engine.js';
+import { buildAudioAssets, probe, b64ToBytes } from '../runtime/audio_engine.js';
+import { LUNA_MP3 } from '../shared/audio_upload.js';
 import { AUDIO_BUDGET_BYTES } from '../shared/audio.js';
 import { decodeContainer, textOf } from './container.js';
 import { validateLevel, createSim, createBot } from './preflight_shared.js';
@@ -251,6 +252,10 @@ function runPreflight(input, variantId, opts, network) {
     for (const m of ab.missing) out.push(issue(m.users.length === 1 && m.users[0] === 'bgm' ? 'info' : 'warn', 'asset.missing_audio', `Thiếu âm thanh "${m.clip}" (dùng bởi ${m.users.join(', ')})`, `Sound "${m.clip}" is missing (used by ${m.users.join(', ')})`, { kind: 'audio', id: m.clip, events: m.users }, 'Audio Lab: chọn clip khác cho sự kiện / pick another clip for the event'));
     const ogg = ab.ogg;
     if (ogg.length) out.push(issue('warn', 'audio.ogg_ios', `${ogg.length} âm thanh OGG (${ogg.join(', ')}) sẽ im lặng trên iOS Safari cũ; cần MP3`, `${ogg.length} OGG sound(s) (${ogg.join(', ')}) are silent on older iOS Safari (skipped without errors); convert to MP3 with ffmpeg`, { kind: 'audio', id: ogg.join(',') }, 'Run pipeline/audio/convert_audio.mjs where ffmpeg is installed'));
+    for (const id of ab.uploads || []) { // UPLOAD (docs/AUDIO.md §14): uploaded clips must be Luna-standard MP3
+      const sd = ab.audio.sounds[id], pr = sd && sd.mime === 'audio/mpeg' && !sd.processed ? probe(b64ToBytes(sd.b64)) : null;
+      if (!pr || pr.codec !== 'mp3' || !LUNA_MP3.sampleRates.includes(pr.sampleRate) || pr.channels > 2) out.push(issue('warn', 'audio.upload_format', `Clip tải lên "${id}" không phải MP3 chuẩn Luna (MPEG-1/2 Layer III, mono/stereo, 22-48 kHz); tải lại để Studio nén`, `Uploaded clip "${id}" is not Luna-standard MP3 (MPEG-1/2 Layer III, mono/stereo, 22-48 kHz); upload it again so the Studio converts it`, { kind: 'audio', id }, 'Audio Lab: Tải âm thanh lên'));
+    }
     for (const n of ab.notPrepared) out.push(issue('warn', 'audio.not_prepared', `Clip "${n.clip}" đã chỉnh nhưng chưa xử lý${n.error ? ': ' + n.error : ''} (xuất từ studio sẽ xử lý trước)`, `Clip "${n.clip}" has edits that are not processed yet${n.error ? ': ' + n.error : ''} (the studio export processes it first)`, { kind: 'audio', id: n.clip }));
     if (ab.bytes > AUDIO_BUDGET_BYTES) out.push(issue('warn', 'audio.over_budget', `Âm thanh ${ab.bytes} B vượt ngân sách ${AUDIO_BUDGET_BYTES} B`, `Audio ${ab.bytes} B is over the ${AUDIO_BUDGET_BYTES} B budget`, { kind: 'audio', id: ab.ids.join(',') }, 'Audio Lab: tắt sự kiện / cắt clip / bỏ nhạc nền'));
     for (const id of ab.processed) {
