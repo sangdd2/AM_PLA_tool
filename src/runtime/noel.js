@@ -351,39 +351,48 @@ function bigTree(holder, r, H, giftCount) {
     mesh(G.cone, M.white, holder, 0, tierY(i) + tierH * 0.5, 0, tierR(i) * 2 * 0.52, tierH * 0.5 * 1.02, tierR(i) * 2 * 0.52); // snow on the upper half
   }
   const top = tierY(tiers - 1) + tierH;
-  // bulb strings (instanced, blinking via the shared materials) + additive halos
-  const per = 4, bulbs = lightMats.map((m) => ({ m, list: [] })), halo = [];
-  for (let st = 0; st < 3; st++) {
-    const n = 70;
+  // everything below sits OUTSIDE the foliage: radius = surface + offset (bulbs buried in the cone were invisible)
+  const size = H * 0.02, off = size * 1.3, tmp = new THREE.Object3D();
+  const outAt = (y, a, extra) => { const rad = env(y) + extra; return [Math.cos(a) * rad, y, Math.sin(a) * rad]; };
+  const bulbs = lightMats.map((m) => ({ m, list: [] })), halo = [];
+  const addBulb = (p, c) => { bulbs[c].list.push(p); halo.push([...p, c]); };
+  // 2 helical bulb strings
+  for (let st = 0; st < 2; st++) {
+    const n = 48;
+    for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, y = H * 0.14 + t * (top - H * 0.24 - H * 0.14); addBulb(outAt(y, t * Math.PI * 2 * 4.5 + st * Math.PI, off), (k + st) % 4); }
+  }
+  // drooping swags along the rim of every tier: gold beads + a bulb every 4th bead
+  const beads = [];
+  for (let i = 0; i < tiers; i++) {
+    const R = tierR(i), y0 = tierY(i) + tierH * 0.07, n = 9 - Math.floor(i * 0.6);
     for (let k = 0; k < n; k++) {
-      const t = (k + 0.5) / n, y = H * 0.13 + t * (top - H * 0.2 - H * 0.13), a = t * Math.PI * 2 * 5.5 + st * 2.094, rad = env(y) * 0.97 + H * 0.004;
-      const c = (k + st) % per;
-      bulbs[c].list.push([Math.cos(a) * rad, y, Math.sin(a) * rad]);
-      halo.push([Math.cos(a) * rad, y, Math.sin(a) * rad, c]);
+      const a0 = (k / n) * Math.PI * 2 + i * 0.5, a1 = ((k + 1) / n) * Math.PI * 2 + i * 0.5, m = 9;
+      for (let j = 0; j <= m; j++) {
+        const t = j / m, a = a0 + (a1 - a0) * t, y = y0 - Math.sin(t * Math.PI) * H * 0.035, rad = R * (1 - (y - tierY(i)) / tierH) + off * 0.9;
+        const p = [Math.cos(a) * rad, y, Math.sin(a) * rad];
+        if (j % 3 === 1) addBulb(p, (k + j + i) % 4); else beads.push(p);
+      }
     }
   }
-  const size = H * 0.011, hsize = size * 2.6, tmp = new THREE.Object3D();
   for (const b of bulbs) {
     const im = new THREE.InstancedMesh(G.sphere, b.m, b.list.length);
     b.list.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(size); tmp.updateMatrix(); im.setMatrixAt(i, tmp.matrix); });
     im.frustumCulled = false;
     holder.add(im);
   }
-  const hm = new THREE.InstancedMesh(G.sphere, glowMat(), halo.length);
-  halo.forEach((p, i) => { tmp.position.set(p[0], p[1], p[2]); tmp.scale.setScalar(hsize); tmp.updateMatrix(); hm.setMatrixAt(i, tmp.matrix); hm.setColorAt(i, new THREE.Color(LIGHT_COLORS[p[3]])); });
+  const bm2 = new THREE.InstancedMesh(G.sphere, M.gold, beads.length);
+  beads.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(size * 0.5); tmp.updateMatrix(); bm2.setMatrixAt(i, tmp.matrix); });
+  bm2.frustumCulled = false;
+  holder.add(bm2);
+  const hm = new THREE.InstancedMesh(G2.glowBall, glowMat(), halo.length);
+  halo.forEach((p, i) => { tmp.position.set(p[0], p[1], p[2]); tmp.scale.setScalar(size * 1.8); tmp.updateMatrix(); hm.setMatrixAt(i, tmp.matrix); hm.setColorAt(i, new THREE.Color(LIGHT_COLORS[p[3]])); });
   hm.frustumCulled = false;
   holder.add(hm);
-  // tinsel: 2 gold helices hugging the tree
-  for (let st = 0; st < 2; st++) {
-    const pts = [];
-    for (let k = 0; k <= 160; k++) { const t = k / 160, y = H * 0.12 + t * (top - H * 0.2 - H * 0.12), a = t * Math.PI * 2 * 4 + st * Math.PI; pts.push(new THREE.Vector3(Math.cos(a) * (env(y) * 1.0 + H * 0.01), y, Math.sin(a) * (env(y) * 1.0 + H * 0.01))); }
-    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, H * 0.007, 5), st ? M.red : M.gold, holder);
-  }
-  // big baubles
-  const bm = [lam(0xe0202c, 0.5), new THREE.MeshBasicMaterial({ color: 0xffd23c }), lam(0x2a6fd8, 0.5), lam(0xe8e8f4, 0.7)];
-  for (let k = 0; k < 28; k++) {
-    const y = H * (0.14 + r() * 0.6), a = r() * 6.28, rad = env(y) * 0.92;
-    mesh(G.sphere, bm[k % 4], holder, Math.cos(a) * rad, y, Math.sin(a) * rad, H * 0.022);
+  // big shiny baubles hanging on the surface
+  const bm = [lam(0xe0202c, 0.55), new THREE.MeshBasicMaterial({ color: 0xffd23c }), lam(0x2a6fd8, 0.55), lam(0xf4f4ff, 0.8), lam(0xc83aa8, 0.55)];
+  for (let k = 0; k < 34; k++) {
+    const y = H * (0.14 + r() * 0.6), rr = H * (0.028 + r() * 0.012), p = outAt(y, r() * 6.28, rr * 0.55);
+    mesh(G2.glowBall, bm[k % 5], holder, p[0], p[1], p[2], rr);
   }
   // star + glow
   const star = mesh(G2.starShape, M.gold, holder, 0, top + H * 0.03, 0, H * 0.075, H * 0.075, H * 0.075 * 1.2);
