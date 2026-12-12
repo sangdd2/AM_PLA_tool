@@ -339,67 +339,54 @@ function gift(holder, r, x, z, s) {
   }
 }
 
-/** Big Christmas tree, height H: 6 snowy tiers, glowing bulb strings, tinsel, baubles, big glowing star, red skirt, gifts. */
+/** Big Christmas tree (reference look): 5 chunky green tiers, big glossy baubles, gold-bead swags with red/blinking beads,
+ *  white tip + glowing 3D star, large gifts around the base. All decoration sits OUTSIDE the foliage. */
 function bigTree(holder, r, H, giftCount) {
-  const tiers = 6, tierR = (i) => H * 0.34 * (1 - i * 0.13), tierY = (i) => H * (0.1 + i * 0.125), tierH = H * 0.3;
+  const tiers = 5, tierR = (i) => H * 0.37 * (1 - i * 0.15), tierY = (i) => H * (0.07 + i * 0.175), tierH = H * 0.27;
   const env = (y) => { let m = 0; for (let i = 0; i < tiers; i++) { const t = (y - tierY(i)) / tierH; if (t >= 0 && t <= 1) m = Math.max(m, tierR(i) * (1 - t)); } return m; };
-  mesh(G2.cyl, M.brown, holder, 0, H * 0.06, 0, H * 0.09, H * 0.12, H * 0.09);
-  mesh(G2.disc, lam(0xc81e28, 0.45), holder, 0, H * 0.012, 0, H * 0.44, 1, H * 0.44); // tree skirt
-  const leaf = lam(0x1d9a44, 0.55);
+  mesh(G2.cyl, M.brown, holder, 0, H * 0.05, 0, H * 0.1, H * 0.1, H * 0.1);
   for (let i = 0; i < tiers; i++) {
-    mesh(G.cone, leaf, holder, 0, tierY(i), 0, tierR(i) * 2, tierH, tierR(i) * 2);
-    mesh(G.cone, M.white, holder, 0, tierY(i) + tierH * 0.5, 0, tierR(i) * 2 * 0.52, tierH * 0.5 * 1.02, tierR(i) * 2 * 0.52); // snow on the upper half
+    const lo = new THREE.Color(0x1f8a3c), hi = new THREE.Color(0x4cc45a), c = lo.lerp(hi, i / (tiers - 1));
+    mesh(G.cone, new THREE.MeshLambertMaterial({ color: c, emissive: c.clone().multiplyScalar(0.3) }), holder, 0, tierY(i), 0, tierR(i) * 2, tierH, tierR(i) * 2);
   }
-  const top = tierY(tiers - 1) + tierH;
-  // everything below sits OUTSIDE the foliage: radius = surface + offset (bulbs buried in the cone were invisible)
-  const size = H * 0.02, off = size * 1.3, tmp = new THREE.Object3D();
+  const top = tierY(tiers - 1) + tierH, tmp = new THREE.Object3D();
   const outAt = (y, a, extra) => { const rad = env(y) + extra; return [Math.cos(a) * rad, y, Math.sin(a) * rad]; };
-  const bulbs = lightMats.map((m) => ({ m, list: [] })), halo = [];
-  const addBulb = (p, c) => { bulbs[c].list.push(p); halo.push([...p, c]); };
-  // 2 helical bulb strings
-  for (let st = 0; st < 2; st++) {
-    const n = 48;
-    for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, y = H * 0.14 + t * (top - H * 0.24 - H * 0.14); addBulb(outAt(y, t * Math.PI * 2 * 4.5 + st * Math.PI, off), (k + st) % 4); }
-  }
-  // drooping swags along the rim of every tier: gold beads + a bulb every 4th bead
-  const beads = [];
+  // gold-bead swags along the rim of each tier; every 4th bead red, every 7th a blinking bulb
+  const gold = [], red = [], bulbs = lightMats.map(() => []);
+  const bs = H * 0.013;
   for (let i = 0; i < tiers; i++) {
-    const R = tierR(i), y0 = tierY(i) + tierH * 0.07, n = 9 - Math.floor(i * 0.6);
+    const R = tierR(i), y0 = tierY(i) + tierH * 0.05, n = 8 - Math.floor(i * 0.5), m = 14;
     for (let k = 0; k < n; k++) {
-      const a0 = (k / n) * Math.PI * 2 + i * 0.5, a1 = ((k + 1) / n) * Math.PI * 2 + i * 0.5, m = 9;
+      const a0 = (k / n) * Math.PI * 2 + i * 0.6, a1 = ((k + 1) / n) * Math.PI * 2 + i * 0.6;
       for (let j = 0; j <= m; j++) {
-        const t = j / m, a = a0 + (a1 - a0) * t, y = y0 - Math.sin(t * Math.PI) * H * 0.035, rad = R * (1 - (y - tierY(i)) / tierH) + off * 0.9;
+        const t = j / m, a = a0 + (a1 - a0) * t, y = y0 - Math.sin(t * Math.PI) * H * 0.04, rad = R * (1 - (y - tierY(i)) / tierH) + bs * 1.5;
         const p = [Math.cos(a) * rad, y, Math.sin(a) * rad];
-        if (j % 3 === 1) addBulb(p, (k + j + i) % 4); else beads.push(p);
+        (j % 7 === 3 ? bulbs[(k + i) % 4] : j % 4 === 2 ? red : gold).push(p);
       }
     }
   }
-  for (const b of bulbs) {
-    const im = new THREE.InstancedMesh(G.sphere, b.m, b.list.length);
-    b.list.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(size); tmp.updateMatrix(); im.setMatrixAt(i, tmp.matrix); });
+  const inst = (list, mat, sc) => {
+    const im = new THREE.InstancedMesh(G2.glowBall, mat, list.length);
+    list.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(sc); tmp.updateMatrix(); im.setMatrixAt(i, tmp.matrix); });
     im.frustumCulled = false;
     holder.add(im);
-  }
-  const bm2 = new THREE.InstancedMesh(G.sphere, M.gold, beads.length);
-  beads.forEach((p, i) => { tmp.position.set(...p); tmp.scale.setScalar(size * 0.5); tmp.updateMatrix(); bm2.setMatrixAt(i, tmp.matrix); });
-  bm2.frustumCulled = false;
-  holder.add(bm2);
-  const hm = new THREE.InstancedMesh(G2.glowBall, glowMat(), halo.length);
-  halo.forEach((p, i) => { tmp.position.set(p[0], p[1], p[2]); tmp.scale.setScalar(size * 1.8); tmp.updateMatrix(); hm.setMatrixAt(i, tmp.matrix); hm.setColorAt(i, new THREE.Color(LIGHT_COLORS[p[3]])); });
-  hm.frustumCulled = false;
-  holder.add(hm);
-  // big shiny baubles hanging on the surface
-  const bm = [lam(0xe0202c, 0.55), new THREE.MeshBasicMaterial({ color: 0xffd23c }), lam(0x2a6fd8, 0.55), lam(0xf4f4ff, 0.8), lam(0xc83aa8, 0.55)];
-  for (let k = 0; k < 34; k++) {
-    const y = H * (0.14 + r() * 0.6), rr = H * (0.028 + r() * 0.012), p = outAt(y, r() * 6.28, rr * 0.55);
-    mesh(G2.glowBall, bm[k % 5], holder, p[0], p[1], p[2], rr);
-  }
-  // star + glow
-  const star = mesh(G2.starShape, M.gold, holder, 0, top + H * 0.03, 0, H * 0.075, H * 0.075, H * 0.075 * 1.2);
+  };
+  inst(gold, M.gold, bs * 0.6);
+  inst(red, lam(0xe0202c, 0.6), bs * 0.75);
+  bulbs.forEach((l, c) => inst(l, lightMats[c], bs * 1.1));
+  // big glossy baubles: spread over the tree, denser near the rims
+  const gl = (c) => new THREE.MeshPhongMaterial({ color: c, emissive: new THREE.Color(c).multiplyScalar(0.35), shininess: 90, specular: 0xffffff });
+  const bm = [gl(0x2f7df0), gl(0xe0202c), gl(0xffc928), gl(0xf2f2ff), gl(0x34c24a)];
+  const slots = [];
+  for (let i = 0; i < tiers; i++) { const n = 5 + (tiers - i); for (let k = 0; k < n; k++) slots.push([tierY(i) + tierH * (0.06 + r() * 0.22), (k / n) * Math.PI * 2 + r() * 0.5]); }
+  slots.forEach(([y, a], k) => { const rr = H * (0.034 + r() * 0.016), p = outAt(y, a, rr * 0.55); mesh(G2.glowBall, bm[k % bm.length], holder, p[0], p[1], p[2], rr); });
+  // white tip + 3D star with a soft glow
+  mesh(G2.glowBall, M.white, holder, 0, top + H * 0.005, 0, H * 0.045);
+  const star = mesh(G2.starShape, M.gold, holder, 0, top + H * 0.06, 0, H * 0.085, H * 0.085, H * 0.085 * 1.2);
   star.name = 'noel-star';
-  mesh(G2.glowBall, glowMat(), holder, 0, top + H * 0.03, 0, H * 0.13);
-  mesh(G2.glowBall, glowMat(), holder, 0, top + H * 0.03, 0, H * 0.085);
-  for (let i = 0; i < giftCount; i++) { const an = r() * 6.28, d = H * (0.2 + r() * 0.28); gift(holder, r, Math.cos(an) * d, Math.sin(an) * d, H * (0.04 + r() * 0.07)); }
+  mesh(G2.glowBall, glowMat(), holder, 0, top + H * 0.06, 0, H * 0.12);
+  // large gifts around the base
+  for (let i = 0; i < Math.min(giftCount, 18); i++) { const an = (i / Math.min(giftCount, 18)) * Math.PI * 2 + r() * 0.4, d = H * (0.3 + r() * 0.2); gift(holder, r, Math.cos(an) * d, Math.sin(an) * d, H * (0.07 + r() * 0.07)); }
 }
 
 /** Fill `holder` for an added node a ({model, count?, height?}); returns true when a is a noel prop. Random layout is seeded by a.id. */
