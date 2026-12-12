@@ -145,3 +145,8 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 - Đã hoàn thành: emitter CPU `src/games/airport/smoke_emitter.js` (3 system Unity: sương, Ball, explode; 3 draw call), texture nhúng `smoke_tex.js` + `data/textures/vfx_smoke_*.webp`, `view_paint.js` dùng phiên sơn theo `painting`, test `paint_view_test.mjs`, bảng thông số ở `docs/MAP4.md`.
 - Đang mở: chưa chụp trong scene Map8 thật (chỉ harness), không sort hạt theo độ sâu.
 - Bước tiếp theo: nhìn bằng mắt khói trong Preview Map_04 và chỉnh `SIZE_BOOST` nếu cần.
+
+## Map_02_Noel (2026-12-12)
+- Đã làm: map `map2noel` dẫn xuất từ bundle Map_02 (`src/shared/map2_noel.js`), trang trí view-only `src/runtime/noel.js` (tuyết 1 draw call, đèn+sao 111 cây nền, mũ trên nhà `Building_*`, mũ + đèn cánh trên máy bay, quà/cây thông lớn/người tuyết là `addedNodes` `noel:*`). `docs/MAP2_NOEL.md`; `map2_noel_test` + `map_tab_test` + `npm run check` pass; ảnh Scene/Preview đã xem (không lỗi console).
+- Đang mở: chưa có dây đèn bám tường, chưa trang trí `M5_House`, chưa có ô Inspector cho `count/height`, chưa chạy `npm test` đủ bộ và `npm run build` đầy đủ (mới `--fast`), chưa đo draw call máy yếu; Edit tab không hoạt họa tuyết (chỉ vẽ khi dirty).
+- Bước tiếp theo: tác giả xem Preview Map_02_Noel, dời `NOEL_NODES` trong Scene, rồi export thử.

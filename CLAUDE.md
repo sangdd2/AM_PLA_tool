@@ -21,11 +21,13 @@ Trước khi báo cáo xong, agent phải:
 |---|---|---|---|
 | Map_01 | `map1` | `Assets/Scenes/Map4.unity` ("Scene Map4") | `data/env.json`, `data/scene_graph.json`, `data/airport_layout.json` (không chạy lại pipeline tại chỗ) |
 | Map_02 | `map2` | `Assets/Scenes/Map5.unity` | `data/maps/map2/map2.json`, `pipeline/scene/build_map2.mjs`, `docs/MAP2.md` |
-| Map_03 | `map3` | `Assets/Scenes/Map6.unity` ("Scene Map6", scene tên "Map_6") | `data/maps/map3/map3.json`, `pipeline/scene/build_map6.mjs`, `docs/MAP3.md` |
+| Map_02_Noel | `map2noel` | = Map_02 (Map5.unity) + trang trí Noel (tuyết, đèn cây, mũ nhà/máy bay, quà, cây thông lớn, người tuyết) | dẫn xuất từ bundle map2 bởi `src/shared/map2_noel.js`, `docs/MAP2_NOEL.md` |
+| Map_03 | `map3` | `Assets/Scenes/Map9.unity` ("Scene Map9", mới nhất từ 2026-12-01; logic/HUD như Map6 nhưng Gate dùng **PaintShop**, spec `/home/sangdd/Game/Tho Moc/paintshop.md`) | `data/maps/map3/map3.json`, `pipeline/scene/build_map9.mjs`, `docs/MAP3.md` |
+| (cũ) Map_03 | — | `Assets/Scenes/Map6.unity` ("Scene Map6", Gate GasStation) — nguồn Map_03 trước 2026-12-01 | `pipeline/scene/build_map6.mjs` (giữ để tham chiếu) |
 | Map_04 | `map4` | `Assets/Scenes/Map8.unity` ("Scene Map8", mới nhất; thay GasStation bằng **PaintShop**, spec `/home/sangdd/Game/Tho Moc/paintshop.md`) | `data/maps/map4/map4.json`, `pipeline/scene/build_map8.mjs`, `docs/MAP4.md` |
 | (cũ) Map_04 | — | `Assets/Scenes/Map7.unity` ("Scene Map7", có nước + thác nước) — nguồn Map_04 trước đây, nay thay bằng Map8 | `pipeline/scene/build_map7.mjs` (giữ để tham chiếu) |
 
 - Map_04 (nay là Map8.unity): logic/HUD/giao diện giống Map_03, chỉ khác Gate dùng PaintShop (Scissor_Up nâng worker, khói sơn, máy bay đổi Material) thay vì đổ xăng. Vùng nước + thác nước; chân thác có bọt khí + khói, nước trong veo, gợn sóng do thác tác động (shader/hiệu ứng runtime, xem `docs/MAP4.md`).
-- Scene Unity khác: `Map7.unity` (nguồn Map_04 cũ). `Map1.unity`, `Map 2.unity`, `Map3.unity` là scene LumberCity cũ, KHÔNG thuộc Studio.
+- Scene Unity khác: `Map7.unity` (nguồn Map_04 cũ), `Map6.unity` (nguồn Map_03 cũ). `Map1.unity`, `Map 2.unity`, `Map3.unity` là scene LumberCity cũ, KHÔNG thuộc Studio.
 - Map_01/02/03/04 dùng chung logic, HUD, giao diện, intro/outro; chỉ khác camera, Hierarchy (model 3D, cách sắp xếp), đường đi tới Gate và Park slot.
 - Thêm Map mới: copy `build_map2.mjs` (đổi SCENE/OUT/tiền tố GLB), đăng ký ở `maps.js` + `build/build.mjs` + `export-cli.mjs` + `map_panel.jsx`, cập nhật bảng này.

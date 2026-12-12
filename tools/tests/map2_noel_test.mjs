@@ -1,0 +1,29 @@
+// Map_02_Noel: derived from Map_02 (no data copy), gameplay identical, decoration only in level.noel / noel:* nodes.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { registerMapBundle, mapBaseLevel, mapEnv, MAPS } from '../../src/shared/maps.js';
+import { makeMap2Noel, NOEL_ID, NOEL_NODES } from '../../src/shared/map2_noel.js';
+import { applyMergePatch } from '../../src/shared/project.js';
+import { noelConfig } from '../../src/runtime/noel.js';
+
+const b2 = JSON.parse(fs.readFileSync(new URL('../../data/maps/map2/map2.json', import.meta.url), 'utf8'));
+registerMapBundle('map2', b2);
+const bn = makeMap2Noel(b2);
+registerMapBundle(NOEL_ID, bn);
+assert.ok(MAPS.some((m) => m.id === NOEL_ID));
+assert.equal(bn.sceneGraph, b2.sceneGraph); assert.equal(bn.layout, b2.layout); assert.equal(bn.models, b2.models);
+
+const base = { name: 'x', params: { a: 1 }, view: {}, sceneOverrides: { z: 1 }, addedNodes: [] };
+const l2 = mapBaseLevel(base, 'map2', applyMergePatch), ln = mapBaseLevel(base, NOEL_ID, applyMergePatch);
+assert.deepEqual(ln.layout, l2.layout); assert.deepEqual(ln.params, l2.params); assert.deepEqual(ln.view, l2.view);
+assert.equal(ln.noel.enabled, true); assert.equal(l2.noel, undefined);
+assert.deepEqual(ln.addedNodes.map((n) => n.id), NOEL_NODES.map((n) => n.id));
+assert.equal(new Set(ln.addedNodes.map((n) => n.id)).size, ln.addedNodes.length, 'unique ids');
+assert.ok(ln.addedNodes.every((n) => n.model.startsWith('noel:')));
+assert.equal(mapEnv({ models: [] }, NOEL_ID).graph, b2.sceneGraph);
+
+assert.equal(noelConfig(l2), null);
+assert.equal(noelConfig({ noel: { enabled: false } }), null);
+const c = noelConfig({ noel: { snow: { enabled: false }, trees: { star: false } } });
+assert.equal(c.snow, null); assert.equal(c.trees.star, false); assert.ok(c.buildings && c.planes);
+console.log('map2_noel_test ok');

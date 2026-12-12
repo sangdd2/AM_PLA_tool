@@ -229,7 +229,7 @@ function runPreflight(input, variantId, opts, network) {
   else {
     const have = new Set(((source.index && source.index.models) || []).filter((m) => source.models[m.id] !== undefined).map((m) => m.id));
     const levelModels = new Set();
-    for (const a of level.addedNodes || []) if (a && a.model) levelModels.add(a.model);
+    for (const a of level.addedNodes || []) if (a && a.model && !a.model.startsWith('noel:')) levelModels.add(a.model); // noel:* props are procedural (no GLB)
     for (const id of [...new Set([...envModelIds(env), ...levelModels])].sort()) {
       if (!have.has(id)) out.push(issue('error', 'asset.missing_model', `Thiếu model "${id}"`, `Model "${id}" is referenced but missing from the asset pack`, { kind: 'model', id }));
     }

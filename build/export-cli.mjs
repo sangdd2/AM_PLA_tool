@@ -20,6 +20,7 @@ import { preflight } from '../src/export/preflight.js';
 import { exportNetwork, exportAllNetworks, PROFILE_IDS, PAID_IDS } from '../src/export/networks/index.js';
 import { isProject } from '../src/shared/project.js';
 import { mapEnv, mapIdOf, registerMapBundle } from '../src/shared/maps.js';
+import { NOEL_ID, makeMap2Noel } from '../src/shared/map2_noel.js';
 import { nodeExportDefaults } from './playable_bundle.mjs';
 import { ROOT } from './pack.mjs';
 import { loadGameplay } from '../src/games/loader.js';
@@ -88,10 +89,12 @@ try {
   if (args.env) defaults.env = JSON.parse(fs.readFileSync(path.resolve(args.env), 'utf8'));
   else if (defaults.env) { // MAP tab: --map <bundle>, else the bundle of the project's map (Map_01 = data/env.json, unchanged)
     const mid = mapIdOf(input);
-    const mapFile = args.map || (mid !== 'map1' ? path.join(ROOT, `data/maps/${mid}/${mid}.json`) : null);
+    const srcId = mid === NOEL_ID ? 'map2' : mid; // Map_02_Noel is derived from the Map_02 bundle
+    const mapFile = args.map || (mid !== 'map1' ? path.join(ROOT, `data/maps/${srcId}/${srcId}.json`) : null);
     if (mapFile) {
       if (!fs.existsSync(path.resolve(mapFile))) throw new Error(`map bundle not found: ${mapFile} (project map ${mid})`);
-      const bundle = JSON.parse(fs.readFileSync(path.resolve(mapFile), 'utf8'));
+      let bundle = JSON.parse(fs.readFileSync(path.resolve(mapFile), 'utf8'));
+      if (mid === NOEL_ID) bundle = makeMap2Noel(bundle);
       registerMapBundle(bundle.id, bundle);
       defaults.env = mapEnv(defaults.env, bundle.id);
     }

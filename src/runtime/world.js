@@ -16,6 +16,7 @@ import { createCoastalWater } from './coastal_water.js';
 import { createMap4Water } from './waterfall.js';
 import * as THREE from 'three';
 import { createLighting } from './lighting.js';
+import { buildNoel, fillProp } from './noel.js';
 
 const D2R = Math.PI / 180;
 const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
@@ -244,13 +245,14 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     holder.matrixAutoUpdate = false;
     holder.matrix.copy(FLIP);
     const meshes = [];
+    if (fillProp(a, holder)) holder.traverse((o) => { if (o.isMesh) meshes.push(o); }); // Noel props: procedural, no GLB
     const remap = (o, fm) => {
       const nm = bank.mapFbxMaterial ? bank.mapFbxMaterial(a.model, fm) : null;
       o.material = materialFor({ model: a.model, node: a.node || o.name, materials: [nm] }, { hasUv: !!o.geometry.attributes.uv }, 0);
       o.userData.node = a.id;
       meshes.push(o);
     };
-    if (a.node) {
+    if (meshes.length) { /* noel prop */ } else if (a.node) {
       const parts = bank.meshParts ? bank.meshParts(a.model, a.node) : [];
       const frame = parts.nodeMatrix ? parts.nodeMatrix.clone().setPosition(0, 0, 0) : new THREE.Matrix4();
       for (const p of parts) {
@@ -303,12 +305,13 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     return h.obj;
   }
 
-  let sea = null, falls = null;
-  function update(time) { if (Number.isFinite(time)) { sea?.update(time); falls?.update(time); } }
+  let sea = null, falls = null, noel = null;
+  function update(time) { if (Number.isFinite(time)) { sea?.update(time); falls?.update(time); noel?.tick(time); } }
 
   function buildAll(lv) {
     for (const c of [...actorGroup.children]) actorGroup.remove(c);
     sea?.dispose(); falls?.dispose(); falls = null;
+    noel?.dispose(); noel = null;
     build(lv);
     if (!graph) { // no scene graph in env (old env.json): entity markers only
       for (const [kind, list] of [['tree', lv?.trees], ['forklift', lv?.forklifts], ['truckSlot', lv?.truckSlots]]) {
@@ -322,6 +325,8 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
     const oceanMeshes = [...N.values()].filter(h => /^m[469]_ground$/.test(h.def.model) && h.def.node === 'Water').flatMap(h => h.meshes);
     sea = createCoastalWater(sceneRoot, oceanMeshes, N);
     falls = createMap4Water(sceneRoot, N);
+    noel = buildNoel({ level: lv, N, root });
+    noel?.tick(0);
   }
   buildAll(level);
 
@@ -355,6 +360,7 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
       if (typeof trs.hidden === 'boolean') h.obj.visible = !trs.hidden && h.def.active !== false;
       h.home = h.obj.matrix.clone();
       h.obj.updateMatrixWorld(true);
+      noel?.markDirty(); // decorated trees follow their tree
       return true;
     },
     getNodeObject: (id) => E(id)?.obj || null,
@@ -370,7 +376,7 @@ export function createWorld({ scene, level, bank, mode = 'edit', env, machineFx 
         entity: h.def.entity || null, world: toUnityTRS(h.obj.matrixWorld), local: toUnityTRS(h.obj.matrix), visible: h.obj.visible };
     },
     dispose() {
-      sea?.dispose(); falls?.dispose();
+      sea?.dispose(); falls?.dispose(); noel?.dispose();
       root.removeFromParent();
       for (const c of [...actorGroup.children]) actorGroup.remove(c);
     },

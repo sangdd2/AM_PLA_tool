@@ -150,3 +150,7 @@ Thêm mục mới ở cuối, ngắn: **Hiện tượng → Nguyên nhân → C�
 ## Map_03 Lock/Done (2026-12-01)
 - Hiện tượng: Studio hiện cả Lock lẫn Done; sau khi ẩn Done trong dữ liệu (`a:0`) thì bản export không bao giờ hiện Done khi mở khóa. Nguyên nhân: Unity cho cả hai active, sim chỉ bật/tắt khi chơi; `src/export/select.js` `pruneEnv` cắt node Unity-inactive không được level tham chiếu, nên Done bị cắt khỏi export (`nodeObject` trả null). Cách xử lý: `build_map9.mjs` đặt `a:0` cho Done (ô/gate mở sẵn thì Lock) và `levelNodeRefs` giữ `layout.slots/gates[].lockedVisual/unlockedVisual`. Đã kiểm trong export Map_03: gate0 mở khóa -> Lock ẩn, Done hiện, gate khác không đổi.
 - Mẹo: `stats().locked` chỉ phản ánh `lockState`, không phải `.visible` thật; kiểm bằng `game.view.nodeObject(id).visible` (kèm cha).
+
+## Map_02_Noel: levelDefault bị xóa addedNodes (2026-12-12)
+- Hiện tượng: thêm `addedNodes` vào `levelDefault` của bundle thì mất. Nguyên nhân: `mapBaseLevel` đặt `lv.addedNodes = []` và `sceneOverrides = {}` sau khi clone `levelDefault`. Cách xử lý: đưa dữ liệu thêm vào `levelPatch` (merge-patch chạy sau cùng; mảng thay nguyên).
+- Mẹo: script scratch dùng `three` phải nằm trong thư mục project (`tools/_scratch/`), không chạy được từ `/tmp`. Chọn vị trí đặt vật theo camera gameplay: chiếu lưới điểm đất bằng camera layout (`tools/_scratch/noel_free.mjs`).

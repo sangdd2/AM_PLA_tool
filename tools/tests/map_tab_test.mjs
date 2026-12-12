@@ -11,7 +11,7 @@ import { normalizeLevel } from '../../src/shared/index.js';
 const { loadGameplay } = await import('../../src/games/loader.js');
 await loadGameplay('airport');
 const { applyMergePatch, projectFromLevel, normalizeProject } = await import('../../src/app/v2.js'); // after register()
-assert.deepEqual(MAPS.map((m) => [m.id, m.label]), [['map1', 'Map_01'], ['map2', 'Map_02'], ['map3', 'Map_03'], ['map4', 'Map_04']]);
+assert.deepEqual(MAPS.map((m) => [m.id, m.label]), [['map1', 'Map_01'], ['map2', 'Map_02'], ['map2noel', 'Map_02_Noel'], ['map3', 'Map_03'], ['map4', 'Map_04']]);
 assert.equal(getMap('map1').load().sceneGraph, null);
 assert.equal(mapIdOf({}), 'map1', 'missing field = Map_01');
 assert.equal(mapIdOf(null), 'map1');

@@ -10,6 +10,7 @@
 // intro / outro before update(): update() and resize() never re-apply the gameplay pose.
 import { planeModel, liftPlane } from './plane_models.js';
 import * as THREE from 'three';
+import { noelConfig, decoratePlane, blink } from '../../runtime/noel.js';
 import { createWorld, unityMatrix, unityTRS } from '../../runtime/world.js';
 import { createUI, uiAssetsFromBank, uiAssetsFrom, chainAssets, mergeTheme, resolveTheme, overridesFor } from '../../ui/index.js';
 import { createWorldDoc } from '../../ui/world_doc.js';
@@ -128,6 +129,7 @@ export function createAirportView(level, ctx) {
   const camera = airportCamera(level, 1);
   const renderCamera = camera.clone();
   const world = createWorld({ scene, level, bank, mode: 'play', env });
+  const noelCfg = noelConfig(level); // null unless level.noel (Map_02_Noel)
   const paintNodes = new Set((level.layout?.gates || []).map((g) => g.paint?.liftNode).filter(Boolean));
   const props = createProps(world, scene, paintNodes); // the idle scissor loop skips the paint lifts (the sim drives them)
   const actors = new THREE.Group();
@@ -218,6 +220,7 @@ export function createAirportView(level, ctx) {
         // Bot_2 and Bot_3 use a 1.5x model child under the unscaled actor root.
         if (id !== 'plane_01' && o.children[0]) o.children[0].scale.multiplyScalar(1.5);
         o.userData.plane = p.id;
+        decoratePlane(o, noelCfg); // Map_02_Noel: Santa hat + blinking wing bulbs (null cfg = no-op)
         let fanObj = null;
         o.traverse((n) => { if (!fanObj && /^fan/i.test(n.name)) fanObj = n; });
         P = { o, id: p.id, fanObj, fanBase: fanObj ? fanObj.quaternion.clone() : null, fan: 0, roll: 0, pitch: 0, prev: null, prevYaw: null, born: dt > 0 ? clock : -9 };
@@ -273,6 +276,7 @@ export function createAirportView(level, ctx) {
       }
     }
     props.update(clock);
+    if (noelCfg) blink(clock);
     const ended = snap.phase === 'ended';
     // end card age from the view clock: the sim time stops at the end (Unity PAEndCardAnimation pop 0.5 s)
     if (ended && endAt === null) endAt = dt > 0 ? clock : clock - 1;

@@ -87,6 +87,9 @@ const embeddedPlugin = (runtimeJs, bootJs, runtimes) => ({
         // MAP tab: data/maps/<id>/<id>.json (docs/MAP_TAB.md); a missing file = button disabled
         ...['map2', 'map3', 'map4'].filter((id) => fs.existsSync(path.join(ROOT, `data/maps/${id}/${id}.json`))).flatMap((id) =>
           [`import { registerMapBundle as reg_${id} } from './src/shared/maps.js';`, `import ${id} from './data/maps/${id}/${id}.json';`, `reg_${id}('${id}', ${id});`]),
+        // Map_02_Noel is derived from the Map_02 bundle (no data copy)
+        ...(fs.existsSync(path.join(ROOT, 'data/maps/map2/map2.json'))
+          ? ["import { registerMapBundle as reg_noel } from './src/shared/maps.js';", "import { makeMap2Noel } from './src/shared/map2_noel.js';", "reg_noel('map2noel', makeMap2Noel(map2));"] : []),
         'export const EMBEDDED_PACK = pack;',
         'export const EMBEDDED_ENV = env;',
         'export const EMBEDDED_MEDIA = { audio, ui };',
