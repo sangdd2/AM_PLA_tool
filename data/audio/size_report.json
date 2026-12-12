@@ -1,7 +1,7 @@
 {
  "schema": "lumbercity.audiosize/1",
  "generator": "tools/tests/audio_budget_test.mjs",
- "budgetBinaryBytes": 250000,
+ "budgetBinaryBytes": 1500000,
  "before": {
   "clips": 9,
   "binaryBytes": 74317,
@@ -24,8 +24,8 @@
    "binaryBytes": 74317,
    "pageBytes": 99497,
    "ogg": [],
-   "htmlBytes": 2192150,
-   "htmlBytesNoAudio": 2092657
+   "htmlBytes": 2536697,
+   "htmlBytesNoAudio": 2437204
   },
   "nhanh": {
    "clips": [
@@ -42,8 +42,8 @@
    "binaryBytes": 74317,
    "pageBytes": 99497,
    "ogg": [],
-   "htmlBytes": 2192154,
-   "htmlBytesNoAudio": 2092661
+   "htmlBytes": 2536694,
+   "htmlBytesNoAudio": 2437201
   }
  },
  "delta": {

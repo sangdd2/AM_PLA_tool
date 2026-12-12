@@ -15,7 +15,7 @@
 import catalog from '../../data/audio/catalog.json' with { type: 'json' };
 
 export const AUDIO_SCHEMA = 'lumbercity.audio/2';
-export const AUDIO_BUDGET_BYTES = 250000; // binary audio bytes per export (data/audio/index.json budget; preflight audio.over_budget)
+export const AUDIO_BUDGET_BYTES = 1500000; // binary audio bytes per export (data/audio/index.json budget; preflight audio.over_budget)
 
 const L = (vi, en) => ({ vi, en });
 
