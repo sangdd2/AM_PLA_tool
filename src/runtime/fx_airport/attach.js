@@ -129,8 +129,7 @@ export function attachAirportFx(host, level = {}) {
     if (M.unlock) M.unlock.play(local(w, new THREE.Vector3()));
     const x = X();
     if (M.juice && x.screenBurst) { const s = px(w); if (s.ok) M.juice.burst(s.x, s.y, { color: x.burstColor, size: 320 }); }
-    if (x.punch > 0) { punchT = 0; punchAt.copy(w); }
-    kick(0.45);
+    if (x.punch > 0) { punchT = 0; punchAt.copy(w); } // no screen shake on unlock (removed on request; take-off / goal keep theirs)
     if (ev.kind === 'gate') bounces.push({ kind: 'worker', id: ev.index, t: -0.15, amp: 0.6 });
   }
   function takeoff(ev) {
