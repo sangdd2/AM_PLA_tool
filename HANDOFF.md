@@ -158,3 +158,7 @@ Cập nhật: 2026-11-30 (Map_03 nước biển dùng shader coastal như Map_01
 ## Tải âm thanh lên cho Audio Lab (2026-12-12)
 - Đã làm: port từ LumberCityStudio (xem `docs/AUDIO.md` §14): nút tải lên ở thư viện / nhạc nền / từng sự kiện, nén MP3 chuẩn Luna, lưu `level.audioUploads`, export một lần trong audio bank, preflight kiểm định dạng. `audio_upload_test` (31), `audio_engine_test`, `audio_catalog_test`, `audio_budget_test`, `audio_decode_test`, `check` pass; smoke trình duyệt tải WAV -> MP3 mono 48 kHz và gán cho `cash_collect` OK.
 - Đang mở: `preflight_test` fail ở mục "budget" (ngưỡng dung lượng, không liên quan âm thanh; chưa xác nhận có sẵn trên HEAD); `audio_upload_ui_test.mjs` chưa chỉnh cho airport; `package-lock.json` chưa có lamejs; chưa kiểm export thật phát clip tải lên trong trình duyệt.
+
+## Worker đội mũ Noel + "Đặt làm mặc định" theo Map (2026-12-12)
+- Đã làm: sửa `santaWorker` (mũ + râu hiện đúng chỗ trên đầu: bán kính đầu theo `Head_M`, cập nhật matrixWorld trước `attach`); mục "Đặt làm mặc định" ở tab Map (`store.mapDefault/setMapDefault/clearMapDefault`, i18n, `map_panel.jsx`), port từ LumberCity. Smoke trình duyệt: đặt mặc định map3 -> chuyển map -> quay lại nạp đúng, xoá được.
+- Đang mở: mặc định chỉ nằm trong trình duyệt (không ghi vào mã nguồn; tệp dự án được tải xuống để tác giả đưa vào `data/templates`); mũ worker chỉ kiểm ở ảnh cận cảnh tư thế T, chưa xem khi worker đang chạy animation.

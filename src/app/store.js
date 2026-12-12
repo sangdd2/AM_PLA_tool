@@ -436,13 +436,26 @@ class Studio {
       const next = stash[id];
       delete stash[id];
       const tpl = templateById(p.template) || templateById('thomoc_map1') || TEMPLATES[0];
-      p.base = next ? next.base : mapBaseLevel(tpl.project.base, id, applyMergePatch);
-      p.variants = next ? next.variants : [];
+      const ud = next ? null : this.mapDefault(id); // "Set as default" of this browser beats the built-in map default
+      p.base = next ? next.base : ud ? ud.base : mapBaseLevel(tpl.project.base, id, applyMergePatch);
+      p.variants = next ? next.variants : ud ? ud.variants : structuredClone(getMap(id).load().variantsDefault || []);
       p.activeVariant = next ? next.activeVariant : null;
       p.mapStash = stash;
       p.map = id;
     }, { detail: id });
   }
+
+  // "Set as default" (Map tab): the working map's base + variants become this browser's default for that map (used when you switch
+  // to a map that is not yet in the project). The Studio is offline and cannot write the repo: the project file is also downloaded.
+  mapDefault(id) { try { const v = JSON.parse(localStorage.getItem(`tms.mapDefault.${id}`) || 'null'); return v && v.base ? v : null; } catch { return null; } }
+  setMapDefault() {
+    const p = this.project;
+    if (!p) return false;
+    try { localStorage.setItem(`tms.mapDefault.${this.mapId}`, JSON.stringify({ base: p.base, variants: p.variants })); } catch { this.toast('err', 'map.defFail'); return false; }
+    this.emit();
+    return true;
+  }
+  clearMapDefault() { try { localStorage.removeItem(`tms.mapDefault.${this.mapId}`); } catch { /* ignore */ } this.emit(); }
 
   renameProject(name) { return this.commitProject('project.rename', (p) => { p.name = name; }, { key: 'p:name' }); }
 

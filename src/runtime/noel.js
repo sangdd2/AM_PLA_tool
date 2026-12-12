@@ -461,9 +461,9 @@ export function santaWorker(rig, cfg) {
   rig.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(rig.matrixWorld).invert();
   const c = new THREE.Vector3().setFromMatrixPosition(head.matrixWorld).applyMatrix4(inv);
-  const R = (1 - c.y) * 0.8; // head radius estimate in rig units (mesh height spans -1..1)
+  const R = c.y * 0.12; // head radius in rig units (Head_M sits at the neck: y ~ 1.16 for a ~1.35 tall rig)
   const g = new THREE.Group();
-  g.position.copy(c);
+  g.position.copy(c).y += R * 0.8; // head centre
   mesh(G.sphere, M.white, g, 0, -R * 0.55, R * 0.55, R * 0.8, R * 0.85, R * 0.5); // beard
   mesh(G.sphere, M.white, g, 0, -R * 0.1, R * 0.85, R * 0.5, R * 0.18, R * 0.22); // moustache
   const hat = makeHat();
@@ -471,5 +471,7 @@ export function santaWorker(rig, cfg) {
   hat.scale.set(R * 2.3, R * 2.0, R * 2.3);
   g.add(hat);
   rig.add(g);
+  rig.updateMatrixWorld(true); // attach() reads g.matrixWorld
   head.attach(g); // keeps the world pose, then follows the head bone
 }
+if (typeof window !== 'undefined') window.__noel = { santaWorker }; // test hook (tools/_scratch/noel_worker_shot.mjs)

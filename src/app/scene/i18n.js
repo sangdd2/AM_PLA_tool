@@ -4,6 +4,7 @@ import { getLang, t } from '../i18n.js';
 const vi = {
   'tab.hierarchy': 'Cây cảnh', 'tab.assets': 'Thư viện', 'tab.layers': 'Lớp',
   'tab.inspector': 'Thuộc tính', 'tab.routes': 'Đường', 'tab.camera': 'Camera', 'tab.view': 'Khung hình', 'tab.validation': 'Kiểm tra', 'tab.history': 'Lịch sử', 'tab.map': 'Bản đồ', 'tab.airport': 'Sân bay', 'tab.routepath': 'Đường đi',
+  'map.defHint': 'Biến thay đổi vừa làm của map này thành MẶC ĐỊNH: lưu trong trình duyệt (dùng khi chuyển sang map chưa có trong dự án) và tải tệp dự án để đưa vào mã nguồn.', 'map.defSet': 'Đặt làm mặc định', 'map.defClear': 'Xoá mặc định đã đặt', 'map.defSaved': 'Đã đặt làm mặc định + tải tệp dự án', 'map.defFail': 'Không lưu được mặc định', 'map.defOn': 'Map này đã có mặc định riêng (trình duyệt).', 'map.defOff': 'Map này đang dùng mặc định có sẵn.',
   'map.hint': 'Chọn bản đồ cho cảnh đang sửa. Phần đã sửa của bản đồ cũ được giữ trong dự án và quay lại khi bạn chọn lại.', 'map.river': 'Dự án Lumber River không dùng bản đồ này.', 'map.missing': 'Bản đồ chưa có trong bản build này',
   'tool.select': 'Chọn (Q)', 'tool.move': 'Kéo trên nền', 'tool.translate': 'Di chuyển (W)', 'tool.rotate': 'Xoay (E)', 'tool.scale': 'Co giãn (R)', 'tool.route': 'Vẽ/sửa đường',
   'space.world': 'Thế giới', 'space.local': 'Cục bộ', 'space.tip': 'Hệ trục của gizmo',
@@ -56,6 +57,7 @@ const vi = {
 const en = {
   'tab.hierarchy': 'Hierarchy', 'tab.assets': 'Assets', 'tab.layers': 'Layers',
   'tab.inspector': 'Inspector', 'tab.routes': 'Routes', 'tab.camera': 'Camera', 'tab.view': 'Frame', 'tab.validation': 'Checks', 'tab.history': 'History', 'tab.map': 'Map', 'tab.airport': 'Airport', 'tab.routepath': 'Routes',
+  'map.defHint': 'Make this map\'s current changes its DEFAULT: saved in this browser (used when you switch to a map not yet in the project) and the project file is downloaded to bake into the source.', 'map.defSet': 'Set as default', 'map.defClear': 'Clear saved default', 'map.defSaved': 'Set as default + project file downloaded', 'map.defFail': 'Could not save the default', 'map.defOn': 'This map has its own default (browser).', 'map.defOff': 'This map uses the built-in default.',
   'map.hint': 'Pick the map the working scene shows. Edits of the map you leave stay in the project and return when you switch back.', 'map.river': 'Lumber River projects do not use this tab.', 'map.missing': 'This map is not in this build',
   'tool.select': 'Select (Q)', 'tool.move': 'Drag on ground', 'tool.translate': 'Move (W)', 'tool.rotate': 'Rotate (E)', 'tool.scale': 'Scale (R)', 'tool.route': 'Draw/edit route',
   'space.world': 'World', 'space.local': 'Local', 'space.tip': 'Gizmo space',

@@ -15,3 +15,6 @@
 - Export + preflight: `mapEnv(EMBEDDED_ENV, mapIdOf(project))` unless `opts.env` is given. CLI: `node build/export-cli.mjs p.json --map data/maps/map2/map2.json` (or `--env env.json`); without either, a project with `map: map2` loads `data/maps/map2/map2.json`, and fails clearly if missing.
 - `build/pack.mjs` adds model/material/texture additions of bundles (object entries with `file` / `name`; plain names are ignored, they must already be in the pack).
 - Tests: `tools/tests/map_tab_test.mjs` (node, fake bundle, store + undo), `tools/tests/map_tab_ui_test.mjs` (built studio, registers a fake bundle via `window.__maps`). `tools/tests/map_hooks.mjs` = node loader hook for the store's build-time specifiers.
+
+## Đặt làm mặc định (2026-12-12)
+Tab Map có mục "Đặt làm mặc định": `M.setMapDefault()` lưu base + variants của map đang sửa vào `localStorage["tms.mapDefault.<id>"]` và tải tệp dự án (để đưa vào mã nguồn). Khi chuyển sang map chưa có trong dự án, `M.setMap` nạp bản mặc định đó thay vì bản dựng sẵn; `M.clearMapDefault()` xoá. Chỉ có tác dụng trong trình duyệt đã đặt.
