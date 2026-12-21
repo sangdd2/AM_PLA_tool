@@ -18,6 +18,7 @@ export const NOEL_NODES = [
   { id: 'noel_gifts_6', name: 'Noel_Gifts_6', model: 'noel:gifts', parentId: null, pos: [-45, 0, -12], rot: [0, 0, 0], scale: [1, 1, 1], count: 10 },
   { id: 'noel_snowman_1', name: 'Noel_Snowman_1', model: 'noel:snowman', parentId: null, pos: [92, 0, -18], rot: [0, 0, 0], scale: [1, 1, 1], height: 7 },
   { id: 'noel_snowman_2', name: 'Noel_Snowman_2', model: 'noel:snowman', parentId: null, pos: [74, 0, -60], rot: [0, 0, 0], scale: [1, 1, 1], height: 7 },
+  { id: 'noel_sign_1', name: 'Noel_MerryChristmasSign', model: 'noel:sign', parentId: null, pos: [60, 0, -40], rot: [0, 0, 0], scale: [1, 1, 1], height: 9 },
 ];
 // the tower node the main tree replaces
 export const TOWER_HIDE = { '#h9d7ee6d22d': { hidden: true } }; // M5_tower (1)

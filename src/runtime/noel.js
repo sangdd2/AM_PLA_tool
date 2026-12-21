@@ -292,7 +292,7 @@ export function buildNoel({ level, N, root }) {
 }
 
 // ---- props (level.addedNodes with model `noel:*`) ----------------------------------------------------------------
-export const NOEL_PROPS = ['noel:gifts', 'noel:bigtree', 'noel:snowman'];
+export const NOEL_PROPS = ['noel:gifts', 'noel:bigtree', 'noel:snowman', 'noel:sign'];
 const GIFT = [0xd8202a, 0x1f9a4a, 0x2a6fd8, 0xf0b020, 0xc83aa8, 0x20b8c8, 0xff7a1a, 0x8a3ad8].map((c) => lam(c, 0.3));
 const RIBBON = [M.gold, M.white, M.red];
 const G2 = {
@@ -405,6 +405,17 @@ export function fillProp(a, holder) {
     const hat = makeHat(); hat.position.set(0, H * 0.9, 0); hat.scale.set(H * 0.16, H * 0.16, H * 0.16); holder.add(hat);
     mesh(G.sphere, M.black, holder, -H * 0.04, H * 0.83, H * 0.105, H * 0.012);
     mesh(G.sphere, M.black, holder, H * 0.04, H * 0.83, H * 0.105, H * 0.012);
+  } else if (a.model === 'noel:sign') {
+    // "Merry Christmas" board on two posts (canvas texture, one draw call per face); front faces +z, height a.height
+    const H = a.height || 9, W = H * 2.2, B = H * 0.45;
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = '#b3202a'; x.fillRect(0, 0, 512, 128); x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(6, 6, 500, 116);
+    x.fillStyle = '#fff'; x.font = 'bold 66px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Merry Christmas', 256, 68, 480);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    for (const sx of [-0.4, 0.4]) mesh(G.box, M.brown, holder, W * sx, H * 0.3, 0, H * 0.06, H * 0.6, H * 0.06);
+    const tilt = new THREE.Group(); tilt.position.set(0, H * 0.6, 0); tilt.rotation.x = 0.9; holder.add(tilt); // leaned back so the gameplay (top-down) camera reads the text
+    mesh(G.box, [M.brown, M.brown, M.brown, M.brown, new THREE.MeshBasicMaterial({ map: tex }), new THREE.MeshBasicMaterial({ map: tex })], tilt, 0, B / 2, 0, W, B, H * 0.05);
   } else bigTree(holder, r, a.height || 30, a.count || 22); // noel:bigtree
   holder.traverse((o) => { if (o.isMesh) o.userData.node = a.id; });
   return true;
