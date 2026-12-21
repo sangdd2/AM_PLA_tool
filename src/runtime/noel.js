@@ -10,6 +10,7 @@ export const NOEL_DEFAULTS = {
   buildings: { enabled: true },
   planes: { enabled: true },
   workers: { enabled: true },
+  warm: { enabled: true, sun: 0xffb27a, sunIntensity: 0.9, ambient: 0xffc89a, ambientIntensity: 0.45 }, // warm light over the whole scene (view only)
 };
 /** level.noel -> merged config, or null when Noel is off for this level. */
 export function noelConfig(level) {
@@ -163,7 +164,40 @@ export function decoratePlane(actor, cfg) {
     }
   }
   const inv = new THREE.Matrix4().copy(actor.matrixWorld).invert();
+  planePattern(actor, ms, box, inv, len, span, cx);
   [[lo, 0], [hi, 1]].forEach(([w, k]) => { const l = w.clone().applyMatrix4(inv); mesh(G.sphere, lightMats[k], actor, l.x, l.y + len * 0.02, l.z, len * 0.035); });
+}
+
+/** Candy-cane stripes (red rings round the fuselage), a red bow on the nose and snow caps on wings/tail. Children of the actor, so they follow it. */
+const SNOWM = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x666666 });
+function planePattern(actor, ms, box, inv, len, span, cx) {
+  const dn = new THREE.Vector3(0, -1, 0), up = new THREE.Vector3(0, 1, 0), at = (x, y, z) => new THREE.Vector3(x, y, z);
+  const hitY = (x, z, from, dir) => { ray.set(at(x, from, z), dir); const h = ray.intersectObjects(ms, false)[0]; return h ? h.point.y : null; };
+  const loc = (v) => v.clone().applyMatrix4(inv);
+  const top = (x, z) => hitY(x, z, box.max.y + 50, dn), bot = (x, z) => hitY(x, z, box.min.y - 50, up);
+  // fuselage stripes
+  [0.46, 0.56, 0.66].forEach((f) => {
+    const z = box.min.z + len * f, t = top(cx, z), b = bot(cx, z);
+    if (t == null || b == null) return;
+    const r = loc(at(cx, (t + b) / 2, z));
+    const ring = mesh(G2.ring, M.red, actor, r.x, r.y, r.z, (t - b) * 1.05, (t - b) * 1.05, (t - b) * 1.6);
+    // torus lies in the xy plane = a ring round the z-axis fuselage
+    ring.userData.noelPattern = 'stripe';
+  });
+  // bow on the top of the fuselage, behind the hat
+  const zb = box.min.z + len * 0.4, tb = top(cx, zb);
+  if (tb != null) {
+    const p = loc(at(cx, tb, zb)), s = len * 0.05;
+    [-1, 1].forEach((k) => { const w = mesh(G.sphere, M.red, actor, p.x + k * s * 1.1, p.y + s * 0.4, p.z, s * 1.1, s * 0.7, s * 0.8); w.userData.noelPattern = 'bow'; });
+    mesh(G.sphere, M.gold, actor, p.x, p.y + s * 0.4, p.z, s * 0.5).userData.noelPattern = 'bow';
+  }
+  // snow caps: wings (both sides) + tail
+  [[-0.3, 0.55], [0.3, 0.55], [-0.2, 0.55], [0.2, 0.55], [0, 0.92]].forEach(([fx, fz]) => {
+    const x = cx + fx * span, z = box.min.z + len * fz, t = top(x, z);
+    if (t == null) return;
+    const p = loc(at(x, t, z)), s = len * 0.045;
+    mesh(G.sphere, SNOWM, actor, p.x, p.y, p.z, s * 1.6, s * 0.4, s).userData.noelPattern = 'snow';
+  });
 }
 
 // ---- snow -----------------------------------------------------------------------------------------------------------
@@ -260,6 +294,12 @@ export function buildNoel({ level, N, root }) {
   const handles = [...N.values()];
   let trees = null, dirty = true;
   if (cfg.snow) group.add(createSnow(cfg.snow));
+  if (cfg.warm) { // warm key light + soft warm ambient: lifts the cold blue-violet cast without yellowing the snow (intensities kept low)
+    const w = cfg.warm, sun = new THREE.DirectionalLight(w.sun, w.sunIntensity);
+    sun.position.set(-80, 100, 60); sun.name = 'noel-warm-sun';
+    const amb = new THREE.AmbientLight(w.ambient, w.ambientIntensity); amb.name = 'noel-warm-ambient';
+    group.add(sun, amb);
+  }
   if (cfg.trees) {
     const list = [];
     for (const h of handles) {

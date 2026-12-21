@@ -9,5 +9,6 @@ registerMapBundle('map2', b2); registerMapBundle(NOEL_ID, makeMap2Noel(b2));
 const p = JSON.parse(fs.readFileSync(new URL('../../data/templates/thomoc_map1.project.json', import.meta.url), 'utf8'));
 p.map = NOEL_ID; p.name = 'Map_02_Noel';
 p.base = mapBaseLevel(p.base, NOEL_ID, applyMergePatch);
+if (process.argv[3] === 'plain') { p.base.noel.warm = { enabled: false }; p.base.noel.planes = { enabled: false }; } // 'before' build: no warm light, no plane decor
 fs.writeFileSync(process.argv[2], JSON.stringify(p));
 console.log('addedNodes', p.base.addedNodes.length, 'noel', !!p.base.noel, 'name', p.base.name);

@@ -1,0 +1,32 @@
+{
+ "log": [
+  "0.1s state undefined",
+  "0.3s state loading",
+  "0.8s track game_start",
+  "1.0s track unlock",
+  "2.1s state running",
+  "5.4s track tutorial_step",
+  "5.9s track tutorial_step",
+  "controls {\"has\":true,\"keys\":[\"autoplay\",\"setSpeed\",\"speed\",\"step\",\"seek\",\"t\",\"getEvents\",\"getTaps\",\"setMuted\",\"muted\",\"onEvent\",\"done\",\"result\",\"running\",\"stats\"]}",
+  "forceEnd call",
+  "12.1s track unlock",
+  "12.1s track unlock",
+  "14.4s track tutorial_step",
+  "17.1s track unlock",
+  "17.1s track tutorial_step",
+  "18.8s track unlock",
+  "18.8s track tutorial_step",
+  "21.9s track tutorial_step",
+  "21.9s track tutorial_done",
+  "22.0s track unlock",
+  "24.5s track unlock",
+  "24.5s track goal",
+  "28.4s track endcard",
+  "28.4s track end",
+  "stepped 61 x0.5s done=true result={\"reason\":\"Completed\",\"cash\":0,\"earned\":1000,\"planes\":10,\"t\":38.16}",
+  "29.6s state ended",
+  "43.7s mraid.open https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon",
+  "43.7s lc:cta tap"
+ ],
+ "errs": []
+}

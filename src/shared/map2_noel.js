@@ -30,6 +30,7 @@ export const NOEL_CONFIG = {
   buildings: { enabled: true },
   planes: { enabled: true },
   workers: { enabled: true },
+  warm: { enabled: true },
 };
 
 /** Map_02 bundle -> Map_02_Noel bundle (shares sceneGraph/layout/models by reference; only the label, id and level patch differ). */

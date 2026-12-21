@@ -1,0 +1,41 @@
+{
+ "before_port": {
+  "meanRGB": [
+   139,
+   155,
+   164
+  ],
+  "errs": 0
+ },
+ "before_land": {
+  "meanRGB": [
+   144,
+   160,
+   179
+  ],
+  "errs": 0
+ },
+ "after_port": {
+  "meanRGB": [
+   151,
+   160,
+   165
+  ],
+  "errs": 0
+ },
+ "viewInfo": {
+  "viewKeys": [
+   "update",
+   "destroy"
+  ],
+  "hasScene": true
+ },
+ "after_land": {
+  "meanRGB": [
+   168,
+   173,
+   186
+  ],
+  "errs": 0
+ }
+}

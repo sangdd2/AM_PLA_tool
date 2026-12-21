@@ -26,6 +26,9 @@ assert.ok(ln.addedNodes.some((n) => n.id === 'noel_maintree'));
 assert.equal(ln.noel.workers.enabled, true);
 assert.equal(mapEnv({ models: [] }, NOEL_ID).graph, b2.sceneGraph);
 
+assert.equal(ln.noel.warm.enabled, true);
+assert.ok(noelConfig(ln).warm && noelConfig(ln).warm.sunIntensity > 0, 'warm light on by default');
+assert.equal(noelConfig({ noel: { warm: { enabled: false } } }).warm, null);
 assert.equal(noelConfig(l2), null);
 assert.equal(noelConfig({ noel: { enabled: false } }), null);
 const c = noelConfig({ noel: { snow: { enabled: false }, trees: { star: false } } });
