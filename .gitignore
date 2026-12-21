@@ -4,3 +4,4 @@ samples/
 source/
 data/_shots/
 tools/.lane.*
+pipeline/scene/.cache/raw_map*/data/scene.json
