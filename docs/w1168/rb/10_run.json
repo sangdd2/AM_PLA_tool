@@ -1,0 +1,68 @@
+{
+ "port": {
+  "errs": [],
+  "log": [],
+  "fps": [
+   15,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "shots": [
+   "/home/sangdd/w1168_out/shots/rb/10_port_t5.png",
+   "/home/sangdd/w1168_out/shots/rb/10_port_t10.png",
+   "/home/sangdd/w1168_out/shots/rb/10_port_t15.png",
+   "/home/sangdd/w1168_out/shots/rb/10_port_t20.png"
+  ]
+ },
+ "land": {
+  "errs": [],
+  "log": [],
+  "fps": [
+   20,
+   4,
+   4,
+   4,
+   3,
+   3,
+   3,
+   4,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4
+  ],
+  "shots": [
+   "/home/sangdd/w1168_out/shots/rb/10_land_t5.png",
+   "/home/sangdd/w1168_out/shots/rb/10_land_t10.png",
+   "/home/sangdd/w1168_out/shots/rb/10_land_t15.png",
+   "/home/sangdd/w1168_out/shots/rb/10_land_t20.png"
+  ]
+ }
+}
