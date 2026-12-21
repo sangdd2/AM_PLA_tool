@@ -243,7 +243,7 @@ function expandFun(preset, level, P) {
     } else if (tg.sparkle) F('sp', 'sparkle', 0.3, 1.5, { count: n(8, 20) });
     outro.push({ id: `${ending[0]}_end`, track: 'endcard', kind: 'endcard', at: cta, style: 'fun', rays: done, cash: 'earned', countUp: 1.2, ...w });
   }
-  return { ...preset, airport: true, intro: { ...(preset.intro || {}), handover: H, skippable: true, scenes: intro }, outro: { ...(preset.outro || {}), scenes: outro } };
+  return { ...preset, airport: true, intro: { ...(preset.intro || {}), handover: H, skippable: preset.intro?.skippable ?? true, scenes: intro }, outro: { ...(preset.outro || {}), scenes: outro } };
 }
 
 // FUN2 outro. Camera: a short anticipation (dip + roll), then a bouncy (outBack) flight to the PAOutroCamera pose of the level

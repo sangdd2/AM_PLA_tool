@@ -8,10 +8,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildStudio } from '../../build/build.mjs';
-import { exportPlayable } from '../../src/export/index.js';
 import { exportNetwork } from '../../src/export/networks/index.js'; // Publish exports through NETCORE's exportNetwork (CONTRACTS_V5 §A)
 import { nodeExportDefaults } from '../../build/playable_bundle.mjs';
-import { ROOT } from '../../build/pack.mjs';
+import { effectiveStore } from '../../src/app/publish_net.js';
+import { registerUIAssets } from '../../src/ui/assets.js';
 import { launchBrowser } from '../browser.mjs';
 import { loadGameplay as __loadGp } from '../../src/games/loader.js';
 await __loadGp('airport'); // ThoMoc: node-side exports read the registry
@@ -43,17 +43,32 @@ try {
   assert.ok(pf.shown.length > 0, 'preflight items not shown'); checks++;
 
   // the Publish button must produce a real browser download (one artifact = one html file); the bytes are what the user gets
+  await page.locator('[data-net-none]').click();
+  await page.locator('[data-net-pick="generic"]').check();
+  await page.evaluate(() => {
+    window.exportProgress = [];
+    new MutationObserver(() => {
+      const bar = document.querySelector('[data-progress] [role="progressbar"]');
+      if (bar && bar.getAttribute('aria-valuenow') === bar.getAttribute('aria-valuemax')) window.exportProgress.push('complete');
+      else if (bar && bar.querySelector('.np-bar-pending')) window.exportProgress.push('working');
+    }).observe(document.body, { attributes: true, childList: true, subtree: true });
+  });
   const [dl] = await Promise.all([
     page.waitForEvent('download', { timeout: 60000 }),
     page.locator('[data-action="export"]').click(),
   ]);
+  assert.deepEqual(await page.evaluate(() => [...new Set(window.exportProgress)]), ['working', 'complete'], 'single export did not show work and completion'); checks++;
   const dlFile = path.join(dir, 'studio_download.html');
   await dl.saveAs(dlFile);
   assert.match(dl.suggestedFilename(), /\.html$/, 'download is not an html artifact'); checks++;
   const html = fs.readFileSync(dlFile, 'utf8');
   assert.ok(html.length > 100000, 'downloaded artifact is too small'); checks++;
   const proj = await page.evaluate(() => window.__studio.project);
-  const node = exportNetwork(proj, { ...nodeExportDefaults(), network: 'generic', variantId: null, themes: proj.themes });
+  const defaults = nodeExportDefaults();
+  // The Studio registers its UI image library, which supplies the splash icon.
+  const unregisterAssets = registerUIAssets(defaults.uiAssets);
+  const node = exportNetwork(proj, { ...defaults, network: 'generic', variantId: null, themes: proj.themes, storeUrls: effectiveStore(proj, 'generic') });
+  unregisterAssets();
   const nodeHtml = new TextDecoder().decode(node.artifact.data);
   console.log(`studio export ${Buffer.byteLength(html)} bytes, node export ${node.artifact.bytes} bytes`);
   assert.equal(Buffer.byteLength(html), node.artifact.bytes, 'studio and node export sizes differ'); checks++;
@@ -65,9 +80,24 @@ try {
   const p2 = await ctx.newPage();
   const ext = [];
   p2.on('request', (r) => { if (!/^(file|data|blob):/.test(r.url())) ext.push(r.url()); });
+  await p2.addInitScript(() => {
+    window.loadingFrames = [];
+    function sample() {
+      const bar = document.querySelector('#pl-boot .pl-bar');
+      const fill = bar?.firstElementChild;
+      if (fill?.offsetWidth) {
+        window.loadingFrames.push({ percent: Number(bar.getAttribute('aria-valuenow')), fill: fill.getBoundingClientRect().width / fill.offsetWidth });
+      }
+      if (window.__PLAYABLE__?.state !== 'running') requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
   await p2.goto(pathToFileURL(file).href, { waitUntil: 'load' });
   await p2.waitForFunction(() => window.__PLAYABLE__ && ['ready', 'running', 'error'].includes(window.__PLAYABLE__.state), null, { timeout: 60000 });
   assert.equal(await p2.evaluate(() => window.__PLAYABLE__.state), 'running', 'exported LumberCity page did not start without a tap'); checks++;
+  const loading = await p2.evaluate(() => window.loadingFrames);
+  assert.ok(loading.some(({ percent, fill }) => percent === 15 && fill >= 0.14), 'loading bar was empty at first paint'); checks++;
+  assert.ok(loading.some(({ percent, fill }) => percent === 100 && fill >= 0.95), 'loading bar disappeared before drawing completion'); checks++;
   assert.equal(ext.length, 0, `external requests ${ext}`); checks++;
   await ctx.close();
 } finally {
@@ -75,4 +105,3 @@ try {
   fs.rmSync(dir, { recursive: true, force: true });
 }
 console.log(`export_studio_test ok (${checks} checks)`);
-void ROOT;

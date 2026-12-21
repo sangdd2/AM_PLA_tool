@@ -86,8 +86,8 @@
     {
      "id": "dispatch",
      "text": {
-      "vi": "Tap the plane to the Refuel",
-      "en": "Tap the plane to the Refuel"
+      "vi": "Tap the plane to refuel",
+      "en": "Tap the plane to refuel"
      },
      "target": {
       "kind": "plane",
@@ -121,8 +121,8 @@
     {
      "id": "gate1",
      "text": {
-      "vi": "Unlock another Refuel",
-      "en": "Unlock another Refuel"
+      "vi": "Unlock another Slot",
+      "en": "Unlock another Slot"
      },
      "target": {
       "kind": "gate",
@@ -186,9 +186,9 @@
    "camera": {
     "gameplay": {
      "pos": [
-      -233,
+      -251,
       400,
-      -110
+      -91
      ],
      "rot": [
       50,
@@ -210,14 +210,14 @@
     "portrait": {
      "orthoSize": 126.5,
      "focus": [
-      -187.3139,
-      206.7151
+      -205.3139,
+      225.7151
      ],
      "hud": {
       "money": {
        "anchor": [
         0.05,
-        0.04
+        0.0136
        ],
        "offset": [
         0,
@@ -361,14 +361,18 @@
       "taskBar": {
        "anchor": [
         0.5,
-        0.2453
+        0.1035
        ],
        "offset": [
         0,
-        0
+        8
        ],
        "scale": 0.98,
-       "visible": true
+       "visible": true,
+       "pivot": [
+        0.5,
+        0
+       ]
       },
       "wait": {
        "anchor": [
@@ -387,8 +391,8 @@
     "landscape": {
      "orthoSize": 83,
      "focus": [
-      -187.3139,
-      206.7151
+      -205.3139,
+      225.7151
      ],
      "hud": {
       "money": {
@@ -749,6 +753,17 @@
       "toast": {
        "visible": false,
        "opacity": 0
+      },
+      "popup.reward": {
+       "visible": false,
+       "parts": {
+        "label": {
+         "visible": false
+        },
+        "icon": {
+         "visible": false
+        }
+       }
       }
      }
     },
@@ -30192,7 +30207,28 @@
     "ios": "",
     "android": "https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon",
     "default": ""
-   }
+   },
+   "last": {
+    "base": {
+     "applovin": {
+      "status": "ok",
+      "artifact": {
+       "type": "html",
+       "name": "Map_4_base_applovin.html",
+       "bytes": 2539967
+      },
+      "limitBytes": 5000000,
+      "limitBasis": "file",
+      "pct": 50.8,
+      "errors": 0,
+      "warnings": 0,
+      "info": 2,
+      "tier": "static",
+      "at": "2026-11-27T03:53:19.828Z"
+     }
+    }
+   },
+   "lastAt": "2026-11-27T03:53:19.828Z"
   }
  }
 }

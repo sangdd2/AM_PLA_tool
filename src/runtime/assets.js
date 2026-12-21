@@ -26,7 +26,7 @@ const toDataUrl = (v) => (typeof v === 'string'
   : URL.createObjectURL(new Blob([v], { type: 'image/webp' })));
 const origName = (o) => (o.userData && (o.userData.originalName ?? o.userData.name)) || '';
 
-export async function loadAssets(pack) {
+export async function loadAssets(pack, onProgress) {
   await MeshoptDecoder.ready;
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const stats = { models: 0, nodes: 0, duplicateNodes: 0 };
@@ -35,7 +35,9 @@ export async function loadAssets(pack) {
   const scenes = {};
   const named = {}; // model -> Map(FBX original name -> Object3D) (first in traversal order, like the pipeline)
   const meshInfo = new Map(); // 'model|node' -> {uv, fbxMat}
-  for (const [id, data] of Object.entries(pack.models)) {
+  const modelEntries = Object.entries(pack.models);
+  const assetSteps = modelEntries.length + 1; // one step per model and one for the texture batch
+  for (const [id, data] of modelEntries) {
     const bytes = toBytes(data);
     const gltf = await loader.parseAsync(bytes.slice().buffer, '');
     gltf.scene.updateMatrixWorld(true);
@@ -65,6 +67,7 @@ export async function loadAssets(pack) {
     models[id] = nodes;
     stats.models++;
     stats.nodes += nodes.size;
+    onProgress?.(stats.models / assetSteps);
   }
 
   // Geometry of one FBX node (same rule as pipeline/scene/glb_nodes.mjs): the named node's own mesh(es) and meshes of
@@ -111,6 +114,7 @@ export async function loadAssets(pack) {
     t.anisotropy = 4;
     texBase.set(texKey(file), t);
   }));
+  onProgress?.(1);
   const texture = (file) => (file ? texBase.get(texKey(file)) || null : null);
 
   const matCache = new Map();

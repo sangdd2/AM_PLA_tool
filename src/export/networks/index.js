@@ -54,8 +54,8 @@ function withStoreUrls(level, storeUrls) {
   const ad = { ...((level.config && level.config.ad) || {}) };
   if (storeUrls) {
     const d = storeUrls.default || '';
-    ad.storeUrlIos = storeUrls.ios || d || ad.storeUrlIos || '';
-    ad.storeUrlAndroid = storeUrls.android || d || ad.storeUrlAndroid || '';
+    ad.storeUrlIos = storeUrls.ios || d || ''; // never fall back to the level's old link (stale/variant value)
+    ad.storeUrlAndroid = storeUrls.android || d || '';
   }
   return { ...level, config: { ...(level.config || {}), ad } };
 }

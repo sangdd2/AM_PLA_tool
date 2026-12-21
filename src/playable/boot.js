@@ -7,24 +7,33 @@
 import { decodeContainer, textOf } from '../export/container.js';
 import { POLICY } from './adapters/policy.js';
 
+// Boot blocks the main thread (inflate + runtime parse). Run it after the loading screen has been painted, else the bar
+// never starts; the timer is the fallback when rAF does not fire (hidden tab).
+function afterPaint(run) {
+  let done = false;
+  const go = () => { if (!done) { done = true; run(); } };
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 0)));
+  setTimeout(go, 400);
+}
+
 // AppLovin rule (POLICY.noDomBeforeReady): no DOM access before the MRAID ready event. Hosts without mraid run at once
 // after a short wait (standalone).
 function whenDomAllowed(run) {
   const id = (window.__NETWORK__ && window.__NETWORK__.id) || 'generic';
   const pol = POLICY[id];
   if (!pol || !pol.noDomBeforeReady) {
-    run();
+    afterPaint(run);
     return;
   }
   const t0 = Date.now();
   const tick = () => {
     const m = window.mraid;
     if (m && typeof m.getState === 'function') {
-      if (m.getState() !== 'loading') run();
-      else if (typeof m.addEventListener === 'function') m.addEventListener('ready', run);
+      if (m.getState() !== 'loading') afterPaint(run);
+      else if (typeof m.addEventListener === 'function') m.addEventListener('ready', () => afterPaint(run));
       return;
     }
-    if (Date.now() - t0 >= 1500) run();
+    if (Date.now() - t0 >= 1500) afterPaint(run);
     else setTimeout(tick, 50);
   };
   tick();

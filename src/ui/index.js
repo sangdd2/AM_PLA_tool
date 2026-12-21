@@ -798,11 +798,11 @@ export function createUI(opts = {}) {
   }
   // centre at (x,y), scaled, clamped inside the safe rect (+margin m)
   // pivot [px,py] (layout hud entry, default [.5,.5]): which point of the element sits at (x,y)
-  // Button sizes are authored in CSS pixels. Cancel the canvas transform for
-  // their dimensions while keeping projected anchors in stage coordinates.
+  // Button size = its own portrait / landscape Scale x the canvas transform (ks), like every other UI element:
+  // iPhone 14 = ks 1, so the same Scale looks the same relative to the screen on every device.
   const buttonK = (element) => {
     const spec = theme.components[element.comp];
-    return (spec[W >= H ? 'scaleLandscape' : 'scalePortrait'] ?? 1) / ks;
+    return spec[W >= H ? 'scaleLandscape' : 'scalePortrait'] ?? 1;
   };
   const orientK = (spec) => (((lastCtx && lastCtx.wide) ?? orientation === 'landscape') ? spec && spec.scaleLandscape : spec && spec.scalePortrait) ?? 1;
   function place(e, x, y, sc = 1, m = 6, pivot = null) {
@@ -1416,16 +1416,34 @@ export function createUI(opts = {}) {
       if (!end.fit || end.fit.key !== fitKey) {
         const pt = end.panel.style.transform;
         end.panel.style.transform = 'none';
-        const pw = end.panel.offsetWidth, ph = end.panel.offsetHeight;
+        let pw = end.panel.offsetWidth, ph = end.panel.offsetHeight, cx = 0, cy = 0;
+        // pieces carry hand-tuned offsets (landscape composition): fit and centre the box around the pieces, not the flex panel
+        const rr = root.getBoundingClientRect(), kk = root.offsetWidth ? rr.width / root.offsetWidth || 1 : 1;
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        const anims = end.panel.getAnimations ? end.panel.getAnimations({ subtree: true }) : []; // entry animations move the pieces: measure them settled
+        const at = anims.map((a) => a.currentTime);
+        for (const a of anims) { try { a.finish(); } catch { /* infinite animation */ } }
+        for (const n of [end.logoWrap, end.iconWrap, end.title, end.cta.w, end.retry.w, end.cashRow]) {
+          if (n.style.display === 'none') continue;
+          const r = n.getBoundingClientRect();
+          if (!(r.width > 0 && r.height > 0)) continue;
+          x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+        }
+        const pr2 = end.panel.getBoundingClientRect();
+        anims.forEach((a, i) => { try { a.currentTime = at[i]; } catch { /* gone */ } });
+        if (x1 > x0 && pr2.width > 0) {
+          pw = Math.max(1, (x1 - x0) / kk); ph = Math.max(1, (y1 - y0) / kk);
+          cx = ((x0 + x1) / 2 - (pr2.left + pr2.right) / 2) / kk; cy = ((y0 + y1) / 2 - (pr2.top + pr2.bottom) / 2) / kk;
+        }
         end.panel.style.transform = pt;
-        end.fit = { key: fitKey, s: pw && ph ? Math.min(1, (W - safe.left - safe.right - 24) / pw, (H - safe.top - safe.bottom - 24) / ph) : 1 };
+        end.fit = { key: fitKey, cx, cy, s: pw && ph ? Math.min(1, (W - safe.left - safe.right - 24) / pw, (H - safe.top - safe.bottom - 24) / ph) : 1 };
       }
       const sc = (0.65 + 0.35 * k) * end.fit.s;
       end.panel.style.transform = `scale(${sc.toFixed(4)})`;
       end.w.style.opacity = (1 - (1 - u) * (1 - u)).toFixed(3);
       const a = anchorPx('endcard');
       if (a) {
-        const dx = a.x - W / 2, dy = a.y - H / 2;
+        const dx = a.x - W / 2 - end.fit.cx * sc, dy = a.y - H / 2 - end.fit.cy * sc;
         end.panel.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
       }
     }

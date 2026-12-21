@@ -29,7 +29,7 @@ const EST_MS = 700;
 const BUDGET = 5 * 1048576;
 const codeTitle = (c) => { const v = t('code.' + c); return v === 'code.' + c ? c : v; };
 const msgOf = (i) => (getLang() === 'vi' ? i.message_vi || i.message || i.message_en : i.message_en || i.message || i.message_vi) || '';
-const tick = () => new Promise((r) => setTimeout(r, 30));
+const tick = (ms = 30) => new Promise((r) => setTimeout(r, ms));
 // Studio profile for the size estimate and M.ui.net: the network's own profile when it is one we can export, else generic.
 const profileOf = (m) => (m && NETWORK_IDS.includes(m.profile || m.id) ? (m.profile || m.id) : 'generic');
 
@@ -171,7 +171,6 @@ export function PublishWorkspace({ active }) {
   // Runs the pairs one by one (yields between them so progress paints). Keeps summaries in the project, never the html.
   const runPairs = async (list) => {
     const out = [];
-    setProg({ done: 0, total: list.length, label: '' });
     for (let i = 0; i < list.length; i++) {
       const pr = list[i];
       setProg({ done: i, total: list.length, label: `${pr.meta ? pr.meta.name : pr.net} · ${pr.vName}` });
@@ -187,6 +186,8 @@ export function PublishWorkspace({ active }) {
       for (const { pr, r } of out) last[pr.vKey] = { ...(last[pr.vKey] || {}), [pr.net]: summarize(r) };
       d.meta = { ...(d.meta || {}), publish: { ...pb, last, lastAt: at } };
     });
+    setProg({ done: out.length, total: list.length, label: '' });
+    await tick(150);
     setProg(null);
     return out;
   };
@@ -227,6 +228,7 @@ export function PublishWorkspace({ active }) {
     ['level', (parts.level || 0) + (parts.env || 0)], ['other', Math.max(0, (parts.packIndexAndMaterials || 0) + (parts.shell || 0) + (parts.ui || 0) + (parts.boot || 0))]] : [];
   const sizesTxt = rows.filter((x) => x.r).map((x) => [x.net, x.vKey, x.r.bytes, x.r.limitBytes, x.r.status].join('\t')).join('\n');
   const busy = !!prog;
+  const progressPct = prog ? (prog.done / prog.total) * 100 : 0;
   const focusMeta = focus ? metaOfNet(focus) : null;
   return (
     <div class="ws-3 pub np">
@@ -287,8 +289,11 @@ export function PublishWorkspace({ active }) {
           {errs > 0 && force && <p class="np-banner warn" data-forced-banner>{t('np.bannerForced')}</p>}
           {prog && (
             <div class="np-prog" data-progress>
-              <div class="np-bar"><i style={{ width: `${(prog.done / Math.max(1, prog.total)) * 100}%` }} /></div>
-              <span class="small muted">{t('np.progress', { done: prog.done, total: prog.total })} {prog.label}</span>
+              <div class="np-bar" role="progressbar" aria-label={t('np.runTitle')} aria-valuenow={prog.done} aria-valuemax={prog.total}>
+                <i style={{ width: `${progressPct}%` }} />
+                {prog.done < prog.total && <span class="np-bar-pending" style={{ left: `${progressPct}%`, width: `${100 / prog.total}%` }} />}
+              </div>
+              <span class="small muted">{t(prog.label ? 'np.progress' : 'np.progressDone', { done: prog.done, total: prog.total })}{prog.label && ` · ${prog.label}`}</span>
             </div>
           )}
         </section>

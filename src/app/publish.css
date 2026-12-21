@@ -73,6 +73,14 @@
 .np-prog { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .np-bar { position: relative; height: 8px; border-radius: 999px; background: var(--bg-3); overflow: hidden; }
 .np-bar i { position: absolute; left: 0; top: 0; bottom: 0; display: block; border-radius: inherit; background: linear-gradient(90deg, var(--acc), var(--acc-2)); transition: width .25s ease; }
+.np-prog .np-bar i { transition-duration: .12s; }
+.np-bar-pending { position: absolute; inset-block: 0; overflow: hidden; }
+.np-bar-pending::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 999px; background: var(--acc); opacity: .5; animation: np-loading .8s linear infinite; }
+@keyframes np-loading { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  .np-prog .np-bar i { transition: none; }
+  .np-bar-pending::after { width: 100%; animation: none; opacity: .25; }
+}
 .np-bar i.tone-ok { background: var(--ok); }
 .np-bar i.tone-warn { background: var(--warm); }
 .np-bar i.tone-bad { background: var(--err); }

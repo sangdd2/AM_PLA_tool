@@ -91,6 +91,29 @@ const host = {
 window.__PLAYABLE__ = host;
 
 // DOM rule (AppLovin): nothing below touches the document before adapter.ready() has run.
+let loadingProgress = 15;
+function updateLoadingProgress(percent) {
+  if (percent <= loadingProgress) return null;
+  const bar = document.querySelector('#pl-boot .pl-bar');
+  if (bar) {
+    loadingProgress = percent;
+    bar.setAttribute('aria-valuenow', percent);
+  }
+  return bar;
+}
+
+async function finishLoadingProgress() {
+  const bar = updateLoadingProgress(100);
+  if (!bar || document.hidden) return;
+  const fill = bar.firstElementChild;
+  // Hand the time-based animation over: freeze at the current scale, then glide to full.
+  fill.style.transform = getComputedStyle(fill).transform;
+  fill.classList.add('pl-end');
+  void fill.offsetWidth;
+  fill.style.transform = 'scaleX(1)';
+  await new Promise((resolve) => setTimeout(resolve, 320));
+}
+
 function hideBoot() {
   const boot = document.getElementById('pl-boot');
   if (boot) boot.remove();
@@ -125,7 +148,8 @@ async function load(attempt) {
   try {
     // the host gate first: loadAssets creates elements, so nothing touches the DOM before the host answered
     await new Promise((r) => adapter.ready(r));
-    const bank = await loadAssets(pack);
+    updateLoadingProgress(30);
+    const bank = await loadAssets(pack, (fraction) => updateLoadingProgress(30 + Math.round(60 * fraction)));
     if (!(await loadGameplay((level && level.gameplay) || 'airport'))) throw new Error(`gameplay "${level && level.gameplay}" is not in this build`);
     installSequence(getGameplay(level));
     const container = document.getElementById('app');
@@ -150,6 +174,7 @@ async function load(attempt) {
         },
       },
     });
+    await finishLoadingProgress();
     host.state = 'ready';
     hideBoot();
     // the host's viewability only resumes a game that the player started (tap to play); hidden always pauses
