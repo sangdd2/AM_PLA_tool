@@ -18,6 +18,7 @@ import { PublishWorkspace } from './publish.jsx';
 import { FxStyleWorkspace } from './fx_style/index.jsx'; // FXAUDIO
 import { TutorialWorkspace } from './tutorial/index.jsx'; // EDITOR: Hướng dẫn
 import { registerOptimizePanels } from './optimize/register.jsx'; // OPTIMIZE: Tối ưu tab + Model Lab window
+import { NoelWorkspace } from './noel_panel.jsx'; // GPA-1172: Noel + Intro/Outro/CTA panel
 import { UiWindow } from './ui_window.jsx';
 import { Scene3DView } from './scene/view3d.jsx';
 import { SceneToolbar, SceneLeftPanels, SceneRightPanels } from './scene/panels_dock.jsx';
@@ -31,7 +32,7 @@ const wrap = (id, C) => () => <div class="dk-ws" data-workspace={id}><C active /
 const FLOAT = { ui: { w: 1400, h: 800 }, preview: { w: 460, h: 700 }, publish: { w: Math.round(Math.min(innerWidth * 0.96, 1360)), h: Math.round(Math.min(innerHeight * 0.9, 860)) } /* FINAL: 760 px clipped the network cards */, introoutro: { w: Math.round(Math.min(innerWidth * 0.96, 1500)), h: Math.round(Math.min(innerHeight * 0.9, 900)) }, variants: { w: 760, h: 560 }, tutorial: { w: 1180, h: 760 } };
 const FLOATS = new Set(Object.keys(FLOAT));
 // workspace ids that old code still sets through M.setWorkspace (Ctrl+Enter, status bar, Variants menu, palette, Alt+n) -> panel ids
-const TARGET = { preview: 'preview', publish: 'publish', ui: 'ui', introoutro: 'introoutro', variants: 'variants', gameplay: 'gameplay', timeline: 'timeline', audio: 'audio', tutorial: 'tutorial' };
+const TARGET = { preview: 'preview', publish: 'publish', ui: 'ui', introoutro: 'introoutro', variants: 'variants', gameplay: 'gameplay', timeline: 'timeline', audio: 'audio', tutorial: 'tutorial', noel: 'noel' };
 
 function registerAll() {
   const reg = (id, key, icon, C, defaultZone) => registerPanel({ id, title: t(key), icon: <Icon name={icon} size={13} />, defaultZone, render: wrap(id, C) });
@@ -41,6 +42,7 @@ function registerAll() {
   reg('timeline', 'ws.timeline', 'timeline', TimelineWorkspace, 'bottom');
   if (AudioLabWorkspace) reg('audio', 'ws.audio', 'sound', AudioLabWorkspace, 'bottom');
   registerPanel({ id: 'fx', title: getLang() === 'en' ? 'Effects' : 'Hiệu ứng', icon: <Icon name="rocket" size={13} />, defaultZone: 'bottom', render: wrap('fx', FxStyleWorkspace) }); // FXAUDIO
+  registerPanel({ id: 'noel', title: getLang() === 'en' ? 'Noel theme' : 'Chủ đề Noel', icon: <Icon name="flag" size={13} />, defaultZone: 'bottom', render: wrap('noel', NoelWorkspace) });
   registerOptimizePanels(); // OPTIMIZE
   reg('ui', 'ws.ui', 'ui', UiWindow, 'closed');
   reg('preview', 'ws.preview', 'preview', PreviewWorkspace, 'closed');

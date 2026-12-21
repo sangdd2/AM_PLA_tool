@@ -22,7 +22,7 @@ export const AUTOSAVE_MS = 2000;
 const clone = (x) => structuredClone(x);
 const json = (x) => JSON.stringify(x);
 const now = () => new Date().toISOString();
-const WORKSPACES = ['scene', 'gameplay', 'ui', 'timeline', 'preview', 'variants', 'publish', 'audio', 'introoutro']; // 'audio': AUDIO tab, 'introoutro': INTROOUTRO tab (CONTRACTS_V3)
+const WORKSPACES = ['scene', 'gameplay', 'ui', 'timeline', 'preview', 'variants', 'publish', 'audio', 'introoutro', 'noel']; // 'audio': AUDIO tab, 'introoutro': INTROOUTRO tab (CONTRACTS_V3)
 
 function lsGet(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }

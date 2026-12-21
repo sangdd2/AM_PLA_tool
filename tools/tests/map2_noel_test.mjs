@@ -34,3 +34,19 @@ assert.equal(noelConfig({ noel: { enabled: false } }), null);
 const c = noelConfig({ noel: { snow: { enabled: false }, trees: { star: false } } });
 assert.equal(c.snow, null); assert.equal(c.trees.star, false); assert.ok(c.buildings && c.planes);
 console.log('map2_noel_test ok');
+// GPA-1172 panel edits (src/shared/noel_ops.js): level fields change exactly as the panel promises
+{
+  const { setNoel, setSign, hasSign, setCta, setActivePreset, setIntroTitle } = await import('../../src/shared/noel_ops.js');
+  await import('../../src/runtime/sequence_presets.js');
+  const { resolvePreset } = await import('../../src/shared/introoutro.js');
+  const l = structuredClone(ln);
+  setNoel(l, 'snow', 'count', 300); assert.equal(noelConfig(l).snow.count, 300);
+  setNoel(l, 'warm', 'enabled', false); assert.equal(noelConfig(l).warm, null);
+  setNoel(l, null, 'enabled', false); assert.equal(noelConfig(l), null);
+  assert.ok(hasSign(l)); setSign(l, false); assert.ok(!hasSign(l)); setSign(l, true); assert.ok(hasSign(l));
+  setCta(l, 'ctaText', 'Go'); assert.equal(l.config.ad.ctaText, 'Go');
+  assert.ok(resolvePreset(ln).intro.scenes.length > 0, 'map2noel intro has scenes');
+  setIntroTitle(l, 'Hi'); assert.equal(resolvePreset(l).intro.scenes.find((s) => s.kind === 'caption').text.en, 'Hi');
+  setActivePreset(l, 'fun'); assert.equal(l.introOutro.active, 'fun');
+  console.log('noel panel ops ok');
+}

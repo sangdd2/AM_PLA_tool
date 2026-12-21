@@ -89,6 +89,17 @@ const host = {
   },
 };
 window.__PLAYABLE__ = host;
+// '?fps=1' in the page URL: rAF frame counter in the top-left corner (off by default; display only, the sim is untouched)
+if (/[?&]fps=1(&|$)/.test((typeof location !== 'undefined' && location.search) || '')) {
+  const el = document.createElement('div');
+  el.id = 'lc-fps'; el.style.cssText = 'position:fixed;left:4px;top:4px;z-index:99999;padding:2px 6px;font:700 24px monospace;color:#0f0;background:rgba(0,0,0,.6);pointer-events:none';
+  el.textContent = 'FPS --';
+  const add = () => document.body.appendChild(el);
+  document.body ? add() : addEventListener('DOMContentLoaded', add);
+  let n = 0, t0 = performance.now();
+  const tick = (t) => { n++; if (t - t0 >= 500) { host.fps = Math.round((n * 1000) / (t - t0)); el.textContent = 'FPS ' + host.fps; n = 0; t0 = t; } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
 
 // DOM rule (AppLovin): nothing below touches the document before adapter.ready() has run.
 let loadingProgress = 15;

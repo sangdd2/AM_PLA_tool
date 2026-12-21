@@ -1,0 +1,31 @@
+{
+ "port": {
+  "errs": 0,
+  "fps": {
+   "shown": "FPS 4",
+   "host": 4
+  },
+  "log": [
+   "0.05s state undefined ",
+   "0.33s state loading ",
+   "0.51s state loading play/intro=1",
+   "0.84s track game_start",
+   "1.85s state running play/intro=1",
+   "6.70s state running play/intro=0"
+  ]
+ },
+ "land": {
+  "errs": 0,
+  "fps": {
+   "shown": "FPS 4",
+   "host": 4
+  },
+  "log": [
+   "0.21s state loading ",
+   "0.39s state loading play/intro=1",
+   "0.70s state running play/intro=1",
+   "0.71s track game_start",
+   "6.90s state running play/intro=0"
+  ]
+ }
+}

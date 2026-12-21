@@ -41,6 +41,8 @@ export function makeMap2Noel(b) {
     id: NOEL_ID,
     label: 'Map_02_Noel',
     // merge-patch over the Map_02 base level (arrays replace wholesale)
-    levelPatch: { ...(b.levelPatch || {}), name: 'Map_02_Noel', noel: structuredClone(NOEL_CONFIG), addedNodes: structuredClone(NOEL_NODES), sceneOverrides: structuredClone(TOWER_HIDE) },
+    levelPatch: { ...(b.levelPatch || {}), name: 'Map_02_Noel', noel: structuredClone(NOEL_CONFIG), addedNodes: structuredClone(NOEL_NODES), sceneOverrides: structuredClone(TOWER_HIDE),
+      // real intro: Fun preset intro (swoop-in camera, clouds, sun rays, sparkles) + the title banner (the template removes it: fx.removed) with a Noel title
+      introOutro: { active: 'fun3', presets: { fun3: { fx: { removed: [], params: { texts: { title: { vi: 'Merry Christmas!', en: 'Merry Christmas!' } } } } } } } },
   };
 }
