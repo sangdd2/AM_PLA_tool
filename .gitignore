@@ -1,6 +1,3 @@
-node_modules/
-dist/
-samples/
 source/
 data/_shots/
 tools/.lane.*

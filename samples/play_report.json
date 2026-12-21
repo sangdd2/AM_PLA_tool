@@ -1,0 +1,677 @@
+[
+ {
+  "sample": "thomoc_map1_base.applovin.html",
+  "orient": "portrait",
+  "firstShotMs": 1221,
+  "loadMs": 2578,
+  "tapsSent": 14,
+  "ctaBefore": 1,
+  "atEnd": {
+   "n": 1,
+   "last": {
+    "source": "endcard",
+    "ok": true,
+    "url": ""
+   },
+   "t": 35.36
+  },
+  "lastTap": {
+   "id": "truck.4",
+   "t": 35.2
+  },
+  "t": 35.36,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:",
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.applovin.html",
+  "orient": "landscape",
+  "firstShotMs": 878,
+  "loadMs": 2142,
+  "tapsSent": 15,
+  "t": 36.14,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:",
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.generic.html",
+  "orient": "portrait",
+  "firstShotMs": 1178,
+  "loadMs": 2220,
+  "tapsSent": 15,
+  "t": 35.32,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": false,
+   "url": ""
+  },
+  "opened": [],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.generic.html",
+  "orient": "landscape",
+  "firstShotMs": 1301,
+  "loadMs": 2775,
+  "tapsSent": 15,
+  "ctaBefore": 0,
+  "atEnd": {
+   "n": 0,
+   "last": null,
+   "t": 37
+  },
+  "lastTap": {
+   "id": "truck.4",
+   "t": 36.6
+  },
+  "t": 37,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": false,
+   "url": ""
+  },
+  "opened": [],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.google.zip",
+  "orient": "portrait",
+  "firstShotMs": 782,
+  "loadMs": 1833,
+  "tapsSent": 14,
+  "t": 37.18,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "google:ExitApi.exit"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "sample": "thomoc_map1_base.google.zip",
+  "orient": "landscape",
+  "firstShotMs": 842,
+  "loadMs": 2153,
+  "tapsSent": 14,
+  "t": 37.4,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "google:ExitApi.exit",
+   "google:ExitApi.exit"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "sample": "thomoc_map1_base.mintegral.html",
+  "orient": "portrait",
+  "firstShotMs": 216,
+  "loadMs": 1558,
+  "tapsSent": 14,
+  "t": 36.12,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mintegral:install",
+   "mintegral:install"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.mintegral.html",
+  "orient": "landscape",
+  "firstShotMs": 240,
+  "loadMs": 1979,
+  "tapsSent": 14,
+  "t": 36.76,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mintegral:install",
+   "mintegral:install"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.unity.html",
+  "orient": "portrait",
+  "firstShotMs": 813,
+  "loadMs": 1844,
+  "tapsSent": 14,
+  "t": 36.300000000000004,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:",
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_base.unity.html",
+  "orient": "landscape",
+  "firstShotMs": 1341,
+  "loadMs": 2555,
+  "tapsSent": 14,
+  "t": 36.980000000000004,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:",
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.applovin.html",
+  "orient": "portrait",
+  "firstShotMs": 785,
+  "loadMs": 1773,
+  "tapsSent": 14,
+  "t": 35.1,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.applovin.html",
+  "orient": "landscape",
+  "firstShotMs": 921,
+  "loadMs": 2211,
+  "tapsSent": 14,
+  "t": 35.86,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.generic.html",
+  "orient": "portrait",
+  "firstShotMs": 806,
+  "loadMs": 1798,
+  "tapsSent": 16,
+  "t": 34.86,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": false,
+   "url": ""
+  },
+  "opened": [],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.generic.html",
+  "orient": "landscape",
+  "firstShotMs": 926,
+  "loadMs": 2165,
+  "tapsSent": 15,
+  "t": 35.1,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": false,
+   "url": ""
+  },
+  "opened": [],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.google.zip",
+  "orient": "portrait",
+  "firstShotMs": 1437,
+  "loadMs": 2488,
+  "tapsSent": 13,
+  "ctaBefore": 0,
+  "atEnd": {
+   "n": 0,
+   "last": null,
+   "t": 35.94
+  },
+  "lastTap": {
+   "id": "truck.4",
+   "t": 34.14
+  },
+  "t": 35.94,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "google:ExitApi.exit"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "sample": "thomoc_map1_nhanh.google.zip",
+  "orient": "landscape",
+  "firstShotMs": 853,
+  "loadMs": 2041,
+  "tapsSent": 15,
+  "t": 35.02,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "google:ExitApi.exit",
+   "google:ExitApi.exit"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js",
+   "https://tpc.googlesyndication.com/pagead/gadgets/html5/api/exitapi.js"
+  ],
+  "errors": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "sample": "thomoc_map1_nhanh.mintegral.html",
+  "orient": "portrait",
+  "firstShotMs": 244,
+  "loadMs": 1569,
+  "tapsSent": 13,
+  "t": 35.86,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mintegral:install"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.mintegral.html",
+  "orient": "landscape",
+  "firstShotMs": 215,
+  "loadMs": 2087,
+  "tapsSent": 15,
+  "t": 36.14,
+  "playerTaps": 13,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mintegral:install",
+   "mintegral:install"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.unity.html",
+  "orient": "portrait",
+  "firstShotMs": 807,
+  "loadMs": 1812,
+  "tapsSent": 16,
+  "t": 35.38,
+  "playerTaps": 14,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_nhanh.unity.html",
+  "orient": "landscape",
+  "firstShotMs": 883,
+  "loadMs": 2094,
+  "tapsSent": 14,
+  "t": 25.96,
+  "playerTaps": 12,
+  "reason": "Completed",
+  "ctaCount": 2,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": ""
+  },
+  "opened": [
+   "mraid:",
+   "mraid:"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ },
+ {
+  "sample": "thomoc_map1_map3.applovin.html",
+  "orient": "portrait",
+  "firstShotMs": 3357,
+  "loadMs": 4920,
+  "tapsSent": 39,
+  "ctaBefore": 0,
+  "atEnd": {
+   "n": 0,
+   "last": null,
+   "t": 66.44
+  },
+  "lastTap": {
+   "id": "unlock.0",
+   "t": 63.76
+  },
+  "t": 66.44,
+  "playerTaps": 30,
+  "reason": "Completed",
+  "ctaCount": 1,
+  "lastCta": {
+   "source": "tap",
+   "ok": true,
+   "url": "https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon"
+  },
+  "opened": [
+   "mraid:https://play.google.com/store/apps/details?id=com.horus.airplane.manager.tycoon"
+  ],
+  "state": "ended",
+  "endCard": true,
+  "ctaTapped": true,
+  "shots": {
+   "mid": true,
+   "cash": true,
+   "unlock": true
+  },
+  "externalRequests": [],
+  "errors": []
+ }
+]
